@@ -35,6 +35,10 @@ name = "get_cache"
 srcDir = "scripts"
 
 [[lean_exe]]
+name = "export_circuit"
+srcDir = "scripts"
+
+[[lean_exe]]
 name = "lint"
 srcDir = "scripts"
 

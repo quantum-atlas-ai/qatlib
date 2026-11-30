@@ -42,3 +42,16 @@
   打包分析快照时，`.doc.trace` 及引用预处理的 `.trace` JSON 副本只保留 `schemaVersion` 和 `depHash`。Lake v4.35 对这些标记文件的命中检查使用依赖哈希与文件是否存在，`inputs` 和 `log` 缺省为空，`outputs` 缺省为空值；因此移除依赖路径说明与日志不会改变命中结果。本地 trace 保持原样；归档中的数据库、标记与 HTML 仍须全部通过严格的发布内容检查。
 
   升级 Lean 或 `doc-gen4` 时，核对 `lakefile.lean` 的 `srcUri.github`、`DocGen4/DB/Schema.lean`、`Lake/Build/Common.lean` 的 `BuildMetadata` 解析与标记命中检查、`.doc`/渲染标记约定及本脚本的 schema 断言；运行 `python3 scripts/test_docs_pipeline.py`，验证冷启动、增量恢复、已删除模块清理和最终源码链接。若协议语义不再兼容，更新 `FORMAT` 并重建分析；仅迁移存储布局或移除 trace 诊断字段时保留兼容键，以便接续已有分析成果。
+
+## 导出静态电路
+
+构建 `lake build export_circuit` 后，向可执行文件传入程序族及其参数。输出包含有序端口、开放输入槽和门操作。格式 v2 支持共享子程序和私有辅助位。
+
+```sh
+.lake/build/bin/export_circuit deutsch-jozsa 3
+.lake/build/bin/export_circuit qpe 1 3
+.lake/build/bin/export_circuit component clean-xor 4 forward
+.lake/build/bin/export_circuit lchs-grid 1 16 2 16 3 4
+```
+
+最后一条命令指定时间 1/16、截断半径 2、16 个求积节点以及 3/4 的连续演化容差。实际误差取决于各分支的绑定。用户定义的带类型电路可直接调用 `ModuleProgram.toJson` 导出。[电路语法与矩阵语义](../Qatlib/Concepts/CircuitExport/)

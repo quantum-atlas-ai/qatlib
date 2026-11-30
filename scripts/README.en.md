@@ -42,3 +42,16 @@ This directory contains the Lean maintenance and verification executables regist
   Analysis packaging keeps only `schemaVersion` and `depHash` in copies of `.doc.trace` and bibliography preprocessing `.trace` JSON. Lake v4.35 checks these markers using the dependency hash and file existence; omitted `inputs` and `log` default to empty, and `outputs` defaults to null. Removing dependency path captions and logs therefore preserves cache hits. Local traces remain intact; the archived database, markers and HTML must still pass strict publication content checks.
 
   When upgrading Lean or doc-gen4, review `srcUri.github` in `lakefile.lean`, `DocGen4/DB/Schema.lean`, `BuildMetadata` parsing and marker checks in `Lake/Build/Common.lean`, analysis/rendering marker conventions and the script's schema guards. Run `python3 scripts/test_docs_pipeline.py` and verify cold builds, incremental restore, deleted-module pruning and final source links. Bump `FORMAT` and rebuild analysis for incompatible protocol semantics; preserve compatibility keys for storage-only migrations or removal of trace diagnostic fields so existing analysis remains reusable.
+
+## Export a static circuit
+
+Build `lake build export_circuit` and run the binary with the family parameters. The output declares the ordered ports, open input slots and gate program. Version 2 adds shared module definitions and private wires.
+
+```sh
+.lake/build/bin/export_circuit deutsch-jozsa 3
+.lake/build/bin/export_circuit qpe 1 3
+.lake/build/bin/export_circuit component clean-xor 4 forward
+.lake/build/bin/export_circuit lchs-grid 1 16 2 16 3 4
+```
+
+The final command requests time 1/16, cutoff 2, sixteen quadrature nodes and a continuum tolerance of 3/4. Branch bindings determine the actual approximation error. `ModuleProgram.toJson` also exports user-defined typed programs. See the executable syntax and matrix semantics in [CircuitExport](../Qatlib/Concepts/CircuitExport/).

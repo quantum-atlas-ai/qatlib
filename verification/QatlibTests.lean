@@ -21,6 +21,8 @@ public import QatlibTests.BatemanTorusRegression
 public import QatlibTests.BeyondCircuit08FibonacciBraid
 public import QatlibTests.BinaryRank
 public import QatlibTests.BlackBoxHam09StateErrorConsumer
+public import QatlibTests.CircuitExport.Grid
+public import QatlibTests.CircuitExport.SourceJson
 public import QatlibTests.ClassShadows20TensorPauliOperatorNorm
 public import QatlibTests.CollisionLB26DeletionConsumer
 public import QatlibTests.CommGibbsSamp14GibbsConsumer
