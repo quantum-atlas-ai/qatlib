@@ -1,4 +1,14 @@
 name = "Qatlib"
+keywords = [
+  "lean4",
+  "quantum-computing",
+  "quantum-information",
+  "theorem-proving",
+  "quantum-algorithms",
+  "mathlib",
+  "formal-mathematics",
+  "formal-verification",
+]
 defaultTargets = ["Qatlib"]
 platformIndependent = true
 allowNonModules = true

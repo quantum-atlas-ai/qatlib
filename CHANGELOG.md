@@ -14,6 +14,94 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-11-30] — Finite Quantum Models, Algorithms, and Proof Coverage
+
+### Added
+
+* **Foundations — Finite registers, algebra, and analysis**: Add 102 leaf
+  modules and 916 named theorems. The new results cover finite registers and
+  oracle words, probability and convexity, and matrix, dyadic, and operator
+  estimates. For finite fields, prove the frequency-change law for Gauss sums
+  at nonzero frequencies and the square-root magnitude when both characters
+  are nontrivial. The additive character on a prime field and its pullback
+  along the absolute trace on an extension field are primitive.
+* **Concepts — Query interfaces, error bounds, and quantum dynamics**: Add 180
+  leaf modules, 1,411 named theorems, and two named lemmas. Extend finite
+  query and walk interfaces, interference readout, probability bounds,
+  dissipative tensor lifts, and signed readout for QRAM under the corresponding
+  sampling and calibration assumptions. Add snapshot Gram identities for
+  dynamic mode decomposition, space-bounded Chebyshev inversion estimates,
+  and coherent letter-query interfaces.
+* **Papers — Formalization coverage**: Add 564 leaf modules and update one
+  existing module, for a net gain of 3,973 named theorems and 16 named lemmas.
+  The 99 new paper directories contribute 121 leaf modules, and 347 existing
+  paper directories receive 442. One additional leaf module sits directly
+  under `Qatlib/Papers`. The additions include Lean 4 theorems on specific
+  claims and model boundaries from 18 historical papers outside the Quantum
+  Algorithm Zoo, expanded formalizations of 78 works cataloged by the Zoo,
+  and further developments across 27 papers.
+* **Papers — Quantum algorithms, walks, and query complexity**: Extend finite
+  search, hidden-subgroup sampling, query schedules, graph reductions, and
+  walk formalizations. New examples include finite Hadamard walks, exact
+  length tests and longest-common-substring reductions, and resource counts
+  for reversible query schedules. Bounds use the query and cost conventions
+  of their respective models.
+* **Papers — Hamiltonian simulation, differential equations, and dynamics**:
+  Extend finite evolution-word accounting, spectral and error estimates,
+  tensor and Carleman reductions, and dissipative channels. Formalize an
+  isolated two-orbital hopping term and its paired exponential. For finite
+  dissipative channels, prove convex-mixture identities under the stated
+  nonnegativity and normalization assumptions.
+* **Papers — Quantum information, circuits, and verification**: Add
+  finite-dimensional measurement and channel identities, phase-oracle density
+  checks, and syndrome calculations for a fixed five-qubit code and circuit
+  convention. Extend the state-testing formalization with a Lüders channel
+  and finite trace identities for moment expressions.
+* **Papers — Learning, optimization, data access, and cryptography**: Extend
+  finite learning models, ridge-regularized systems, and short discrete-log
+  recovery regions. In `FeistelDist10`, prove the exact Simon collision
+  promise and the uniform sampling law on the period annihilator for the
+  projected label of a three-round Feistel oracle with an injective second
+  round. Two calls to the full forward XOR oracle compute the projected
+  label and restore the scratch register.
+  For Crawford et al.'s finite cyclic replica model, show that the transfer
+  and Ising weights differ by a path-independent factor for a positive
+  transverse parameter, and hence define the same normalized distribution.
+* **Papers — Algebra, mathematical physics, and other models**: Add
+  finite-cell cellular automaton witnesses, signed adjacent fermionic
+  exchange identities, and results on finite Fourier and group models.
+* **Verification and bibliography**: Add 912 consumer test modules, bringing
+  the total to 1,083, and add 208 bibliography keys. The tests exercise
+  public interfaces for finite-field Gauss sums, phase-oracle density
+  operators, reversible label queries, and finite state-testing examples.
+
+### Changed
+
+* **Paper records and bibliography**: Cite Crawford, Levit, Ghadermarzy,
+  Oberoi, and Ronagh's *Reinforcement Learning Using Quantum Boltzmann
+  Machines* under its 2018 journal title and DOI
+  `10.26421/qic18.1-2-3`. Retain the arXiv identifier and the version cited by
+  the finite-replica formalization.
+* **Documentation and package discovery**: Update Lake discovery keywords
+  and describe the direct Physlib dependency in the English and Chinese
+  READMEs and documentation portal.
+
+### Fixed
+
+* **Papers — State testing**: Use the dimension of the symmetric subspace
+  as the multiplier in the pointwise Hayashi outcome weight. For the
+  two-qubit all-zero projector and matching outcome the weight is three.
+  Define the affine estimator on one register and prove that, at copy
+  count `n = m + 1`, it maps the explicit Hayashi first-moment expression
+  to the one-register marginal. Link the older affine auxiliary on the
+  `n`-copy matrix space to this one-register map.
+* **Papers — Quantum-walk compression**: Exhibit a two-level
+  negative-diagonal example in which the printed lift changes the Gram
+  operator. Prove the spectral recovery identity for a scalar-shift
+  construction in the same finite model.
+
+---
+
 ## [2026-11-25] — Quantum Algorithms, QRAM, and Mathematical Physics
 
 ### Added

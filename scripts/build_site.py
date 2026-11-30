@@ -4062,7 +4062,7 @@ def upgrade_docgen_directory(
   <h1>Qatlib API Reference (<code>doc-gen4</code>)</h1>
   <p>
     Formalized API documentation for <strong>Qatlib</strong> (Lean <code>{html.escape(toolchain_tag)}</code>),
-    built on top of <code>Mathlib</code> and <code>Physlib</code>.
+    built on top of <code>Mathlib</code>, with a direct dependency on <code>Physlib</code>.
     Use the <strong>Search</strong> box in the top-right corner to jump to any theorem, definition, or structure,
     or expand the module tree on the left.
   </p>

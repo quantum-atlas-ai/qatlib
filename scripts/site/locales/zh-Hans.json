@@ -25,7 +25,7 @@
     "edit_on_github": "在 GitHub 查看源码 ↗",
     "footer_api": "API 文档 (doc-gen4)",
     "footer_refs": "API 文献页",
-    "footer_note": "构建于 Lean 4、Mathlib 与 Physlib 之上。",
+    "footer_note": "构建于 Lean 4 与 Mathlib 之上，并直接依赖 Physlib。",
     "footer_license": "采用 Apache-2.0 开源协议发布。",
     "footer_nav": "页脚导航",
     "footer_guides": "使用指南",
@@ -164,7 +164,7 @@
   "home": {
     "eyebrow": "Lean 4 内核级验证 · 零 sorryAx · 仅依赖标准公理",
     "h1": "面向量子计算与量子信息的 Lean 4 形式化库",
-    "lead": "Qatlib 构建于 mathlib4 与 Physlib 之上，涵盖数学基础、可复用的算法原语，以及文献中的定理与资源复杂度界。",
+    "lead": "Qatlib 构建于 mathlib4 之上，直接依赖 Physlib，涵盖数学基础、可复用的算法原语，以及文献中的定理与资源复杂度界。",
     "cta_start": "快速开始",
     "cta_graph": "定理依赖图",
     "cta_api": "API 参考文档 (doc-gen4)",

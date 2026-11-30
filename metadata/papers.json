@@ -1,4 +1,19 @@
 {
+  "AADistrib26": {
+    "arxiv_id": "2609.35327",
+    "arxiv_version_used": "2609.35327v1",
+    "authors": [
+      "Uma Girish",
+      "Kunal Mittal",
+      "Barak Nehoran",
+      "Ran Raz"
+    ],
+    "modules": [
+      "Qatlib/Papers/AADistrib26/MainResults/DecisionTreeDerandomization.lean"
+    ],
+    "title": "Distributional Variants of the Aaronson-Ambainis Conjecture",
+    "year": "2026"
+  },
   "AbelianStabil95": {
     "arxiv_id": "quant-ph/9511026",
     "authors": [
@@ -12,6 +27,98 @@
     "title": "Quantum measurements and the Abelian Stabilizer Problem",
     "year": "1995"
   },
+  "AdaptiveTest26": {
+    "arxiv_id": "2609.08733",
+    "arxiv_version_used": "2609.08733v1",
+    "authors": [
+      "Jan Seyfried",
+      "Sayantan Sen",
+      "Marco Tomamichel"
+    ],
+    "modules": [
+      "Qatlib/Papers/AdaptiveTest26/MainResults/PureCertification.lean"
+    ],
+    "title": "On the Power of Adaptivity in Testing Quantum States in Fidelity",
+    "year": "2026"
+  },
+  "AdiabLimit07": {
+    "arxiv_id": "quant-ph/0702241",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Lawrence M. Ioannou",
+      "Michele Mosca"
+    ],
+    "modules": [
+      "Qatlib/Papers/AdiabLimit07/MainResults/FinalSpectrumRuntime.lean"
+    ],
+    "title": "Limitations of some simple adiabatic quantum algorithms",
+    "year": "2008"
+  },
+  "AdiabPageRank12": {
+    "arxiv_id": "1109.6546",
+    "arxiv_version_used": "v5",
+    "authors": [
+      "Silvano Garnerone",
+      "Paolo Zanardi",
+      "Daniel A. Lidar"
+    ],
+    "modules": [
+      "Qatlib/Papers/AdiabPageRank12/Hamiltonian.lean",
+      "Qatlib/Papers/AdiabPageRank12/ReversibleWalk.lean"
+    ],
+    "title": "Adiabatic quantum algorithm for search engine ranking",
+    "year": "2012"
+  },
+  "AdiabaticNP01": {
+    "arxiv_id": "quant-ph/0104129",
+    "authors": [
+      "Edward Farhi",
+      "Jeffrey Goldstone",
+      "Sam Gutmann",
+      "Joshua Lapan",
+      "Andrew Lundgren",
+      "Daniel Preda"
+    ],
+    "modules": [
+      "Qatlib/Papers/AdiabaticNP01/MainResults/ExactCoverEvolution.lean"
+    ],
+    "title": "A Quantum Adiabatic Evolution Algorithm Applied to Random Instances of an NP-Complete Problem",
+    "year": "2001"
+  },
+  "AdiabaticQLS21": {
+    "arxiv_id": "2111.08152",
+    "arxiv_version_used": "2111.08152v1",
+    "authors": [
+      "Pedro C. S. Costa",
+      "Dong An",
+      "Yuval R. Sanders",
+      "Yuan Su",
+      "Ryan Babbush",
+      "Dominic W. Berry"
+    ],
+    "modules": [
+      "Qatlib/Papers/AdiabaticQLS21/MainResults/DiscreteSummationByParts.lean"
+    ],
+    "title": "Optimal scaling quantum linear systems solver via discrete adiabatic theorem",
+    "year": "2021"
+  },
+  "AltQAOAHad19": {
+    "arxiv_id": "1709.03489",
+    "arxiv_version_used": "1709.03489v2",
+    "authors": [
+      "Stuart Hadfield",
+      "Zhihui Wang",
+      "Bryan O'Gorman",
+      "Eleanor G. Rieffel",
+      "Davide Venturelli",
+      "Rupak Biswas"
+    ],
+    "modules": [
+      "Qatlib/Papers/AltQAOAHad19/QuditMix/WeightPreservation.lean"
+    ],
+    "title": "From the Quantum Approximate Optimization Algorithm to a Quantum Alternating Operator Ansatz",
+    "year": "2019"
+  },
   "AmpEstBrass00": {
     "arxiv_id": "quant-ph/0005055",
     "authors": [
@@ -21,7 +128,9 @@
       "Alain Tapp"
     ],
     "modules": [
-      "Qatlib/Papers/AmpEstBrass00/OffGridQPE/Corollary14OneItem.lean"
+      "Qatlib/Papers/AmpEstBrass00/OffGridQPE/Corollary14OneItem.lean",
+      "Qatlib/Papers/AmpEstBrass00/OffGridQPE/EstimationAccess.lean",
+      "Qatlib/Papers/AmpEstBrass00/OffGridQPE/SourceSearchCost.lean"
     ],
     "title": "Quantum Amplitude Amplification and Estimation",
     "year": "2000"
@@ -33,9 +142,23 @@
     ],
     "modules": [
       "Qatlib/Papers/AmpTransform14/GeneralUnitary/EventAmplification.lean",
-      "Qatlib/Papers/AmpTransform14/GeneralUnitary/FlatUnitaryBound.lean"
+      "Qatlib/Papers/AmpTransform14/GeneralUnitary/FlatUnitaryBound.lean",
+      "Qatlib/Papers/AmpTransform14/OffsetRecovery/SeededOffsetSearch.lean"
     ],
     "title": "Amplified Quantum Transforms",
+    "year": "2014"
+  },
+  "AncilFreeClfT14": {
+    "arxiv_id": "1403.2975",
+    "arxiv_version_used": "1403.2975v3",
+    "authors": [
+      "Neil J. Ross",
+      "Peter Selinger"
+    ],
+    "modules": [
+      "Qatlib/Papers/AncilFreeClfT14/MainResults/RectangleGrid.lean"
+    ],
+    "title": "Optimal ancilla-free Clifford+T approximation of z-rotations",
     "year": "2014"
   },
   "AnyCircuit08": {
@@ -48,10 +171,55 @@
       "Qatlib/Papers/AnyCircuit08/MainResults/BitQueryTree.lean",
       "Qatlib/Papers/AnyCircuit08/MainResults/OracleSeparation.lean",
       "Qatlib/Papers/AnyCircuit08/MainResults/PhaseOracle.lean",
-      "Qatlib/Papers/AnyCircuit08/MainResults/RandomCircuitMoments.lean"
+      "Qatlib/Papers/AnyCircuit08/MainResults/RandomCircuitMoments.lean",
+      "Qatlib/Papers/AnyCircuit08/MainResults/FourierBlockWitness.lean"
     ],
     "title": "Superpolynomial speedups based on almost any quantum circuit",
     "year": "2008"
+  },
+  "ApproxDegree20": {
+    "arxiv_id": "2010.12629",
+    "arxiv_version_used": "2010.12629v1",
+    "authors": [
+      "Scott Aaronson",
+      "Shalev Ben-David",
+      "Robin Kothari",
+      "Shravas Rao",
+      "Avishay Tal"
+    ],
+    "modules": [
+      "Qatlib/Papers/ApproxDegree20/MainResults/HammingWeightTail.lean"
+    ],
+    "title": "Degree vs. Approximate Degree and Quantum Implications of Huang's Sensitivity Theorem",
+    "year": "2020"
+  },
+  "ApproxMatch24": {
+    "arxiv_id": "2410.06808",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Tomasz Kociumaka",
+      "Jakob Nogler",
+      "Philip Wellnitz"
+    ],
+    "doi": "10.1137/1.9781611978322.15",
+    "modules": [
+      "Qatlib/Papers/ApproxMatch24/Occurrence.lean"
+    ],
+    "title": "Near-Optimal-Time Quantum Algorithms for Approximate Pattern Matching",
+    "year": "2025"
+  },
+  "ApproxSpan15": {
+    "arxiv_id": "1507.00432",
+    "arxiv_version_used": "1507.00432v1",
+    "authors": [
+      "Tsuyoshi Ito",
+      "Stacey Jeffery"
+    ],
+    "modules": [
+      "Qatlib/Papers/ApproxSpan15/MainResults/ReflectionCircuit.lean"
+    ],
+    "title": "Approximate Span Programs",
+    "year": "2015"
   },
   "BKFermion17": {
     "arxiv_id": "1712.00446",
@@ -62,7 +230,8 @@
     "doi": "10.1063/1.5019371",
     "modules": [
       "Qatlib/Papers/BKFermion17/QubitAlgebra/Relations.lean",
-      "Qatlib/Papers/BKFermion17/QubitAlgebra/Words.lean"
+      "Qatlib/Papers/BKFermion17/QubitAlgebra/Words.lean",
+      "Qatlib/Papers/BKFermion17/CycleBasis/OrientedSplice.lean"
     ],
     "title": "Bravyi-Kitaev Superfast simulation of electronic structure on a quantum computer",
     "year": "2017"
@@ -79,6 +248,38 @@
     ],
     "title": "BQP-complete Problems Concerning Mixing Properties of Classical Random Walks on Sparse Graphs",
     "year": "2006"
+  },
+  "BettiHardness26": {
+    "arxiv_id": "2609.12777",
+    "arxiv_version_used": "2609.12777v1",
+    "authors": [
+      "Sergii Strelchuk",
+      "Sathyawageeswar Subramanian",
+      "Adam Wesołowski"
+    ],
+    "modules": [
+      "Qatlib/Papers/BettiHardness26/MainResults/PlantedBoundary.lean"
+    ],
+    "title": "Average-case hardness of Betti number estimation",
+    "year": "2026"
+  },
+  "BettiNumber25": {
+    "arxiv_id": "2408.16934",
+    "arxiv_version_used": "2408.16934v3",
+    "authors": [
+      "Ismail Yunus Akhalwaya",
+      "Ahmed Bhayat",
+      "Adam Connolly",
+      "Steven Herbert",
+      "Lior Horesh",
+      "Julien Sorci",
+      "Shashanka Ubaru"
+    ],
+    "modules": [
+      "Qatlib/Papers/BettiNumber25/MainResults/ChebyshevGapFilter.lean"
+    ],
+    "title": "Comparing quantum and classical Monte Carlo algorithms for estimating Betti numbers of clique complexes",
+    "year": "2025"
   },
   "BeyondCircuit08": {
     "arxiv_id": "0809.2307",
@@ -105,6 +306,197 @@
     "title": "Black-box Hamiltonian simulation and unitary implementation",
     "year": "2009"
   },
+  "BlockEncMatPw18": {
+    "arxiv_id": "1804.01973",
+    "arxiv_version_used": "1804.01973v2",
+    "authors": [
+      "Shantanav Chakraborty",
+      "András Gilyén",
+      "Stacey Jeffery"
+    ],
+    "modules": [
+      "Qatlib/Papers/BlockEncMatPw18/MainResults/PowerSeriesMass.lean"
+    ],
+    "title": "The power of block-encoded matrix powers: improved regression techniques via faster Hamiltonian simulation",
+    "year": "2018"
+  },
+  "BoolEquation17": {
+    "arxiv_id": "1712.06239",
+    "arxiv_version_used": "1712.06239v3",
+    "authors": [
+      "Yu-Ao Chen",
+      "Xiao-Shan Gao"
+    ],
+    "modules": [
+      "Qatlib/Papers/BoolEquation17/MainResults/BooleanExclusion.lean",
+      "Qatlib/Papers/BoolEquation17/MainResults/LeastSquaresPadding.lean",
+      "Qatlib/Papers/BoolEquation17/MainResults/MacaulayCoefficients.lean"
+    ],
+    "title": "Quantum Algorithms for Boolean Equation Solving and Quantum Algebraic Attack on Cryptosystems",
+    "year": "2017"
+  },
+  "BoolHidShift11": {
+    "arxiv_id": "1103.3017",
+    "arxiv_version_used": "1103.3017v1",
+    "authors": [
+      "Dmitry Gavinsky",
+      "Martin Roetteler",
+      "Jérémie Roland"
+    ],
+    "modules": [
+      "Qatlib/Papers/BoolHidShift11/RankGrowth/FixedRecovery.lean"
+    ],
+    "title": "Quantum algorithm for the Boolean hidden shift problem",
+    "year": "2011"
+  },
+  "BoundedEdit23": {
+    "arxiv_id": "2311.01793",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Daniel Gibney",
+      "Ce Jin",
+      "Tomasz Kociumaka",
+      "Sharma V. Thankachan"
+    ],
+    "doi": "10.1137/1.9781611977912.118",
+    "modules": [
+      "Qatlib/Papers/BoundedEdit23/EditAnchor.lean"
+    ],
+    "title": "Near-Optimal Quantum Algorithms for Bounded Edit Distance and Lempel–Ziv Factorization",
+    "year": "2024"
+  },
+  "BoundedLearn24": {
+    "arxiv_id": "2402.18714",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Asaf Ferber",
+      "Liam Hardiman"
+    ],
+    "modules": [
+      "Qatlib/Papers/BoundedLearn24/Separation.lean"
+    ],
+    "title": "A Quantum Algorithm for Learning a Graph of Bounded Degree",
+    "year": "2024"
+  },
+  "CarlemanError17": {
+    "arxiv_id": "1711.02552",
+    "arxiv_version_used": "1711.02552v1",
+    "authors": [
+      "Marcelo Forets",
+      "Amaury Pouly"
+    ],
+    "modules": [
+      "Qatlib/Papers/CarlemanError17/MainResults/PureQuadraticTail.lean"
+    ],
+    "title": "Explicit Error Bounds for Carleman Linearization",
+    "year": "2017"
+  },
+  "CarlemanSim26": {
+    "arxiv_id": "2509.07155",
+    "arxiv_version_used": "2509.07155v2",
+    "authors": [
+      "David Jennings",
+      "Kamil Korzekwa",
+      "Matteo Lostaglio",
+      "Andrew T Sornborger",
+      "Yigit Subasi",
+      "Guoming Wang"
+    ],
+    "modules": [
+      "Qatlib/Papers/CarlemanSim26/MainResults/Core/CarlemanObjects.lean",
+      "Qatlib/Papers/CarlemanSim26/MainResults/OscillatoryFrame.lean",
+      "Qatlib/Papers/CarlemanSim26/MainResults/SpectralSeparation.lean"
+    ],
+    "title": "Quantum algorithms for general nonlinear dynamics based on the Carleman embedding",
+    "year": "2026"
+  },
+  "CausalHier26": {
+    "arxiv_id": "2609.08639",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Lin Zhu",
+      "Benchi Zhao",
+      "Xuanqiang Zhao",
+      "Ranyiliu Chen",
+      "Xin Wang",
+      "Shenggen Zheng"
+    ],
+    "modules": [
+      "Qatlib/Papers/CausalHier26/MiscHierarchy/FixedOrder/AmplitudeDampingSpectrum.lean"
+    ],
+    "title": "Causal-Class Hierarchies in Coherence-Constrained Channel Transformation",
+    "year": "2026"
+  },
+  "CellularAuto96": {
+    "arxiv_id": "quant-ph/9604011",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "David A. Meyer"
+    ],
+    "modules": [
+      "Qatlib/Papers/CellularAuto96/MainResults/ShortAxisGram.lean"
+    ],
+    "title": "On the absence of homogeneous scalar unitary cellular automata",
+    "year": "1996"
+  },
+  "CertSepAmb26": {
+    "arxiv_id": "2609.11664",
+    "arxiv_version_used": "2609.11664v2",
+    "authors": [
+      "Andris Ambainis",
+      "Jānis Iraids",
+      "Martins Kokainis"
+    ],
+    "modules": [
+      "Qatlib/Papers/CertSepAmb26/MainResults/CertificateBounds.lean"
+    ],
+    "title": "Near-Optimal Separations of Certificate Complexity from Randomized and Quantum Query Complexity",
+    "year": "2026"
+  },
+  "CheatSheet15": {
+    "arxiv_id": "1511.01937",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Unknown"
+    ],
+    "modules": [
+      "Qatlib/Papers/CheatSheet15/MainResults/DeterministicBounds.lean"
+    ],
+    "title": "Separations in query complexity using cheat sheets",
+    "year": "2015"
+  },
+  "ChemDynamics08": {
+    "arxiv_id": "0801.2986",
+    "authors": [
+      "Ivan Kassal",
+      "Stephen P. Jordan",
+      "Peter J. Love",
+      "Masoud Mohseni",
+      "Alán Aspuru-Guzik"
+    ],
+    "modules": [
+      "Qatlib/Papers/ChemDynamics08/MainResults/CompiledGrid.lean"
+    ],
+    "title": "Polynomial-time quantum algorithm for the simulation of chemical dynamics",
+    "year": "2008"
+  },
+  "CircDepthShen26": {
+    "arxiv_id": "2610.01839",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Zheyu Shen",
+      "Yusen Wu",
+      "Penghui Yao",
+      "Xiao Yuan",
+      "Yukun Zhang"
+    ],
+    "modules": [
+      "Qatlib/Papers/CircDepthShen26/DepthLowerBound/ProbeEstimates.lean",
+      "Qatlib/Papers/CircDepthShen26/DepthLowerBound/PropagationTails.lean"
+    ],
+    "title": "Toward Optimal Circuit Depth for Geometrically Local Hamiltonian Simulation",
+    "year": "2026"
+  },
   "ClassShadows20": {
     "arxiv_id": "2002.08953",
     "authors": [
@@ -118,6 +510,32 @@
     "title": "Predicting Many Properties of a Quantum System from Very Few Measurements",
     "year": "2020"
   },
+  "ClawFinding07": {
+    "arxiv_id": "0708.2584",
+    "arxiv_version_used": "2",
+    "authors": [
+      "Seiichiro Tani"
+    ],
+    "doi": "10.1016/j.tcs.2009.08.030",
+    "modules": [
+      "Qatlib/Papers/ClawFinding07/MainResults/ClawSearchController.lean"
+    ],
+    "title": "Claw Finding Algorithms Using Quantum Walk",
+    "year": "2007"
+  },
+  "Clustering13": {
+    "authors": [
+      "Esma Aïmeur",
+      "Gilles Brassard",
+      "Sébastien Gambs"
+    ],
+    "doi": "10.1007/s10994-012-5316-5",
+    "modules": [
+      "Qatlib/Papers/Clustering13/MedoidCosts.lean"
+    ],
+    "title": "Quantum speed-up for unsupervised learning",
+    "year": "2013"
+  },
   "CollisionLB26": {
     "arxiv_id": "2609.10808",
     "authors": [
@@ -125,7 +543,8 @@
       "Sebastian Zur"
     ],
     "modules": [
-      "Qatlib/Papers/CollisionLB26/DeleteNorm/CollisionDeletionOperator.lean"
+      "Qatlib/Papers/CollisionLB26/DeleteNorm/CollisionDeletionOperator.lean",
+      "Qatlib/Papers/CollisionLB26/EqualitySim/CleanQuery.lean"
     ],
     "title": "Tight Time-Space Lower Bounds for Collision Finding and Element Distinctness under Label Symmetry",
     "year": "2026"
@@ -139,7 +558,8 @@
     "modules": [
       "Qatlib/Papers/CommGibbsSamp14/GibbsStructure/CommutingFamily.lean",
       "Qatlib/Papers/CommGibbsSamp14/GibbsStructure/QubitGibbs.lean",
-      "Qatlib/Papers/CommGibbsSamp14/GibbsStructure/RhoSpace.lean"
+      "Qatlib/Papers/CommGibbsSamp14/GibbsStructure/RhoSpace.lean",
+      "Qatlib/Papers/CommGibbsSamp14/GibbsStructure/MinimalConditionalMatrix.lean"
     ],
     "title": "Quantum Gibbs Samplers: the commuting case",
     "year": "2014"
@@ -152,7 +572,8 @@
       "Konstantina Trivisa"
     ],
     "modules": [
-      "Qatlib/Papers/CommutLCHS26/MainResults/RepeatedMPF.lean"
+      "Qatlib/Papers/CommutLCHS26/MainResults/RepeatedMPF.lean",
+      "Qatlib/Papers/CommutLCHS26/MainResults/ContourSurrogate.lean"
     ],
     "title": "Linear Combination of Hamiltonian Simulation with Commutator Scaling",
     "year": "2026"
@@ -165,10 +586,64 @@
     "modules": [
       "Qatlib/Papers/CommuteTest05/RelationAdv/Lemma18State.lean",
       "Qatlib/Papers/CommuteTest05/WalkDetect/CosineAverage.lean",
-      "Qatlib/Papers/CommuteTest05/WalkDetect/RotationDeviation.lean"
+      "Qatlib/Papers/CommuteTest05/WalkDetect/RotationDeviation.lean",
+      "Qatlib/Papers/CommuteTest05/ChainHitting/KilledBlockGap.lean"
     ],
     "title": "Quantum Algorithm for Commutativity Testing of a Matrix Set",
     "year": "2005"
+  },
+  "CommutingLLL13": {
+    "arxiv_id": "1310.7766",
+    "arxiv_version_used": "1310.7766v1",
+    "authors": [
+      "Or Sattath",
+      "Itai Arad"
+    ],
+    "modules": [
+      "Qatlib/Papers/CommutingLLL13/EntropyTargets/HistoryEntropy.lean"
+    ],
+    "title": "A Constructive Quantum Lovász Local Lemma for Commuting Projectors",
+    "year": "2013"
+  },
+  "CompTree25": {
+    "arxiv_id": "2505.22405",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Jevgēnijs Vihrovs"
+    ],
+    "doi": "10.1137/1.9781611978964.24",
+    "modules": [
+      "Qatlib/Papers/CompTree25/ExpandedWalk.lean"
+    ],
+    "title": "Quantum Search on Computation Trees",
+    "year": "2026"
+  },
+  "Completion26": {
+    "arxiv_id": "2611.12795",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Thomas Huffstutler",
+      "David Miloschewsky",
+      "Supartha Podder"
+    ],
+    "modules": [
+      "Qatlib/Papers/Completion26/SignCompletion.lean"
+    ],
+    "title": "A short proof of the Aaronson-Ambainis Conjecture via the completion framework",
+    "year": "2026"
+  },
+  "ConfFieldSim21": {
+    "arxiv_id": "2109.14214",
+    "arxiv_version_used": "2109.14214v1",
+    "authors": [
+      "Tobias J. Osborne",
+      "Alexander Stottmeister"
+    ],
+    "modules": [
+      "Qatlib/Papers/ConfFieldSim21/CARMaps/StaggeredJordanWigner.lean"
+    ],
+    "title": "Quantum Simulation of Conformal Field Theory",
+    "year": "2021"
   },
   "ContDiscWalk08": {
     "arxiv_id": "0810.0312",
@@ -177,10 +652,89 @@
     ],
     "doi": "10.1007/s00220-009-0930-1",
     "modules": [
-      "Qatlib/Papers/ContDiscWalk08/CompressedSim/OperatorNormBridge.lean"
+      "Qatlib/Papers/ContDiscWalk08/CompressedSim/OperatorNormBridge.lean",
+      "Qatlib/Papers/ContDiscWalk08/CompressedSim/NegativeDiagonalGram.lean"
     ],
     "title": "On the relationship between continuous- and discrete-time quantum walk",
     "year": "2008"
+  },
+  "ContourMatFun21": {
+    "arxiv_id": "2106.08076",
+    "arxiv_version_used": "2106.08076v2",
+    "authors": [
+      "Souichi Takahira",
+      "Asuka Ohashi",
+      "Tomohiro Sogabe",
+      "Tsuyoshi Sasaki Usuda"
+    ],
+    "modules": [
+      "Qatlib/Papers/ContourMatFun21/MainResults/Inverse/InverseExtension.lean",
+      "Qatlib/Papers/ContourMatFun21/MainResults/InverseRecovery.lean"
+    ],
+    "title": "Quantum Algorithms based on the Block-Encoding Framework for Matrix Functions by Contour Integrals",
+    "year": "2021"
+  },
+  "ContourSim25": {
+    "arxiv_id": "2511.10267",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Chao Wang",
+      "Huan-Yu Liu",
+      "Cheng Xue",
+      "Xi-Ning Zhuang",
+      "Menghan Dou",
+      "Zhao-Yun Chen",
+      "Guo-Ping Guo"
+    ],
+    "doi": "10.1088/2058-9565/ae7b7e",
+    "modules": [
+      "Qatlib/Papers/ContourSim25/AiryDyn/CubicProjection.lean"
+    ],
+    "title": "Quantum Simulation of Non-Hermitian Special Functions and Dynamics via Contour-based Matrix Decomposition",
+    "year": "2025"
+  },
+  "ConvexOpt18": {
+    "arxiv_id": "1809.01731",
+    "arxiv_version_used": "1809.01731v3",
+    "authors": [
+      "Shouvanik Chakrabarti",
+      "Andrew M. Childs",
+      "Tongyang Li",
+      "Xiaodi Wu"
+    ],
+    "modules": [
+      "Qatlib/Papers/ConvexOpt18/MainResults/Mollification/EuclideanMollifier.lean",
+      "Qatlib/Papers/ConvexOpt18/MainResults/Mollification/SubgradientTransfer.lean"
+    ],
+    "title": "Quantum algorithms and lower bounds for convex optimization",
+    "year": "2018"
+  },
+  "ConvexVolEst19": {
+    "arxiv_id": "1908.03903",
+    "arxiv_version_used": "1908.03903v3",
+    "authors": [
+      "Unknown"
+    ],
+    "modules": [
+      "Qatlib/Papers/ConvexVolEst19/GibbsCooling/PartitionBounds.lean",
+      "Qatlib/Papers/ConvexVolEst19/PhaseAccuracy/CountedDetection.lean"
+    ],
+    "title": "Quantum algorithm for estimating volumes of convex bodies",
+    "year": "2019"
+  },
+  "CycloSieve26": {
+    "arxiv_id": "2609.34996",
+    "arxiv_version_used": "2609.34996v1",
+    "authors": [
+      "Mathias Boucher",
+      "Pierre-Alain Fouque",
+      "Yixin Shen"
+    ],
+    "modules": [
+      "Qatlib/Papers/CycloSieve26/MainResults/CosetReduction.lean"
+    ],
+    "title": "Cyclotomic Cosets: Hidden Subgroup and Quantum Sieving Algorithm for Prime-Power Moduli",
+    "year": "2026"
   },
   "DecisionTrees97": {
     "arxiv_id": "quant-ph/9706062",
@@ -190,7 +744,9 @@
     ],
     "doi": "10.1103/physreva.58.915",
     "modules": [
-      "Qatlib/Papers/DecisionTrees97/MainResults/ProductPrecision.lean"
+      "Qatlib/Papers/DecisionTrees97/MainResults/ProductPrecision.lean",
+      "Qatlib/Papers/DecisionTrees97/ClassicalWord/AccessibleOracle.lean",
+      "Qatlib/Papers/DecisionTrees97/MainResults/WalkStages.lean"
     ],
     "title": "Quantum Computation and Decision Trees",
     "year": "1997"
@@ -210,13 +766,131 @@
     "title": "Accelerating Quantum Dense-Output Simulation through Locality",
     "year": "2026"
   },
+  "DenseSTCut24": {
+    "arxiv_id": "2110.15587",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Simon Apers",
+      "Arinta Auza",
+      "Troy Lee"
+    ],
+    "modules": [
+      "Qatlib/Papers/DenseSTCut24/StrongBlocks.lean"
+    ],
+    "title": "A Sublinear Query Quantum Algorithm for s-t Minimum Cut on Dense Simple Graphs",
+    "year": "2024"
+  },
+  "Depth3Learn26": {
+    "arxiv_id": "2509.14461",
+    "arxiv_version_used": "2509.14461v3",
+    "authors": [
+      "Srinivasan Arunachalam",
+      "Arkopal Dutt",
+      "Alexandru Gheorghiu",
+      "Michael de Oliveira"
+    ],
+    "modules": [
+      "Qatlib/Papers/Depth3Learn26/MainResults/ParityProjection.lean"
+    ],
+    "title": "Learning depth-3 circuits via quantum agnostic boosting",
+    "year": "2026"
+  },
+  "DerivPricing26": {
+    "arxiv_id": "2602.03725",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Dylan Herman",
+      "Yue Sun",
+      "Jin-Peng Liu",
+      "Marco Pistoia",
+      "Charlie Che",
+      "Rob Otter",
+      "Shouvanik Chakrabarti",
+      "Aram Harrow"
+    ],
+    "modules": [
+      "Qatlib/Papers/DerivPricing26/CirHyperbolic.lean",
+      "Qatlib/Papers/DerivPricing26/DensityLoading.lean",
+      "Qatlib/Papers/DerivPricing26/HistoryBarrier.lean"
+    ],
+    "title": "Quantum Speedups for Derivative Pricing Beyond Black-Scholes",
+    "year": "2026"
+  },
+  "DetEstimate25": {
+    "arxiv_id": "2504.11049",
+    "authors": [
+      "Vittorio Giovannetti",
+      "Seth Lloyd",
+      "Lorenzo Maccone"
+    ],
+    "modules": [
+      "Qatlib/Papers/DetEstimate25/MainResults/MixedReadout.lean"
+    ],
+    "title": "A quantum algorithm for estimating the determinant",
+    "year": "2025"
+  },
+  "DetQuery09": {
+    "authors": [
+      "Sebastian Dörn",
+      "Thomas Thierauf"
+    ],
+    "doi": "10.1016/j.ipl.2008.11.006",
+    "modules": [
+      "Qatlib/Papers/DetQuery09/LayeredDet.lean"
+    ],
+    "title": "The Quantum Query Complexity of the Determinant",
+    "year": "2009"
+  },
+  "DiagMatEig19": {
+    "arxiv_id": "1912.08015",
+    "arxiv_version_used": "1912.08015v3",
+    "authors": [
+      "Changpeng Shao"
+    ],
+    "modules": [
+      "Qatlib/Papers/DiagMatEig19/MainResults/TaylorHistory.lean"
+    ],
+    "title": "Computing eigenvalues of diagonalizable matrices in a quantum computer",
+    "year": "2019"
+  },
+  "DiagPowerBQP06": {
+    "arxiv_id": "quant-ph/0606229",
+    "authors": [
+      "Dominik Janzing",
+      "Pawel Wocjan"
+    ],
+    "modules": [
+      "Qatlib/Papers/DiagPowerBQP06/MainResults/ClockConstruction.lean"
+    ],
+    "title": "Estimating diagonal entries of powers of sparse symmetric matrices is BQP-complete",
+    "year": "2006"
+  },
+  "DigitDissip21": {
+    "arxiv_id": "2103.03207",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Mekena Metcalf",
+      "Emma Stone",
+      "Katherine Klymko",
+      "Alexander F. Kemper",
+      "Mohan Sarovar",
+      "Wibe A. de Jong"
+    ],
+    "modules": [
+      "Qatlib/Papers/DigitDissip21/DigitalCycle.lean",
+      "Qatlib/Papers/DigitDissip21/Tolerance.lean"
+    ],
+    "title": "Quantum Markov Chain Monte Carlo with Digital Dissipative Dynamics on Quantum Computers",
+    "year": "2021"
+  },
   "DihHSPSieve03": {
     "arxiv_id": "quant-ph/0302112",
     "authors": [
       "Greg Kuperberg"
     ],
     "modules": [
-      "Qatlib/Papers/DihHSPSieve03/MainResults/Algorithm2Concrete.lean"
+      "Qatlib/Papers/DihHSPSieve03/MainResults/Algorithm2Concrete.lean",
+      "Qatlib/Papers/DihHSPSieve03/SourceReduction/PowerTwoRecovery.lean"
     ],
     "title": "A subexponential-time quantum algorithm for the dihedral hidden subgroup problem",
     "year": "2003"
@@ -236,6 +910,23 @@
     ],
     "title": "Algorithm for the solution of the Dirac equation on digital quantum computers",
     "year": "2017"
+  },
+  "Dissipative15": {
+    "authors": [
+      "R. Di Candia",
+      "J. S. Pedernales",
+      "A. del Campo",
+      "E. Solano",
+      "J. Casanova"
+    ],
+    "doi": "10.1038/srep09981",
+    "modules": [
+      "Qatlib/Papers/Dissipative15/Dilation.lean",
+      "Qatlib/Papers/Dissipative15/Mixtures.lean",
+      "Qatlib/Papers/Dissipative15/Truncation.lean"
+    ],
+    "title": "Quantum Simulation of Dissipative Processes without Reservoir Engineering",
+    "year": "2015"
   },
   "DistTesting09": {
     "arxiv_id": "0907.3920",
@@ -258,10 +949,81 @@
       "Aleksandrs Belovs"
     ],
     "modules": [
-      "Qatlib/Papers/DistinctLB26/MainResults/Execution/ConcreteEndpoints.lean"
+      "Qatlib/Papers/DistinctLB26/MainResults/Execution/ConcreteEndpoints.lean",
+      "Qatlib/Papers/DistinctLB26/MainResults/Execution/WeightedTransfer.lean"
     ],
     "title": "Tight Quantum Lower Bound for k-Distinctness",
     "year": "2026"
+  },
+  "DistribTest19": {
+    "arxiv_id": "1902.00814",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "András Gilyén",
+      "Tongyang Li"
+    ],
+    "doi": "10.4230/LIPIcs.ITCS.2020.25",
+    "modules": [
+      "Qatlib/Papers/DistribTest19/Closeness.lean"
+    ],
+    "title": "Distributional property testing in a quantum world",
+    "year": "2019"
+  },
+  "DnfQuantum99": {
+    "authors": [
+      "Nader H. Bshouty",
+      "Jeffrey C. Jackson"
+    ],
+    "doi": "10.1137/S0097539795293123",
+    "modules": [
+      "Qatlib/Papers/DnfQuantum99/QuantumExamples.lean"
+    ],
+    "title": "Learning DNF over the Uniform Distribution Using a Quantum Example Oracle",
+    "year": "1999"
+  },
+  "DoubleBracket22": {
+    "arxiv_id": "2206.11772",
+    "arxiv_version_used": "2206.11772v4",
+    "authors": [
+      "Marek Gluza"
+    ],
+    "modules": [
+      "Qatlib/Papers/DoubleBracket22/MainResults/QuadraticDecay.lean"
+    ],
+    "title": "Double-bracket quantum algorithms for diagonalization",
+    "year": "2022"
+  },
+  "DoubleBracket25": {
+    "arxiv_id": "2504.01077",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Yudai Suzuki",
+      "Bi Hong Tiang",
+      "Jeongrak Son",
+      "Nelly H. Y. Ng",
+      "Zoë Holmes",
+      "Marek Gluza"
+    ],
+    "modules": [
+      "Qatlib/Papers/DoubleBracket25/MainResults/PolynomialSynthesis.lean"
+    ],
+    "title": "Double-bracket algorithm for quantum signal processing without post-selection",
+    "year": "2025"
+  },
+  "DynamicProg24": {
+    "arxiv_id": "2403.09187",
+    "arxiv_version_used": "2403.09187v2",
+    "authors": [
+      "Jeongrak Son",
+      "Marek Gluza",
+      "Ryuji Takagi",
+      "Nelly H. Y. Ng"
+    ],
+    "modules": [
+      "Qatlib/Papers/DynamicProg24/MainResults/MemoryCopySchedule.lean"
+    ],
+    "title": "Quantum Dynamic Programming",
+    "year": "2024"
   },
   "DysonSeries22": {
     "arxiv_id": "2212.03544",
@@ -276,6 +1038,49 @@
     ],
     "title": "Quantum algorithm for time-dependent differential equations using Dyson series",
     "year": "2022"
+  },
+  "ECDLPResource17": {
+    "arxiv_id": "1706.06752",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Martin Roetteler",
+      "Michael Naehrig",
+      "Krysta M. Svore",
+      "Kristin Lauter"
+    ],
+    "modules": [
+      "Qatlib/Papers/ECDLPResource17/GateDepth/WireReadiness.lean"
+    ],
+    "title": "Quantum Resource Estimates for Computing Elliptic Curve Discrete Logarithms",
+    "year": "2017"
+  },
+  "EigTransform26": {
+    "arxiv_id": "2607.25812",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Yanqiao Wang",
+      "Yixuan Liang",
+      "Hongjia Chen",
+      "Jin-Peng Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/EigTransform26/WeylCalculus/AngularProjection.lean"
+    ],
+    "title": "Optimal Quantum Eigenvalue Transformation via Linear Combinations of Hermitian Matrices",
+    "year": "2026"
+  },
+  "ElecStructure10": {
+    "arxiv_id": "1001.3855",
+    "authors": [
+      "James D. Whitfield",
+      "Jacob Biamonte",
+      "Alán Aspuru-Guzik"
+    ],
+    "modules": [
+      "Qatlib/Papers/ElecStructure10/MainResults/IterativeReadout.lean"
+    ],
+    "title": "Simulation of Electronic Structure Hamiltonians Using Quantum Computers",
+    "year": "2010"
   },
   "ElemGates95": {
     "arxiv_id": "quant-ph/9503016",
@@ -296,6 +1101,73 @@
     "title": "Elementary gates for quantum computation",
     "year": "1995"
   },
+  "EllipticIsog10": {
+    "arxiv_id": "1012.4019",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Andrew M. Childs",
+      "David Jao",
+      "Vladimir Soukharev"
+    ],
+    "modules": [
+      "Qatlib/Papers/EllipticIsog10/MainResults/SpectralMixing.lean"
+    ],
+    "title": "Constructing elliptic curve isogenies in quantum subexponential time",
+    "year": "2010"
+  },
+  "EllipticPDELi26": {
+    "arxiv_id": "2606.01270",
+    "arxiv_version_used": "2606.01270v2",
+    "authors": [
+      "Xiantao Li"
+    ],
+    "modules": [
+      "Qatlib/Papers/EllipticPDELi26/MainResults/MidpointEnergy.lean"
+    ],
+    "title": "Toward Efficient End-to-End Quantum Elliptic PDE Solvers: a Multilevel Correction Algorithm for Direct Observable Estimation",
+    "year": "2026"
+  },
+  "EnergySpec09": {
+    "arxiv_id": "0907.0854",
+    "authors": [
+      "Hefeng Wang",
+      "Sabre Kais",
+      "Alán Aspuru-Guzik",
+      "Mark R. Hoffmann"
+    ],
+    "modules": [
+      "Qatlib/Papers/EnergySpec09/MainResults/FinitePrecisionReadout.lean"
+    ],
+    "title": "Quantum Algorithm for Obtaining the Energy Spectrum of Molecular Systems",
+    "year": "2009"
+  },
+  "EttingerHSP04": {
+    "arxiv_id": "quant-ph/0401083",
+    "arxiv_version_used": "quant-ph/0401083v1",
+    "authors": [
+      "Mark Ettinger",
+      "Peter Høyer",
+      "Emanuel Knill"
+    ],
+    "modules": [
+      "Qatlib/Papers/EttingerHSP04/MainResults/ExactReadout.lean"
+    ],
+    "title": "The quantum query complexity of the hidden subgroup problem is polynomial",
+    "year": "2004"
+  },
+  "ExactSat15": {
+    "arxiv_id": "1512.00859",
+    "authors": [
+      "Salvatore Mandrà",
+      "Gian Giacomo Guerreschi",
+      "Alán Aspuru-Guzik"
+    ],
+    "modules": [
+      "Qatlib/Papers/ExactSat15/MainResults/OccupationReduction.lean"
+    ],
+    "title": "Faster than Classical Quantum Algorithm for dense Formulas of Exact Satisfiability and Occupation Problems",
+    "year": "2015"
+  },
   "ExactSimon97": {
     "arxiv_id": "quant-ph/9704027",
     "authors": [
@@ -304,7 +1176,10 @@
     ],
     "doi": "10.1109/istcs.1997.595153",
     "modules": [
-      "Qatlib/Papers/ExactSimon97/MainResults/PolylogExact.lean"
+      "Qatlib/Papers/ExactSimon97/MainResults/PolylogExact.lean",
+      "Qatlib/Papers/ExactSimon97/MainResults/CertifiedStopping.lean",
+      "Qatlib/Papers/ExactSimon97/MainResults/StoppingCost.lean",
+      "Qatlib/Papers/ExactSimon97/MainResults/TranscriptCount.lean"
     ],
     "title": "An Exact Quantum Polynomial-Time Algorithm for Simon's Problem",
     "year": "1997"
@@ -323,6 +1198,270 @@
     "title": "Classical and Quantum Algorithms for Exponential Congruences",
     "year": "2008"
   },
+  "ExtraSpecHSP07": {
+    "arxiv_id": "quant-ph/0701235",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Gábor Ivanyos",
+      "Luc Sanselme",
+      "Miklós Santha"
+    ],
+    "modules": [
+      "Qatlib/Papers/ExtraSpecHSP07/MainResults/QuantumHidingStates.lean"
+    ],
+    "title": "An efficient quantum algorithm for the hidden subgroup problem in extraspecial groups",
+    "year": "2007"
+  },
+  "FastForwardLi26": {
+    "arxiv_id": "2608.25822",
+    "arxiv_version_used": "2608.25822v1",
+    "authors": [
+      "Yixiang Li",
+      "Dong An"
+    ],
+    "modules": [
+      "Qatlib/Papers/FastForwardLi26/CarlemanEmbed/EnergyEstimates.lean",
+      "Qatlib/Papers/FastForwardLi26/CarlemanEmbed/NormalizedError.lean"
+    ],
+    "title": "Fast-forwarding quantum algorithms for weakly nonlinear dissipative differential equations and beyond",
+    "year": "2026"
+  },
+  "FastFwdDissip24": {
+    "arxiv_id": "2410.13189",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Dong An",
+      "Akwum Onwunta",
+      "Gengzhi Yang"
+    ],
+    "modules": [
+      "Qatlib/Papers/FastFwdDissip24/MainResults/BlockOperatorNorm.lean"
+    ],
+    "title": "Fast-forwarding quantum algorithms for linear dissipative differential equations",
+    "year": "2024"
+  },
+  "FastGradEst04": {
+    "arxiv_id": "quant-ph/0405146",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Stephen P. Jordan"
+    ],
+    "modules": [
+      "Qatlib/Papers/FastGradEst04/C2GradientAlg/LocalGradientProgram.lean"
+    ],
+    "title": "Fast quantum algorithm for numerical gradient estimation",
+    "year": "2004"
+  },
+  "FastMixing26": {
+    "arxiv_id": "2606.26090",
+    "arxiv_version_used": "2606.26090v2",
+    "authors": [
+      "Thiago Bergamaschi"
+    ],
+    "modules": [
+      "Qatlib/Papers/FastMixing26/MainResults/ClusterTreeWeights.lean"
+    ],
+    "title": "Fast mixing of all-to-all quantum systems at high temperatures",
+    "year": "2026"
+  },
+  "FastPoisson19": {
+    "arxiv_id": "1910.09756",
+    "arxiv_version_used": "1910.09756v1",
+    "authors": [
+      "Shengbin Wang",
+      "Zhimin Wang",
+      "Wendong Li",
+      "Lixin Fan",
+      "Zhiqiang Wei",
+      "Yongjian Gu"
+    ],
+    "doi": "10.1007/s11128-020-02669-7",
+    "modules": [
+      "Qatlib/Papers/FastPoisson19/SineTransform/OrthogonalEvolution.lean"
+    ],
+    "title": "Quantum Fast Poisson Solver: the algorithm and modular circuit design",
+    "year": "2019"
+  },
+  "FasterTensor26": {
+    "arxiv_id": "2602.10366",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Matthew B. Hastings"
+    ],
+    "doi": "10.48550/arXiv.2602.10366",
+    "modules": [
+      "Qatlib/Papers/FasterTensor26/ProjectionCosts.lean"
+    ],
+    "title": "Accelerating Classical and Quantum Tensor PCA",
+    "year": "2026"
+  },
+  "FeistelDist10": {
+    "authors": [
+      "Hidenori Kuwakado",
+      "Masakatu Morii"
+    ],
+    "doi": "10.1109/isit.2010.5513654",
+    "modules": [
+      "Qatlib/Papers/FeistelDist10/Distinguisher/Execution.lean"
+    ],
+    "title": "Quantum distinguisher between the 3-round Feistel cipher and the random permutation",
+    "year": "2010"
+  },
+  "FermEigState17": {
+    "arxiv_id": "1711.10460",
+    "arxiv_version_used": "1711.10460v2",
+    "authors": [
+      "Dominic W. Berry",
+      "Mária Kieferová",
+      "Artur Scherer",
+      "Yuval R. Sanders",
+      "Guang Hao Low",
+      "Nathan Wiebe",
+      "Craig Gidney",
+      "Ryan Babbush"
+    ],
+    "modules": [
+      "Qatlib/Papers/FermEigState17/MainResults/CollisionPostselection.lean"
+    ],
+    "title": "Improved Techniques for Preparing Eigenstates of Fermionic Hamiltonians",
+    "year": "2017"
+  },
+  "FermionicComp00": {
+    "arxiv_id": "quant-ph/0003137",
+    "arxiv_version_used": "quant-ph/0003137v2",
+    "authors": [
+      "Sergey B. Bravyi",
+      "Alexei Yu. Kitaev"
+    ],
+    "modules": [
+      "Qatlib/Papers/FermionicComp00/MainResults/SwapNetwork.lean"
+    ],
+    "title": "Fermionic quantum computation",
+    "year": "2000"
+  },
+  "FermionicSim00": {
+    "arxiv_id": "cond-mat/0012334",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "G. Ortiz",
+      "J. E. Gubernatis",
+      "E. Knill",
+      "R. Laflamme"
+    ],
+    "doi": "10.1103/PhysRevA.64.022319",
+    "modules": [
+      "Qatlib/Papers/FermionicSim00/MainResults/CorrelationSampling.lean"
+    ],
+    "title": "Quantum Algorithms for Fermionic Simulations",
+    "year": "2000"
+  },
+  "FineString22": {
+    "arxiv_id": "2010.12122",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "François Le Gall",
+      "Saeed Seddighin"
+    ],
+    "doi": "10.1007/s00453-022-01066-z",
+    "modules": [
+      "Qatlib/Papers/FineString22/LengthSearch.lean"
+    ],
+    "title": "Quantum Meets Fine-Grained Complexity: Sublinear Time Quantum Algorithms for String Problems",
+    "year": "2023"
+  },
+  "FluidDynamics26": {
+    "arxiv_id": "2603.12161",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Abtin Ameri",
+      "Joseph Carolan",
+      "Andrew M. Childs",
+      "Hari Krovi"
+    ],
+    "modules": [
+      "Qatlib/Papers/FluidDynamics26/MainResults/PureStateCopyBounds.lean"
+    ],
+    "title": "Quantum lower bounds for simulating fluid dynamics",
+    "year": "2026"
+  },
+  "Forrelation14": {
+    "arxiv_id": "1411.5729",
+    "arxiv_version_used": "1411.5729v1",
+    "authors": [
+      "Scott Aaronson",
+      "Andris Ambainis"
+    ],
+    "modules": [
+      "Qatlib/Papers/Forrelation14/MainResults/ControlReadout.lean"
+    ],
+    "title": "Forrelation: A Problem that Optimally Separates Quantum from Classical Computing",
+    "year": "2014"
+  },
+  "FreeFermion24": {
+    "arxiv_id": "2409.04550",
+    "arxiv_version_used": "2409.04550v4",
+    "authors": [
+      "Maarten Stroeks",
+      "Daan Lenterman",
+      "Barbara M. Terhal",
+      "Yaroslav Herasymenko"
+    ],
+    "modules": [
+      "Qatlib/Papers/FreeFermion24/MainResults/HadamardEntry.lean"
+    ],
+    "title": "Solving Free Fermion Problems on a Quantum Computer",
+    "year": "2024"
+  },
+  "GWSpeedupYuan25": {
+    "arxiv_id": "2510.08292",
+    "arxiv_version_used": "2510.08292v1",
+    "authors": [
+      "Haomu Yuan",
+      "Daniel Stilck França",
+      "Ilia Luchnikov",
+      "Egor Tiunov",
+      "Tobias Haug",
+      "Leandro Aolita"
+    ],
+    "modules": [
+      "Qatlib/Papers/GWSpeedupYuan25/MainResults/ConstraintSymmetry.lean",
+      "Qatlib/Papers/GWSpeedupYuan25/MainResults/CostStability.lean"
+    ],
+    "title": "Exponential Speed-ups for Structured Goemans-Williamson relaxations via Quantum Gibbs States and Pauli Sparsity",
+    "year": "2025"
+  },
+  "GateEffSim12": {
+    "arxiv_id": "1211.4637",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Dominic W. Berry",
+      "Richard Cleve",
+      "Sevag Gharibian"
+    ],
+    "modules": [
+      "Qatlib/Papers/GateEffSim12/MeasureError/DepthBudget.lean",
+      "Qatlib/Papers/GateEffSim12/MeasureError/RecordDistance.lean"
+    ],
+    "title": "Gate-efficient discrete simulations of continuous-time quantum query algorithms",
+    "year": "2012"
+  },
+  "GaussBosonic24": {
+    "arxiv_id": "2407.06290",
+    "arxiv_version_used": "2407.06290v1",
+    "authors": [
+      "Alice Barthe",
+      "M. Cerezo",
+      "Andrew T. Sornborger",
+      "Martín Larocca",
+      "Diego García-Martín"
+    ],
+    "modules": [
+      "Qatlib/Papers/GaussBosonic24/GateUniversal/RealifiedReadout.lean",
+      "Qatlib/Papers/GaussBosonic24/MomentPropagate/CovarianceFlow.lean"
+    ],
+    "title": "Gate-based quantum simulation of Gaussian bosonic circuits on exponentially many modes",
+    "year": "2024"
+  },
   "GaussSumEst02": {
     "arxiv_id": "quant-ph/0207131",
     "authors": [
@@ -336,6 +1475,129 @@
     "title": "Efficient Quantum Algorithms for Estimating Gauss Sums",
     "year": "2002"
   },
+  "GenGraphWalk25": {
+    "arxiv_id": "2510.04973",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Arjan Cornelissen"
+    ],
+    "modules": [
+      "Qatlib/Papers/GenGraphWalk25/OracleSum.lean"
+    ],
+    "title": "Quantum walks through generalized graph composition",
+    "year": "2025"
+  },
+  "GenHidShift05": {
+    "arxiv_id": "quant-ph/0507190",
+    "arxiv_version_used": "quant-ph/0507190v1",
+    "authors": [
+      "Andrew M. Childs",
+      "Wim van Dam"
+    ],
+    "modules": [
+      "Qatlib/Papers/GenHidShift05/FiberStats/FiberPgmBounds.lean"
+    ],
+    "title": "Quantum algorithm for a generalized hidden shift problem",
+    "year": "2005"
+  },
+  "GenerativeAdv25": {
+    "arxiv_id": "2509.09033",
+    "arxiv_version_used": "2509.09033v1",
+    "authors": [
+      "Hsin-Yuan Huang",
+      "Michael Broughton",
+      "Norhan Eassa",
+      "Hartmut Neven",
+      "Ryan Babbush",
+      "Jarrod R. McClean"
+    ],
+    "modules": [
+      "Qatlib/Papers/GenerativeAdv25/MainResults/SewingStability.lean"
+    ],
+    "title": "Generative quantum advantage for classical and quantum problems",
+    "year": "2025"
+  },
+  "GevreyGrad19": {
+    "arxiv_id": "1909.13528",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Arjan Cornelissen"
+    ],
+    "modules": [
+      "Qatlib/Papers/GevreyGrad19/MainResults/PhaseLinearization.lean"
+    ],
+    "title": "Quantum gradient estimation of Gevrey functions",
+    "year": "2019"
+  },
+  "GibbsExpect26": {
+    "arxiv_id": "2604.00656",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Xinmiao Li",
+      "Jin-Peng Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/GibbsExpect26/MeanEstimation/FiniteMultilevel.lean",
+      "Qatlib/Papers/GibbsExpect26/TailTransform/GibbsTransport.lean"
+    ],
+    "title": "Quantum Algorithms for Gibbs Expectation of Non-log-concave and Heavy-tailed Distributions",
+    "year": "2026"
+  },
+  "GibbsSampling25": {
+    "arxiv_id": "2412.01732",
+    "arxiv_version_used": "2412.01732v1",
+    "authors": [
+      "Ángela Capel",
+      "Paul Gondolf",
+      "Jan Kochanowski",
+      "Cambyse Rouzé"
+    ],
+    "modules": [
+      "Qatlib/Papers/GibbsSampling25/MainResults/Mcmi/EffectiveInteractionDecay.lean"
+    ],
+    "title": "Quasi-optimal sampling from Gibbs states via non-commutative optimal transport metrics",
+    "year": "2025"
+  },
+  "GlobalConn21": {
+    "arxiv_id": "2109.02115",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Arinta Auza",
+      "Troy Lee"
+    ],
+    "modules": [
+      "Qatlib/Papers/GlobalConn21/Reductions.lean"
+    ],
+    "title": "On the Query Complexity of Connectivity with Global Queries",
+    "year": "2021"
+  },
+  "GradNoSpeedup20": {
+    "arxiv_id": "2010.01801",
+    "arxiv_version_used": "2010.01801v1",
+    "authors": [
+      "Ankit Garg",
+      "Robin Kothari",
+      "Praneeth Netrapalli",
+      "Suhail Sherif"
+    ],
+    "modules": [
+      "Qatlib/Papers/GradNoSpeedup20/MainResults/OrthonormalObjective.lean"
+    ],
+    "title": "No quantum speedup over gradient descent for non-smooth convex optimization",
+    "year": "2020"
+  },
+  "GraphComp26": {
+    "arxiv_id": "2504.02115",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Arjan Cornelissen"
+    ],
+    "modules": [
+      "Qatlib/Papers/GraphComp26/Resistances.lean"
+    ],
+    "title": "Quantum algorithms through graph composition",
+    "year": "2026"
+  },
   "GraphConnect03": {
     "arxiv_id": "quant-ph/0303169",
     "authors": [
@@ -346,10 +1608,238 @@
     "modules": [
       "Qatlib/Papers/GraphConnect03/MainResults/LowerBounds/Theorem5MatrixConnectivity.lean",
       "Qatlib/Papers/GraphConnect03/ParityReduce/ParityOrbitPeriod.lean",
-      "Qatlib/Papers/GraphConnect03/RelationBound/ChangedCoordinateBound.lean"
+      "Qatlib/Papers/GraphConnect03/RelationBound/ChangedCoordinateBound.lean",
+      "Qatlib/Papers/GraphConnect03/ListLower/LayerMoveLoads.lean",
+      "Qatlib/Papers/GraphConnect03/MainResults/UpperBounds/QuantumNeighborSearch.lean",
+      "Qatlib/Papers/GraphConnect03/MainResults/UpperBounds/RandomizedDFS.lean",
+      "Qatlib/Papers/GraphConnect03/MatrixLower/EdgeSwitchLoads.lean"
     ],
     "title": "Quantum query complexity of graph connectivity",
     "year": "2003"
+  },
+  "GraphCut20": {
+    "arxiv_id": "2007.08285",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Troy Lee",
+      "Miklos Santha",
+      "Shengyu Zhang"
+    ],
+    "modules": [
+      "Qatlib/Papers/GraphCut20/CutQuery.lean"
+    ],
+    "title": "Quantum Algorithms for Graph Problems with Cut Queries",
+    "year": "2020"
+  },
+  "GraphIsoBabai15": {
+    "arxiv_id": "1512.03547",
+    "arxiv_version_used": "1512.03547v2",
+    "authors": [
+      "László Babai"
+    ],
+    "modules": [
+      "Qatlib/Papers/GraphIsoBabai15/MainResults/BiregularIndependent.lean"
+    ],
+    "title": "Graph Isomorphism in Quasipolynomial Time",
+    "year": "2015"
+  },
+  "GraphIsom13": {
+    "arxiv_id": "1304.5773",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Frank Gaitan",
+      "Lane Clark"
+    ],
+    "doi": "10.1103/physreva.89.022342",
+    "modules": [
+      "Qatlib/Papers/GraphIsom13/BinaryEncoding/PermutationCount.lean"
+    ],
+    "title": "Graph isomorphism and adiabatic quantum computing",
+    "year": "2013"
+  },
+  "GraphQLS26": {
+    "arxiv_id": "2509.00913",
+    "arxiv_version_used": "v4",
+    "authors": [
+      "Disha Shetty",
+      "Supriyo Dutta",
+      "Palak Chawla",
+      "Akshaya Jayashankar",
+      "Jordi Riu",
+      "Jan Nogué",
+      "K. Sugisaki",
+      "V. S. Prasannaa"
+    ],
+    "doi": "10.1103/7g49-42r6",
+    "modules": [
+      "Qatlib/Papers/GraphQLS26/FeatureRuntime.lean"
+    ],
+    "title": "Do quantum linear solvers offer advantage for networks-based system of linear equations?",
+    "year": "2026"
+  },
+  "GridWalk16": {
+    "arxiv_id": "1612.08958",
+    "authors": [
+      "Peter Hoyer",
+      "Mojtaba Komeili"
+    ],
+    "modules": [
+      "Qatlib/Papers/GridWalk16/MainResults/CardinalLocalization.lean"
+    ],
+    "title": "Efficient quantum walk on the grid with multiple marked elements",
+    "year": "2016"
+  },
+  "GroundStPrep17": {
+    "arxiv_id": "1712.03193",
+    "arxiv_version_used": "1712.03193v2",
+    "authors": [
+      "Yimin Ge",
+      "Jordi Tura",
+      "J. Ignacio Cirac"
+    ],
+    "modules": [
+      "Qatlib/Papers/GroundStPrep17/MainResults/RepeatedOverlap.lean"
+    ],
+    "title": "Faster ground state preparation and high-precision ground energy estimation with fewer qubits",
+    "year": "2017"
+  },
+  "GroverAES15": {
+    "arxiv_id": "1512.04965",
+    "arxiv_version_used": "1512.04965v1",
+    "authors": [
+      "Markus Grassl",
+      "Brandon Langenberg",
+      "Martin Roetteler",
+      "Rainer Steinwandt"
+    ],
+    "modules": [
+      "Qatlib/Papers/GroverAES15/NativeSearch/SourceSchedule.lean"
+    ],
+    "title": "Applying Grover's algorithm to AES: quantum resource estimates",
+    "year": "2015"
+  },
+  "GroverArbAmp98": {
+    "arxiv_id": "quant-ph/9807027",
+    "arxiv_version_used": "quant-ph/9807027v2",
+    "authors": [
+      "Eli Biham",
+      "Ofer Biham",
+      "David Biron",
+      "Markus Grassl",
+      "Daniel A. Lidar"
+    ],
+    "doi": "10.1103/PhysRevA.60.2742",
+    "modules": [
+      "Qatlib/Papers/GroverArbAmp98/MainResults/DiscreteReadout.lean",
+      "Qatlib/Papers/GroverArbAmp98/MainResults/RoundedPeakReadout.lean"
+    ],
+    "title": "Grover's Quantum Search Algorithm for an Arbitrary Initial Amplitude Distribution",
+    "year": "1998"
+  },
+  "GroverSearch97": {
+    "arxiv_id": "quant-ph/9706033",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Lov K. Grover"
+    ],
+    "doi": "10.1103/physrevlett.79.325",
+    "modules": [
+      "Qatlib/Papers/GroverSearch97/MainResults/LocalBitSearch.lean"
+    ],
+    "title": "Quantum Mechanics helps in searching for a needle in a haystack",
+    "year": "1997"
+  },
+  "GrpJuntaTest15": {
+    "arxiv_id": "1507.03126",
+    "arxiv_version_used": "1507.03126v1",
+    "authors": [
+      "Andris Ambainis",
+      "Aleksandrs Belovs",
+      "Oded Regev",
+      "Ronald de Wolf"
+    ],
+    "modules": [
+      "Qatlib/Papers/GrpJuntaTest15/MainResults/DyadicInfluence.lean"
+    ],
+    "title": "Efficient Quantum Algorithms for (Gapped) Group Testing and Junta Testing",
+    "year": "2015"
+  },
+  "HHLManyBody22": {
+    "arxiv_id": "2212.14781",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Nishanth Baskaran",
+      "Abhishek Singh Rawat",
+      "Akshaya Jayashankar",
+      "Dibyajyoti Chakravarti",
+      "K. Sugisaki",
+      "Shibdas Roy",
+      "Sudhindu Bikash Mandal",
+      "D. Mukherjee",
+      "V. S. Prasannaa"
+    ],
+    "modules": [
+      "Qatlib/Papers/HHLManyBody22/OffGridEnergy.lean"
+    ],
+    "title": "Adapting the HHL algorithm to quantum many-body theory",
+    "year": "2022"
+  },
+  "HadamardAnn19": {
+    "arxiv_id": "1902.07890",
+    "arxiv_version_used": "1902.07890v3",
+    "authors": [
+      "Andriyan Bayu Suksmono",
+      "Yuichiro Minato"
+    ],
+    "modules": [
+      "Qatlib/Papers/HadamardAnn19/MainResults/SingleColumnCompletion.lean"
+    ],
+    "title": "Finding Hadamard Matrices by a Quantum Annealing Machine",
+    "year": "2019"
+  },
+  "Hallgren05": {
+    "authors": [
+      "Sean Hallgren"
+    ],
+    "doi": "10.1145/1060590.1060660",
+    "modules": [
+      "Qatlib/Papers/Hallgren05/IdealClasses.lean",
+      "Qatlib/Papers/Hallgren05/UnitLattice.lean"
+    ],
+    "title": "Fast Quantum Algorithms for Computing the Unit Group and Class Group of a Number Field",
+    "year": "2005"
+  },
+  "HamDecodedQI25": {
+    "arxiv_id": "2510.07913",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Alexander Schmidhuber",
+      "Jonathan Z. Lu",
+      "Noah Shutty",
+      "Stephen Jordan",
+      "Alexander Poremba",
+      "Yihui Quek"
+    ],
+    "modules": [
+      "Qatlib/Papers/HamDecodedQI25/MainResults/SignedSpectrumInterpolation.lean"
+    ],
+    "title": "Hamiltonian Decoded Quantum Interferometry",
+    "year": "2025"
+  },
+  "HamInversion26": {
+    "arxiv_id": "2607.29382",
+    "arxiv_version_used": "2607.29382v2",
+    "authors": [
+      "Jizhe Lai",
+      "Mingrui Jing",
+      "Erdong Huang",
+      "Xin Wang"
+    ],
+    "modules": [
+      "Qatlib/Papers/HamInversion26/SpinInversion/SpectralRouting.lean"
+    ],
+    "title": "Algebraic Speedups for Exact Inversion of Hamiltonian Evolutions",
+    "year": "2026"
   },
   "HamLCUSim12": {
     "arxiv_id": "1202.5822",
@@ -360,10 +1850,136 @@
     "modules": [
       "Qatlib/Papers/HamLCUSim12/FullSimulation/Figure3OutcomeUnique.lean",
       "Qatlib/Papers/HamLCUSim12/FullSimulation/RetryErrorBudget.lean",
-      "Qatlib/Papers/HamLCUSim12/FullSimulation/UniformLCUFailure.lean"
+      "Qatlib/Papers/HamLCUSim12/FullSimulation/UniformLCUFailure.lean",
+      "Qatlib/Papers/HamLCUSim12/Multiproduct/SharpStirlingFold.lean",
+      "Qatlib/Papers/HamLCUSim12/TaylorBounds/ActualWordOperatorBound.lean"
     ],
     "title": "Hamiltonian Simulation Using Linear Combinations of Unitary Operations",
     "year": "2012"
+  },
+  "HamSimOptimal15": {
+    "arxiv_id": "1501.01715",
+    "authors": [
+      "Dominic W. Berry",
+      "Andrew M. Childs",
+      "Robin Kothari"
+    ],
+    "modules": [
+      "Qatlib/Papers/HamSimOptimal15/MainResults/NormalizedBesselWalk.lean"
+    ],
+    "title": "Hamiltonian simulation with nearly optimal dependence on all parameters",
+    "year": "2015"
+  },
+  "HamSimQSP17": {
+    "arxiv_id": "1606.02685",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Guang Hao Low",
+      "Isaac L. Chuang"
+    ],
+    "modules": [
+      "Qatlib/Papers/HamSimQSP17/EndToEnd/SparseAccessOutput.lean"
+    ],
+    "title": "Optimal Hamiltonian Simulation by Quantum Signal Processing",
+    "year": "2017"
+  },
+  "HeatEquation20": {
+    "arxiv_id": "2004.06516",
+    "arxiv_version_used": "2004.06516v2",
+    "authors": [
+      "Noah Linden",
+      "Ashley Montanaro",
+      "Changpeng Shao"
+    ],
+    "modules": [
+      "Qatlib/Papers/HeatEquation20/MainResults/PeriodicFourier.lean"
+    ],
+    "title": "Quantum vs. classical algorithms for solving the heat equation",
+    "year": "2020"
+  },
+  "HermitianMap23": {
+    "arxiv_id": "2308.07956",
+    "arxiv_version_used": "2308.07956v1",
+    "authors": [
+      "Fuchuan Wei",
+      "Zhenhuan Liu",
+      "Guoding Liu",
+      "Zizhao Han",
+      "Xiongfeng Ma",
+      "Dong-Ling Deng",
+      "Zhengwei Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/HermitianMap23/MainResults/ChoiEvolution.lean"
+    ],
+    "title": "Realizing Non-Physical Actions through Hermitian-Preserving Map Exponentiation",
+    "year": "2023"
+  },
+  "HiddenLearn21": {
+    "arxiv_id": "2011.08611",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Ashley Montanaro",
+      "Changpeng Shao"
+    ],
+    "modules": [
+      "Qatlib/Papers/HiddenLearn21/Reductions.lean"
+    ],
+    "title": "Quantum algorithms for learning a hidden graph and beyond",
+    "year": "2021"
+  },
+  "HiddenLinear02": {
+    "arxiv_id": "quant-ph/0011065",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "J. Niel de Beaudrap",
+      "Richard Cleve",
+      "John Watrous"
+    ],
+    "doi": "10.1007/s00453-002-0978-1",
+    "modules": [
+      "Qatlib/Papers/HiddenLinear02/Classical.lean",
+      "Qatlib/Papers/HiddenLinear02/Quantum.lean"
+    ],
+    "title": "Sharp Quantum vs. Classical Query Complexity Separations",
+    "year": "2002"
+  },
+  "HiddenLinear95": {
+    "authors": [
+      "Dan Boneh",
+      "Richard J. Lipton"
+    ],
+    "doi": "10.1007/3-540-44750-4_34",
+    "modules": [
+      "Qatlib/Papers/HiddenLinear95/FourierDecoding.lean"
+    ],
+    "title": "Quantum Cryptanalysis of Hidden Linear Functions",
+    "year": "1995"
+  },
+  "HiddenShift02": {
+    "arxiv_id": "quant-ph/0211140",
+    "authors": [
+      "Wim van Dam",
+      "Sean Hallgren",
+      "Lawrence Ip"
+    ],
+    "modules": [
+      "Qatlib/Papers/HiddenShift02/MainResults/CosetPhaseReadout.lean"
+    ],
+    "title": "Quantum Algorithms for some Hidden Shift Problems",
+    "year": "2002"
+  },
+  "HiddenSubgrp04": {
+    "arxiv_id": "quant-ph/0411037",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Chris Lomont"
+    ],
+    "modules": [
+      "Qatlib/Papers/HiddenSubgrp04/MainResults/ReflectionOracleReduction.lean"
+    ],
+    "title": "The Hidden Subgroup Problem - Review and Open Problems",
+    "year": "2004"
   },
   "HiddenTransl02": {
     "arxiv_id": "quant-ph/0211091",
@@ -371,7 +1987,8 @@
       "Unknown"
     ],
     "modules": [
-      "Qatlib/Papers/HiddenTransl02/MainResults/FiniteCosetState.lean"
+      "Qatlib/Papers/HiddenTransl02/MainResults/FiniteCosetState.lean",
+      "Qatlib/Papers/HiddenTransl02/MainResults/FourRegisterSampling.lean"
     ],
     "title": "Hidden Translation and Translating Coset in Quantum Computing",
     "year": "2002"
@@ -387,6 +2004,402 @@
     "title": "On the hitting times of quantum versus random walks",
     "year": "2008"
   },
+  "HunzikerMeyer02": {
+    "authors": [
+      "Markus Hunziker",
+      "David A. Meyer"
+    ],
+    "doi": "10.1023/A:1019868924061",
+    "modules": [
+      "Qatlib/Papers/HunzikerMeyer02/ModularReadout.lean"
+    ],
+    "title": "Quantum Algorithms for Highly Structured Search Problems",
+    "year": "2002"
+  },
+  "HydroSpinLatt21": {
+    "authors": [
+      "Pedro J. Sáenz",
+      "Giuseppe Pucci",
+      "Sam E. Turton",
+      "Alexis Goujon",
+      "Rodolfo R. Rosales",
+      "Jörn Dunkel",
+      "John W. M. Bush"
+    ],
+    "doi": "10.1038/s41586-021-03682-1",
+    "modules": [
+      "Qatlib/Papers/HydroSpinLatt21/BesselModel/RotatingGradient.lean",
+      "Qatlib/Papers/HydroSpinLatt21/GKModel/SpatialBesselKernel.lean"
+    ],
+    "title": "Emergent order in hydrodynamic spin lattices",
+    "year": "2021"
+  },
+  "HyperSpar25": {
+    "arxiv_id": "2505.01763",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Chenghua Liu",
+      "Minbo Gao",
+      "Zhengfeng Ji",
+      "Mingsheng Ying"
+    ],
+    "modules": [
+      "Qatlib/Papers/HyperSpar25/CutTransfer.lean"
+    ],
+    "title": "Quantum Speedup for Hypergraph Sparsification",
+    "year": "2025"
+  },
+  "HypergroupQC15": {
+    "arxiv_id": "1509.05806",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Juan Bermejo-Vega",
+      "Kevin C. Zatloukal"
+    ],
+    "modules": [
+      "Qatlib/Papers/HypergroupQC15/MainResults/AKRProgress.lean",
+      "Qatlib/Papers/HypergroupQC15/MainResults/WeightedCosetMeasurement.lean"
+    ],
+    "title": "Abelian Hypergroups and Quantum Computation",
+    "year": "2015"
+  },
+  "ImagDBrak24": {
+    "arxiv_id": "2412.04554",
+    "arxiv_version_used": "2412.04554v2",
+    "authors": [
+      "Marek Gluza",
+      "Jeongrak Son",
+      "Bi Hong Tiang",
+      "René Zander",
+      "Raphael Seidel",
+      "Yudai Suzuki",
+      "Zoë Holmes",
+      "Nelly H. Y. Ng"
+    ],
+    "modules": [
+      "Qatlib/Papers/ImagDBrak24/MainResults/CharacteristicDerivatives.lean",
+      "Qatlib/Papers/ImagDBrak24/MainResults/ReducedStateUpdate.lean"
+    ],
+    "title": "Double-bracket quantum algorithms for quantum imaginary-time evolution",
+    "year": "2024"
+  },
+  "InfiniteQSP26": {
+    "arxiv_id": "2407.05634",
+    "arxiv_version_used": "2407.05634v3",
+    "authors": [
+      "Michel Alexis",
+      "Lin Lin",
+      "Gevorg Mnatsakanyan",
+      "Christoph Thiele",
+      "Jiasu Wang"
+    ],
+    "modules": [
+      "Qatlib/Papers/InfiniteQSP26/MainResults/HankelSystem.lean"
+    ],
+    "title": "Infinite quantum signal processing for arbitrary Szegő functions",
+    "year": "2026"
+  },
+  "Influence26": {
+    "arxiv_id": "2611.09773",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "David Turturean"
+    ],
+    "modules": [
+      "Qatlib/Papers/Influence26/CubeAveraging.lean"
+    ],
+    "title": "A proof of the Aaronson-Ambainis conjecture",
+    "year": "2026"
+  },
+  "Instantaneous08": {
+    "arxiv_id": "0809.0847",
+    "authors": [
+      "Dan Shepherd",
+      "Michael J. Bremner"
+    ],
+    "modules": [
+      "Qatlib/Papers/Instantaneous08/MainResults/MatroidInvariant.lean"
+    ],
+    "title": "Instantaneous Quantum Computation",
+    "year": "2008"
+  },
+  "IntegerFactor21": {
+    "arxiv_id": "2105.11105",
+    "authors": [
+      "David Harvey",
+      "Markus Hittmeir"
+    ],
+    "modules": [
+      "Qatlib/Papers/IntegerFactor21/MainResults/NumberTheory/FactorRecovery.lean"
+    ],
+    "title": "A LOG-LOG SPEEDUP FOR EXPONENT ONE-FIFTHDETERMINISTIC INTEGER FACTORISATION",
+    "year": "2021"
+  },
+  "InteractPic18": {
+    "arxiv_id": "1805.00675",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Guang Hao Low",
+      "Nathan Wiebe"
+    ],
+    "modules": [
+      "Qatlib/Papers/InteractPic18/MainResults/AcceptedSchedule.lean"
+    ],
+    "title": "Hamiltonian Simulation in the Interaction Picture",
+    "year": "2018"
+  },
+  "InvFFTSU2Ni25": {
+    "arxiv_id": "2505.12615",
+    "arxiv_version_used": "2505.12615v1",
+    "authors": [
+      "Hongkang Ni",
+      "Rahul Sarkar",
+      "Lexing Ying",
+      "Lin Lin"
+    ],
+    "modules": [
+      "Qatlib/Papers/InvFFTSU2Ni25/MainResults/LayerCoefficientBounds.lean"
+    ],
+    "title": "Inverse nonlinear fast Fourier transform on SU(2) with applications to quantum signal processing",
+    "year": "2025"
+  },
+  "IsingAnneal22": {
+    "authors": [
+      "Bin Yan",
+      "Nikolai A. Sinitsyn"
+    ],
+    "doi": "10.1038/s41467-022-29887-0",
+    "modules": [
+      "Qatlib/Papers/IsingAnneal22/TerminalRank.lean"
+    ],
+    "title": "Analytical solution for nonadiabatic quantum annealing to arbitrary Ising spin Hamiltonian",
+    "year": "2022"
+  },
+  "IsingPart03": {
+    "arxiv_id": "quant-ph/0309064",
+    "authors": [
+      "Daniel A. Lidar"
+    ],
+    "modules": [
+      "Qatlib/Papers/IsingPart03/MainResults/CheckerboardBracket.lean",
+      "Qatlib/Papers/IsingPart03/MainResults/EndpointGraph.lean"
+    ],
+    "title": "On the Quantum Computational Complexity of the Ising Spin Glass Partition Function and of Knot Invariants",
+    "year": "2003"
+  },
+  "JeronimoShad26": {
+    "arxiv_id": "2608.06345",
+    "arxiv_version_used": "2608.06345v3",
+    "authors": [
+      "Fernando Granha Jeronimo",
+      "Qizhao Huang",
+      "Lenny Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/JeronimoShad26/MainResults/FiniteMinimax.lean",
+      "Qatlib/Papers/JeronimoShad26/MainResults/TraceNet.lean"
+    ],
+    "title": "Dimension-Free Polylogarithmic Quantum Shadow Tomography",
+    "year": "2026"
+  },
+  "JohnsonWalk16": {
+    "arxiv_id": "1601.04212",
+    "arxiv_version_used": "1601.04212v2",
+    "authors": [
+      "Thomas G. Wong"
+    ],
+    "doi": "10.1088/1751-8113/49/19/195303",
+    "modules": [
+      "Qatlib/Papers/JohnsonWalk16/GraphSearch/DistanceShells.lean"
+    ],
+    "title": "Quantum Walk Search on Johnson Graphs",
+    "year": "2016"
+  },
+  "KDistinctness11": {
+    "arxiv_id": "1108.3022",
+    "arxiv_version_used": "1108.3022v1",
+    "authors": [
+      "Aleksandrs Belovs",
+      "Troy Lee"
+    ],
+    "modules": [
+      "Qatlib/Papers/KDistinctness11/MainResults/SubtupleSampling.lean"
+    ],
+    "title": "Quantum Algorithm for k-distinctness with Prior Knowledge on the Input",
+    "year": "2011"
+  },
+  "KForrelation20": {
+    "arxiv_id": "2008.07003",
+    "arxiv_version_used": "2008.07003v3",
+    "authors": [
+      "Nikhil Bansal",
+      "Makrand Sinha"
+    ],
+    "modules": [
+      "Qatlib/Papers/KForrelation20/MainResults/UniformInputMoment.lean"
+    ],
+    "title": "$k$-Forrelation Optimally Separates Quantum and Classical Query Complexity",
+    "year": "2020"
+  },
+  "KayeLafMos07": {
+    "authors": [
+      "Phillip R. Kaye",
+      "Raymond Laflamme",
+      "Michele Mosca"
+    ],
+    "modules": [
+      "Qatlib/Papers/KayeLafMos07/AxisRotations.lean"
+    ],
+    "title": "An Introduction to Quantum Computing",
+    "year": "2007"
+  },
+  "KhovanovHom25": {
+    "arxiv_id": "2501.12378",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Alexander Schmidhuber",
+      "Michele Reilly",
+      "Paolo Zanardi",
+      "Seth Lloyd",
+      "Aaron Lauda"
+    ],
+    "modules": [
+      "Qatlib/Papers/KhovanovHom25/MainResults/Section8/IndicatorRayleigh.lean"
+    ],
+    "title": "A quantum algorithm for Khovanov homology",
+    "year": "2025"
+  },
+  "KnotLight13": {
+    "authors": [
+      "Hridesh Kedia",
+      "Iwo Bialynicki-Birula",
+      "Daniel Peralta-Salas",
+      "William T. M. Irvine"
+    ],
+    "doi": "10.1103/physrevlett.111.150404",
+    "modules": [
+      "Qatlib/Papers/KnotLight13/TorusFamily/FractionalPower.lean",
+      "Qatlib/Papers/KnotLight13/TorusFamily/FractionalTorusLevel.lean"
+    ],
+    "title": "Tying Knots in Light Fields",
+    "year": "2013"
+  },
+  "KnottedLight08": {
+    "authors": [
+      "William T. M. Irvine",
+      "Dirk Bouwmeester"
+    ],
+    "doi": "10.1038/nphys1056",
+    "modules": [
+      "Qatlib/Papers/KnottedLight08/ConformalCharge/ReflectedDuality.lean",
+      "Qatlib/Papers/KnottedLight08/ConformalCharge/TableOneCharges.lean",
+      "Qatlib/Papers/KnottedLight08/HopfField/CartesianPotentialDecay.lean",
+      "Qatlib/Papers/KnottedLight08/HopfField/RanadaDecay.lean",
+      "Qatlib/Papers/KnottedLight08/NullLinking/MagneticLinkComplement.lean",
+      "Qatlib/Papers/KnottedLight08/NullLinking/ZeroFiberPairLinking.lean"
+    ],
+    "title": "Linked and knotted beams of light",
+    "year": "2008"
+  },
+  "LCHamSim23": {
+    "arxiv_id": "2303.01029",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Dong An",
+      "Jin-Peng Liu",
+      "Lin Lin"
+    ],
+    "modules": [
+      "Qatlib/Papers/LCHamSim23/TimeOrdered/ObservableHadamard.lean"
+    ],
+    "title": "Linear combination of Hamiltonian simulation for nonunitary dynamics with optimal state preparation cost",
+    "year": "2023"
+  },
+  "LaplaceEigen24": {
+    "arxiv_id": "2411.04010",
+    "arxiv_version_used": "2411.04010v1",
+    "authors": [
+      "Dong An",
+      "Andrew M. Childs",
+      "Lin Lin",
+      "Lexing Ying"
+    ],
+    "modules": [
+      "Qatlib/Papers/LaplaceEigen24/MainResults/LeftGridError.lean"
+    ],
+    "title": "Laplace transform based quantum eigenvalue transformation via linear combination of Hamiltonian simulation",
+    "year": "2024"
+  },
+  "LatentPQCTran26": {
+    "arxiv_id": "2605.28690",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Quoc Hoan Tran",
+      "Koki Chinzei",
+      "Yasuhiro Endo",
+      "Hirotaka Oshima"
+    ],
+    "modules": [
+      "Qatlib/Papers/LatentPQCTran26/UnivSteps/FiniteLatentTransport.lean"
+    ],
+    "title": "Latent-Conditioned Parameterized Quantum Circuits as Universal Approximators for Distributions over Quantum States",
+    "year": "2026"
+  },
+  "LatticeFilter21": {
+    "arxiv_id": "2108.11015",
+    "arxiv_version_used": "2108.11015v2",
+    "authors": [
+      "Yilei Chen",
+      "Qipeng Liu",
+      "Mark Zhandry"
+    ],
+    "modules": [
+      "Qatlib/Papers/LatticeFilter21/MainResults/ShiftRank.lean"
+    ],
+    "title": "Quantum Algorithms for Variants of Average-Case Lattice Problems via Filtering",
+    "year": "2021"
+  },
+  "LatticeHam18": {
+    "arxiv_id": "1801.03922",
+    "arxiv_version_used": "1801.03922v4",
+    "authors": [
+      "Jeongwan Haah",
+      "Matthew B. Hastings",
+      "Robin Kothari",
+      "Guang Hao Low"
+    ],
+    "modules": [
+      "Qatlib/Papers/LatticeHam18/MainResults/LatticeSimulation/OverlapPatching.lean"
+    ],
+    "title": "Quantum algorithm for simulating real time evolution of lattice Hamiltonians",
+    "year": "2018"
+  },
+  "LatticeSieve21": {
+    "arxiv_id": "2105.05608",
+    "arxiv_version_used": "2105.05608v1",
+    "authors": [
+      "André Chailloux",
+      "Johanna Loyer"
+    ],
+    "modules": [
+      "Qatlib/Papers/LatticeSieve21/MainResults/BucketTail.lean"
+    ],
+    "title": "Lattice sieving via quantum random walks",
+    "year": "2021"
+  },
+  "LatticeSubexp22": {
+    "arxiv_id": "2201.13450",
+    "arxiv_version_used": "2201.13450v1",
+    "authors": [
+      "Lior Eldar",
+      "Sean Hallgren"
+    ],
+    "modules": [
+      "Qatlib/Papers/LatticeSubexp22/MainResults/PhaseClock.lean"
+    ],
+    "title": "An efficient quantum algorithm for lattice problems achieving subexponential approximation factor",
+    "year": "2022"
+  },
   "LearnGraphDis12": {
     "arxiv_id": "1205.1534",
     "authors": [
@@ -401,6 +2414,103 @@
     "title": "Learning-Graph-Based Quantum Algorithm for k-distinctness",
     "year": "2012"
   },
+  "LearnQuery04": {
+    "authors": [
+      "Rocco A. Servedio",
+      "Steven J. Gortler"
+    ],
+    "doi": "10.1137/S0097539704412910",
+    "modules": [
+      "Qatlib/Papers/LearnQuery04/OracleCompare.lean"
+    ],
+    "title": "Equivalences and Separations Between Quantum and Classical Learnability",
+    "year": "2004"
+  },
+  "LiftAdversary20": {
+    "arxiv_id": "2012.03415",
+    "arxiv_version_used": "2012.03415v1",
+    "authors": [
+      "Anurag Anshu",
+      "Shalev Ben-David",
+      "Srijita Kundu"
+    ],
+    "modules": [
+      "Qatlib/Papers/LiftAdversary20/MainResults/AdversaryBounds.lean",
+      "Qatlib/Papers/LiftAdversary20/MainResults/CompletionCover.lean"
+    ],
+    "title": "On Query-to-Communication Lifting for Adversary Bounds",
+    "year": "2020"
+  },
+  "LiftingWu25": {
+    "arxiv_id": "2511.17227",
+    "arxiv_version_used": "2511.17227v2",
+    "authors": [
+      "Xudong Wu",
+      "Guangxu Yang",
+      "Penghui Yao"
+    ],
+    "modules": [
+      "Qatlib/Papers/LiftingWu25/DenseLift/WalshBias.lean"
+    ],
+    "title": "A Lifting Theorem for Hybrid Classical-Quantum Communication Complexity",
+    "year": "2025"
+  },
+  "LightConeBos22": {
+    "arxiv_id": "2206.14736",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Tomotaka Kuwahara",
+      "Tan Van Vu",
+      "Keiji Saito"
+    ],
+    "modules": [
+      "Qatlib/Papers/LightConeBos22/MainResults/CompressionLeakage.lean",
+      "Qatlib/Papers/LightConeBos22/MainResults/OccupationTails.lean"
+    ],
+    "title": "Effective light cone and digital quantum simulation of interacting bosons",
+    "year": "2022"
+  },
+  "LinNonlinDE22": {
+    "arxiv_id": "2202.01054",
+    "arxiv_version_used": "v5",
+    "authors": [
+      "Hari Krovi"
+    ],
+    "modules": [
+      "Qatlib/Papers/LinNonlinDE22/MainResults/HomogeneousTaylor.lean",
+      "Qatlib/Papers/LinNonlinDE22/MainResults/PaddedHistory.lean"
+    ],
+    "title": "Improved quantum algorithms for linear and nonlinear differential equations",
+    "year": "2022"
+  },
+  "LinNonunitary25": {
+    "arxiv_id": "2508.19238",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Guang Hao Low",
+      "Rolando D. Somma"
+    ],
+    "modules": [
+      "Qatlib/Papers/LinNonunitary25/MainResults/GaussianKernelBounds.lean",
+      "Qatlib/Papers/LinNonunitary25/MainResults/SymmetricNormalization.lean"
+    ],
+    "title": "Optimal quantum simulation of linear non-unitary dynamics",
+    "year": "2025"
+  },
+  "LinProg23": {
+    "arxiv_id": "2311.03215",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Simon Apers",
+      "Sander Gribling"
+    ],
+    "modules": [
+      "Qatlib/Papers/LinProg23/MainResults/BarrierEstimates.lean",
+      "Qatlib/Papers/LinProg23/MainResults/MatrixVectorEstimates.lean"
+    ],
+    "title": "Quantum speedups for linear programming via interior point methods",
+    "year": "2023"
+  },
   "LinearOptics10": {
     "arxiv_id": "1011.3245",
     "authors": [
@@ -409,10 +2519,78 @@
     ],
     "modules": [
       "Qatlib/Papers/LinearOptics10/StockmeyerSrc/ColoredCycleCount.lean",
-      "Qatlib/Papers/LinearOptics10/StockmeyerSrc/PermanentSecondMoment.lean"
+      "Qatlib/Papers/LinearOptics10/StockmeyerSrc/PermanentSecondMoment.lean",
+      "Qatlib/Papers/LinearOptics10/StockmeyerSrc/ColumnAmplitudes.lean"
     ],
     "title": "The Computational Complexity of Linear Optics",
     "year": "2010"
+  },
+  "LinearSystems09": {
+    "arxiv_id": "0811.3171",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Aram W. Harrow",
+      "Avinatan Hassidim",
+      "Seth Lloyd"
+    ],
+    "modules": [
+      "Qatlib/Papers/LinearSystems09/UniformHHL/SignedFlagRetries.lean"
+    ],
+    "title": "Quantum algorithm for solving linear systems of equations",
+    "year": "2009"
+  },
+  "LinearSystems15": {
+    "arxiv_id": "1511.02306",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Andrew M. Childs",
+      "Robin Kothari",
+      "Rolando D. Somma"
+    ],
+    "modules": [
+      "Qatlib/Papers/LinearSystems15/MainResults/FourierReciprocal.lean"
+    ],
+    "title": "Quantum algorithm for systems of linear equations with exponentially improved dependence on precision",
+    "year": "2015"
+  },
+  "LocAdiabSrch01": {
+    "arxiv_id": "quant-ph/0107015",
+    "authors": [
+      "Jeremie Roland",
+      "Nicolas J. Cerf"
+    ],
+    "modules": [
+      "Qatlib/Papers/LocAdiabSrch01/MainResults/ReadoutLowerBound.lean"
+    ],
+    "title": "Quantum Search by Local Adiabatic Evolution",
+    "year": "2001"
+  },
+  "LogConcave22": {
+    "arxiv_id": "2210.06539",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Andrew M. Childs",
+      "Tongyang Li",
+      "Jin-Peng Liu",
+      "Chunhao Wang",
+      "Ruizhe Zhang"
+    ],
+    "modules": [
+      "Qatlib/Papers/LogConcave22/MainResults/InitialAnnealingOverlap.lean"
+    ],
+    "title": "Quantum Algorithms for Sampling Log-Concave Distributions and Estimating Normalizing Constants",
+    "year": "2022"
+  },
+  "LogspaceInv13": {
+    "authors": [
+      "Amnon Ta-Shma"
+    ],
+    "doi": "10.1145/2488608.2488720",
+    "modules": [
+      "Qatlib/Papers/LogspaceInv13/InverseReadout.lean"
+    ],
+    "title": "Inverting Well Conditioned Matrices in Quantum Logspace",
+    "year": "2013"
   },
   "LowEnergyProd24": {
     "arxiv_id": "2402.10362",
@@ -423,10 +2601,24 @@
     ],
     "modules": [
       "Qatlib/Papers/LowEnergyProd24/CenteredGroups/EnergyShift.lean",
-      "Qatlib/Papers/LowEnergyProd24/CenteredGroups/ProjectedShift.lean"
+      "Qatlib/Papers/LowEnergyProd24/CenteredGroups/ProjectedShift.lean",
+      "Qatlib/Papers/LowEnergyProd24/RetainedBound/StepBudget.lean"
     ],
     "title": "Better bounds for low-energy product formulas",
     "year": "2024"
+  },
+  "LowQubitNfs17": {
+    "authors": [
+      "Daniel J. Bernstein",
+      "Jean-François Biasse",
+      "Michele Mosca"
+    ],
+    "doi": "10.1007/978-3-319-59879-6_19",
+    "modules": [
+      "Qatlib/Papers/LowQubitNfs17/SieveCost.lean"
+    ],
+    "title": "A low-resource quantum factoring algorithm",
+    "year": "2017"
   },
   "LowRankMatrix19": {
     "arxiv_id": "1910.06151",
@@ -439,7 +2631,8 @@
       "Chunhao Wang"
     ],
     "modules": [
-      "Qatlib/Papers/LowRankMatrix19/MatrixFunctions/PartitionFunction.lean"
+      "Qatlib/Papers/LowRankMatrix19/MatrixFunctions/PartitionFunction.lean",
+      "Qatlib/Papers/LowRankMatrix19/SketchAnalysis/ColumnSampling.lean"
     ],
     "title": "Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning",
     "year": "2019"
@@ -452,10 +2645,50 @@
     "modules": [
       "Qatlib/Papers/MCMontanaro15/MonteCarlo/LayeredScaledMean.lean",
       "Qatlib/Papers/MCMontanaro15/MonteCarlo/MedianAmplification.lean",
-      "Qatlib/Papers/MCMontanaro15/MonteCarlo/VariancePrecision.lean"
+      "Qatlib/Papers/MCMontanaro15/MonteCarlo/VariancePrecision.lean",
+      "Qatlib/Papers/MCMontanaro15/MonteCarlo/VarianceBudget.lean"
     ],
     "title": "Quantum speedup of Monte Carlo methods",
     "year": "2015"
+  },
+  "MUBCompletion26": {
+    "arxiv_id": "2610.12180",
+    "arxiv_version_used": "2610.12180v1",
+    "authors": [
+      "Hao-Yu Sun"
+    ],
+    "modules": [
+      "Qatlib/Papers/MUBCompletion26/Completion/Boundary/PhysicalPoints.lean",
+      "Qatlib/Papers/MUBCompletion26/Completion/Boundary/SmallBlocks.lean",
+      "Qatlib/Papers/MUBCompletion26/Completion/PrescribedOrbit.lean",
+      "Qatlib/Papers/MUBCompletion26/SchemeFinite/BoundaryIsolation/BoundaryEquations.lean"
+    ],
+    "title": "Mutually unbiased bases: common states, completion, and extension obstructions",
+    "year": "2026"
+  },
+  "MUBSixOpenAI26": {
+    "authors": [
+      "OpenAI"
+    ],
+    "modules": [
+      "Qatlib/Papers/MUBSixOpenAI26/SeedCover/HorizontalPhases.lean"
+    ],
+    "title": "The maximum number of mutually unbiased bases in dimension six",
+    "year": "2026"
+  },
+  "ManyBodyFermi97": {
+    "arxiv_id": "quant-ph/9703054",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Daniel S. Abrams",
+      "Seth Lloyd"
+    ],
+    "doi": "10.1103/PhysRevLett.79.2586",
+    "modules": [
+      "Qatlib/Papers/ManyBodyFermi97/MainResults/SortingAntisymmetry.lean"
+    ],
+    "title": "Simulation of Many-Body Fermi Systems on a Universal Quantum Computer",
+    "year": "1997"
   },
   "MatProdVerify04": {
     "arxiv_id": "quant-ph/0409035",
@@ -464,10 +2697,125 @@
     ],
     "modules": [
       "Qatlib/Papers/MatProdVerify04/MainResults/BooleanProductFormula.lean",
-      "Qatlib/Papers/MatProdVerify04/MainResults/WrongRowWitness.lean"
+      "Qatlib/Papers/MatProdVerify04/MainResults/WrongRowWitness.lean",
+      "Qatlib/Papers/MatProdVerify04/MainResults/ProductVerification.lean"
     ],
     "title": "Quantum Verification of Matrix Products",
     "year": "2004"
+  },
+  "MatrixFunc24": {
+    "arxiv_id": "2410.13937",
+    "arxiv_version_used": "2410.13937v2",
+    "authors": [
+      "Santiago Cifuentes",
+      "Samson Wang",
+      "Thais L. Silva",
+      "Mario Berta",
+      "Leandro Aolita"
+    ],
+    "modules": [
+      "Qatlib/Papers/MatrixFunc24/MainResults/SpectralApproximation.lean"
+    ],
+    "title": "Quantum computational complexity of matrix functions",
+    "year": "2024"
+  },
+  "MatrixProd07": {
+    "arxiv_id": "quant-ph/0608197",
+    "arxiv_version_used": "quant-ph/0608197v2",
+    "authors": [
+      "D. Perez-Garcia",
+      "F. Verstraete",
+      "M. M. Wolf",
+      "J. I. Cirac"
+    ],
+    "modules": [
+      "Qatlib/Papers/MatrixProd07/MainResults/CyclicClock.lean"
+    ],
+    "title": "Matrix Product State Representations",
+    "year": "2007"
+  },
+  "MeasFlowDet07": {
+    "arxiv_id": "quant-ph/0702212",
+    "arxiv_version_used": "quant-ph/0702212v1",
+    "authors": [
+      "D. E. Browne",
+      "E. Kashefi",
+      "M. Mhalla",
+      "S. Perdrix"
+    ],
+    "modules": [
+      "Qatlib/Papers/MeasFlowDet07/MainResults/ConjugateBorn.lean"
+    ],
+    "title": "Generalized Flow and Determinism in Measurement-based Quantum Computation",
+    "year": "2007"
+  },
+  "MethodOfLines26": {
+    "arxiv_id": "2606.03407",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Yixuan Liang",
+      "Jin-Peng Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/MethodOfLines26/ParabolicBase/PeriodicStencil.lean",
+      "Qatlib/Papers/MethodOfLines26/ParabolicBase/StencilFactorization.lean"
+    ],
+    "title": "Structure-Preserving Quantum Method of Lines for Evolutionary PDEs with Mixed Boundary Conditions",
+    "year": "2026"
+  },
+  "MetropWeak24": {
+    "arxiv_id": "2406.16023",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Jiaqing Jiang",
+      "Sandy Irani"
+    ],
+    "modules": [
+      "Qatlib/Papers/MetropWeak24/SamplerImpl/EvolutionError.lean",
+      "Qatlib/Papers/MetropWeak24/SamplerImpl/GibbsRounding.lean"
+    ],
+    "title": "Quantum Metropolis Sampling via Weak Measurement",
+    "year": "2024"
+  },
+  "MinRotate23": {
+    "arxiv_id": "2012.09376",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Qisheng Wang",
+      "Mingsheng Ying"
+    ],
+    "modules": [
+      "Qatlib/Papers/MinRotate23/Candidates.lean"
+    ],
+    "title": "Quantum Algorithm for Lexicographically Minimal String Rotation",
+    "year": "2023"
+  },
+  "MinorClosed10": {
+    "arxiv_id": "1011.1443",
+    "arxiv_version_used": "1011.1443v2",
+    "authors": [
+      "Andrew M. Childs",
+      "Robin Kothari"
+    ],
+    "modules": [
+      "Qatlib/Papers/MinorClosed10/MainResults/FourCycleDensity.lean"
+    ],
+    "title": "Quantum query complexity of minor-closed graph properties",
+    "year": "2010"
+  },
+  "MixingXu18": {
+    "authors": [
+      "Guanglei Xu",
+      "Andrew J. Daley",
+      "Peyman Givi",
+      "Rolando D. Somma"
+    ],
+    "doi": "10.2514/1.J055896",
+    "modules": [
+      "Qatlib/Papers/MixingXu18/MomentReadout.lean"
+    ],
+    "title": "Turbulent mixing simulation via a quantum algorithm",
+    "year": "2018"
   },
   "MonteCarloInt20": {
     "arxiv_id": "2011.02165",
@@ -479,10 +2827,138 @@
     ],
     "doi": "10.1007/s11128-021-03127-8",
     "modules": [
-      "Qatlib/Papers/MonteCarloInt20/QaeLaw/QuadraticBias.lean"
+      "Qatlib/Papers/MonteCarloInt20/QaeLaw/QuadraticBias.lean",
+      "Qatlib/Papers/MonteCarloInt20/MainResults/ContinuousTarget.lean"
     ],
     "title": "Quantum Speedup of Monte Carlo Integration with respect to the Number of Dimensions and its Application to Finance",
     "year": "2020"
+  },
+  "MoscaCount98": {
+    "authors": [
+      "Michele Mosca"
+    ],
+    "modules": [
+      "Qatlib/Papers/MoscaCount98/PhaseReadout.lean"
+    ],
+    "title": "Quantum Searching, Counting and Amplitude Amplification by Eigenvector Analysis",
+    "year": "1998"
+  },
+  "MoscaThesis99": {
+    "authors": [
+      "Michele Mosca"
+    ],
+    "modules": [
+      "Qatlib/Papers/MoscaThesis99/GeneratorKernel.lean"
+    ],
+    "title": "Quantum Computer Algorithms",
+    "year": "1999"
+  },
+  "MultiDimWalk22": {
+    "arxiv_id": "2208.13492",
+    "arxiv_version_used": "2208.13492v4",
+    "authors": [
+      "Stacey Jeffery",
+      "Sebastian Zur"
+    ],
+    "modules": [
+      "Qatlib/Papers/MultiDimWalk22/PhaseWitness/TwoReflections.lean"
+    ],
+    "title": "Multidimensional Quantum Walks, with Application to $k$-Distinctness",
+    "year": "2022"
+  },
+  "MultiMIT08": {
+    "arxiv_id": "0807.1412",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "V. Arvind",
+      "Partha Mukhopadhyay"
+    ],
+    "doi": "10.4230/LIPIcs.STACS.2009.1801",
+    "modules": [
+      "Qatlib/Papers/MultiMIT08/JohnsonWalk.lean",
+      "Qatlib/Papers/MultiMIT08/MarkedWalk.lean"
+    ],
+    "title": "Quantum Query Complexity of Multilinear Identity Testing",
+    "year": "2009"
+  },
+  "MultiWalk24": {
+    "arxiv_id": "2401.08355",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Stacey Jeffery",
+      "Galina Pass"
+    ],
+    "doi": "10.4230/LIPIcs.STACS.2025.54",
+    "modules": [
+      "Qatlib/Papers/MultiWalk24/Replacement.lean"
+    ],
+    "title": "Multidimensional Quantum Walks, Recursion, and Quantum Divide & Conquer",
+    "year": "2025"
+  },
+  "MultilevelMC20": {
+    "arxiv_id": "2012.06283",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Dong An",
+      "Noah Linden",
+      "Jin-Peng Liu",
+      "Ashley Montanaro",
+      "Changpeng Shao",
+      "Jiasu Wang"
+    ],
+    "modules": [
+      "Qatlib/Papers/MultilevelMC20/MainResults/LevelAllocation.lean"
+    ],
+    "title": "Quantum-accelerated multilevel Monte Carlo methods for stochastic differential equations in mathematical finance",
+    "year": "2020"
+  },
+  "MultivarMean21": {
+    "arxiv_id": "2111.09787",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Unknown"
+    ],
+    "modules": [
+      "Qatlib/Papers/MultivarMean21/MainResults/QuantileTruncation.lean"
+    ],
+    "title": "Near-Optimal Quantum Algorithms for Multivariate Mean Estimation",
+    "year": "2021"
+  },
+  "NANDTrees15": {
+    "arxiv_id": "1511.02235",
+    "authors": [
+      "Stacey Jeffery",
+      "Shelby Kimmel"
+    ],
+    "modules": [
+      "Qatlib/Papers/NANDTrees15/MainResults/WinningFault.lean"
+    ],
+    "title": "NAND-Trees, Average Choice Complexity, and Effective Resistance",
+    "year": "2015"
+  },
+  "NearHamilton04": {
+    "authors": [
+      "Dmitry Gavinsky"
+    ],
+    "modules": [
+      "Qatlib/Papers/NearHamilton04/QuotientHSP.lean"
+    ],
+    "title": "Quantum Solution to the Hidden Subgroup Problem for Poly-Near-Hamiltonian Groups",
+    "year": "2004"
+  },
+  "NearString21": {
+    "arxiv_id": "2110.09696",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Shyan Akmal",
+      "Ce Jin"
+    ],
+    "doi": "10.1137/1.9781611977073.109",
+    "modules": [
+      "Qatlib/Papers/NearString21/SquareReduction.lean"
+    ],
+    "title": "Near-Optimal Quantum Algorithms for String Problems",
+    "year": "2022"
   },
   "NegWeights06": {
     "arxiv_id": "quant-ph/0611054",
@@ -495,7 +2971,8 @@
       "Qatlib/Papers/NegWeights06/MainResults/Automorphism.lean",
       "Qatlib/Papers/NegWeights06/MainResults/CompositionEigenvector.lean",
       "Qatlib/Papers/NegWeights06/MainResults/Distinguishability.lean",
-      "Qatlib/Papers/NegWeights06/MainResults/NonnegativeComposition.lean"
+      "Qatlib/Papers/NegWeights06/MainResults/NonnegativeComposition.lean",
+      "Qatlib/Papers/NegWeights06/MainResults/PhaseOracleDensity.lean"
     ],
     "title": "Negative weights make adversaries stronger",
     "year": "2006"
@@ -515,6 +2992,49 @@
     "title": "Nested Quantum Walks with Quantum Data Structures",
     "year": "2012"
   },
+  "NestedSearch98": {
+    "arxiv_id": "quant-ph/9806078",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Nicolas J. Cerf",
+      "Lov K. Grover",
+      "Colin P. Williams"
+    ],
+    "modules": [
+      "Qatlib/Papers/NestedSearch98/RecursiveSearch.lean"
+    ],
+    "title": "Nested quantum search and NP-complete problems",
+    "year": "1998"
+  },
+  "NeutronDiff26": {
+    "arxiv_id": "2604.05098",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Andrew M. Childs",
+      "Lincoln Johnston",
+      "Brian Kiedrowski",
+      "Mahathi Vempati",
+      "Jeffery Yu"
+    ],
+    "modules": [
+      "Qatlib/Papers/NeutronDiff26/MainResults/CubeMassSpectrum.lean",
+      "Qatlib/Papers/NeutronDiff26/MainResults/MassAssembly.lean",
+      "Qatlib/Papers/NeutronDiff26/MainResults/PreconditionerInverse.lean"
+    ],
+    "title": "Quantum Algorithms for Heterogeneous PDEs: The Neutron Diffusion Eigenvalue Problem",
+    "year": "2026"
+  },
+  "NielsenChuang10": {
+    "authors": [
+      "Michael A. Nielsen",
+      "Isaac L. Chuang"
+    ],
+    "modules": [
+      "Qatlib/Papers/NielsenChuang10/OrderFinding.lean"
+    ],
+    "title": "Quantum Computation and Quantum Information",
+    "year": "2010"
+  },
   "NilpotentHSP07": {
     "arxiv_id": "0707.1260",
     "authors": [
@@ -524,7 +3044,8 @@
     ],
     "modules": [
       "Qatlib/Papers/NilpotentHSP07/CosetFourier/Lemma4Superposition.lean",
-      "Qatlib/Papers/NilpotentHSP07/Proposition1Aut/PhiAut.lean"
+      "Qatlib/Papers/NilpotentHSP07/Proposition1Aut/PhiAut.lean",
+      "Qatlib/Papers/NilpotentHSP07/CosetFourier/OracleCosetPreparation.lean"
     ],
     "title": "An efficient quantum algorithm for the hidden subgroup problem in nil-2 groups",
     "year": "2007"
@@ -554,10 +3075,126 @@
       "Umesh Vazirani"
     ],
     "modules": [
-      "Qatlib/Papers/NoisyCircuit22/MainResults/Paths/TwoQubitDepthOne.lean"
+      "Qatlib/Papers/NoisyCircuit22/MainResults/Paths/TwoQubitDepthOne.lean",
+      "Qatlib/Papers/NoisyCircuit22/MainResults/Fourier/NoiseTruncation.lean"
     ],
     "title": "A polynomial-time classical algorithm for noisy random circuit sampling",
     "year": "2022"
+  },
+  "NoisyNonlin25": {
+    "arxiv_id": "2507.06198",
+    "arxiv_version_used": "2507.06198v2",
+    "authors": [
+      "Sergey Bravyi",
+      "Robert Manson-Sawko",
+      "Mykhaylo Zayats",
+      "Sergiy Zhuk"
+    ],
+    "modules": [
+      "Qatlib/Papers/NoisyNonlin25/MainResults/CubicCommutatorCoefficients.lean"
+    ],
+    "title": "Quantum simulation of a noisy classical nonlinear dynamics",
+    "year": "2025"
+  },
+  "NonHermitian20": {
+    "arxiv_id": "2006.01837",
+    "arxiv_version_used": "2006.01837v1",
+    "authors": [
+      "Yuto Ashida",
+      "Zongping Gong",
+      "Masahito Ueda"
+    ],
+    "modules": [
+      "Qatlib/Papers/NonHermitian20/ResolventBound/SpectralStability.lean"
+    ],
+    "title": "Non-Hermitian Physics",
+    "year": "2020"
+  },
+  "NonMarkov23": {
+    "arxiv_id": "2111.03240",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Xiantao Li",
+      "Chunhao Wang"
+    ],
+    "doi": "10.1007/s00220-023-04638-4",
+    "modules": [
+      "Qatlib/Papers/NonMarkov23/PoleMemory.lean"
+    ],
+    "title": "Succinct Description and Efficient Simulation of Non-Markovian Open Quantum Systems",
+    "year": "2023"
+  },
+  "NonMarkovSim24": {
+    "arxiv_id": "2401.17255",
+    "authors": [
+      "Xiang Li",
+      "Su-Xiang Lyu",
+      "Yao Wang",
+      "Rui-Xue Xu",
+      "Xiao Zheng",
+      "YiJing Yan"
+    ],
+    "modules": [
+      "Qatlib/Papers/NonMarkovSim24/MainResults/PseudomodeReduction.lean"
+    ],
+    "title": "Towards Quantum Simulation of Non-Markovian Open Quantum Dynamics: A Universal and Compact Theory",
+    "year": "2024"
+  },
+  "NonabelianHSP98": {
+    "arxiv_id": "quant-ph/9812070",
+    "arxiv_version_used": "quant-ph/9812070v1",
+    "authors": [
+      "Martin Roetteler",
+      "Thomas Beth"
+    ],
+    "modules": [
+      "Qatlib/Papers/NonabelianHSP98/MainResults/CosetFourierReadout.lean"
+    ],
+    "title": "Polynomial-Time Solution to the Hidden Subgroup Problem for a Class of non-abelian Groups",
+    "year": "1998"
+  },
+  "NoncommGibbs23": {
+    "arxiv_id": "2311.09207",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Unknown"
+    ],
+    "modules": [
+      "Qatlib/Papers/NoncommGibbs23/MainResults/BohrStationarity.lean",
+      "Qatlib/Papers/NoncommGibbs23/MainResults/GaussianCoefficientIntegral.lean",
+      "Qatlib/Papers/NoncommGibbs23/MainResults/QuarterPowerDiscriminant.lean"
+    ],
+    "title": "An efficient and exact noncommutative quantum Gibbs sampler",
+    "year": "2023"
+  },
+  "NonhomogPDE18": {
+    "arxiv_id": "1809.02622",
+    "arxiv_version_used": "1809.02622v1",
+    "authors": [
+      "Juan Miguel Arrazola",
+      "Timjan Kalajdzievski",
+      "Christian Weedbrook",
+      "Seth Lloyd"
+    ],
+    "doi": "10.1103/physreva.100.032306",
+    "modules": [
+      "Qatlib/Papers/NonhomogPDE18/StepResource/FlatWindow.lean"
+    ],
+    "title": "Quantum algorithm for non-homogeneous linear partial differential equations",
+    "year": "2018"
+  },
+  "NonlinBool08": {
+    "arxiv_id": "0811.3208",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Martin Roetteler"
+    ],
+    "modules": [
+      "Qatlib/Papers/NonlinBool08/MainResults/AdaptiveClassicalQueries.lean",
+      "Qatlib/Papers/NonlinBool08/MainResults/NoDualFourierSamples.lean"
+    ],
+    "title": "Quantum algorithms for highly non-linear Boolean functions",
+    "year": "2008"
   },
   "NonlinearDE20": {
     "arxiv_id": "2011.06571",
@@ -577,6 +3214,122 @@
     "title": "Quantum algorithm for nonlinear differential equations",
     "year": "2020"
   },
+  "NonlinearSDE26": {
+    "arxiv_id": "2603.12398",
+    "arxiv_version_used": "2603.12398v1",
+    "authors": [
+      "Xiangyu Li",
+      "Ahmet Burak Catli",
+      "Ho Kiat Lim",
+      "Matthew Pocrnic",
+      "Dong An",
+      "Jin-Peng Liu",
+      "Nathan Wiebe"
+    ],
+    "modules": [
+      "Qatlib/Papers/NonlinearSDE26/StochSimulation/PathwiseEnergy.lean"
+    ],
+    "title": "Efficient Quantum Simulation for Nonlinear Stochastic Differential Equations",
+    "year": "2026"
+  },
+  "NonrevMarkov25": {
+    "arxiv_id": "2501.05868",
+    "arxiv_version_used": "2501.05868v2",
+    "authors": [
+      "Baptiste Claudon",
+      "Jean-Philip Piquemal",
+      "Pierre Monmarché"
+    ],
+    "modules": [
+      "Qatlib/Papers/NonrevMarkov25/GeometricWalk/GeometricReversal.lean"
+    ],
+    "title": "Quantum Speedup for Nonreversible Markov Chains",
+    "year": "2025"
+  },
+  "NormalHSP03": {
+    "authors": [
+      "Sean Hallgren",
+      "Alexander Russell",
+      "Amnon Ta-Shma"
+    ],
+    "doi": "10.1137/S009753970139450X",
+    "modules": [
+      "Qatlib/Papers/NormalHSP03/KernelSampling.lean"
+    ],
+    "title": "The Hidden Subgroup Problem and Quantum Computation Using Group Representations",
+    "year": "2003"
+  },
+  "OneDimSim15": {
+    "arxiv_id": "1503.06319",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Rolando D. Somma"
+    ],
+    "modules": [
+      "Qatlib/Papers/OneDimSim15/MainResults/ResidualEvolution.lean"
+    ],
+    "title": "Quantum simulations of one dimensional quantum systems",
+    "year": "2015"
+  },
+  "OneShotLDPC23": {
+    "arxiv_id": "2306.12470",
+    "arxiv_version_used": "2306.12470v2",
+    "authors": [
+      "Shouzhen Gu",
+      "Eugene Tang",
+      "Libor Caha",
+      "Shin Ho Choe",
+      "Zhiyang He",
+      "Aleksander Kubica"
+    ],
+    "modules": [
+      "Qatlib/Papers/OneShotLDPC23/MainResults/SyndromeSupport.lean"
+    ],
+    "title": "Single-shot decoding of good quantum LDPC codes",
+    "year": "2023"
+  },
+  "OptionPricing21": {
+    "arxiv_id": "2101.04023",
+    "authors": [
+      "Javier Gonzalez-Conde",
+      "Ángel Rodríguez-Rozas",
+      "Enrique Solano",
+      "Mikel Sanz"
+    ],
+    "modules": [
+      "Qatlib/Papers/OptionPricing21/MainResults/PropagatorDilation.lean"
+    ],
+    "title": "Efficient Hamiltonian Simulation for Solving Option Price Dynamics",
+    "year": "2021"
+  },
+  "OracleUseless11": {
+    "arxiv_id": "1111.1462",
+    "arxiv_version_used": "1111.1462v2",
+    "authors": [
+      "Aram W. Harrow",
+      "David J. Rosenbaum"
+    ],
+    "modules": [
+      "Qatlib/Papers/OracleUseless11/MainResults/CycleSwapTest.lean"
+    ],
+    "title": "Uselessness for an Oracle Model with Internal Randomness",
+    "year": "2011"
+  },
+  "OrderedInsert99": {
+    "arxiv_id": "quant-ph/9901059",
+    "arxiv_version_used": "quant-ph/9901059v1",
+    "authors": [
+      "Edward Farhi",
+      "Jeffrey Goldstone",
+      "Sam Gutmann",
+      "Michael Sipser"
+    ],
+    "modules": [
+      "Qatlib/Papers/OrderedInsert99/MainResults/ExactInsertion.lean"
+    ],
+    "title": "Invariant Quantum Algorithms for Insertion into an Ordered List",
+    "year": "1999"
+  },
   "OrderedList07": {
     "arxiv_id": "quant-ph/0703231",
     "authors": [
@@ -584,10 +3337,39 @@
       "Avinatan Hassidim"
     ],
     "modules": [
-      "Qatlib/Papers/OrderedList07/MainResults/ConcreteLearner.lean"
+      "Qatlib/Papers/OrderedList07/MainResults/ConcreteLearner.lean",
+      "Qatlib/Papers/OrderedList07/MainResults/TwoSidedRecovery.lean"
     ],
     "title": "Quantum Search in an Ordered List via Adaptive Learning",
     "year": "2007"
+  },
+  "OrderedOpExp08": {
+    "arxiv_id": "0812.0562",
+    "authors": [
+      "Nathan Wiebe",
+      "Dominic W. Berry",
+      "Peter Hoyer",
+      "Barry C. Sanders"
+    ],
+    "modules": [
+      "Qatlib/Papers/OrderedOpExp08/MainResults/DerivativeRegularity.lean"
+    ],
+    "title": "Higher Order Decompositions of Ordered Operator Exponentials",
+    "year": "2008"
+  },
+  "OrderedSearch06": {
+    "arxiv_id": "quant-ph/0608161",
+    "arxiv_version_used": "quant-ph/0608161v1",
+    "authors": [
+      "Andrew M. Childs",
+      "Andrew J. Landahl",
+      "Pablo A. Parrilo"
+    ],
+    "modules": [
+      "Qatlib/Papers/OrderedSearch06/SdpForm/SourceEndpoints.lean"
+    ],
+    "title": "Improved quantum algorithms for the ordered search problem via semidefinite programming",
+    "year": "2006"
   },
   "OrderedSearch25": {
     "arxiv_id": "2503.21090",
@@ -618,6 +3400,34 @@
     "title": "The Overlap Gap Property: Separating Quantum and Quantum-Inspired Approximate Optimization Algorithms",
     "year": "2026"
   },
+  "PEPSPrep11": {
+    "arxiv_id": "1104.1410",
+    "arxiv_version_used": "1104.1410v2",
+    "authors": [
+      "Martin Schwarz",
+      "Kristan Temme",
+      "Frank Verstraete"
+    ],
+    "modules": [
+      "Qatlib/Papers/PEPSPrep11/MainResults/ProjectiveReadout.lean"
+    ],
+    "title": "Preparing projected entangled pair states on a quantum computer",
+    "year": "2011"
+  },
+  "PSL2ConjStab08": {
+    "arxiv_id": "0809.2445",
+    "authors": [
+      "Aaron Denney",
+      "Cristopher Moore",
+      "Alexander Russell"
+    ],
+    "modules": [
+      "Qatlib/Papers/PSL2ConjStab08/MainResults/AffineFourier.lean",
+      "Qatlib/Papers/PSL2ConjStab08/MainResults/ProjectiveBorel.lean"
+    ],
+    "title": "Finding conjugate stabilizer subgroups in PSL(2; q) and related groups",
+    "year": "2008"
+  },
   "ParabolicPDE24": {
     "arxiv_id": "2407.01913",
     "authors": [
@@ -629,6 +3439,60 @@
     ],
     "title": "Analog quantum simulation of parabolic partial differential equations using Jaynes-Cummings-like models",
     "year": "2024"
+  },
+  "PathCycle26": {
+    "arxiv_id": "2605.09017",
+    "arxiv_version_used": "2605.09017v2",
+    "authors": [
+      "Arjan Cornelissen",
+      "Amin Shiraz Gilani",
+      "Subhasree Patro"
+    ],
+    "modules": [
+      "Qatlib/Papers/PathCycle26/MainResults/RootedCycleReduction.lean"
+    ],
+    "title": "Quantum algorithms for path and cycle containment problems",
+    "year": "2026"
+  },
+  "PathIntegral24": {
+    "authors": [
+      "Peter L. Walters",
+      "Fei Wang"
+    ],
+    "doi": "10.1103/PhysRevResearch.6.013135",
+    "modules": [
+      "Qatlib/Papers/PathIntegral24/MemoryCutoff.lean"
+    ],
+    "title": "Path integral quantum algorithm for simulating non-Markovian quantum dynamics in open quantum systems",
+    "year": "2024"
+  },
+  "PerfectQEC96": {
+    "arxiv_id": "quant-ph/9602019",
+    "arxiv_version_used": "quant-ph/9602019v1",
+    "authors": [
+      "Raymond Laflamme",
+      "Cesar Miquel",
+      "Juan Pablo Paz",
+      "Wojciech Hubert Zurek"
+    ],
+    "modules": [
+      "Qatlib/Papers/PerfectQEC96/Construction/SourceSyndromes.lean"
+    ],
+    "title": "Perfect Quantum Error Correction Code",
+    "year": "1996"
+  },
+  "PersistBetti21": {
+    "arxiv_id": "2111.00433",
+    "arxiv_version_used": "2111.00433v2",
+    "authors": [
+      "Ryu Hayakawa"
+    ],
+    "modules": [
+      "Qatlib/Papers/PersistBetti21/HodgeStructure/PersistentLaplacian.lean",
+      "Qatlib/Papers/PersistBetti21/SimplexAccess/ChebyshevPreparation.lean"
+    ],
+    "title": "Quantum algorithm for persistent Betti numbers and topological data analysis",
+    "year": "2021"
   },
   "PolyMethod01": {
     "arxiv_id": "quant-ph/9802049",
@@ -645,6 +3509,80 @@
     ],
     "title": "Quantum Lower Bounds by Polynomials",
     "year": "2001"
+  },
+  "PolySysCrypto18": {
+    "arxiv_id": "1802.03856",
+    "arxiv_version_used": "1802.03856v2",
+    "authors": [
+      "Yu-Ao Chen",
+      "Xiao-Shan Gao",
+      "Chun-Ming Yuan"
+    ],
+    "modules": [
+      "Qatlib/Papers/PolySysCrypto18/MainResults/DyadicOptimization.lean",
+      "Qatlib/Papers/PolySysCrypto18/MainResults/LatticeCoordinateBounds.lean"
+    ],
+    "title": "Quantum Algorithm for Optimization and Polynomial System Solving over Finite Field and Application to Cryptanalysis",
+    "year": "2018"
+  },
+  "PolyTransform26": {
+    "arxiv_id": "2610.08714",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Zheyu Shen",
+      "Yusen Wu",
+      "Xiao Yuan",
+      "Xiao-Ming Zhang",
+      "Yukun Zhang"
+    ],
+    "modules": [
+      "Qatlib/Papers/PolyTransform26/ResidualCert/TwoQueryTransfer.lean"
+    ],
+    "title": "Quantum Algorithms for Multivariable Polynomial Transformations: From Efficient Synthesis to Quantum Channel Transformations",
+    "year": "2026"
+  },
+  "PolynomialInt15": {
+    "arxiv_id": "1509.09271",
+    "arxiv_version_used": "1509.09271v2",
+    "authors": [
+      "Andrew M. Childs",
+      "Wim van Dam",
+      "Shih-Han Hung",
+      "Igor E. Shparlinski"
+    ],
+    "modules": [
+      "Qatlib/Papers/PolynomialInt15/MainResults/ReadoutDimension.lean"
+    ],
+    "title": "Optimal quantum algorithm for polynomial interpolation",
+    "year": "2015"
+  },
+  "PontryaginVQA16": {
+    "arxiv_id": "1607.06473",
+    "authors": [
+      "Zhi-Cheng Yang",
+      "Armin Rahmani",
+      "Alireza Shabani",
+      "Hartmut Neven",
+      "Claudio Chamon"
+    ],
+    "modules": [
+      "Qatlib/Papers/PontryaginVQA16/MainResults/NeedleVariation.lean"
+    ],
+    "title": "Optimizing Variational Quantum Algorithms using Pontryagin's Minimum Principle",
+    "year": "2016"
+  },
+  "PostQuantumRSA": {
+    "authors": [
+      "Daniel J. Bernstein",
+      "Nadia Heninger",
+      "Paul Lou",
+      "Luke Valenta"
+    ],
+    "modules": [
+      "Qatlib/Papers/PostQuantumRSA/FactorCost.lean"
+    ],
+    "title": "Post-quantum RSA",
+    "year": "2017"
   },
   "PottsPartEval07": {
     "arxiv_id": "quant-ph/0703023",
@@ -670,6 +3608,86 @@
     "title": "Polynomial Quantum Algorithms for Additive approximations of the Potts model and other Points of the Tutte Plane",
     "year": "2007"
   },
+  "PowerInterp15": {
+    "arxiv_id": "1502.06631",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Gábor Ivanyos",
+      "Marek Karpinski",
+      "Miklos Santha",
+      "Nitin Saxena",
+      "Igor E. Shparlinski"
+    ],
+    "modules": [
+      "Qatlib/Papers/PowerInterp15/PoweredEvaluations.lean"
+    ],
+    "title": "Polynomial interpolation and identity testing from high powers over finite fields",
+    "year": "2015"
+  },
+  "PrecondQLS20": {
+    "arxiv_id": "2008.13295",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Yu Tong",
+      "Dong An",
+      "Nathan Wiebe",
+      "Lin Lin"
+    ],
+    "modules": [
+      "Qatlib/Papers/PrecondQLS20/MainResults/InverseAssembly.lean",
+      "Qatlib/Papers/PrecondQLS20/MainResults/ResolventEstimates.lean",
+      "Qatlib/Papers/PrecondQLS20/MainResults/SolutionReadout.lean"
+    ],
+    "title": "Fast inversion, preconditioned quantum linear system solvers, and fast evaluation of matrix functions",
+    "year": "2020"
+  },
+  "PrecondQLSA13": {
+    "arxiv_id": "1301.2340",
+    "arxiv_version_used": "1301.2340v4",
+    "authors": [
+      "B. D. Clader",
+      "B. C. Jacobs",
+      "C. R. Sprouse"
+    ],
+    "modules": [
+      "Qatlib/Papers/PrecondQLSA13/MainResults/SparseInverseSolve.lean",
+      "Qatlib/Papers/PrecondQLSA13/MainResults/SparsityBand.lean"
+    ],
+    "title": "Preconditioned quantum linear system algorithm",
+    "year": "2013"
+  },
+  "PrimalityOrd17": {
+    "arxiv_id": "1711.02616",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Alvaro Donis-Vela",
+      "Juan Carlos Garcia-Escartin"
+    ],
+    "modules": [
+      "Qatlib/Papers/PrimalityOrd17/MainResults/ScreenedRetries.lean",
+      "Qatlib/Papers/PrimalityOrd17/ScreenModel/FermatLiarIndex.lean"
+    ],
+    "title": "A quantum primality test with order finding",
+    "year": "2017"
+  },
+  "ProbStructure26": {
+    "arxiv_id": "2609.40105",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Qifan Jiang",
+      "Xiao-Ming Zhang",
+      "Debin Xiang",
+      "Xiao Yuan",
+      "Liqiang Lu",
+      "Jianwei Yin"
+    ],
+    "modules": [
+      "Qatlib/Papers/ProbStructure26/StatePrep/DickeIsolation.lean",
+      "Qatlib/Papers/ProbStructure26/StatePrep/RecursiveAmplitudes.lean"
+    ],
+    "title": "Harnessing problem structure for end-to-end quantum speed-ups",
+    "year": "2026"
+  },
   "ProdFormSpec21": {
     "arxiv_id": "2102.12655",
     "authors": [
@@ -684,6 +3702,78 @@
     ],
     "title": "Spectral Analysis of Product Formulas for Quantum Simulation",
     "year": "2021"
+  },
+  "ProdFormula24": {
+    "arxiv_id": "2403.08729",
+    "arxiv_version_used": "2403.08729v3",
+    "authors": [
+      "Jan Lukas Bosse",
+      "Andrew M. Childs",
+      "Charles Derby",
+      "Filippo Maria Gambetta",
+      "Ashley Montanaro",
+      "Raul A. Santos"
+    ],
+    "modules": [
+      "Qatlib/Papers/ProdFormula24/MainResults/WeakCouplingDerivatives.lean"
+    ],
+    "title": "Efficient and practical Hamiltonian simulation from time-dependent product formulas",
+    "year": "2024"
+  },
+  "ProjectorQAOA26": {
+    "arxiv_id": "2609.28888",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Kangyun Zhou",
+      "Dong An",
+      "Jin-Peng Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/ProjectorQAOA26/LogicalRU/PreparationLedger.lean"
+    ],
+    "title": "Learned-projector QAOA for hierarchical optimization",
+    "year": "2026"
+  },
+  "QAOABoolSAT22": {
+    "arxiv_id": "2208.06909",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Sami Boulebnane",
+      "Ashley Montanaro"
+    ],
+    "modules": [
+      "Qatlib/Papers/QAOABoolSAT22/MainResults/ClausePoissonAverage.lean",
+      "Qatlib/Papers/QAOABoolSAT22/MainResults/PartitionGrowth.lean"
+    ],
+    "title": "Solving boolean satisfiability problems with the quantum approximate optimization algorithm",
+    "year": "2022"
+  },
+  "QAOACSP16": {
+    "arxiv_id": "1601.01744",
+    "arxiv_version_used": "1601.01744v1",
+    "authors": [
+      "Cedric Yen-Yu Lin",
+      "Yechao Zhu"
+    ],
+    "modules": [
+      "Qatlib/Papers/QAOACSP16/TypicalQaoa/LocalVariance.lean"
+    ],
+    "title": "Performance of QAOA on Typical Instances of Constraint Satisfaction Problems with Bounded Degree",
+    "year": "2016"
+  },
+  "QAOAOrig14": {
+    "arxiv_id": "1411.4028",
+    "arxiv_version_used": "1411.4028v1",
+    "authors": [
+      "Edward Farhi",
+      "Jeffrey Goldstone",
+      "Sam Gutmann"
+    ],
+    "modules": [
+      "Qatlib/Papers/QAOAOrig14/MainResults/DepthMonotonicity.lean"
+    ],
+    "title": "A Quantum Approximate Optimization Algorithm",
+    "year": "2014"
   },
   "QAOAScaling23": {
     "arxiv_id": "2308.02342",
@@ -723,7 +3813,9 @@
       "Qatlib/Papers/QAOAScaling23/PhaseCircuit/FourBody.lean",
       "Qatlib/Papers/QAOAScaling23/PhaseCircuit/GreedyOrder.lean",
       "Qatlib/Papers/QAOAScaling23/PhaseCircuit/PhaseReordering.lean",
-      "Qatlib/Papers/QAOAScaling23/QuantumPrep/LABSPhase.lean"
+      "Qatlib/Papers/QAOAScaling23/QuantumPrep/LABSPhase.lean",
+      "Qatlib/Papers/QAOAScaling23/LABSModel/SymmetryAndSuccess.lean",
+      "Qatlib/Papers/QAOAScaling23/QuantumPrep/SourcePreparation.lean"
     ],
     "title": "Evidence of Scaling Advantage for the Quantum Approximate Optimization Algorithm on a Classically Intractable Problem",
     "year": "2023"
@@ -737,7 +3829,8 @@
     "modules": [
       "Qatlib/Papers/QAOASupremacy16/ClauseGates/ClauseSum.lean",
       "Qatlib/Papers/QAOASupremacy16/ClauseGates/RepeatedGadget.lean",
-      "Qatlib/Papers/QAOASupremacy16/Expectation/LocalMarginal.lean"
+      "Qatlib/Papers/QAOASupremacy16/Expectation/LocalMarginal.lean",
+      "Qatlib/Papers/QAOASupremacy16/CountGadgets/FlagPostselection.lean"
     ],
     "title": "Quantum Supremacy through the Quantum Approximate Optimization Algorithm",
     "year": "2016"
@@ -774,10 +3867,117 @@
       "Qatlib/Papers/QActiveLearn14/ApproxBudget/ConditionalOutput.lean",
       "Qatlib/Papers/QActiveLearn14/ApproxBudget/WordError.lean",
       "Qatlib/Papers/QActiveLearn14/ClassicalAgent/AdaptiveRetry.lean",
-      "Qatlib/Papers/QActiveLearn14/NativeReflect/CheckSign.lean"
+      "Qatlib/Papers/QActiveLearn14/NativeReflect/CheckSign.lean",
+      "Qatlib/Papers/QActiveLearn14/ClassicalAgent/OneStepMixing.lean"
     ],
     "title": "Quantum speedup for active learning agents",
     "year": "2014"
+  },
+  "QAdversary11": {
+    "arxiv_id": "1101.0797",
+    "arxiv_version_used": "1101.0797v5",
+    "authors": [
+      "Shelby Kimmel"
+    ],
+    "doi": "10.4086/cjtcs.2013.004",
+    "modules": [
+      "Qatlib/Papers/QAdversary11/PartialCompose/PromiseProduct.lean"
+    ],
+    "title": "Quantum Adversary (Upper) Bound",
+    "year": "2011"
+  },
+  "QAlgorithms97": {
+    "arxiv_id": "quant-ph/9708016",
+    "authors": [
+      "Richard Cleve",
+      "Artur Ekert",
+      "Chiara Macchiavello",
+      "Michele Mosca"
+    ],
+    "modules": [
+      "Qatlib/Papers/QAlgorithms97/MainResults/CompiledOracle/DJArtifact.lean"
+    ],
+    "title": "Quantum Algorithms Revisited",
+    "year": "1997"
+  },
+  "QAnnealing07": {
+    "arxiv_id": "0712.1008",
+    "authors": [
+      "R. Somma",
+      "S. Boixo",
+      "H. Barnum"
+    ],
+    "modules": [
+      "Qatlib/Papers/QAnnealing07/MainResults/DiscardedPhaseReadout.lean"
+    ],
+    "title": "Quantum Simulated Annealing",
+    "year": "2007"
+  },
+  "QAssistedPGM16": {
+    "arxiv_id": "1609.02542",
+    "arxiv_version_used": "1609.02542v4",
+    "authors": [
+      "Marcello Benedetti",
+      "John Realpe-Gómez",
+      "Rupak Biswas",
+      "Alejandro Perdomo-Ortiz"
+    ],
+    "modules": [
+      "Qatlib/Papers/QAssistedPGM16/MainResults/MajorityReadout.lean"
+    ],
+    "title": "Quantum-Assisted Learning of Hardware-Embedded Probabilistic Graphical Models",
+    "year": "2016"
+  },
+  "QBoltzmann16": {
+    "arxiv_id": "1601.02036",
+    "arxiv_version_used": "1601.02036v1",
+    "authors": [
+      "Mohammad H. Amin",
+      "Evgeny Andriyash",
+      "Jason Rolfe",
+      "Bohdan Kulchytskyy",
+      "Roger Melko"
+    ],
+    "doi": "10.1103/physrevx.8.021050",
+    "modules": [
+      "Qatlib/Papers/QBoltzmann16/ConditionalLaw/CommutingClamp.lean"
+    ],
+    "title": "Quantum Boltzmann Machine",
+    "year": "2016"
+  },
+  "QCatalysis20": {
+    "arxiv_id": "2007.14460",
+    "arxiv_version_used": "2007.14460v2",
+    "authors": [
+      "Vera von Burg",
+      "Guang Hao Low",
+      "Thomas Häner",
+      "Damian S. Steiger",
+      "Markus Reiher",
+      "Martin Roetteler",
+      "Matthias Troyer"
+    ],
+    "doi": "10.1103/physrevresearch.3.033055",
+    "modules": [
+      "Qatlib/Papers/QCatalysis20/Approximation/SingleEigenvalueTruncation.lean"
+    ],
+    "title": "Quantum computing enhanced computational catalysis",
+    "year": "2020"
+  },
+  "QChemSim10": {
+    "arxiv_id": "1007.2648",
+    "authors": [
+      "Ivan Kassal",
+      "James D. Whitfield",
+      "Alejandro Perdomo-Ortiz",
+      "Man-Hong Yung",
+      "Alán Aspuru-Guzik"
+    ],
+    "modules": [
+      "Qatlib/Papers/QChemSim10/MainResults/HoppingPair.lean"
+    ],
+    "title": "Simulating chemistry using quantum computers",
+    "year": "2010"
   },
   "QChemistry14": {
     "arxiv_id": "1407.7863",
@@ -790,10 +3990,60 @@
     "doi": "10.1021/jz501649m",
     "modules": [
       "Qatlib/Papers/QChemistry14/OracleBias/TwoLevelSystem.lean",
-      "Qatlib/Papers/QChemistry14/OracleBias/VanVleckTensor.lean"
+      "Qatlib/Papers/QChemistry14/OracleBias/VanVleckTensor.lean",
+      "Qatlib/Papers/QChemistry14/SpatialModel/SphericalGaussian.lean"
     ],
     "title": "Exploiting locality in quantum computation for quantum chemistry",
     "year": "2014"
+  },
+  "QCircApprox95": {
+    "arxiv_id": "quant-ph/9508006",
+    "authors": [
+      "E. Knill"
+    ],
+    "modules": [
+      "Qatlib/Papers/QCircApprox95/MainResults/WordPerturbation.lean"
+    ],
+    "title": "Approximation by Quantum Circuits",
+    "year": "1995"
+  },
+  "QCircuitYao93": {
+    "authors": [
+      "Andrew Chi-Chih Yao"
+    ],
+    "modules": [
+      "Qatlib/Papers/QCircuitYao93/QtmSimulation/ThreeCellRationalSweep.lean"
+    ],
+    "title": "Quantum Circuit Complexity",
+    "year": "1993"
+  },
+  "QCodeDecoding22": {
+    "arxiv_id": "2206.07571",
+    "arxiv_version_used": "2206.07571v2",
+    "authors": [
+      "Anthony Leverrier",
+      "Gilles Zémor"
+    ],
+    "modules": [
+      "Qatlib/Papers/QCodeDecoding22/MainResults/MismatchBudget.lean"
+    ],
+    "title": "Efficient decoding up to a constant fraction of the code length for asymptotically good quantum codes",
+    "year": "2022"
+  },
+  "QCombine25": {
+    "arxiv_id": "2504.06376",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Shion Fukuzawa",
+      "Michael T. Goodrich",
+      "Sandy Irani"
+    ],
+    "doi": "10.4230/LIPIcs.SoCG.2025.51",
+    "modules": [
+      "Qatlib/Papers/QCombine25/BlockCosts.lean"
+    ],
+    "title": "Quantum Combine and Conquer and Its Applications to Sublinear Quantum Convex Hull and Maxima Set Construction",
+    "year": "2025"
   },
   "QComplexity97": {
     "authors": [
@@ -802,10 +4052,26 @@
     ],
     "doi": "10.1137/s0097539796300921",
     "modules": [
-      "Qatlib/Papers/QComplexity97/ReversibleTm/ReversibleStep.lean"
+      "Qatlib/Papers/QComplexity97/ReversibleTm/ReversibleStep.lean",
+      "Qatlib/Papers/QComplexity97/UnitaryCompile/NearUnitaryRows.lean"
     ],
     "title": "Quantum Complexity Theory",
     "year": "1997"
+  },
+  "QConvexOpt18": {
+    "arxiv_id": "1809.00643",
+    "arxiv_version_used": "1809.00643v4",
+    "authors": [
+      "Joran van Apeldoorn",
+      "András Gilyén",
+      "Sander Gribling",
+      "Ronald de Wolf"
+    ],
+    "modules": [
+      "Qatlib/Papers/QConvexOpt18/MainResults/AveragedCurvature.lean"
+    ],
+    "title": "Convex optimization using quantum oracles",
+    "year": "2018"
   },
   "QCounting98": {
     "arxiv_id": "quant-ph/9805082",
@@ -833,6 +4099,140 @@
     "title": "Quantum Differential and Linear Cryptanalysis",
     "year": "2015"
   },
+  "QDMDXue23": {
+    "authors": [
+      "Cheng Xue",
+      "Zhao-Yun Chen",
+      "Tai-Ping Sun",
+      "Xiao-Fan Xu",
+      "Si-Ming Chen",
+      "Huan-Yu Liu",
+      "Xi-Ning Zhuang",
+      "Yu-Chun Wu",
+      "Guo-Ping Guo"
+    ],
+    "doi": "10.34133/icomputing.0045",
+    "modules": [
+      "Qatlib/Papers/QDMDXue23/MainResults/EigenvaluePerturbation.lean",
+      "Qatlib/Papers/QDMDXue23/MainResults/ModeFidelity.lean"
+    ],
+    "title": "Quantum Dynamic Mode Decomposition Algorithm for High-Dimensional Time Series Analysis",
+    "year": "2023"
+  },
+  "QDecoding23": {
+    "arxiv_id": "2310.20651",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "André Chailloux",
+      "Jean-Pierre Tillich"
+    ],
+    "modules": [
+      "Qatlib/Papers/QDecoding23/MainResults/FourierDecoding.lean"
+    ],
+    "title": "The Quantum Decoding Problem",
+    "year": "2023"
+  },
+  "QDecoding25": {
+    "arxiv_id": "2509.24796",
+    "arxiv_version_used": "2509.24796v2",
+    "authors": [
+      "Agathe Blanvillain",
+      "André Chailloux",
+      "Jean-Pierre Tillich"
+    ],
+    "modules": [
+      "Qatlib/Papers/QDecoding25/StrongConverse/TypicalSubspace.lean"
+    ],
+    "title": "The Quantum Decoding Problem : Tight Achievability Bounds and Application to Regev's Reduction",
+    "year": "2025"
+  },
+  "QDynamics10": {
+    "arxiv_id": "1011.3489",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Nathan Wiebe",
+      "Dominic W. Berry",
+      "Peter Høyer",
+      "Barry C. Sanders"
+    ],
+    "modules": [
+      "Qatlib/Papers/QDynamics10/MainResults/LinearSchedule.lean"
+    ],
+    "title": "Simulating Quantum Dynamics On A Quantum Computer",
+    "year": "2010"
+  },
+  "QEigenProc24": {
+    "arxiv_id": "2401.06240",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Guang Hao Low",
+      "Yuan Su"
+    ],
+    "modules": [
+      "Qatlib/Papers/QEigenProc24/MainResults/DiagonalizableEvolution.lean",
+      "Qatlib/Papers/QEigenProc24/MainResults/ShiftCompression.lean"
+    ],
+    "title": "Quantum eigenvalue processing",
+    "year": "2024"
+  },
+  "QFieldTheory11": {
+    "arxiv_id": "1111.3633",
+    "arxiv_version_used": "1111.3633v2",
+    "authors": [
+      "Stephen P. Jordan",
+      "Keith S. M. Lee",
+      "John Preskill"
+    ],
+    "modules": [
+      "Qatlib/Papers/QFieldTheory11/FieldGrid/FiniteFieldCutoff.lean",
+      "Qatlib/Papers/QFieldTheory11/Simulation/FormalBchExpansion.lean"
+    ],
+    "title": "Quantum Algorithms for Quantum Field Theories",
+    "year": "2011"
+  },
+  "QFinanceMC18": {
+    "arxiv_id": "1805.00109",
+    "arxiv_version_used": "1805.00109v2",
+    "authors": [
+      "Patrick Rebentrost",
+      "Brajesh Gupt",
+      "Thomas R. Bromley"
+    ],
+    "doi": "10.1103/physreva.98.022321",
+    "modules": [
+      "Qatlib/Papers/QFinanceMC18/GbmModel/DiscountedMartingale.lean"
+    ],
+    "title": "Quantum computational finance: Monte Carlo pricing of financial derivatives",
+    "year": "2018"
+  },
+  "QGaussProc15": {
+    "arxiv_id": "1512.03929",
+    "authors": [
+      "Zhikuan Zhao",
+      "Jack K. Fitzsimons",
+      "Joseph F. Fitzsimons"
+    ],
+    "modules": [
+      "Qatlib/Papers/QGaussProc15/MainResults/FlaggedReadout.lean"
+    ],
+    "title": "Quantum assisted Gaussian process regression",
+    "year": "2015"
+  },
+  "QGradient17": {
+    "arxiv_id": "1711.00465",
+    "arxiv_version_used": "1711.00465v3",
+    "authors": [
+      "András Gilyén",
+      "Srinivasan Arunachalam",
+      "Nathan Wiebe"
+    ],
+    "modules": [
+      "Qatlib/Papers/QGradient17/GradientAlgo/AnalyticGrid/AnalyticGradient.lean",
+      "Qatlib/Papers/QGradient17/ReadoutTools/MixedDerivative.lean"
+    ],
+    "title": "Optimizing quantum optimization algorithms via faster quantum gradient computation",
+    "year": "2017"
+  },
   "QGradient20": {
     "arxiv_id": "2004.11086",
     "authors": [
@@ -844,10 +4244,90 @@
     ],
     "doi": "10.1103/physreva.103.042403",
     "modules": [
-      "Qatlib/Papers/QGradient20/FilterBranch/Contraction.lean"
+      "Qatlib/Papers/QGradient20/FilterBranch/Contraction.lean",
+      "Qatlib/Papers/QGradient20/Polynomial/PolynomialInput.lean"
     ],
     "title": "Quantum Gradient Algorithm for General Polynomials",
     "year": "2020"
+  },
+  "QHamDescent23": {
+    "arxiv_id": "2303.01471",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Unknown"
+    ],
+    "modules": [
+      "Qatlib/Papers/QHamDescent23/MainResults/AnalogMeasurement.lean",
+      "Qatlib/Papers/QHamDescent23/MainResults/HammingCompression.lean"
+    ],
+    "title": "Quantum Hamiltonian Descent",
+    "year": "2023"
+  },
+  "QHamXue25": {
+    "arxiv_id": "2411.06759",
+    "arxiv_version_used": "2411.06759v2",
+    "authors": [
+      "Cheng Xue",
+      "Xiao-Fan Xu",
+      "Xi-Ning Zhuang",
+      "Tai-Ping Sun",
+      "Yun-Jie Wang",
+      "Ming-Yang Tan",
+      "Chuang-Chao Ye",
+      "Huan-Yu Liu",
+      "Yu-Chun Wu",
+      "Zhao-Yun Chen",
+      "Guo-Ping Guo"
+    ],
+    "doi": "10.1007/s11433-024-2584-2",
+    "modules": [
+      "Qatlib/Papers/QHamXue25/MainResults/ResidualConvolution.lean"
+    ],
+    "title": "Quantum homotopy analysis method with quantum-compatible linearization for nonlinear partial differential equations",
+    "year": "2025"
+  },
+  "QInspired25": {
+    "arxiv_id": "2402.15686",
+    "arxiv_version_used": "2402.15686v3",
+    "authors": [
+      "Nikhil S. Mande",
+      "Changpeng Shao"
+    ],
+    "modules": [
+      "Qatlib/Papers/QInspired25/MainResults/CommutingHadamards.lean"
+    ],
+    "title": "Lower bounds for quantum-inspired classical algorithms via communication complexity",
+    "year": "2025"
+  },
+  "QLSAScatter15": {
+    "arxiv_id": "1505.06552",
+    "arxiv_version_used": "1505.06552v2",
+    "authors": [
+      "Artur Scherer",
+      "Benoît Valiron",
+      "Siun-Chuon Mau",
+      "Scott Alexander",
+      "Eric van den Berg",
+      "Thomas E. Chapuran"
+    ],
+    "doi": "10.1007/s11128-016-1495-5",
+    "modules": [
+      "Qatlib/Papers/QLSAScatter15/MainResults/SpectralSuccess.lean"
+    ],
+    "title": "Concrete resource analysis of the quantum linear system algorithm used to compute the electromagnetic scattering cross section of a 2D target",
+    "year": "2015"
+  },
+  "QLSBeyondCond25": {
+    "arxiv_id": "2510.05588",
+    "arxiv_version_used": "2510.05588v3",
+    "authors": [
+      "Jianqiang Li"
+    ],
+    "modules": [
+      "Qatlib/Papers/QLSBeyondCond25/MainResults/EdgeStars.lean"
+    ],
+    "title": "A New Quantum Linear System Algorithm Beyond the Condition Number and Its Application to Solving Multivariate Polynomial Systems",
+    "year": "2025"
   },
   "QLSStatePrep24": {
     "arxiv_id": "2410.18178",
@@ -861,16 +4341,150 @@
     "title": "Quantum linear system algorithm with optimal queries to initial state preparation",
     "year": "2024"
   },
+  "QLTCCodes26": {
+    "arxiv_id": "2609.20780",
+    "arxiv_version_used": "2609.20780v1",
+    "authors": [
+      "William Gay",
+      "Fernando Granha Jeronimo"
+    ],
+    "modules": [
+      "Qatlib/Papers/QLTCCodes26/SyndromeRepair/LocalDescent.lean",
+      "Qatlib/Papers/QLTCCodes26/SyndromeRepair/SupportDistance.lean"
+    ],
+    "title": "Asymptotically Good Quantum Locally Testable Codes",
+    "year": "2026"
+  },
+  "QLearningGeom03": {
+    "arxiv_id": "quant-ph/0309059",
+    "authors": [
+      "Markus Hunziker",
+      "David A. Meyer",
+      "Jihun Park",
+      "James Pommersheim",
+      "Mitch Rothstein"
+    ],
+    "modules": [
+      "Qatlib/Papers/QLearningGeom03/MainResults/AmplifiedLearningCircuit.lean"
+    ],
+    "title": "The geometry of quantum learning",
+    "year": "2003"
+  },
+  "QLinSysDense17": {
+    "arxiv_id": "1704.06174",
+    "arxiv_version_used": "1704.06174v2",
+    "authors": [
+      "Leonard Wossnig",
+      "Zhikuan Zhao",
+      "Anupam Prakash"
+    ],
+    "modules": [
+      "Qatlib/Papers/QLinSysDense17/MainResults/SignedReciprocal.lean"
+    ],
+    "title": "A quantum linear system algorithm for dense matrices",
+    "year": "2017"
+  },
+  "QLinearODE17": {
+    "arxiv_id": "1701.03684",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Dominic W. Berry",
+      "Andrew M. Childs",
+      "Aaron Ostrander",
+      "Guoming Wang"
+    ],
+    "modules": [
+      "Qatlib/Papers/QLinearODE17/EndToEnd/TerminalAmplification.lean"
+    ],
+    "title": "Quantum algorithm for linear differential equations with exponentially improved dependence on precision",
+    "year": "2017"
+  },
+  "QMAvsQCMA25": {
+    "arxiv_id": "2511.09551",
+    "arxiv_version_used": "2511.09551v2",
+    "authors": [
+      "John Bostanci",
+      "Jonas Haferkamp",
+      "Chinmay Nirkhe",
+      "Mark Zhandry"
+    ],
+    "modules": [
+      "Qatlib/Papers/QMAvsQCMA25/MainResults/BranchPerturbation.lean"
+    ],
+    "title": "Separating QMA from QCMA with a classical oracle",
+    "year": "2025"
+  },
+  "QMachineLearn14": {
+    "arxiv_id": "1409.3097",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Maria Schuld",
+      "Ilya Sinayskiy",
+      "Francesco Petruccione"
+    ],
+    "modules": [
+      "Qatlib/Papers/QMachineLearn14/MainResults/HammingReadout.lean"
+    ],
+    "title": "An introduction to quantum machine learning",
+    "year": "2014"
+  },
+  "QMedianStats98": {
+    "arxiv_id": "quant-ph/9804066",
+    "arxiv_version_used": "quant-ph/9804066v2",
+    "authors": [
+      "Ashwin Nayak",
+      "Felix Wu"
+    ],
+    "doi": "10.1145/301250.301349",
+    "modules": [
+      "Qatlib/Papers/QMedianStats98/MainResults/CountReadoutReduction.lean"
+    ],
+    "title": "The quantum query complexity of approximating the median and related statistics",
+    "year": "1998"
+  },
+  "QMetropolis11": {
+    "arxiv_id": "0911.3635",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "K. Temme",
+      "T. J. Osborne",
+      "K. G. Vollbrecht",
+      "D. Poulin",
+      "F. Verstraete"
+    ],
+    "modules": [
+      "Qatlib/Papers/QMetropolis11/GibbsMixing/ExactGridMixing.lean",
+      "Qatlib/Papers/QMetropolis11/GibbsMixing/ZeroEnergyMixing.lean"
+    ],
+    "title": "Quantum Metropolis Sampling",
+    "year": "2011"
+  },
   "QMonteCarlo22": {
     "arxiv_id": "2208.07544",
     "authors": [
       "Unknown"
     ],
     "modules": [
-      "Qatlib/Papers/QMonteCarlo22/MainResults/MeanEstimation.lean"
+      "Qatlib/Papers/QMonteCarlo22/MainResults/MeanEstimation.lean",
+      "Qatlib/Papers/QMonteCarlo22/MainResults/WalkPhaseConcentration.lean"
     ],
     "title": "Mean estimation when you have the source code; or, quantum Monte Carlo methods",
     "year": "2022"
+  },
+  "QNewtonXue21": {
+    "arxiv_id": "2109.08470",
+    "arxiv_version_used": "2109.08470v1",
+    "authors": [
+      "Cheng Xue",
+      "Yu-Chun Wu",
+      "Guo-Ping Guo"
+    ],
+    "doi": "10.1142/s201032472140004x",
+    "modules": [
+      "Qatlib/Papers/QNewtonXue21/MainResults/NewtonStepReadout.lean"
+    ],
+    "title": "Quantum Newton's method for solving system of nonlinear algebraic equations",
+    "year": "2021"
   },
   "QPCAAssume18": {
     "arxiv_id": "1811.00414",
@@ -883,6 +4497,50 @@
     "title": "Quantum principal component analysis only achieves an exponential speedup because of its state preparation assumptions",
     "year": "2018"
   },
+  "QPerceptron16": {
+    "arxiv_id": "1602.04799",
+    "arxiv_version_used": "1602.04799v1",
+    "authors": [
+      "Nathan Wiebe",
+      "Ashish Kapoor",
+      "Krysta M Svore"
+    ],
+    "modules": [
+      "Qatlib/Papers/QPerceptron16/ConeMass.lean"
+    ],
+    "title": "Quantum Perceptron Models",
+    "year": "2016"
+  },
+  "QPreimage16": {
+    "arxiv_id": "1603.09383",
+    "arxiv_version_used": "1603.09383v3",
+    "authors": [
+      "Matthew Amy",
+      "Olivia Di Matteo",
+      "Vlad Gheorghiu",
+      "Michele Mosca",
+      "Alex Parent",
+      "John Schanck"
+    ],
+    "modules": [
+      "Qatlib/Papers/QPreimage16/BudgetInversion/ProductLog.lean"
+    ],
+    "title": "Estimating the cost of generic quantum pre-image attacks on SHA-2 and SHA-3",
+    "year": "2016"
+  },
+  "QPrimality95": {
+    "arxiv_id": "quant-ph/9508005",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "H. F. Chau",
+      "H.-K. Lo"
+    ],
+    "modules": [
+      "Qatlib/Papers/QPrimality95/MainResults/QuantumPrimePower.lean"
+    ],
+    "title": "Primality Test Via Quantum Factorization",
+    "year": "1995"
+  },
   "QQueryGraph04": {
     "arxiv_id": "quant-ph/0401091",
     "authors": [
@@ -893,6 +4551,170 @@
     ],
     "title": "Quantum query complexity of some graph problems",
     "year": "2004"
+  },
+  "QQueryIntro25": {
+    "arxiv_id": "2508.08852",
+    "arxiv_version_used": "2508.08852v1",
+    "authors": [
+      "Yassine Hamoudi"
+    ],
+    "modules": [
+      "Qatlib/Papers/QQueryIntro25/MainResults/DualOrCircuit.lean",
+      "Qatlib/Papers/QQueryIntro25/MainResults/HybridBlockSensitivity.lean"
+    ],
+    "title": "A Brief Introduction to Quantum Query Complexity",
+    "year": "2025"
+  },
+  "QRegression16": {
+    "arxiv_id": "1601.07823",
+    "authors": [
+      "Maria Schuld",
+      "Ilya Sinayskiy",
+      "Francesco Petruccione"
+    ],
+    "modules": [
+      "Qatlib/Papers/QRegression16/MainResults/TruncatedReadout.lean"
+    ],
+    "title": "Prediction by linear regression on a quantum computer",
+    "year": "2016"
+  },
+  "QRegression21": {
+    "arxiv_id": "2110.13086",
+    "arxiv_version_used": "2110.13086v2",
+    "authors": [
+      "Yanlin Chen",
+      "Ronald de Wolf"
+    ],
+    "modules": [
+      "Qatlib/Papers/QRegression21/MainResults/FrankWolfeCurvature.lean"
+    ],
+    "title": "Quantum Algorithms and Lower Bounds for Linear Regression with Norm Constraints",
+    "year": "2021"
+  },
+  "QRegularLS22": {
+    "arxiv_id": "2206.13143",
+    "arxiv_version_used": "2206.13143v3",
+    "authors": [
+      "Shantanav Chakraborty",
+      "Aditya Morolia",
+      "Anurudh Peduri"
+    ],
+    "modules": [
+      "Qatlib/Papers/QRegularLS22/MainResults/AugmentedRegression.lean"
+    ],
+    "title": "Quantum Regularized Least Squares",
+    "year": "2022"
+  },
+  "QRelatedKey13": {
+    "arxiv_id": "1306.2301",
+    "arxiv_version_used": "1306.2301v2",
+    "authors": [
+      "Martin Roetteler",
+      "Rainer Steinwandt"
+    ],
+    "modules": [
+      "Qatlib/Papers/QRelatedKey13/MainResults/HidingFunction/PairSeparation.lean"
+    ],
+    "title": "A note on quantum related-key attacks",
+    "year": "2013"
+  },
+  "QSDPBinOpt19": {
+    "arxiv_id": "1909.04613",
+    "arxiv_version_used": "1909.04613v3",
+    "authors": [
+      "Fernando G. S. L. Brandão",
+      "Richard Kueng",
+      "Daniel Stilck França"
+    ],
+    "modules": [
+      "Qatlib/Papers/QSDPBinOpt19/MainResults/HamiltonianUpdates.lean"
+    ],
+    "title": "Faster quantum and classical SDP approximations for quadratic binary optimization",
+    "year": "2019"
+  },
+  "QSDPSolvers17": {
+    "arxiv_id": "1710.02581",
+    "arxiv_version_used": "1710.02581v3",
+    "authors": [
+      "Fernando G. S. L. Brandão",
+      "Amir Kalev",
+      "Tongyang Li",
+      "Cedric Yen-Yu Lin",
+      "Krysta M. Svore",
+      "Xiaodi Wu"
+    ],
+    "modules": [
+      "Qatlib/Papers/QSDPSolvers17/MainResults/MasterTranscript.lean",
+      "Qatlib/Papers/QSDPSolvers17/MainResults/SwapConcentration.lean"
+    ],
+    "title": "Quantum SDP Solvers: Large Speed-ups, Optimality, and Applications to Quantum Learning",
+    "year": "2017"
+  },
+  "QSDPSpeedup16": {
+    "arxiv_id": "1609.05537",
+    "arxiv_version_used": "1609.05537v5",
+    "authors": [
+      "Fernando G. S. L. Brandao",
+      "Krysta Svore"
+    ],
+    "modules": [
+      "Qatlib/Papers/QSDPSpeedup16/MainResults/DiagonalGibbsAudit.lean"
+    ],
+    "title": "Quantum Speed-ups for Semidefinite Programming",
+    "year": "2016"
+  },
+  "QSDPsolver17": {
+    "arxiv_id": "1705.01843",
+    "arxiv_version_used": "1705.01843v4",
+    "authors": [
+      "Joran van Apeldoorn",
+      "András Gilyén",
+      "Sander Gribling",
+      "Ronald de Wolf"
+    ],
+    "modules": [
+      "Qatlib/Papers/QSDPsolver17/MainResults/GibbsTraceRatio.lean"
+    ],
+    "title": "Quantum SDP-Solvers: Better upper and lower bounds",
+    "year": "2017"
+  },
+  "QSLWEISIS25": {
+    "arxiv_id": "2510.06097",
+    "arxiv_version_used": "2510.06097v2",
+    "authors": [
+      "André Chailloux",
+      "Paul Hermouet"
+    ],
+    "modules": [
+      "Qatlib/Papers/QSLWEISIS25/ForwardBound.lean"
+    ],
+    "title": "On the Quantum Equivalence between $S|LWE\\rangle$ and $ISIS$",
+    "year": "2025"
+  },
+  "QSPHaah19": {
+    "arxiv_id": "1806.10236",
+    "arxiv_version_used": "v4",
+    "authors": [
+      "Jeongwan Haah"
+    ],
+    "doi": "10.22331/q-2019-10-07-190",
+    "modules": [
+      "Qatlib/Papers/QSPHaah19/Theory/ResidualPhase.lean"
+    ],
+    "title": "Product Decomposition of Periodic Functions in Quantum Signal Processing",
+    "year": "2019"
+  },
+  "QSPLow26": {
+    "arxiv_id": "2610.01125",
+    "arxiv_version_used": "2610.01125v1",
+    "authors": [
+      "Guang Hao Low"
+    ],
+    "modules": [
+      "Qatlib/Papers/QSPLow26/MainResults/FeedbackRealization.lean"
+    ],
+    "title": "Multivariate Quantum Signal Processing",
+    "year": "2026"
   },
   "QSearchBoyer98": {
     "arxiv_id": "quant-ph/9605034",
@@ -917,7 +4739,8 @@
       "Qatlib/Papers/QShannonWilde11/MainResults/Appendix/PhaseAverages.lean",
       "Qatlib/Papers/QShannonWilde11/MainResults/FidelityMetric/EpsilonBounds.lean",
       "Qatlib/Papers/QShannonWilde11/MainResults/FidelityMetric/TraceDistanceContraction.lean",
-      "Qatlib/Papers/QShannonWilde11/MainResults/QEntropy/PureStateEntropy.lean"
+      "Qatlib/Papers/QShannonWilde11/MainResults/QEntropy/PureStateEntropy.lean",
+      "Qatlib/Papers/QShannonWilde11/MainResults/FidelityMetric/GentleOperator.lean"
     ],
     "title": "From Classical to Quantum Shannon Theory",
     "year": "2011"
@@ -932,10 +4755,52 @@
     ],
     "modules": [
       "Qatlib/Papers/QSingValue19/QsVtStability/Corollary21PolynomialResponse.lean",
-      "Qatlib/Papers/QSingValue19/QsVtStability/PolynomialEigenvalueRobustness.lean"
+      "Qatlib/Papers/QSingValue19/QsVtStability/PolynomialEigenvalueRobustness.lean",
+      "Qatlib/Papers/QSingValue19/QsVtMain/IdentityQueryCounterexample.lean"
     ],
     "title": "Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics",
     "year": "2019"
+  },
+  "QSpectralHess24": {
+    "arxiv_id": "2407.03833",
+    "arxiv_version_used": "2407.03833v2",
+    "authors": [
+      "Yuxin Zhang",
+      "Changpeng Shao"
+    ],
+    "modules": [
+      "Qatlib/Papers/QSpectralHess24/MainResults/SpectralPolynomial.lean"
+    ],
+    "title": "Quantum spectral method for gradient and Hessian estimation",
+    "year": "2024"
+  },
+  "QSystemSim96": {
+    "arxiv_id": "quant-ph/9603026",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Christof Zalka"
+    ],
+    "modules": [
+      "Qatlib/Papers/QSystemSim96/MainResults/CoupledGridCircuit.lean",
+      "Qatlib/Papers/QSystemSim96/MainResults/CoupledGridSchedule.lean"
+    ],
+    "title": "Efficient Simulation of Quantum Systems by Quantum Computers",
+    "year": "1996"
+  },
+  "QTopEigenvec24": {
+    "arxiv_id": "2405.14765",
+    "arxiv_version_used": "2405.14765v2",
+    "authors": [
+      "Yanlin Chen",
+      "András Gilyén",
+      "Ronald de Wolf"
+    ],
+    "modules": [
+      "Qatlib/Papers/QTopEigenvec24/MainResults/NoisyPowerConvergence.lean",
+      "Qatlib/Papers/QTopEigenvec24/MainResults/SignRounding.lean"
+    ],
+    "title": "A Quantum Speed-Up for Approximating the Top Eigenvectors of a Matrix",
+    "year": "2024"
   },
   "QTriangle03": {
     "arxiv_id": "quant-ph/0310134",
@@ -945,7 +4810,8 @@
       "Mario Szegedy"
     ],
     "modules": [
-      "Qatlib/Papers/QTriangle03/CollisionSearch/PositiveSuccess.lean"
+      "Qatlib/Papers/QTriangle03/CollisionSearch/PositiveSuccess.lean",
+      "Qatlib/Papers/QTriangle03/MainResults/ThirdVertexReadout.lean"
     ],
     "title": "Quantum Algorithms for the Triangle Problem",
     "year": "2003"
@@ -960,10 +4826,49 @@
       "Qatlib/Papers/QWalkAmbainis03/Algorithm3/IsolationLittleO.lean",
       "Qatlib/Papers/QWalkAmbainis03/GroverInterp/EuclideanClaim5.lean",
       "Qatlib/Papers/QWalkAmbainis03/GroverInterp/TwoVectorDecomposition.lean",
-      "Qatlib/Papers/QWalkAmbainis03/QRAMModel/BadStateScale.lean"
+      "Qatlib/Papers/QWalkAmbainis03/QRAMModel/BadStateScale.lean",
+      "Qatlib/Papers/QWalkAmbainis03/Algorithm3/GeometricQueryCost.lean"
     ],
     "title": "Quantum walk algorithm for element distinctness",
     "year": "2003"
+  },
+  "QWalkConnect98": {
+    "arxiv_id": "cs.cc/9812012",
+    "arxiv_version_used": "cs/9812012v1",
+    "authors": [
+      "John Watrous"
+    ],
+    "modules": [
+      "Qatlib/Papers/QWalkConnect98/MainResults/PairSymmetry.lean"
+    ],
+    "title": "Quantum simulations of classical random walks and undirected graph connectivity",
+    "year": "1998"
+  },
+  "QWalkDiff01": {
+    "arxiv_id": "quant-ph/0103020",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Andrew M. Childs",
+      "Edward Farhi",
+      "Sam Gutmann"
+    ],
+    "modules": [
+      "Qatlib/Papers/QWalkDiff01/MainResults/FourCycleCompression.lean"
+    ],
+    "title": "An example of the difference between quantum and classical random walks",
+    "year": "2001"
+  },
+  "QWalkLine00": {
+    "arxiv_id": "quant-ph/0010117",
+    "authors": [
+      "Ashwin Nayak",
+      "Ashvin Vishwanath"
+    ],
+    "modules": [
+      "Qatlib/Papers/QWalkLine00/MainResults/FiniteHadamardWalk.lean"
+    ],
+    "title": "Quantum Walk on the Line",
+    "year": "2000"
   },
   "QWalkSpectra04": {
     "arxiv_id": "quant-ph/0401053",
@@ -971,10 +4876,287 @@
       "Mario Szegedy"
     ],
     "modules": [
-      "Qatlib/Papers/QWalkSpectra04/WalkDefinition/ExplicitGram.lean"
+      "Qatlib/Papers/QWalkSpectra04/WalkDefinition/ExplicitGram.lean",
+      "Qatlib/Papers/QWalkSpectra04/Th4Expander/LocalDynamics.lean"
     ],
     "title": "Spectra of Quantized Walks and a √δε-Rule",
     "year": "2004"
+  },
+  "QWeakness97": {
+    "arxiv_id": "quant-ph/9701001",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Charles H. Bennett",
+      "Ethan Bernstein",
+      "Gilles Brassard",
+      "Umesh Vazirani"
+    ],
+    "doi": "10.1137/S0097539796300933",
+    "modules": [
+      "Qatlib/Papers/QWeakness97/MainResults/PermutationBitQuery.lean"
+    ],
+    "title": "Strengths and Weaknesses of Quantum Computing",
+    "year": "1997"
+  },
+  "QsampleCoup25": {
+    "arxiv_id": "2504.02651",
+    "arxiv_version_used": "2504.02651v2",
+    "authors": [
+      "Kristan Temme",
+      "Pawel Wocjan"
+    ],
+    "modules": [
+      "Qatlib/Papers/QsampleCoup25/MainResults/GrandCouplingKraus.lean"
+    ],
+    "title": "Quantized Markov Chain Couplings that Prepare Qsamples",
+    "year": "2025"
+  },
+  "QuadChar00": {
+    "arxiv_id": "quant-ph/0011067",
+    "authors": [
+      "Wim van Dam",
+      "Sean Hallgren"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuadChar00/MainResults/JacobiDenominator.lean"
+    ],
+    "title": "Efficient Quantum Algorithms for Shifted Quadratic Character Problems",
+    "year": "2000"
+  },
+  "QuadHamilton24": {
+    "arxiv_id": "2404.07303",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Hari Krovi"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuadHamilton24/MainResults/OscillatorPropagator.lean",
+      "Qatlib/Papers/QuadHamilton24/MainResults/RiccatiReadout.lean"
+    ],
+    "title": "Quantum algorithms to simulate quadratic classical Hamiltonians and optimal control",
+    "year": "2024"
+  },
+  "QuantWalkSpec04": {
+    "arxiv_id": "quant-ph/0401053",
+    "authors": [
+      "Mario Szegedy"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuantWalkSpec04/MainResults/JohnsonRelationSearch.lean"
+    ],
+    "title": "Spectra of Quantized Walks and a $\\sqrt{δε}$ rule",
+    "year": "2004"
+  },
+  "QuantumAnneal94": {
+    "arxiv_id": "chem-ph/9404003",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "A. B. Finnila",
+      "M. A. Gomez",
+      "C. Sebenik",
+      "C. Stenson",
+      "J. D. Doll"
+    ],
+    "doi": "10.1016/0009-2614(94)00117-0",
+    "modules": [
+      "Qatlib/Papers/QuantumAnneal94/LennardJones.lean"
+    ],
+    "title": "Quantum Annealing: A New Method for Minimizing Multidimensional Functions",
+    "year": "1994"
+  },
+  "QuantumClust07": {
+    "authors": [
+      "Esma Aïmeur",
+      "Gilles Brassard",
+      "Sébastien Gambs"
+    ],
+    "doi": "10.1145/1273496.1273497",
+    "modules": [
+      "Qatlib/Papers/QuantumClust07/MedoidReadout.lean"
+    ],
+    "title": "Quantum Clustering Algorithms",
+    "year": "2007"
+  },
+  "QuantumDC22": {
+    "arxiv_id": "2210.06419",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Andrew M. Childs",
+      "Robin Kothari",
+      "Matt Kovacs-Deak",
+      "Aarthi Sundaram",
+      "Daochen Wang"
+    ],
+    "doi": "10.1145/3723884",
+    "modules": [
+      "Qatlib/Papers/QuantumDC22/RegularLanguage.lean"
+    ],
+    "title": "Quantum divide and conquer",
+    "year": "2025"
+  },
+  "QuantumDC23": {
+    "arxiv_id": "2311.16401",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Jonathan Allcock",
+      "Jinge Bao",
+      "Aleksandrs Belovs",
+      "Troy Lee",
+      "Miklos Santha"
+    ],
+    "doi": "10.4230/LIPIcs.ICALP.2025.9",
+    "modules": [
+      "Qatlib/Papers/QuantumDC23/Recurrence.lean"
+    ],
+    "title": "On the Quantum Time Complexity of Divide and Conquer",
+    "year": "2025"
+  },
+  "QuantumFEM15": {
+    "arxiv_id": "1512.05903",
+    "arxiv_version_used": "1512.05903v2",
+    "authors": [
+      "Ashley Montanaro",
+      "Sam Pallister"
+    ],
+    "doi": "10.1103/physreva.93.032324",
+    "modules": [
+      "Qatlib/Papers/QuantumFEM15/OutputModel/LinearFunctional.lean"
+    ],
+    "title": "Quantum algorithms and the finite element method",
+    "year": "2015"
+  },
+  "QuantumLWE25": {
+    "arxiv_id": "2310.00644",
+    "arxiv_version_used": "2310.00644v2",
+    "authors": [
+      "Yilei Chen",
+      "Zihan Hu",
+      "Qipeng Liu",
+      "Han Luo",
+      "Yaxin Tu"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuantumLWE25/MainResults/LweToPhase/EdcpFourierReadout.lean",
+      "Qatlib/Papers/QuantumLWE25/MainResults/LweToPhase/EdcpGaussianAmplitude.lean",
+      "Qatlib/Papers/QuantumLWE25/MainResults/StateDistance/NormalizedTraceBound.lean"
+    ],
+    "title": "LWE with Quantum Amplitudes: Algorithm, Hardness, and Oblivious Sampling",
+    "year": "2025"
+  },
+  "QuantumMatch21": {
+    "authors": [
+      "Pradeep Niroula",
+      "Yunseong Nam"
+    ],
+    "doi": "10.1038/s41534-021-00369-3",
+    "modules": [
+      "Qatlib/Papers/QuantumMatch21/ShiftCompare.lean"
+    ],
+    "title": "A quantum algorithm for string matching",
+    "year": "2021"
+  },
+  "QuantumMincut21": {
+    "arxiv_id": "2011.09823",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Simon Apers",
+      "Troy Lee"
+    ],
+    "doi": "10.4230/LIPIcs.CCC.2021.28",
+    "modules": [
+      "Qatlib/Papers/QuantumMincut21/CutReduction.lean"
+    ],
+    "title": "Quantum Complexity of Minimum Cut",
+    "year": "2021"
+  },
+  "QuantumMinima23": {
+    "arxiv_id": "2309.16596",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Chi-Fang Anthony Chen",
+      "Hsin-Yuan Huang",
+      "John Preskill",
+      "Leo Zhou"
+    ],
+    "doi": "10.1038/s41567-025-02781-4",
+    "modules": [
+      "Qatlib/Papers/QuantumMinima23/ThermalDescent.lean"
+    ],
+    "title": "Local minima in quantum systems",
+    "year": "2025"
+  },
+  "QuantumPCA14": {
+    "arxiv_id": "1307.0401",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Seth Lloyd",
+      "Masoud Mohseni",
+      "Patrick Rebentrost"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuantumPCA14/FeatureReadout/GridReadout.lean"
+    ],
+    "title": "Quantum principal component analysis",
+    "year": "2014"
+  },
+  "QuantumPCPs25": {
+    "arxiv_id": "2403.04841",
+    "arxiv_version_used": "2403.04841v3",
+    "authors": [
+      "Harry Buhrman",
+      "Jonas Helsen",
+      "Jordi Weggemans"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuantumPCPs25/MainResults/WeightedMeasurement.lean"
+    ],
+    "title": "Quantum PCPs: on Adaptivity, Multiple Provers and Reductions to Local Hamiltonians",
+    "year": "2025"
+  },
+  "QuantumPDE20": {
+    "arxiv_id": "2002.07868",
+    "arxiv_version_used": "2002.07868v2",
+    "authors": [
+      "Andrew M. Childs",
+      "Jin-Peng Liu",
+      "Aaron Ostrander"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuantumPDE20/MainResults/TensorGap.lean"
+    ],
+    "title": "High-precision quantum algorithms for partial differential equations",
+    "year": "2020"
+  },
+  "QuantumProp02": {
+    "arxiv_id": "quant-ph/0201117",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Harry Buhrman",
+      "Lance Fortnow",
+      "Ilan Newman",
+      "Hein Röhrig"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuantumProp02/HadamardTester.lean"
+    ],
+    "title": "Quantum Property Testing",
+    "year": "2002"
+  },
+  "QuantumRL08": {
+    "arxiv_id": "0810.3828",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Daoyi Dong",
+      "Chunlin Chen",
+      "Hanxiong Li",
+      "Tzyh-Jong Tarn"
+    ],
+    "doi": "10.1109/TSMCB.2008.925743",
+    "modules": [
+      "Qatlib/Papers/QuantumRL08/PolicyUpdate.lean"
+    ],
+    "title": "Quantum reinforcement learning",
+    "year": "2008"
   },
   "QuantumSVM13": {
     "arxiv_id": "1307.0471",
@@ -984,10 +5166,90 @@
       "Seth Lloyd"
     ],
     "modules": [
-      "Qatlib/Papers/QuantumSVM13/GramDensity/EuclideanBridge.lean"
+      "Qatlib/Papers/QuantumSVM13/GramDensity/EuclideanBridge.lean",
+      "Qatlib/Papers/QuantumSVM13/TrainSystem/RidgeSaddleSystem.lean"
     ],
     "title": "Quantum support vector machine for big data classification",
     "year": "2013"
+  },
+  "QuantumSearch05": {
+    "arxiv_id": "quant-ph/0503205",
+    "arxiv_version_used": "quant-ph/0503205v1",
+    "authors": [
+      "Lov K. Grover"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuantumSearch05/MainResults/TargetQueryWord.lean"
+    ],
+    "title": "A different kind of quantum search",
+    "year": "2005"
+  },
+  "QuantumSum13": {
+    "authors": [
+      "Daniel J. Bernstein",
+      "Stacey Jeffery",
+      "Tanja Lange",
+      "Alexander Meurer"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuantumSum13/SubsetWalk.lean"
+    ],
+    "title": "Quantum algorithms for the subset-sum problem",
+    "year": "2013"
+  },
+  "QuarticPlant24": {
+    "arxiv_id": "2406.19378",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Unknown"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuarticPlant24/MainResults/KikuchiSpectralOverlap.lean"
+    ],
+    "title": "Quartic quantum speedups for planted inference",
+    "year": "2024"
+  },
+  "QuarticQuery26": {
+    "authors": [
+      "OpenAI"
+    ],
+    "modules": [
+      "Qatlib/Papers/QuarticQuery26/AddressedQuery.lean"
+    ],
+    "title": "A Nearly Quartic Separation Between Randomized and Quantum Query Complexity",
+    "year": "2026"
+  },
+  "QuarticSBM25": {
+    "arxiv_id": "2510.08494",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Alexander Schmidhuber",
+      "Alexander Zlokapa"
+    ],
+    "doi": "10.48550/arXiv.2510.08494",
+    "modules": [
+      "Qatlib/Papers/QuarticSBM25/Detection.lean"
+    ],
+    "title": "Quartic quantum speedups for community detection",
+    "year": "2025"
+  },
+  "QuatLift26": {
+    "authors": [
+      "Yanru Wang",
+      "Lei Pang",
+      "Zhenkun Li",
+      "Yukun Yan",
+      "Linlin Kang",
+      "Qinghai Zhang",
+      "Shiying Xiong"
+    ],
+    "doi": "10.1007/s11433-026-2992-9",
+    "modules": [
+      "Qatlib/Papers/QuatLift26/Gauge/CoulombNormalization.lean",
+      "Qatlib/Papers/QuatLift26/Gauge/MaxComponent.lean"
+    ],
+    "title": "Quaternionic lifting of spherical Clebsch maps in helical flows",
+    "year": "2026"
   },
   "Qubitization19": {
     "arxiv_id": "1610.06546",
@@ -998,10 +5260,66 @@
     "modules": [
       "Qatlib/Papers/Qubitization19/MainResults/FiberPhase.lean",
       "Qatlib/Papers/Qubitization19/MainResults/SignalRotation.lean",
-      "Qatlib/Papers/Qubitization19/MainResults/WalkSpectrum.lean"
+      "Qatlib/Papers/Qubitization19/MainResults/WalkSpectrum.lean",
+      "Qatlib/Papers/Qubitization19/MainResults/SignalRecurrence.lean"
     ],
     "title": "Hamiltonian Simulation by Qubitization",
     "year": "2019"
+  },
+  "RSAFactoring19": {
+    "arxiv_id": "1905.09749",
+    "authors": [
+      "Craig Gidney",
+      "Martin Ekerå"
+    ],
+    "modules": [
+      "Qatlib/Papers/RSAFactoring19/MainResults/ApproximationError/EncodedAddition.lean"
+    ],
+    "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+    "year": "2019"
+  },
+  "RandCertLiu25": {
+    "arxiv_id": "2503.20498",
+    "arxiv_version_used": "2503.20498v1",
+    "authors": [
+      "Minzhao Liu",
+      "Ruslan Shaydulin",
+      "Pradeep Niroula",
+      "Matthew DeCross",
+      "Shih-Han Hung",
+      "Wen Yu Kon",
+      "Enrique Cervero-Martín",
+      "Kaushik Chakraborty",
+      "Omar Amer",
+      "Scott Aaronson",
+      "Atithi Acharya",
+      "Yuri Alexeev",
+      "K. Jordan Berg",
+      "Shouvanik Chakrabarti",
+      "Florian J. Curchod",
+      "Joan M. Dreiling",
+      "Neal Erickson",
+      "Cameron Foltz",
+      "Michael Foss-Feig",
+      "David Hayes",
+      "Travis S. Humble",
+      "Niraj Kumar",
+      "Jeffrey Larson",
+      "Danylo Lykov",
+      "Michael Mills",
+      "Steven A. Moses",
+      "Brian Neyenhuis",
+      "Shaltiel Eloul",
+      "Peter Siegfried",
+      "James Walker",
+      "Charles Lim",
+      "Marco Pistoia"
+    ],
+    "modules": [
+      "Qatlib/Papers/RandCertLiu25/MainResults/PorterThomasMoments.lean"
+    ],
+    "title": "Certified randomness using a trapped-ion quantum processor",
+    "year": "2025"
   },
   "RandCompiler19": {
     "arxiv_id": "1811.08017",
@@ -1016,6 +5334,21 @@
     "title": "A random compiler for fast Hamiltonian simulation",
     "year": "2019"
   },
+  "ReactionMech16": {
+    "arxiv_id": "1605.03590",
+    "authors": [
+      "Markus Reiher",
+      "Nathan Wiebe",
+      "Krysta M Svore",
+      "Dave Wecker",
+      "Matthias Troyer"
+    ],
+    "modules": [
+      "Qatlib/Papers/ReactionMech16/MainResults/Source/PointwiseStrangLog.lean"
+    ],
+    "title": "Elucidating Reaction Mechanisms on Quantum Computers",
+    "year": "2016"
+  },
   "ReadManyQry11": {
     "arxiv_id": "1112.0548",
     "authors": [
@@ -1028,6 +5361,134 @@
     ],
     "title": "The quantum query complexity of read-many formulas",
     "year": "2011"
+  },
+  "Recommender18": {
+    "arxiv_id": "1807.04271",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Ewin Tang"
+    ],
+    "modules": [
+      "Qatlib/Papers/Recommender18/MainResults/ColumnRejectionSampling.lean"
+    ],
+    "title": "A quantum-inspired classical algorithm for recommendation systems",
+    "year": "2018"
+  },
+  "RecurGrover00": {
+    "arxiv_id": "quant-ph/0010077",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Eli Biham",
+      "Ofer Biham",
+      "David Biron",
+      "Markus Grassl",
+      "Daniel A. Lidar",
+      "Daniel Shapira"
+    ],
+    "modules": [
+      "Qatlib/Papers/RecurGrover00/MainResults/RoundedPairedReadout.lean"
+    ],
+    "title": "Analysis of Generalized Grover's Quantum Search Algorithms Using Recursion Equations",
+    "year": "2000"
+  },
+  "RegularQuery19": {
+    "arxiv_id": "1812.04219",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Scott Aaronson",
+      "Daniel Grier",
+      "Luke Schaeffer"
+    ],
+    "modules": [
+      "Qatlib/Papers/RegularQuery19/SyntacticTiers.lean"
+    ],
+    "title": "A Quantum Query Complexity Trichotomy for Regular Languages",
+    "year": "2019"
+  },
+  "ReinfLearning16": {
+    "arxiv_id": "1612.05695",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Daniel Crawford",
+      "Anna Levit",
+      "Navid Ghadermarzy",
+      "Jaspreet S. Oberoi",
+      "Pooya Ronagh"
+    ],
+    "doi": "10.26421/qic18.1-2-3",
+    "modules": [
+      "Qatlib/Papers/ReinfLearning16/MainResults/ReplicaIsing.lean"
+    ],
+    "title": "Reinforcement Learning Using Quantum Boltzmann Machines",
+    "year": "2018"
+  },
+  "RenormAlg04": {
+    "arxiv_id": "cond-mat/0407066",
+    "arxiv_version_used": "cond-mat/0407066v1",
+    "authors": [
+      "F. Verstraete",
+      "J. I. Cirac"
+    ],
+    "modules": [
+      "Qatlib/Papers/RenormAlg04/MainResults/PhysicalLegOrder.lean"
+    ],
+    "title": "Renormalization algorithms for Quantum-Many Body Systems in two and higher dimensions",
+    "year": "2004"
+  },
+  "ResolventQPE24": {
+    "arxiv_id": "2410.04837",
+    "arxiv_version_used": "2410.04837v1",
+    "authors": [
+      "Abhijeet Alase",
+      "Salini Karuvade"
+    ],
+    "modules": [
+      "Qatlib/Papers/ResolventQPE24/MainResults/ResolventSystems.lean"
+    ],
+    "title": "Resolvent-based quantum phase estimation: Towards estimation of parametrized eigenvalues",
+    "year": "2024"
+  },
+  "RiccatiWang26": {
+    "arxiv_id": "2609.37207",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Jingyao Wang",
+      "Yanqiao Wang",
+      "Bowen Li",
+      "Jin-Peng Liu",
+      "Zhengfeng Ji"
+    ],
+    "modules": [
+      "Qatlib/Papers/RiccatiWang26/SolutionEnc/PropagatedGraph.lean"
+    ],
+    "title": "Near-Optimal Quantum Algorithm and Complexity Analysis for Riccati Problems",
+    "year": "2026"
+  },
+  "RieffelPolak14": {
+    "authors": [
+      "Eleanor G. Rieffel",
+      "Wolfgang H. Polak"
+    ],
+    "modules": [
+      "Qatlib/Papers/RieffelPolak14/PrimitiveRoot.lean"
+    ],
+    "title": "Quantum Computing: A Gentle Introduction",
+    "year": "2014"
+  },
+  "RiemCircuit26": {
+    "arxiv_id": "2602.20605",
+    "arxiv_version_used": "2602.20605v1",
+    "authors": [
+      "Zhijian Lai",
+      "Hantao Nie",
+      "Jiayuan Wu",
+      "Dong An"
+    ],
+    "modules": [
+      "Qatlib/Papers/RiemCircuit26/NewtonSolve/SpectralRegularization.lean"
+    ],
+    "title": "Quantum circuit design from a retraction-based Riemannian optimization framework",
+    "year": "2026"
   },
   "RydbergMaxCut26": {
     "arxiv_id": "2606.27224",
@@ -1042,16 +5503,215 @@
     "title": "A 0.651-approximation to quantum Max Cut via Rydberg atoms",
     "year": "2026"
   },
+  "SCWFPrep24": {
+    "arxiv_id": "2406.04652",
+    "arxiv_version_used": "2406.04652v1",
+    "authors": [
+      "Hao Su",
+      "Shiying Xiong",
+      "Yue Yang"
+    ],
+    "modules": [
+      "Qatlib/Papers/SCWFPrep24/Numerics/SinusoidalWave.lean"
+    ],
+    "title": "Quantum state preparation for a velocity field based on the spherical Clebsch wave function",
+    "year": "2024"
+  },
+  "SDPBrandao16": {
+    "arxiv_id": "1609.05537",
+    "arxiv_version_used": "v5",
+    "authors": [
+      "Fernando G. S. L. Brandao",
+      "Krysta Svore"
+    ],
+    "modules": [
+      "Qatlib/Papers/SDPBrandao16/MainResults/ProbabilityModel.lean",
+      "Qatlib/Papers/SDPBrandao16/MainResults/Sampling.lean"
+    ],
+    "title": "Quantum Speed-ups for Semidefinite Programming",
+    "year": "2016"
+  },
+  "SPDEPricingLi26": {
+    "arxiv_id": "2606.31076",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Xinmiao Li",
+      "Yanqiao Wang",
+      "Rundi Lu",
+      "Zhengwei Liu",
+      "Jin-Peng Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/SPDEPricingLi26/ClippedEstimate/NestedError.lean",
+      "Qatlib/Papers/SPDEPricingLi26/ConditionalMom/JointToConditional.lean",
+      "Qatlib/Papers/SPDEPricingLi26/PayoffError/StrongPayoff.lean"
+    ],
+    "title": "Quantum Derivative Pricing for SPDEs via BDSDE Representation",
+    "year": "2026"
+  },
+  "SUnitClass16": {
+    "authors": [
+      "Jean-François Biasse",
+      "Fang Song"
+    ],
+    "doi": "10.1137/1.9781611974331.ch64",
+    "modules": [
+      "Qatlib/Papers/SUnitClass16/SUnitReduction.lean"
+    ],
+    "title": "Efficient quantum algorithms for computing class groups and solving the principal ideal problem in arbitrary degree number fields",
+    "year": "2016"
+  },
+  "SampleComplex16": {
+    "arxiv_id": "1607.00932",
+    "authors": [
+      "Srinivasan Arunachalam",
+      "Ronald de Wolf"
+    ],
+    "modules": [
+      "Qatlib/Papers/SampleComplex16/MainResults/ParityWord.lean"
+    ],
+    "title": "Optimal Quantum Sample Complexity of Learning Algorithms",
+    "year": "2016"
+  },
+  "SchmidtV05": {
+    "authors": [
+      "Arthur Schmidt",
+      "Ulrich Vollmer"
+    ],
+    "doi": "10.1145/1060590.1060661",
+    "modules": [
+      "Qatlib/Papers/SchmidtV05/ApproxFibre.lean",
+      "Qatlib/Papers/SchmidtV05/OrderUnits.lean"
+    ],
+    "title": "Polynomial Time Quantum Algorithm for the Computation of the Unit Group of a Number Field",
+    "year": "2005"
+  },
   "Schrodinger25": {
     "arxiv_id": "2505.00370",
     "authors": [
       "Unknown"
     ],
     "modules": [
-      "Qatlib/Papers/Schrodinger25/MainResults/Initialization/ErfConstruction.lean"
+      "Qatlib/Papers/Schrodinger25/MainResults/Initialization/ErfConstruction.lean",
+      "Qatlib/Papers/Schrodinger25/MainResults/Truncation/FluxBound.lean"
     ],
     "title": "On the Schrödingerization method for linear non-unitary dynamics with optimal dependence on matrix queries",
     "year": "2025"
+  },
+  "SemiDirectHSP04": {
+    "arxiv_id": "quant-ph/0412033",
+    "authors": [
+      "Yoshifumi Inui",
+      "Francois Le Gall"
+    ],
+    "modules": [
+      "Qatlib/Papers/SemiDirectHSP04/MainResults/SubgroupClassification.lean"
+    ],
+    "title": "Efficient Quantum Algorithms for the Hidden Subgroup Problem over a Class of Semi-direct Product Groups",
+    "year": "2004"
+  },
+  "SemidirectHSP26": {
+    "arxiv_id": "2608.05321",
+    "arxiv_version_used": "2608.05321v1",
+    "authors": [
+      "Mauro E. S. Morales"
+    ],
+    "modules": [
+      "Qatlib/Papers/SemidirectHSP26/MainResults/BlockMeasurement.lean"
+    ],
+    "title": "The Hidden Subgroup Problem in Semidirect Products and Quasi-Hamiltonian Groups",
+    "year": "2026"
+  },
+  "SemigroupDLP13": {
+    "arxiv_id": "1310.7903",
+    "arxiv_version_used": "1310.7903v4",
+    "authors": [
+      "Matan Banin",
+      "Boaz Tsaban"
+    ],
+    "modules": [
+      "Qatlib/Papers/SemigroupDLP13/MainResults/OracleRecovery.lean"
+    ],
+    "title": "A reduction of semigroup DLP to classic DLP",
+    "year": "2013"
+  },
+  "SemiprimeFact15": {
+    "arxiv_id": "1511.04385",
+    "authors": [
+      "Frédéric Grosshans",
+      "Thomas Lawson",
+      "François Morain",
+      "Benjamin Smith"
+    ],
+    "modules": [
+      "Qatlib/Papers/SemiprimeFact15/MainResults/FourierFactor.lean"
+    ],
+    "title": "Factoring Safe Semiprimes with a Single Quantum Query",
+    "year": "2015"
+  },
+  "SeqEntangle05": {
+    "arxiv_id": "quant-ph/0501096",
+    "arxiv_version_used": "quant-ph/0501096v1",
+    "authors": [
+      "C. Schön",
+      "E. Solano",
+      "F. Verstraete",
+      "J. I. Cirac",
+      "M. M. Wolf"
+    ],
+    "doi": "10.1103/PhysRevLett.95.110503",
+    "modules": [
+      "Qatlib/Papers/SeqEntangle05/MainResults/DeterministicPreparation.lean"
+    ],
+    "title": "Sequential generation of entangled multi-qubit states",
+    "year": "2005"
+  },
+  "SeqQsdJeong26": {
+    "arxiv_id": "2604.15393",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Jaehun Jeong",
+      "Donghwa Ji",
+      "Hyunjun Jang",
+      "Kabgyun Jeong"
+    ],
+    "modules": [
+      "Qatlib/Papers/SeqQsdJeong26/Consistency/OneStepDeclaration.lean"
+    ],
+    "title": "Projected Dynamic Programming for Sequential Quantum State Discrimination",
+    "year": "2026"
+  },
+  "ShadowChannel26": {
+    "arxiv_id": "2606.13638",
+    "arxiv_version_used": "2606.13638v2",
+    "authors": [
+      "Entong He",
+      "Zihao Li",
+      "Noam Scully",
+      "Sisi Zhou",
+      "Yuxiang Yang"
+    ],
+    "modules": [
+      "Qatlib/Papers/ShadowChannel26/MainResults/PureTraceDistance.lean"
+    ],
+    "title": "Optimal classical shadow estimation of unitary channels at Heisenberg limit",
+    "year": "2026"
+  },
+  "ShadowHam24": {
+    "arxiv_id": "2407.21775",
+    "arxiv_version_used": "2407.21775v2",
+    "authors": [
+      "Rolando D. Somma",
+      "Robbie King",
+      "Robin Kothari",
+      "Thomas O'Brien",
+      "Ryan Babbush"
+    ],
+    "modules": [
+      "Qatlib/Papers/ShadowHam24/MainResults/PauliShadowRotation.lean"
+    ],
+    "title": "Shadow Hamiltonian Simulation",
+    "year": "2024"
   },
   "ShadowTomog26": {
     "arxiv_id": "2608.08429",
@@ -1065,10 +5725,229 @@
     ],
     "modules": [
       "Qatlib/Papers/ShadowTomog26/EnergyEstimate/AllocationInequality.lean",
-      "Qatlib/Papers/ShadowTomog26/EnergyEstimate/RestrictedContexts.lean"
+      "Qatlib/Papers/ShadowTomog26/EnergyEstimate/RestrictedContexts.lean",
+      "Qatlib/Papers/ShadowTomog26/EnergyEstimate/BornMedianConfidence.lean",
+      "Qatlib/Papers/ShadowTomog26/EnergyEstimate/SharedShotMedian.lean"
     ],
     "title": "Optimal strategies for shadow tomography with limited resources",
     "year": "2026"
+  },
+  "ShallowAdvWu26": {
+    "arxiv_id": "2608.15545",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Yusen Wu",
+      "Yukun Zhang",
+      "Xiaoming Zhang",
+      "Chuan Wang",
+      "Xiao Yuan"
+    ],
+    "modules": [
+      "Qatlib/Papers/ShallowAdvWu26/ShallowPower/FourierRecords.lean"
+    ],
+    "title": "Quantum Advantage with Adaptive Shallow Circuits",
+    "year": "2026"
+  },
+  "ShallowLind26": {
+    "arxiv_id": "2610.05362",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Zheyu Shen",
+      "Yusen Wu",
+      "Xiao Yuan",
+      "Yukun Zhang"
+    ],
+    "modules": [
+      "Qatlib/Papers/ShallowLind26/ShallowSim/ControlledError.lean"
+    ],
+    "title": "Shallow Quantum Circuits for Geometrically Local Lindblad Dynamics",
+    "year": "2026"
+  },
+  "ShorElliptic03": {
+    "arxiv_id": "quant-ph/0301141",
+    "authors": [
+      "John Proos",
+      "Christof Zalka"
+    ],
+    "modules": [
+      "Qatlib/Papers/ShorElliptic03/MainResults/ControlledShiftAccumulator.lean",
+      "Qatlib/Papers/ShorElliptic03/MainResults/ExactOrderReadout.lean"
+    ],
+    "title": "Shor's discrete logarithm quantum algorithm for elliptic curves",
+    "year": "2003"
+  },
+  "ShorFactoring97": {
+    "arxiv_id": "quant-ph/9508027",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Peter W. Shor"
+    ],
+    "modules": [
+      "Qatlib/Papers/ShorFactoring97/FactorAlgorithm/FactorizationRecursion.lean"
+    ],
+    "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+    "year": "1997"
+  },
+  "ShortDlog17": {
+    "arxiv_id": "1702.00249",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Martin Ekerå",
+      "Johan Håstad"
+    ],
+    "doi": "10.1007/978-3-319-59879-6_20",
+    "modules": [
+      "Qatlib/Papers/ShortDlog17/SampleLattice.lean"
+    ],
+    "title": "Quantum Algorithms for Computing Short Discrete Logarithms and Factoring RSA Integers",
+    "year": "2017"
+  },
+  "ShortLogPost20": {
+    "authors": [
+      "Martin Ekerå"
+    ],
+    "doi": "10.1007/s10623-020-00783-2",
+    "modules": [
+      "Qatlib/Papers/ShortLogPost20/RecoveryRegion.lean"
+    ],
+    "title": "On post-processing in the quantum algorithm for computing short discrete logarithms",
+    "year": "2020"
+  },
+  "ShortPathOpt18": {
+    "arxiv_id": "1802.10124",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Matthew B. Hastings"
+    ],
+    "modules": [
+      "Qatlib/Papers/ShortPathOpt18/MainResults/CompressionGap.lean"
+    ],
+    "title": "A Short Path Quantum Algorithm for Exact Optimization",
+    "year": "2018"
+  },
+  "SignEmbed26": {
+    "arxiv_id": "2604.25333",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Yanqiao Wang",
+      "Jin-Peng Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/SignEmbed26/MatrixSqrt/SquareRootResolvent.lean",
+      "Qatlib/Papers/SignEmbed26/SignCore/FieldOfValuesResolvent.lean",
+      "Qatlib/Papers/SignEmbed26/SignCore/SylvesterResolvent.lean"
+    ],
+    "title": "Sign Embedding Quantum Algorithms for Matrix Equations and Matrix Functions",
+    "year": "2026"
+  },
+  "SignalJing26": {
+    "arxiv_id": "2610.03393",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Mingrui Jing",
+      "Xin Wang",
+      "Zhan Yu",
+      "Lei Zhang"
+    ],
+    "modules": [
+      "Qatlib/Papers/SignalJing26/MultivarQSP/QuerySpectrum.lean"
+    ],
+    "title": "Multivariate quantum signal processing with optimal query complexity",
+    "year": "2026"
+  },
+  "SimonSymKey16": {
+    "arxiv_id": "1603.07856",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Thomas Santoli",
+      "Christian Schaffner"
+    ],
+    "modules": [
+      "Qatlib/Papers/SimonSymKey16/RandomAnalysis/RandomProjection.lean"
+    ],
+    "title": "Using Simon's Algorithm to Attack Symmetric-Key Cryptographic Primitives",
+    "year": "2016"
+  },
+  "SimplexDec98": {
+    "authors": [
+      "Alexander Barg",
+      "Shiyu Zhou"
+    ],
+    "modules": [
+      "Qatlib/Papers/SimplexDec98/MainResults/Code.lean",
+      "Qatlib/Papers/SimplexDec98/MainResults/FourierSample.lean",
+      "Qatlib/Papers/SimplexDec98/MainResults/Plurality.lean"
+    ],
+    "title": "A quantum decoding algorithm of the simplex code",
+    "year": "1998"
+  },
+  "SlowHamSim26": {
+    "arxiv_id": "2608.17653",
+    "arxiv_version_used": "2608.17653v1",
+    "authors": [
+      "Chenhao Zhao",
+      "Yinan Li",
+      "Dong An"
+    ],
+    "modules": [
+      "Qatlib/Papers/SlowHamSim26/Amplification/FullOutputError.lean"
+    ],
+    "title": "Quantum simulation of slow analytic time-dependent Hamiltonians",
+    "year": "2026"
+  },
+  "SlowMixing24": {
+    "arxiv_id": "2411.04300",
+    "arxiv_version_used": "2411.04300v2",
+    "authors": [
+      "David Gamarnik",
+      "Bobak T. Kiani",
+      "Alexander Zlokapa"
+    ],
+    "modules": [
+      "Qatlib/Papers/SlowMixing24/MainResults/DiscreteBottleneck.lean"
+    ],
+    "title": "Slow Mixing of Quantum Gibbs Samplers",
+    "year": "2024"
+  },
+  "SmoothTensor25": {
+    "arxiv_id": "2510.03061",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Pravesh K. Kothari",
+      "Jeff Xu"
+    ],
+    "doi": "10.1137/1.9781611978971.95",
+    "modules": [
+      "Qatlib/Papers/SmoothTensor25/Tradeoff.lean"
+    ],
+    "title": "Smooth Trade-off for Tensor PCA via Sharp Bounds for Kikuchi Matrices",
+    "year": "2025"
+  },
+  "SoftDecoder24": {
+    "arxiv_id": "2411.12553",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "André Chailloux",
+      "Jean-Pierre Tillich"
+    ],
+    "modules": [
+      "Qatlib/Papers/SoftDecoder24/MainResults/DecoderOverlap.lean"
+    ],
+    "title": "Quantum advantage from soft decoders",
+    "year": "2024"
+  },
+  "SolovayKitaev05": {
+    "arxiv_id": "quant-ph/0505030",
+    "arxiv_version_used": "quant-ph/0505030v2",
+    "authors": [
+      "Christopher M. Dawson",
+      "Michael A. Nielsen"
+    ],
+    "modules": [
+      "Qatlib/Papers/SolovayKitaev05/MainResults/CommutatorDirection.lean"
+    ],
+    "title": "The Solovay-Kitaev algorithm",
+    "year": "2005"
   },
   "SpacetimeLB26": {
     "arxiv_id": "2608.26272",
@@ -1083,6 +5962,43 @@
     "title": "Fault-tolerant quantum computation cannot be achieved with constant spacetime overhead",
     "year": "2026"
   },
+  "SpanProgGraph15": {
+    "arxiv_id": "1510.07825",
+    "authors": [
+      "Agnis Āriņš"
+    ],
+    "modules": [
+      "Qatlib/Papers/SpanProgGraph15/MainResults/ConnectivitySpan.lean"
+    ],
+    "title": "Span-program-based quantum algorithms for graph bipartiteness and connectivity",
+    "year": "2015"
+  },
+  "SpanProgReich09": {
+    "arxiv_id": "0904.2759",
+    "arxiv_version_used": "0904.2759v1",
+    "authors": [
+      "Ben W. Reichardt"
+    ],
+    "modules": [
+      "Qatlib/Papers/SpanProgReich09/MainResults/FreeInputQuotient.lean"
+    ],
+    "title": "Span programs and quantum query complexity: The general adversary bound is nearly tight for every boolean function",
+    "year": "2009"
+  },
+  "SparseMarkov16": {
+    "arxiv_id": "1611.05543",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Andrew M. Childs",
+      "Tongyang Li"
+    ],
+    "modules": [
+      "Qatlib/Papers/SparseMarkov16/MainResults/EulerDilation.lean",
+      "Qatlib/Papers/SparseMarkov16/MainResults/PoissonTail.lean"
+    ],
+    "title": "Eﬃcient simulation of sparse Markovian quantum dynamics",
+    "year": "2016"
+  },
   "SparseNetwork13": {
     "arxiv_id": "1311.1851",
     "authors": [
@@ -1091,10 +6007,53 @@
     "modules": [
       "Qatlib/Papers/SparseNetwork13/MainResults/LowerBound/ParityNetwork.lean",
       "Qatlib/Papers/SparseNetwork13/MainResults/Spectral/LaplacianEnergy.lean",
-      "Qatlib/Papers/SparseNetwork13/MainResults/Spectral/SpectralGapComparison.lean"
+      "Qatlib/Papers/SparseNetwork13/MainResults/Spectral/SpectralGapComparison.lean",
+      "Qatlib/Papers/SparseNetwork13/MainResults/Spectral/MajorityPhaseTest.lean"
     ],
     "title": "Efficient Quantum Algorithms for Analyzing Large Sparse Electrical Networks",
     "year": "2013"
+  },
+  "SparseRndHam23": {
+    "arxiv_id": "2302.03394",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Chi-Fang Chen",
+      "Alexander M. Dalzell",
+      "Mario Berta",
+      "Fernando G. S. L. Brandão",
+      "Joel A. Tropp"
+    ],
+    "modules": [
+      "Qatlib/Papers/SparseRndHam23/MainResults/ResolventSpectralMass.lean"
+    ],
+    "title": "Sparse random Hamiltonians are quantumly easy",
+    "year": "2023"
+  },
+  "SparseTri15": {
+    "arxiv_id": "1507.06878",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "François Le Gall",
+      "Shogo Nakajima"
+    ],
+    "modules": [
+      "Qatlib/Papers/SparseTri15/SparseTriangle.lean"
+    ],
+    "title": "Quantum Algorithm for Triangle Finding in Sparse Graphs",
+    "year": "2015"
+  },
+  "SpectralAmp17": {
+    "arxiv_id": "1707.05391",
+    "arxiv_version_used": "1707.05391v1",
+    "authors": [
+      "Guang Hao Low",
+      "Isaac L. Chuang"
+    ],
+    "modules": [
+      "Qatlib/Papers/SpectralAmp17/MainResults/CountedSpectralAmplification.lean"
+    ],
+    "title": "Hamiltonian Simulation by Uniform Spectral Amplification",
+    "year": "2017"
   },
   "SpectralMeas17": {
     "arxiv_id": "1711.11025",
@@ -1107,10 +6066,65 @@
     ],
     "doi": "10.1103/physrevlett.121.010501",
     "modules": [
-      "Qatlib/Papers/SpectralMeas17/PauliExpect/Counterexample.lean"
+      "Qatlib/Papers/SpectralMeas17/PauliExpect/Counterexample.lean",
+      "Qatlib/Papers/SpectralMeas17/CoherentPhase/NativePhaseReadout.lean",
+      "Qatlib/Papers/SpectralMeas17/EndpointModes/WalkEndpoints.lean"
     ],
     "title": "Quantum Algorithm for Spectral Measurement with Lower Gate Count",
     "year": "2017"
+  },
+  "SpectralSpar23": {
+    "arxiv_id": "1911.07306",
+    "arxiv_version_used": "v4",
+    "authors": [
+      "Simon Apers",
+      "Ronald de Wolf"
+    ],
+    "modules": [
+      "Qatlib/Papers/SpectralSpar23/Readout.lean"
+    ],
+    "title": "Quantum Speedup for Graph Sparsification, Cut Approximation, and Laplacian Solving",
+    "year": "2023"
+  },
+  "SpectralSum26": {
+    "arxiv_id": "2509.20183",
+    "arxiv_version_used": "2509.20183v3",
+    "authors": [
+      "Roman Edenhofer",
+      "Atsuya Hasegawa",
+      "François Le Gall"
+    ],
+    "modules": [
+      "Qatlib/Papers/SpectralSum26/MainResults/SpectralApproximation.lean"
+    ],
+    "title": "Dequantization and Hardness of Spectral Sum Estimation",
+    "year": "2026"
+  },
+  "SpeedupStruct14": {
+    "arxiv_id": "0911.0996",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Scott Aaronson",
+      "Andris Ambainis"
+    ],
+    "doi": "10.4086/toc.2014.v010a006",
+    "modules": [
+      "Qatlib/Papers/SpeedupStruct14/InfluenceMoments.lean"
+    ],
+    "title": "The Need for Structure in Quantum Speedups",
+    "year": "2014"
+  },
+  "SpinChainMix26": {
+    "arxiv_id": "2610.01190",
+    "arxiv_version_used": "2610.01190v1",
+    "authors": [
+      "Leeseok Kim"
+    ],
+    "modules": [
+      "Qatlib/Papers/SpinChainMix26/RapidMixing/PetzAdjoint.lean"
+    ],
+    "title": "Rapid mixing of quantum spin chains at any finite temperature",
+    "year": "2026"
   },
   "SpinFreeSim13": {
     "arxiv_id": "1306.1147",
@@ -1119,10 +6133,68 @@
     ],
     "doi": "10.1063/1.4812566",
     "modules": [
-      "Qatlib/Papers/SpinFreeSim13/GroupFourier/CyclicReadout.lean"
+      "Qatlib/Papers/SpinFreeSim13/GroupFourier/CyclicReadout.lean",
+      "Qatlib/Papers/SpinFreeSim13/MainResults/WignerMatrixUnits.lean"
     ],
     "title": "Spin-free quantum computational simulations and symmetry adapted states",
     "year": "2013"
+  },
+  "SpinMixing26": {
+    "arxiv_id": "2510.08533",
+    "arxiv_version_used": "2510.08533v2",
+    "authors": [
+      "Thiago Bergamaschi",
+      "Chi-Fang Chen"
+    ],
+    "modules": [
+      "Qatlib/Papers/SpinMixing26/MainResults/KmsSpectralProjection.lean"
+    ],
+    "title": "Fast Mixing of Quantum Spin Chains at All Temperatures",
+    "year": "2026"
+  },
+  "StabilizerSim04": {
+    "arxiv_id": "quant-ph/0406196",
+    "arxiv_version_used": "quant-ph/0406196v5",
+    "authors": [
+      "Scott Aaronson",
+      "Daniel Gottesman"
+    ],
+    "modules": [
+      "Qatlib/Papers/StabilizerSim04/MainResults/MeasurementRowsum.lean"
+    ],
+    "title": "Improved Simulation of Stabilizer Circuits",
+    "year": "2004"
+  },
+  "StarCut22": {
+    "arxiv_id": "2201.05674",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Simon Apers",
+      "Yuval Efron",
+      "Paweł Gawrychowski",
+      "Troy Lee",
+      "Sagnik Mukhopadhyay",
+      "Danupon Nanongkai"
+    ],
+    "modules": [
+      "Qatlib/Papers/StarCut22/FixedCenters.lean"
+    ],
+    "title": "Cut Query Algorithms with Star Contraction",
+    "year": "2022"
+  },
+  "StateCertify25": {
+    "arxiv_id": "2507.06010",
+    "arxiv_version_used": "2507.06010v1",
+    "authors": [
+      "Ryan O'Donnell",
+      "Chirag Wadhwa"
+    ],
+    "modules": [
+      "Qatlib/Papers/StateCertify25/MainResults/BlockSeparation.lean",
+      "Qatlib/Papers/StateCertify25/MainResults/FiniteMixtureChiSquare.lean"
+    ],
+    "title": "Instance-Optimal Quantum State Certification with Entangled Measurements",
+    "year": "2025"
   },
   "StateConvLee10": {
     "arxiv_id": "1011.3020",
@@ -1139,6 +6211,20 @@
     "title": "Quantum query complexity of state conversion",
     "year": "2010"
   },
+  "StateHSP24": {
+    "arxiv_id": "2410.12706",
+    "arxiv_version_used": "2410.12706v1",
+    "authors": [
+      "Adam Bouland",
+      "Tudor Giurgica-Tiron",
+      "John Wright"
+    ],
+    "modules": [
+      "Qatlib/Papers/StateHSP24/MainResults/WeakFourierSampling.lean"
+    ],
+    "title": "The state hidden subgroup problem and an efficient algorithm for locating unentanglement",
+    "year": "2024"
+  },
   "StateTesting26": {
     "arxiv_id": "2604.07460",
     "authors": [
@@ -1147,10 +6233,173 @@
     ],
     "modules": [
       "Qatlib/Papers/StateTesting26/MainResults/Moments/EstimatorMoments.lean",
-      "Qatlib/Papers/StateTesting26/MainResults/SwapObservable.lean"
+      "Qatlib/Papers/StateTesting26/MainResults/SwapObservable.lean",
+      "Qatlib/Papers/StateTesting26/MainResults/Channels/LudersChannel.lean",
+      "Qatlib/Papers/StateTesting26/MainResults/Moments/OutcomeMaps.lean",
+      "Qatlib/Papers/StateTesting26/MainResults/Moments/TracePairMoments.lean"
     ],
     "title": "Optimal Quantum State Testing Even with Limited Entanglement",
     "year": "2026"
+  },
+  "SubgraphDet26": {
+    "arxiv_id": "2609.40263",
+    "arxiv_version_used": "2609.40263v1",
+    "authors": [
+      "Amin Shiraz Gilani",
+      "Xingyu Zhou"
+    ],
+    "modules": [
+      "Qatlib/Papers/SubgraphDet26/MainResults/CertificateSecondMoment.lean"
+    ],
+    "title": "Superlinear Quantum Query Lower Bounds for Subgraph Detection",
+    "year": "2026"
+  },
+  "SublinearEnt21": {
+    "arxiv_id": "2111.11139",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Tom Gur",
+      "Min-Hsiu Hsieh",
+      "Sathyawageeswar Subramanian"
+    ],
+    "modules": [
+      "Qatlib/Papers/SublinearEnt21/ProjectedSpec.lean"
+    ],
+    "title": "Sublinear quantum algorithms for estimating von Neumann entropy",
+    "year": "2021"
+  },
+  "SuperGrover22": {
+    "arxiv_id": "2212.01513",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Unknown"
+    ],
+    "modules": [
+      "Qatlib/Papers/SuperGrover22/MainResults/ShortPathEnergy.lean"
+    ],
+    "title": "Mind the gap: Achieving a super-Grover quantum speedup by jumping to the end",
+    "year": "2022"
+  },
+  "SuperfluidHel18": {
+    "authors": [
+      "Hridesh Kedia",
+      "Dustin Kleckner",
+      "Martin W. Scheeler",
+      "William T. M. Irvine"
+    ],
+    "doi": "10.1103/physrevfluids.3.104702",
+    "modules": [
+      "Qatlib/Papers/SuperfluidHel18/BundleSetup/LinkTwistSplit.lean",
+      "Qatlib/Papers/SuperfluidHel18/BundleSetup/LinkedPairBundles.lean",
+      "Qatlib/Papers/SuperfluidHel18/CenterlineCL/UniformBundleLimit.lean",
+      "Qatlib/Papers/SuperfluidHel18/VanishCharge/PeriodicHelicity.lean"
+    ],
+    "title": "Helicity in superfluids: Existence and the classical limit",
+    "year": "2018"
+  },
+  "SuperfoilLift19": {
+    "authors": [
+      "Seth Musser",
+      "Davide Proment",
+      "Miguel Onorato",
+      "William T. M. Irvine"
+    ],
+    "doi": "10.1103/physrevlett.123.154502",
+    "modules": [
+      "Qatlib/Papers/SuperfoilLift19/GPEModel/BogoliubovSound.lean",
+      "Qatlib/Papers/SuperfoilLift19/GPEModel/HealingLength.lean"
+    ],
+    "title": "Starting Flow Past an Airfoil and its Acquired Lift in a Superfluid",
+    "year": "2019"
+  },
+  "Superposition02": {
+    "arxiv_id": "quant-ph/0208112",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Lov Grover",
+      "Terry Rudolph"
+    ],
+    "modules": [
+      "Qatlib/Papers/Superposition02/MainResults/DyadicMidpoint.lean"
+    ],
+    "title": "Creating superpositions that correspond to efficiently integrable probability distributions",
+    "year": "2002"
+  },
+  "SyncSets22": {
+    "arxiv_id": "2211.15945",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Ce Jin",
+      "Jakob Nogler"
+    ],
+    "doi": "10.1145/3672395",
+    "modules": [
+      "Qatlib/Papers/SyncSets22/Coverage.lean"
+    ],
+    "title": "Quantum Speed-Ups for String Synchronizing Sets, Longest Common Substring, and k -mismatch Matching",
+    "year": "2024"
+  },
+  "TensorE2E25": {
+    "arxiv_id": "2510.07273",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Enrico Fontana",
+      "Sivaprasad Omanakuttan",
+      "Junhyung Lyle Kim",
+      "Joseph Sullivan",
+      "Michael Perlin",
+      "Ruslan Shaydulin",
+      "Shouvanik Chakrabarti"
+    ],
+    "modules": [
+      "Qatlib/Papers/TensorE2E25/DetectRecover.lean"
+    ],
+    "title": "End-to-end quantum algorithms for tensor problems",
+    "year": "2025"
+  },
+  "TensorHyper20": {
+    "arxiv_id": "2011.03494",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Joonho Lee",
+      "Dominic W. Berry",
+      "Craig Gidney",
+      "William J. Huggins",
+      "Jarrod R. McClean",
+      "Nathan Wiebe",
+      "Ryan Babbush"
+    ],
+    "doi": "10.1103/prxquantum.2.030305",
+    "modules": [
+      "Qatlib/Papers/TensorHyper20/ThcFactors/OrbitalNormalization.lean"
+    ],
+    "title": "Even more efficient quantum computations of chemistry through tensor hypercontraction",
+    "year": "2021"
+  },
+  "TensorNetwork08": {
+    "arxiv_id": "0805.0040",
+    "authors": [
+      "Itai Arad",
+      "Zeph Landau"
+    ],
+    "modules": [
+      "Qatlib/Papers/TensorNetwork08/MainResults/NormalizedNetworkReadout.lean",
+      "Qatlib/Papers/TensorNetwork08/MainResults/RectangularSwallowing.lean"
+    ],
+    "title": "Quantum computation and the evaluation of tensor networks",
+    "year": "2008"
+  },
+  "TensorPCA19": {
+    "arxiv_id": "1907.12724",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Unknown"
+    ],
+    "modules": [
+      "Qatlib/Papers/TensorPCA19/MainResults/OccupationRecovery.lean"
+    ],
+    "title": "Classical and Quantum Algorithms for Tensor Principal Component Analysis",
+    "year": "2019"
   },
   "ThermalRate98": {
     "arxiv_id": "quant-ph/9807009",
@@ -1160,10 +6409,169 @@
     ],
     "doi": "10.1103/physreve.59.2429",
     "modules": [
-      "Qatlib/Papers/ThermalRate98/MainResults/AmplitudeStability.lean"
+      "Qatlib/Papers/ThermalRate98/MainResults/AmplitudeStability.lean",
+      "Qatlib/Papers/ThermalRate98/MainResults/AbelRate.lean",
+      "Qatlib/Papers/ThermalRate98/MainResults/FiniteRateReadout.lean"
     ],
     "title": "Calculating the Thermal Rate Constant with Exponential Speed-Up on a Quantum Computer",
     "year": "1998"
+  },
+  "ThermalState23": {
+    "arxiv_id": "2303.18224",
+    "arxiv_version_used": "2303.18224v2",
+    "authors": [
+      "Chi-Fang Chen",
+      "Michael J. Kastoryano",
+      "Fernando G. S. L. Brandão",
+      "András Gilyén"
+    ],
+    "modules": [
+      "Qatlib/Papers/ThermalState23/MainResults/FixedPointPerturbation.lean"
+    ],
+    "title": "Quantum Thermal State Preparation",
+    "year": "2023"
+  },
+  "TimeDepHamSim19": {
+    "arxiv_id": "1906.07115",
+    "arxiv_version_used": "1906.07115v2",
+    "authors": [
+      "Dominic W. Berry",
+      "Andrew M. Childs",
+      "Yuan Su",
+      "Xin Wang",
+      "Nathan Wiebe"
+    ],
+    "modules": [
+      "Qatlib/Papers/TimeDepHamSim19/MainResults/EqualMassTime.lean"
+    ],
+    "title": "Time-dependent Hamiltonian simulation with $L^1$-norm scaling",
+    "year": "2019"
+  },
+  "TimePeriodic22": {
+    "arxiv_id": "2209.05048",
+    "arxiv_version_used": "2209.05048v3",
+    "authors": [
+      "Kaoru Mizuta",
+      "Keisuke Fujii"
+    ],
+    "modules": [
+      "Qatlib/Papers/TimePeriodic22/MainResults/SambeTranslation.lean"
+    ],
+    "title": "Optimal Hamiltonian simulation for time-periodic systems",
+    "year": "2022"
+  },
+  "TimeSpaceDet16": {
+    "arxiv_id": "1610.00581",
+    "arxiv_version_used": "1610.00581v1",
+    "authors": [
+      "Chris Cade",
+      "Ashley Montanaro",
+      "Aleksandrs Belovs"
+    ],
+    "modules": [
+      "Qatlib/Papers/TimeSpaceDet16/CoverReduction/ParityCover.lean",
+      "Qatlib/Papers/TimeSpaceDet16/OracleAccess/WeightedIndexErasure.lean"
+    ],
+    "title": "Time and Space Efficient Quantum Algorithms for Detecting Cycles and Testing Bipartiteness",
+    "year": "2016"
+  },
+  "ToeplitzSys16": {
+    "arxiv_id": "1608.02184",
+    "arxiv_version_used": "1608.02184v3",
+    "authors": [
+      "Lin-Chun Wan",
+      "Chao-Hua Yu",
+      "Shi-Jie Pan",
+      "Fei Gao",
+      "Qiao-Yan Wen",
+      "Su-Juan Qin"
+    ],
+    "modules": [
+      "Qatlib/Papers/ToeplitzSys16/InverseError/InverseStability.lean"
+    ],
+    "title": "Asymptotic Quantum Algorithm for the Toeplitz Systems",
+    "year": "2016"
+  },
+  "TopoAdvantage22": {
+    "arxiv_id": "2209.13581",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Dominic W. Berry",
+      "Yuan Su",
+      "Casper Gyurik",
+      "Robbie King",
+      "Joao Basso",
+      "Alexander Del Toro Barba",
+      "Abhishek Rajput",
+      "Nathan Wiebe",
+      "Vedran Dunjko",
+      "Ryan Babbush"
+    ],
+    "modules": [
+      "Qatlib/Papers/TopoAdvantage22/MainResults/ChebyshevKernelFilter.lean"
+    ],
+    "title": "Analyzing Prospects for Quantum Advantage in Topological Data Analysis",
+    "year": "2022"
+  },
+  "Trainability23": {
+    "arxiv_id": "2305.02881",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Manuel S. Rudolph",
+      "Sacha Lerch",
+      "Supanut Thanasilp",
+      "Oriel Kiss",
+      "Oxana Shaya",
+      "Sofia Vallecorsa",
+      "Michele Grossi",
+      "Zoë Holmes"
+    ],
+    "modules": [
+      "Qatlib/Papers/Trainability23/VarianceScaling/BinomialTruncation.lean"
+    ],
+    "title": "Trainability barriers and opportunities in quantum generative modeling",
+    "year": "2023"
+  },
+  "TreeSizeEst17": {
+    "arxiv_id": "1704.06774",
+    "arxiv_version_used": "1704.06774v3",
+    "authors": [
+      "Andris Ambainis",
+      "Martins Kokainis"
+    ],
+    "modules": [
+      "Qatlib/Papers/TreeSizeEst17/MainResults/IncidenceSpaces.lean",
+      "Qatlib/Papers/TreeSizeEst17/MainResults/SpectralSize.lean"
+    ],
+    "title": "Quantum algorithm for tree size estimation, with applications to backtracking and 2-player games",
+    "year": "2017"
+  },
+  "TriangleFind16": {
+    "arxiv_id": "1609.07786",
+    "arxiv_version_used": "1609.07786v2",
+    "authors": [
+      "Titouan Carette",
+      "Mathieu Laurière",
+      "Frédéric Magniez"
+    ],
+    "modules": [
+      "Qatlib/Papers/TriangleFind16/MainResults/SubsetSecondMoment.lean"
+    ],
+    "title": "Extended Learning Graphs for Triangle Finding∗",
+    "year": "2016"
+  },
+  "TriangleSpar26": {
+    "arxiv_id": "2606.06287",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Shan Jiang",
+      "Pan Peng"
+    ],
+    "modules": [
+      "Qatlib/Papers/TriangleSpar26/Sampling.lean"
+    ],
+    "title": "Quantum Algorithms for Triangle Cut Sparsification",
+    "year": "2026"
   },
   "TrotterError19": {
     "arxiv_id": "1912.08854",
@@ -1177,10 +6585,52 @@
     "modules": [
       "Qatlib/Papers/TrotterError19/MainResults/Appendices/AppendixJ.lean",
       "Qatlib/Papers/TrotterError19/MainResults/Appendices/MonomialIntegrals.lean",
-      "Qatlib/Papers/TrotterError19/MainResults/Appendices/SecondQuantizedCommutation.lean"
+      "Qatlib/Papers/TrotterError19/MainResults/Appendices/SecondQuantizedCommutation.lean",
+      "Qatlib/Papers/TrotterError19/MainResults/ConnectedCommutators.lean"
     ],
     "title": "A Theory of Trotter Error",
     "year": "2019"
+  },
+  "TrotterSuzuki14": {
+    "arxiv_id": "1410.8159",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Ryan Babbush",
+      "Jarrod McClean",
+      "Dave Wecker",
+      "Alán Aspuru-Guzik",
+      "Nathan Wiebe"
+    ],
+    "doi": "10.1103/physreva.91.022311",
+    "modules": [
+      "Qatlib/Papers/TrotterSuzuki14/BchTargets/FourthOrderCommutatorRemainder.lean"
+    ],
+    "title": "Chemical Basis of Trotter-Suzuki Errors in Quantum Chemistry Simulation",
+    "year": "2014"
+  },
+  "TrotterSuzuki15": {
+    "arxiv_id": "1512.03416",
+    "authors": [
+      "Rolando D. Somma"
+    ],
+    "modules": [
+      "Qatlib/Papers/TrotterSuzuki15/MainResults/FiniteOscillator.lean"
+    ],
+    "title": "A Trotter-Suzuki approximation for Lie groups with applications to Hamiltonian simulation",
+    "year": "2015"
+  },
+  "TruncDyson18": {
+    "arxiv_id": "1805.00582",
+    "authors": [
+      "Maria Kieferova",
+      "Artur Scherer",
+      "Dominic Berry"
+    ],
+    "modules": [
+      "Qatlib/Papers/TruncDyson18/MainResults/ActualAmplification.lean"
+    ],
+    "title": "Simulating the dynamics of time-dependent Hamiltonians with a truncated Dyson series",
+    "year": "2018"
   },
   "TruncTaylor14": {
     "arxiv_id": "1412.4687",
@@ -1192,10 +6642,100 @@
       "Rolando D. Somma"
     ],
     "modules": [
-      "Qatlib/Papers/TruncTaylor14/ResetDiscard/RobustOAAUniform.lean"
+      "Qatlib/Papers/TruncTaylor14/ResetDiscard/RobustOAAUniform.lean",
+      "Qatlib/Papers/TruncTaylor14/EndToEnd/RotationLedger.lean",
+      "Qatlib/Papers/TruncTaylor14/PrepareSelect/RoutedSelect.lean"
     ],
     "title": "Simulating Hamiltonian dynamics with a truncated Taylor series",
     "year": "2014"
+  },
+  "TuraevViro10": {
+    "arxiv_id": "1003.0923",
+    "arxiv_version_used": "1003.0923v1",
+    "authors": [
+      "Gorjan Alagic",
+      "Stephen P. Jordan",
+      "Robert Koenig",
+      "Ben W. Reichardt"
+    ],
+    "modules": [
+      "Qatlib/Papers/TuraevViro10/MainResults/LogarithmicReadout.lean",
+      "Qatlib/Papers/TuraevViro10/MainResults/TwistWord.lean"
+    ],
+    "title": "Approximating Turaev-Viro 3-manifold invariants is universal for quantum computation",
+    "year": "2010"
+  },
+  "TurbReactive19": {
+    "authors": [
+      "Guanglei Xu",
+      "Andrew J. Daley",
+      "Peyman Givi",
+      "Rolando D. Somma"
+    ],
+    "doi": "10.1080/13647830.2019.1626025",
+    "modules": [
+      "Qatlib/Papers/TurbReactive19/PhaseReadout.lean"
+    ],
+    "title": "Quantum algorithm for the computation of the reactant conversion rate in homogeneous turbulence",
+    "year": "2019"
+  },
+  "TutteEmbed23": {
+    "arxiv_id": "2307.08851",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Shion Fukuzawa",
+      "Michael T. Goodrich",
+      "Sandy Irani"
+    ],
+    "modules": [
+      "Qatlib/Papers/TutteEmbed23/GroundedSystem.lean"
+    ],
+    "title": "Quantum Tutte Embeddings",
+    "year": "2023"
+  },
+  "UnambigMeas25": {
+    "arxiv_id": "2510.07298",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Quentin Buzet",
+      "André Chailloux"
+    ],
+    "modules": [
+      "Qatlib/Papers/UnambigMeas25/MainResults/OptimalFourierScore.lean",
+      "Qatlib/Papers/UnambigMeas25/MainResults/StateSpan.lean"
+    ],
+    "title": "Fine-Grained Unambiguous Measurements",
+    "year": "2025"
+  },
+  "UnitHSP13": {
+    "authors": [
+      "Kirsten Eisenträger",
+      "Sean Hallgren",
+      "Alexei Kitaev",
+      "Fang Song"
+    ],
+    "doi": "10.1145/2591796.2591860",
+    "modules": [
+      "Qatlib/Papers/UnitHSP13/OracleRecovery.lean",
+      "Qatlib/Papers/UnitHSP13/UnitArithmetic.lean"
+    ],
+    "title": "A Quantum Algorithm for Computing the Unit Group of an Arbitrary Degree Number Field",
+    "year": "2014"
+  },
+  "UnitarySpace16": {
+    "arxiv_id": "1604.01384",
+    "arxiv_version_used": "1604.01384v2",
+    "authors": [
+      "Bill Fefferman",
+      "Cedric Yen-Yu Lin"
+    ],
+    "modules": [
+      "Qatlib/Papers/UnitarySpace16/MainResults/InverseStability.lean",
+      "Qatlib/Papers/UnitarySpace16/MainResults/MixedWitness.lean",
+      "Qatlib/Papers/UnitarySpace16/MainResults/PhaseGap.lean"
+    ],
+    "title": "A Complete Characterization of Unitary Quantum Space",
+    "year": "2016"
   },
   "UniversalWalk12": {
     "arxiv_id": "1205.3782",
@@ -1214,10 +6754,69 @@
       "Andris Ambainis"
     ],
     "modules": [
-      "Qatlib/Papers/VarTimeAmpAmp10/MainTheorem/EuclideanRatio.lean"
+      "Qatlib/Papers/VarTimeAmpAmp10/MainTheorem/EuclideanRatio.lean",
+      "Qatlib/Papers/VarTimeAmpAmp10/Estimate/AdaptiveCost.lean",
+      "Qatlib/Papers/VarTimeAmpAmp10/Estimate/AdaptiveDoubling.lean",
+      "Qatlib/Papers/VarTimeAmpAmp10/StopModel/FlagReadout.lean"
     ],
     "title": "Variable time amplitude amplification and a faster quantum algorithm for solving systems of linear equations",
     "year": "2010"
+  },
+  "VerifiableAdv22": {
+    "arxiv_id": "2204.02063",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Takashi Yamakawa",
+      "Mark Zhandry"
+    ],
+    "modules": [
+      "Qatlib/Papers/VerifiableAdv22/MainResults/Fourier/CollisionUniform.lean"
+    ],
+    "title": "Verifiable Quantum Advantage without Structure",
+    "year": "2022"
+  },
+  "VirtChannel26": {
+    "arxiv_id": "2609.01419",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Mingrui Jing",
+      "Mengbo Guo",
+      "Hongshun Yao",
+      "Xin Wang"
+    ],
+    "modules": [
+      "Qatlib/Papers/VirtChannel26/FullCPTP/AffineProgramming.lean",
+      "Qatlib/Papers/VirtChannel26/FullCPTP/ExactBellRetrieval.lean",
+      "Qatlib/Papers/VirtChannel26/FullCPTP/UnitarySectorOptimum.lean"
+    ],
+    "title": "Exact Virtual Channel Programming with Vanishing Excess Overhead",
+    "year": "2026"
+  },
+  "ViscositySol25": {
+    "arxiv_id": "2512.07919",
+    "arxiv_version_used": "v2",
+    "authors": [
+      "Shi Jin",
+      "Nana Liu"
+    ],
+    "modules": [
+      "Qatlib/Papers/ViscositySol25/MainResults/ColeHopf.lean"
+    ],
+    "title": "Quantum algorithms for viscosity solutions to nonlinear Hamilton-Jacobi equations based on an entropy penalisation method",
+    "year": "2025"
+  },
+  "WalkBacktrack15": {
+    "arxiv_id": "1509.02374",
+    "arxiv_version_used": "1509.02374v2",
+    "authors": [
+      "Ashley Montanaro"
+    ],
+    "modules": [
+      "Qatlib/Papers/WalkBacktrack15/TreeDetection/MarkedPath.lean",
+      "Qatlib/Papers/WalkBacktrack15/TreeDetection/ThresholdRepeat.lean"
+    ],
+    "title": "Quantum walk speedup of backtracking algorithms",
+    "year": "2015"
   },
   "WalkSearch06": {
     "arxiv_id": "quant-ph/0608026",
@@ -1229,10 +6828,52 @@
     ],
     "modules": [
       "Qatlib/Papers/WalkSearch06/MainResults/UnitSingularSector.lean",
-      "Qatlib/Papers/WalkSearch06/ReverseWalk/CycleDiscriminant.lean"
+      "Qatlib/Papers/WalkSearch06/ReverseWalk/CycleDiscriminant.lean",
+      "Qatlib/Papers/WalkSearch06/ReverseWalk/MinorizationGap.lean"
     ],
     "title": "Search via Quantum Walk",
     "year": "2006"
+  },
+  "WaveEquation17": {
+    "arxiv_id": "1711.05394",
+    "arxiv_version_used": "1711.05394v4",
+    "authors": [
+      "Pedro C.S. Costa",
+      "Stephen Jordan",
+      "Aaron Ostrander"
+    ],
+    "modules": [
+      "Qatlib/Papers/WaveEquation17/MainResults/DirichletPath.lean"
+    ],
+    "title": "Quantum Algorithm for Simulating the Wave Equation",
+    "year": "2017"
+  },
+  "WaveLindblad23": {
+    "arxiv_id": "2307.14932",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Dhrumil Patel",
+      "Mark M. Wilde"
+    ],
+    "modules": [
+      "Qatlib/Papers/WaveLindblad23/Sampling.lean"
+    ],
+    "title": "Wave Matrix Lindbladization I: Quantum Programs for Simulating Markovian Dynamics",
+    "year": "2023"
+  },
+  "WaveMatrix23": {
+    "arxiv_id": "2309.14453",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Dhrumil Patel",
+      "Mark M. Wilde"
+    ],
+    "doi": "10.1142/S1230161223500142",
+    "modules": [
+      "Qatlib/Papers/WaveMatrix23/ProgramComposition.lean"
+    ],
+    "title": "Wave Matrix Lindbladization II: General Lindbladians, Linear Combinations, and Polynomials",
+    "year": "2023"
   },
   "WeightEnum07": {
     "arxiv_id": "cs/0703129",
@@ -1245,5 +6886,86 @@
     ],
     "title": "A theorem on the quantum evaluation of Weight Enumerators for a certain class of Cyclic Codes with a note on Cyclotomic cosets",
     "year": "2007"
+  },
+  "WeldedTree26": {
+    "arxiv_id": "2609.26712",
+    "arxiv_version_used": "2609.26712v1",
+    "authors": [
+      "Joseph Carolan",
+      "Andrew M. Childs",
+      "Matthew Coudron",
+      "Amin Shiraz Gilani"
+    ],
+    "modules": [
+      "Qatlib/Papers/WeldedTree26/MainResults/PathSuccessBound.lean",
+      "Qatlib/Papers/WeldedTree26/MainResults/PlacementStability.lean"
+    ],
+    "title": "A quantum lower bound for path finding in welded trees",
+    "year": "2026"
+  },
+  "WildcardSrch12": {
+    "arxiv_id": "1210.1148",
+    "arxiv_version_used": "v4",
+    "authors": [
+      "Andris Ambainis",
+      "Ashley Montanaro"
+    ],
+    "modules": [
+      "Qatlib/Papers/WildcardSrch12/MainResults/GroupTestingAttempt.lean"
+    ],
+    "title": "Quantum algorithms for search with wildcards and combinatorial group testing",
+    "year": "2012"
+  },
+  "WongMultimark16": {
+    "arxiv_id": "1501.07071",
+    "arxiv_version_used": "v3",
+    "authors": [
+      "Thomas G. Wong"
+    ],
+    "modules": [
+      "Qatlib/Papers/WongMultimark16/Search.lean"
+    ],
+    "title": "Spatial Search by Continuous-Time Quantum Walk with Multiple Marked Vertices",
+    "year": "2016"
+  },
+  "YepezCovariant": {
+    "arxiv_id": "1106.0739",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Jeffrey Yepez"
+    ],
+    "modules": [
+      "Qatlib/Papers/YepezCovariant/LatticeStep.lean"
+    ],
+    "title": "Highly covariant quantum lattice gas model of the Dirac equation",
+    "year": "2011"
+  },
+  "ZeroSumGames19": {
+    "arxiv_id": "1904.03180",
+    "authors": [
+      "Joran van Apeldoorn",
+      "András Gilyén"
+    ],
+    "modules": [
+      "Qatlib/Papers/ZeroSumGames19/MainResults/SdpDuality/ExplicitGame.lean"
+    ],
+    "title": "Quantum algorithms for zero-sum games",
+    "year": "2019"
+  },
+  "ZeroSumGibbs23": {
+    "arxiv_id": "2301.03763",
+    "arxiv_version_used": "v1",
+    "authors": [
+      "Adam Bouland",
+      "Yosheb Getachew",
+      "Yujia Jin",
+      "Aaron Sidford",
+      "Kevin Tian"
+    ],
+    "modules": [
+      "Qatlib/Papers/ZeroSumGibbs23/MainResults/SampledMirrorDescent.lean"
+    ],
+    "title": "Quantum Speedups for Zero-Sum Games via Improved Dynamic Gibbs Sampling",
+    "year": "2023"
   }
 }

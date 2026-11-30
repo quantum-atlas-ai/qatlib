@@ -250,7 +250,8 @@ def hayashiSecondMoment {d m : ℕ}
       + ((m + 2 : ℕ) : ℝ) • (A * (1 + swapTwo))
       + (((m + 2 : ℕ) : ℝ) * (((m + 2 : ℕ) : ℝ) - 1)) • reduceFirstTwo ψsym)
 
-/-- The AGP_S estimator of Definition 3.6: `σ̂_ψ = (d+n)/n |ψ⟩⟨ψ| − (1/n) I`. -/
+/-- The affine auxiliary map `P ↦ ((d+n)/n) • P − (1/n) • I` on the `n`-copy matrix space.
+For the single-register map in Definition 3.6, see [`agpMap`](Qatlib/Papers/StateTesting26/MainResults/Moments/OutcomeMaps.html#Qatlib.Papers.StateTesting26.MainResults.Moments.agpMap). -/
 def agpEstimator {d n : ℕ} (P : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ) :
     Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=
   (((d : ℝ) + n) / (n : ℝ)) • P - ((n : ℝ)⁻¹) • 1

@@ -28,7 +28,7 @@
 
 ## <a id="overview"></a>Overview
 
-**Qatlib** is a [Lean 4](https://lean-lang.org/) library for quantum computing and quantum information, built on [`mathlib4`](https://github.com/leanprover-community/mathlib4) and [`Physlib`](https://github.com/leanprover-community/physlib).
+**Qatlib** is a [Lean 4](https://lean-lang.org/) library for quantum computing and quantum information, built on [`mathlib4`](https://github.com/leanprover-community/mathlib4), with a direct dependency on [`Physlib`](https://github.com/leanprover-community/physlib).
 
 It formalizes mathematical foundations, reusable algorithmic primitives, and theorems and resource bounds from the literature.
 

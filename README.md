@@ -28,7 +28,7 @@
 
 ## <a id="overview"></a>简介
 
-**Qatlib** 是面向量子计算与量子信息的 [Lean 4](https://lean-lang.org/) 形式化库，构建于 [`mathlib4`](https://github.com/leanprover-community/mathlib4) 与 [`Physlib`](https://github.com/leanprover-community/physlib) 之上。
+**Qatlib** 是面向量子计算与量子信息的 [Lean 4](https://lean-lang.org/) 形式化库，构建于 [`mathlib4`](https://github.com/leanprover-community/mathlib4) 之上，并直接依赖 [`Physlib`](https://github.com/leanprover-community/physlib)。
 
 库中涵盖数学基础、可复用的算法原语，以及文献中的定理与资源复杂度界。
 

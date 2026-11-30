@@ -25,7 +25,7 @@
     "edit_on_github": "View source on GitHub ↗",
     "footer_api": "API Reference (doc-gen4)",
     "footer_refs": "API Bibliography",
-    "footer_note": "Built on Lean 4, Mathlib, and Physlib.",
+    "footer_note": "Built on Lean 4 and Mathlib, with a direct dependency on Physlib.",
     "footer_license": "Released under the Apache-2.0 License.",
     "footer_nav": "Footer navigation",
     "footer_guides": "Guides",
@@ -164,7 +164,7 @@
   "home": {
     "eyebrow": "Kernel-Verified · 0 sorryAx · Standard Axioms Only",
     "h1": "The Lean 4 Library for Quantum Computing and Quantum Information",
-    "lead": "Built on mathlib4 and Physlib, Qatlib formalizes mathematical foundations, reusable algorithmic primitives, and theorems and resource bounds from the literature.",
+    "lead": "Built on mathlib4 and using Physlib directly, Qatlib formalizes mathematical foundations, reusable algorithmic primitives, and theorems and resource bounds from the literature.",
     "cta_start": "Get Started",
     "cta_graph": "Theorem Dependency Graph",
     "cta_api": "API Reference (doc-gen4)",
