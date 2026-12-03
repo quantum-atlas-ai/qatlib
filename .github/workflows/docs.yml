@@ -26,6 +26,11 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      snapshot_sha:
+        description: Exact public main revision to generate
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -33,7 +38,7 @@ permissions:
 # Mixed portal/Lean commits are handled only by workflow_run. Serialize the
 # remaining events without cancelling a successful analysis/upload in flight.
 concurrency:
-  group: docs-main
+  group: docs-release-recovery
   cancel-in-progress: false
 
 jobs:
@@ -101,8 +106,9 @@ jobs:
       run:
         working-directory: docs-work
     env:
-      LEAN_NUM_THREADS: ${{ vars.QATLIB_DOCS_THREADS || '2' }}
-      TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '2'
+      TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || inputs.snapshot_sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -139,6 +145,22 @@ jobs:
           trap 'trash-put -- "$CURL_CONFIG_DIR"' EXIT
           printf '%s\n' 'http1.1' 'retry-all-errors' > "$CURL_CONFIG_DIR/.curlrc"
           CURL_HOME="$CURL_CONFIG_DIR" python3 scripts/docs_cache.py probe
+
+      - name: Enable swap for a cold documentation build
+        if: steps.html.outputs.hit != 'true'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          df -h "$RUNNER_TEMP"
+          available="$(df --output=avail -B1 "$RUNNER_TEMP" | tail -1)"
+          test "$available" -gt 38654705664
+          swap_dir="$(mktemp -d "$RUNNER_TEMP/qatlib-docs-swap.XXXXXX")"
+          swap_file="$swap_dir/swapfile"
+          sudo fallocate -l 16G "$swap_file"
+          sudo chmod 600 "$swap_file"
+          sudo mkswap "$swap_file"
+          sudo swapon "$swap_file"
+          free -h
 
       - name: Install elan on analysis cache miss
         if: steps.html.outputs.hit != 'true'
@@ -196,7 +218,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    if: vars.QATLIB_SKIP_PAGES != 'true'
+    if: vars.QATLIB_SKIP_PAGES != 'true' && github.ref == 'refs/heads/main'
     needs: build-docs
     runs-on: ubuntu-latest
     concurrency:
