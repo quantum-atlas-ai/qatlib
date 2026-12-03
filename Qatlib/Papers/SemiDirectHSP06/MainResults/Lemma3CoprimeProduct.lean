@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Data.Nat.ChineseRemainder
 public import Mathlib.Data.Nat.ModEq
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

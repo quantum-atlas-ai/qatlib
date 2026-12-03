@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Foundations.WalkReduction.BasisExact.Transport
 public import Qatlib.Foundations.WalkReduction.CubicSpectrum.FourBlock
+import Mathlib.Tactic.NormNum.RealSqrt
 
 @[expose] public section
 

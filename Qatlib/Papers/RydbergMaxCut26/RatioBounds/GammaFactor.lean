@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

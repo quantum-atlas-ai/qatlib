@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.MatProdVerify04.MainResults.MarkedIndependent
 public import Mathlib.Data.Finset.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,6 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Foundations.FiniteCounts.SubsetIncidence
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

@@ -10,7 +10,7 @@ public import Qatlib.Papers.GraphCollis13.CyclicGraphs.ChunkCollision.SourceChun
 public import Qatlib.Papers.GraphCollis13.QueryBound.TreewidthAlgorithm.SourceTreewidthAlgorithm
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

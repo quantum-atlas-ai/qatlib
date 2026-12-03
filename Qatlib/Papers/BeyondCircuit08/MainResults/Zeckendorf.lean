@@ -31,7 +31,7 @@ public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Lattice
 public import Mathlib.Order.Nat
 public import Mathlib.Order.SuccPred.Nat
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Tactic.NormNum.NatFib

@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -13,7 +13,9 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.SemidirectProduct
 public import Mathlib.Data.Nat.Totient
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Data.Fintype.Perm
 
 @[expose] public section
 

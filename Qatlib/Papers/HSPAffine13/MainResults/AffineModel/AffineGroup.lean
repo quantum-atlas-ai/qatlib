@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Algebra.Field.GeomSum
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 
 @[expose] public section
 

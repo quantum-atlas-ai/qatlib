@@ -122,4 +122,8 @@ jobs:
           python3 scripts/test_docs_pipeline.py
           python3 scripts/test_site_typography.py
           python3 scripts/test_site_source.py
+          python3 scripts/test_paper_explorer.py
+          if [ -f scripts/test_public_paper_intake.py ]; then
+            python3 scripts/test_public_paper_intake.py
+          fi
           env -u ELAN_TOOLCHAIN python3 scripts/test_dependency_graph.py

@@ -9,7 +9,8 @@ module
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 

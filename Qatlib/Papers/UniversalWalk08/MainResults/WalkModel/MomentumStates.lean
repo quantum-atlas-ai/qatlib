@@ -9,7 +9,9 @@ module
 public import Qatlib.Papers.UniversalWalk08.MainResults.WalkModel.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.Complex.Trigonometric
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section
 

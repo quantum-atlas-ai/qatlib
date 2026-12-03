@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.Complex.Norm
 
 @[expose] public section
 

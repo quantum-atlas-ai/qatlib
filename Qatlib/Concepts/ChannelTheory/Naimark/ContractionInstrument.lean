@@ -8,7 +8,7 @@ module
 
 public import QuantumInfo.Measurements.POVM
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

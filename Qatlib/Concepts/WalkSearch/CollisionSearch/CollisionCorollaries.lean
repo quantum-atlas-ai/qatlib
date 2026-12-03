@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

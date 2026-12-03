@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TriangleFind16.MainResults.CostModel
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
 

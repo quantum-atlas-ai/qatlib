@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

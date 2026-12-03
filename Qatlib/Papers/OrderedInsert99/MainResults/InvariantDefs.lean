@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryAlgorithm
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

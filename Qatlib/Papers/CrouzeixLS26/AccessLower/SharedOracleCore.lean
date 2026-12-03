@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.CrouzeixLS26.AccessLower.CoordinateFiber
 public import Qatlib.Foundations.PureStateMath.Qubit
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.FiniteSupport.Constructor.BasisFrame
 public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.FiniteSupport.Constructor.ConstructorPromise
 public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.FiniteSupport.Constructor.FrameTransport

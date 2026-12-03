@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.WalshMoment.Forrelation.FiniteAbelian
 public import Mathlib.Analysis.Complex.Norm
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

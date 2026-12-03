@@ -23,6 +23,21 @@ lake exe get_cache
 lake build Qatlib.Foundations.ChannelTheory.ChoiKraus
 ```
 
+<a id="paper-intake"></a>
+
+## 贡献论文证明
+
+可以用 arXiv 编号、DOI 或题名指定论文，也可以从随包候选池抽选。[论文入库技能](.agents/skills/qatlib-public-paper-intake/SKILL.md) 给出了公开查重、固定原文版本、编写 Lean 定理与独立导入该定理的消费者、更新公开论文目录，以及从个人 fork 向 `quantum-atlas-ai/qatlib` 的 `main` 提交 PR 的流程。
+
+```sh
+skill=.agents/skills/qatlib-public-paper-intake
+python3 "$skill/scripts/choose_paper.py" --paper 'quant-ph/0005055v1'
+python3 "$skill/scripts/choose_paper.py" --seed my-draw > ../paper-draw.json
+python3 "$skill/scripts/choose_paper.py" --replay ../paper-draw.json
+```
+
+抽选回执记录公开提交、种子和候选池摘要。动手前请核对已有模块、书目及开放 PR 是否已覆盖同一结论。PR 中列出原文固定链接、SHA-256、定理或页码、Lean 声明、受测提交和验证结果。
+
 ## 代码与证明规范
 
 - **定位合适层级（单向依赖 `Foundations ← Concepts ← Papers`）**：

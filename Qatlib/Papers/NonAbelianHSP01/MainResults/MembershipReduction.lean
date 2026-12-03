@@ -10,7 +10,7 @@ public import Qatlib.Papers.NonAbelianHSP01.MainResults.Defs
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Data.Int.GCD
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Fintype.Powerset
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 
 @[expose] public section

@@ -7,7 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic
 
 @[expose] public section
 

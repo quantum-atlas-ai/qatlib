@@ -11,7 +11,7 @@ public import Qatlib.Papers.ModularFunct00.MainResults.Examples
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

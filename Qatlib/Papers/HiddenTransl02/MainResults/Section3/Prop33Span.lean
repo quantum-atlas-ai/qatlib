@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Finsupp.Weight
 public import Qatlib.Papers.HiddenTransl02.MainResults.Section3.LineLemmaPoly
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

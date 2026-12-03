@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.GroupAction.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

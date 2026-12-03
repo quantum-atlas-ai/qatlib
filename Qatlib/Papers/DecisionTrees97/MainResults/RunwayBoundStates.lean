@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

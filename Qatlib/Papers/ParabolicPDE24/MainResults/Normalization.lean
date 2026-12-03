@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

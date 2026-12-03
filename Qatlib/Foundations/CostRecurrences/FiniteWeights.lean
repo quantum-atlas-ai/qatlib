@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

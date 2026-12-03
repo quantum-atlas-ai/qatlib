@@ -11,7 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

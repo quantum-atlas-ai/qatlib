@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.QMechSim97.MainResults.ResourceComplexity
 public import Qatlib.Papers.QMechSim97.MainResults.Propagation
 public import Qatlib.Papers.QMechSim97.MainResults.PotentialWord
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

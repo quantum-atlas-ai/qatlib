@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.SingleQuery97.MainResults.DatabaseDefs
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

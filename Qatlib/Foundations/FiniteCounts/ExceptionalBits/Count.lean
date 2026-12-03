@@ -9,8 +9,13 @@ module
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Interval
+public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 

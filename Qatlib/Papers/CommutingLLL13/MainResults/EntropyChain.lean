@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.CommutingLLL13.MainResults.BinomialBound
 public import QuantumInfo.ClassicalInfo.Entropy
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

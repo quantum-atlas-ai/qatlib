@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QWalkSpeedup02.MainResults.Common.FiniteProbability
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

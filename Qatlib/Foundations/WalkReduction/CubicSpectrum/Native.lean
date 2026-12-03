@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Foundations.WalkReduction.CubicSpectrum.Roots
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 @[expose] public section
 

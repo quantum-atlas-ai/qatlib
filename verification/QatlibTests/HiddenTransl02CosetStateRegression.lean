@@ -1,6 +1,8 @@
 module
 
 public import Qatlib.Papers.HiddenTransl02.MainResults.FiniteCosetState
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Algebra.Group.TypeTags.Finite
 
 @[expose] public section
 

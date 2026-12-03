@@ -9,7 +9,7 @@ module
 public import Qatlib.Foundations.PureStateMath.Qubit
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

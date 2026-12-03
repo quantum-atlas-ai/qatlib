@@ -50,7 +50,7 @@ public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Function.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.Abel
 public import Qatlib.Papers.NonabelianHSP98.MainResults.WreathGroup
 

@@ -12,7 +12,7 @@ module
 public import Qatlib.Papers.BettiHardness26.MainResults.Reduction.BettiEstimationReduction
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

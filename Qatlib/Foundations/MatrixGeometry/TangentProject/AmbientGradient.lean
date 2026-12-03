@@ -66,7 +66,6 @@ public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.Tactic
 public import Mathlib.Tactic.CongrExclamation
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Field

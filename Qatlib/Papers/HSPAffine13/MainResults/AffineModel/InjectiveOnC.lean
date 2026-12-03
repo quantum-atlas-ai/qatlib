@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HSPAffine13.MainResults.AffineModel.AffineGroup
+import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 

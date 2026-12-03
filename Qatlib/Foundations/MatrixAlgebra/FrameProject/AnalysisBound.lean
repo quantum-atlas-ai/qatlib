@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Tactic
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

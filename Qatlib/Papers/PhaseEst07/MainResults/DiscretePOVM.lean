@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
 public import Qatlib.Foundations.PureStateMath.Qubit
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

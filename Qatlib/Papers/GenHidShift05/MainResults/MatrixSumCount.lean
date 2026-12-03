@@ -10,7 +10,7 @@ public import Mathlib.Algebra.GCDMonoid.Finset
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.Coset.Card
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

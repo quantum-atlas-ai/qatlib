@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.Chebyshev
-public import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,6 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HSPAffine13.MainResults.AffineModel.InjectiveOnC
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 

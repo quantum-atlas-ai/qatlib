@@ -10,7 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

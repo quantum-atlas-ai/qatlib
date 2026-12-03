@@ -10,6 +10,7 @@ public import Qatlib.Papers.GraphConnect03.MainResults.LowerBounds.ParityReducti
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

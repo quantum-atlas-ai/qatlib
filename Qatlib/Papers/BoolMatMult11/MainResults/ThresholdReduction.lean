@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Prod
 
 @[expose] public section
 

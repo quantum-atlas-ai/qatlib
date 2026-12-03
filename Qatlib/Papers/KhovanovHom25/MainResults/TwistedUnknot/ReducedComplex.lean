@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.KhovanovHom25.MainResults.Model
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

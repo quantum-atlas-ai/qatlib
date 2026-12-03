@@ -11,7 +11,7 @@ public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

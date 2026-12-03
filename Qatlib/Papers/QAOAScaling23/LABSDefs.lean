@@ -7,6 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Foundations.SequenceEnergy.Aperiodic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
 
 @[expose] public section
 

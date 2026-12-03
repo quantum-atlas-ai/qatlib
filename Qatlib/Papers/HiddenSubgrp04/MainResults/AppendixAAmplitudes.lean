@@ -29,7 +29,7 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Init
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.HiddenSubgrp04.MainResults.Defs
 
 @[expose] public section

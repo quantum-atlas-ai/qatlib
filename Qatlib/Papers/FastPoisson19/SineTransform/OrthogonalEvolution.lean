@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.FastPoisson19.DirichletModes
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

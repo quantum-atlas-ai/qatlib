@@ -12,6 +12,8 @@ public import Qatlib.Concepts.HspRecovery.Reduction.Reductions
 public import Qatlib.Concepts.HspRecovery.OpenSieve.NonabelianSieveExt
 public import Qatlib.Concepts.HspRecovery.OpenSieve.RepresentationSieveContinuation
 public import Mathlib.Tactic.Abel
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.NormNum.RealSqrt
 
 @[expose] public section
 

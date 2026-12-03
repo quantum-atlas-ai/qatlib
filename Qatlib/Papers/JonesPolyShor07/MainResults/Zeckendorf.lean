@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.JonesPolyShor07.MainResults.Definitions.FibonacciStrings
+import Mathlib.Tactic.IntervalCases
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.Qubitization19.MainResults.SignalRotation
 
 @[expose] public section

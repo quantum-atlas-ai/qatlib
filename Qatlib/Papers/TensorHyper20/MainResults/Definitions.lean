@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic

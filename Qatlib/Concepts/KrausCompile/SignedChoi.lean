@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureKraus
 public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureStinespring
 public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

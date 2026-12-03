@@ -11,7 +11,8 @@ public import Mathlib.GroupTheory.Coset.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.GroupTheory.Solvable
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 

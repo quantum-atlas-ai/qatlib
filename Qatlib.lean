@@ -956,6 +956,9 @@ public import Qatlib.Concepts.CurveGroups.AffineAdd.PointAddition
 public import Qatlib.Concepts.CurveGroups.AffineAdd.PrimeEncoding
 public import Qatlib.Concepts.CurveGroups.AffineAdd.ReversibleWord
 public import Qatlib.Concepts.CurveGroups.AffineAdd.XorSchedule
+public import Qatlib.Concepts.DensityImagFlow.ProjectiveMaps.DirectionalTargetPrecision
+public import Qatlib.Concepts.DensityImagFlow.ProjectiveMaps.NormalizedTargetPrecision
+public import Qatlib.Concepts.DensityImagFlow.ProjectiveMaps.WeightedChoiCalibration
 public import Qatlib.Concepts.DensityKernels.MatrixProducts.DephasedEvolution
 public import Qatlib.Concepts.DensityKernels.MatrixProducts.KernelEvolution
 public import Qatlib.Concepts.DensityKernels.MatrixProducts.SchurGenerators
@@ -985,6 +988,7 @@ public import Qatlib.Concepts.DimConditioning.EventCondition.RecordMixtures.Reco
 public import Qatlib.Concepts.DimInstruments.DimTreeExec.DimInstrumentTreeDefs
 public import Qatlib.Concepts.DimInstruments.DimTreeExec.DimInstrumentTreeExecution
 public import Qatlib.Concepts.DirichletForm.EnergyIdentity
+public import Qatlib.Concepts.DiscreteCalc.CommutingDiff.DiscreteVectorCalculus
 public import Qatlib.Concepts.DistribAccess.Access
 public import Qatlib.Concepts.DyadicFloor.FloorRounding.RationalFloor
 public import Qatlib.Concepts.DyadicFloor.FloorRounding.RationalRoundingDefs
@@ -1391,6 +1395,8 @@ public import Qatlib.Concepts.FiniteCounts.OffsetWord.MixtureLaw
 public import Qatlib.Concepts.FiniteCounts.OffsetWord.UniformRun
 public import Qatlib.Concepts.FiniteFieldAlgo.GaussSums.ControlledGaussReadout
 public import Qatlib.Concepts.FiniteFieldAlgo.GaussSums.TraceFourierEigenphase
+public import Qatlib.Concepts.FiniteLattice.ManhattanPaths.LongRangeManhattanPath
+public import Qatlib.Concepts.FiniteLattice.ShellBounds.LongRangeLatticeShells
 public import Qatlib.Concepts.FiniteLatticeIO.DetPrecision
 public import Qatlib.Concepts.FiniteLatticeIO.GridBounds
 public import Qatlib.Concepts.FiniteLatticeIO.RelationSmith
@@ -1452,6 +1458,11 @@ public import Qatlib.Concepts.FinitePrecision.ComputableInput.SavedTable.Indices
 public import Qatlib.Concepts.FinitePrecision.ComputableInput.SavedTable.Tabulate
 public import Qatlib.Concepts.FinitePrecision.ComputableInput.SavedTable.Traversal
 public import Qatlib.Concepts.FinitePrecision.ComputableInput.SavedTable.Value
+public import Qatlib.Concepts.FiniteProb.GaussianBounds.AdaptiveGaussianInformation
+public import Qatlib.Concepts.FiniteProb.GaussianBounds.ConditionalDensityBias
+public import Qatlib.Concepts.FiniteProb.GaussianBounds.GaussianPrefixPreparation
+public import Qatlib.Concepts.FiniteUpdates.EdgeWrites.EdgeWrites
+public import Qatlib.Concepts.FiniteUpdates.OverlapBounds.FilteredOverlap
 public import Qatlib.Concepts.FourierRecovery.BoundedFibres
 public import Qatlib.Concepts.FourierRecovery.ModularFourier.AbelianStabilizer
 public import Qatlib.Concepts.FourierRecovery.ModularFourier.AlgebraicRecovery
@@ -1481,6 +1492,7 @@ public import Qatlib.Concepts.FourierRecovery.ModularFourier.PqcSources.Residual
 public import Qatlib.Concepts.FourierRecovery.ModularFourier.ShorOrder
 public import Qatlib.Concepts.FourierRecovery.ModularFourier.ShorOrderDefs
 public import Qatlib.Concepts.FourierRecovery.ModularFourier.ShorOrderRefined
+public import Qatlib.Concepts.FrameEncoding.SharedAncilla.PolarWorkspaceAlignment
 public import Qatlib.Concepts.FrameEncoding.SharedAncilla.SharedAncillaDefs
 public import Qatlib.Concepts.FrameEncoding.SharedAncilla.SharedAncillaWordConsumers
 public import Qatlib.Concepts.FrameEncoding.SharedAncilla.SharedDefects
@@ -2060,7 +2072,9 @@ public import Qatlib.Concepts.JoinWalk.SortedJoin
 public import Qatlib.Concepts.KoopmanFlow.FlowAction
 public import Qatlib.Concepts.KoopmanFlow.Sampling
 public import Qatlib.Concepts.KrausCompile.BinaryTree.AdaptiveCompiler
+public import Qatlib.Concepts.KrausCompile.BinaryTree.KrausWorkspaceReadout
 public import Qatlib.Concepts.KrausCompile.BinaryTree.PhysicalSemantics
+public import Qatlib.Concepts.KrausCompile.BinaryTree.SuccessReadoutRank
 public import Qatlib.Concepts.KrausCompile.BornMoments.BornReadout
 public import Qatlib.Concepts.KrausCompile.BornMoments.IndependentShots
 public import Qatlib.Concepts.KrausCompile.Normalize
@@ -2694,6 +2708,7 @@ public import Qatlib.Concepts.MixedInstrument.RewindAlgebra.RewindInfiniteStat
 public import Qatlib.Concepts.MixtureLaw.ScheduleLaw.HeterogeneousMixtureLaw
 public import Qatlib.Concepts.MixtureLaw.ScheduleLaw.MixturePowerLawPerturbation
 public import Qatlib.Concepts.MixtureLaw.ScheduleLaw.MixtureScheduleDefs
+public import Qatlib.Concepts.MomentBounds.BridgeMoments.BridgeMomentIdentities
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDistTV
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.BinaryBayesTable
@@ -2718,6 +2733,7 @@ public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.ProductSee
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.RationalLikelihoodTransport
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.RationalTableProducer
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.SampleEventVariation
+public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteMatrixTail
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.GoodEvent
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.HellingerTransport
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.HeterogeneousBlockMedian
@@ -3059,6 +3075,7 @@ public import Qatlib.Concepts.PolynomialCalc.QubitizedPower
 public import Qatlib.Concepts.PolynomialCalc.RegularQet.PowerCompression
 public import Qatlib.Concepts.PolynomialCalc.RegularQet.SignalFactorization
 public import Qatlib.Concepts.PoolSignatures.Decoding
+public import Qatlib.Concepts.PrefixOpt.RightmostMin.MonotonePrefix
 public import Qatlib.Concepts.PrimeOrderTest.Screening
 public import Qatlib.Concepts.ProbabilityCore.Concentration.ActualPolynomial
 public import Qatlib.Concepts.ProbabilityCore.Concentration.CountingComplexity
@@ -5201,6 +5218,10 @@ public import Qatlib.Foundations.DecisionRisk.RiskPartition.RiskGrid
 public import Qatlib.Foundations.DirichletForm.KmsDirichlet.Basic
 public import Qatlib.Foundations.DirichletForm.KmsDirichlet.KmsInnerProduct
 public import Qatlib.Foundations.DiscreteOptim.ReciprocalCost.IntegerChoice
+public import Qatlib.Foundations.DiscreteSteps.AdditiveBudget.AdditiveBudget
+public import Qatlib.Foundations.DiscreteSteps.AffineError.AffineIteration
+public import Qatlib.Foundations.DiscreteSteps.Alternation.AlternatingIteration
+public import Qatlib.Foundations.DiscreteSteps.OrderedDefect.OrderedIterationDefect
 public import Qatlib.Foundations.DyadicHorner.HornerError.DyadicHorner
 public import Qatlib.Foundations.DyadicHorner.HornerError.DyadicHornerDefs
 public import Qatlib.Foundations.EffectiveAccess.AccessImpl.Lookup
@@ -5208,6 +5229,14 @@ public import Qatlib.Foundations.EffectiveAccess.AccessImpl.ReadLowerBound
 public import Qatlib.Foundations.Entanglement.BellWitness.Native
 public import Qatlib.Foundations.Entanglement.BellWitness.Product
 public import Qatlib.Foundations.Entanglement.BellWitness.Separable
+public import Qatlib.Foundations.FiniteCertCore.EnergyBounds.IntegerEnergyBounds
+public import Qatlib.Foundations.FiniteCertCore.ErrorBounds.FiniteErrorBounds
+public import Qatlib.Foundations.FiniteCertCore.PolyWindow.RationalPolynomial
+public import Qatlib.Foundations.FiniteCertCore.SignedMarginal.FiniteMarginal
+public import Qatlib.Foundations.FiniteCertCore.ThresholdBands.RationalThresholdIntervals
+public import Qatlib.Foundations.FiniteCertCore.WeightedRation.RationalWeightedBounds
+public import Qatlib.Foundations.FiniteCombin.DirectedWalk.DirectedWalk
+public import Qatlib.Foundations.FiniteCombin.FejerWeights.FejerWeightMass
 public import Qatlib.Foundations.FiniteCounts.ExceptionalBits.Count
 public import Qatlib.Foundations.FiniteCounts.ExceptionalBits.NativeTrace
 public import Qatlib.Foundations.FiniteCounts.SubsetIncidence
@@ -5408,6 +5437,7 @@ public import Qatlib.Foundations.MatrixGeometry.TupleDeletion.SliceGram
 public import Qatlib.Foundations.MatrixGeometry.TupleDeletion.SliceInner
 public import Qatlib.Foundations.MatrixGeometry.TupleDeletion.SliceMask
 public import Qatlib.Foundations.MatrixGeometry.TupleDeletion.SliceSum
+public import Qatlib.Foundations.MatrixObserve.PowerObserve.MatrixPowerObservation
 public import Qatlib.Foundations.MincutOracles.QueryModels
 public import Qatlib.Foundations.MixedFidelity.TraceNormRankBound
 public import Qatlib.Foundations.NilpotentGroups.ClassTwo
@@ -5432,6 +5462,7 @@ public import Qatlib.Foundations.OperatorErrors.UnitaryProducts.OperatorProductB
 public import Qatlib.Foundations.OperatorErrors.UnitaryProducts.StateEvolutionBounds
 public import Qatlib.Foundations.OrderPrimality.Certificates
 public import Qatlib.Foundations.OrderPrimality.GeneratorCount
+public import Qatlib.Foundations.OrthogonalMean.GramDeficit.OrthogonalBranchCovariance
 public import Qatlib.Foundations.PPTMatrix.OperatorCones.CompatibleRangeTransport
 public import Qatlib.Foundations.PPTMatrix.OperatorCones.Defs
 public import Qatlib.Foundations.PPTMatrix.OperatorCones.ForMathlib.PositiveRankOneCoefficient
@@ -6984,6 +7015,7 @@ public import Qatlib.Papers.DistinctLB26.MainResults.Framework.KnowledgeBound
 public import Qatlib.Papers.DistinctLB26.MainResults.Framework.Operators
 public import Qatlib.Papers.DistinctLB26.MainResults.Model.Setup
 public import Qatlib.Papers.DistribTest19.Closeness
+public import Qatlib.Papers.DivergChaos12.MainResults.PolynomialProxies
 public import Qatlib.Papers.DnfQuantum99.QuantumExamples
 public import Qatlib.Papers.DoubleBracket22.MainResults.Algebra.BracketBounds
 public import Qatlib.Papers.DoubleBracket22.MainResults.Algebra.CommutatorFormulas
@@ -7421,8 +7453,20 @@ public import Qatlib.Papers.GenGraphWalk25.OracleSum
 public import Qatlib.Papers.GenHidShift05.FiberGeometry.IntegerLattice
 public import Qatlib.Papers.GenHidShift05.FiberStats.Abundance
 public import Qatlib.Papers.GenHidShift05.FiberStats.FiberPgmBounds
+public import Qatlib.Papers.GenHidShift05.FourierLimits.InvertibleReadout
+public import Qatlib.Papers.GenHidShift05.FourierLimits.ReadoutTarget
+public import Qatlib.Papers.GenHidShift05.FourierLimits.RectangularReadout
+public import Qatlib.Papers.GenHidShift05.FourierLimits.SingleCopyFourier
 public import Qatlib.Papers.GenHidShift05.MainResults.MatrixSumCount
 public import Qatlib.Papers.GenHidShift05.MainResults.MatrixSumMoments
+public import Qatlib.Papers.GenHidShift05.ShiftPgm.FourierDensity
+public import Qatlib.Papers.GenHidShift05.ShiftPgm.FourierTarget
+public import Qatlib.Papers.GenHidShift05.ShiftPgm.OraclePreparation
+public import Qatlib.Papers.GenHidShift05.ShiftPgm.PgmFrame
+public import Qatlib.Papers.GenHidShift05.ShiftPgm.PgmSandwich
+public import Qatlib.Papers.GenHidShift05.ShiftPgm.PgmSupport
+public import Qatlib.Papers.GenHidShift05.ShiftPgm.PrepTarget
+public import Qatlib.Papers.GenHidShift05.ShiftPgm.SolutionBlocks
 public import Qatlib.Papers.GenerativeAdv25.MainResults.Model.Complexity
 public import Qatlib.Papers.GenerativeAdv25.MainResults.Model.FiniteLaws
 public import Qatlib.Papers.GenerativeAdv25.MainResults.Model.LossLandscape
@@ -9002,6 +9046,13 @@ public import Qatlib.Papers.ManyBodyFermi97.MainResults.SortingAntisymmetry
 public import Qatlib.Papers.ManyBodyFermi97.MainResults.TensorAction
 public import Qatlib.Papers.ManyBodyFermi97.MainResults.TwoLevelSynthesis
 public import Qatlib.Papers.ManyBodyFermi97.MainResults.TwoParticleAntisym
+public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.BornTraceConfidence
+public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.EntangledShadowMoments
+public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.MatrixTailScope
+public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.ProductShadowMoments
+public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.ShadowMomentBounds
+public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.SimultaneousBound
+public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.SiteMarginals
 public import Qatlib.Papers.ManyBodySim96.MainResults.Basic
 public import Qatlib.Papers.ManyBodySim96.MainResults.CostAssembly
 public import Qatlib.Papers.ManyBodySim96.MainResults.FirstOrderSelection
@@ -11503,6 +11554,8 @@ public import Qatlib.Papers.ReadManyQry11.MainResults.MatrixProductVerification
 public import Qatlib.Papers.ReadManyQry11.MainResults.QueryTransfer
 public import Qatlib.Papers.ReadManyQry11.MainResults.SourceModel
 public import Qatlib.Papers.ReadManyQry11.MainResults.UnknownCountSearch
+public import Qatlib.Papers.RealRandMeas25.OrthogonalFrame
+public import Qatlib.Papers.RealRandMeas25.SchmidtWitness
 public import Qatlib.Papers.Recommender18.MainResults.ColumnRejectionSampling
 public import Qatlib.Papers.Recommender18.MainResults.ModelBoundary
 public import Qatlib.Papers.Recommender18.MainResults.SourceDefinitions
@@ -12902,6 +12955,7 @@ public import Qatlib.Papers.TuraevViro10.MainResults.TwistWord
 public import Qatlib.Papers.TuraevViro10.MainResults.WrtBridge
 public import Qatlib.Papers.TurbReactive19.PhaseReadout
 public import Qatlib.Papers.TutteEmbed23.GroundedSystem
+public import Qatlib.Papers.TwoModeCat14.MainResults.HardCoherenceMask
 public import Qatlib.Papers.UnambigMeas25.MainResults.Algebra.PauliCode
 public import Qatlib.Papers.UnambigMeas25.MainResults.Average
 public import Qatlib.Papers.UnambigMeas25.MainResults.Combinatorics.CosetCount
@@ -13221,3 +13275,5 @@ public import Qatlib.Papers.ZetaCurves04.MainResults.Model.CoinDefs
 public import Qatlib.Papers.ZetaCurves04.MainResults.Model.CurveZetaDefs
 public import Qatlib.Papers.ZetaCurves04.MainResults.Proposition11
 public import Qatlib.Papers.ZetaCurves04.MainResults.Theorem1
+
+@[expose] public section

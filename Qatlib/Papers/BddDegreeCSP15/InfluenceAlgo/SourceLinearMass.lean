@@ -7,6 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.BddDegreeCSP15.FourierTools.SourceModel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 

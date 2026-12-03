@@ -23,7 +23,7 @@ public import Mathlib.Data.Set.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
 public import Mathlib.Order.Bounds.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

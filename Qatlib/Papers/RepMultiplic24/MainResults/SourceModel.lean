@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Combinatorics.Young.YoungDiagram
 public import Mathlib.Combinatorics.Young.SemistandardTableau
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

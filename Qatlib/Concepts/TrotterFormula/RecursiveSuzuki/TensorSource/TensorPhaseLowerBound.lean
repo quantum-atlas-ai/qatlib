@@ -11,7 +11,7 @@ public import Qatlib.Concepts.QueryComplexity.Amplification.PiTensorState
 public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

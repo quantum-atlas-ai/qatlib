@@ -1,11 +1,13 @@
 # Copyright (c) 2026 Qatlib Contributors. All rights reserved.
 # Released under Apache 2.0 license as described in the file LICENSE.
-"""Adapt the mounted copy of the pinned doc-gen4 output for static hosting."""
+"""Adapt and verify the mounted copy of the pinned doc-gen4 output."""
 
 import html
+from html.parser import HTMLParser
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 ASSETS = Path(__file__).with_name("site")
@@ -21,6 +23,54 @@ INDEX_HINT = re.compile(
 MASK_ICON = re.compile(r'<link rel="mask-icon"[^>]*>(?:</link>)?')
 SEARCH_INIT = re.compile(r"<script>document\.getElementById\('search_page_query'\)\.value = .*?</script>", re.S)
 SEARCH_ONCLICK = re.compile(r' onclick="javascript: form\.action=\'[^\']*search\.html\';"')
+
+
+class _DocgenPage(HTMLParser):
+    def __init__(self, path: Path) -> None:
+        super().__init__()
+        self.hrefs: list[str] = []
+        self.ids: set[str] = set()
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for name, value in attrs:
+            if value and name == "id":
+                self.ids.add(value)
+            if value and tag == "a" and name == "href":
+                self.hrefs.append(value)
+
+
+def verify_state_testing_estimator_link(repo_root: Path, out_dir: Path, site_url: str) -> list[str]:
+    """Check the rendered StateModel reference when the source module is present."""
+    pages = Path("Qatlib/Papers/StateTesting26/MainResults")
+    model_source = pages / "Model/StateModel.lean"
+    if not (repo_root / model_source).is_file():
+        return []
+
+    model = f"docs/{model_source.with_suffix('.html').as_posix()}"
+    outcome_maps = f"docs/{pages.as_posix()}/Moments/OutcomeMaps.html"
+    anchor = "Qatlib.Papers.StateTesting26.MainResults.Moments.agpMap"
+    for page in (model, outcome_maps):
+        if not (out_dir / page).is_file():
+            return [f"missing rendered API page: {page}"]
+
+    source_url = urljoin(site_url, model)
+    target = urlsplit(urljoin(site_url, outcome_maps))
+    expected = (target.scheme, target.netloc, unquote(target.path), anchor)
+    errors = []
+    for href in _DocgenPage(out_dir / model).hrefs:
+        try:
+            link = urlsplit(urljoin(source_url, href))
+        except ValueError:
+            continue
+        if (link.scheme, link.netloc, unquote(link.path), unquote(link.fragment)) == expected:
+            break
+    else:
+        errors.append(f"{model} -> missing link to {outcome_maps}#{anchor}")
+    if anchor not in _DocgenPage(out_dir / outcome_maps).ids:
+        errors.append(f"{outcome_maps} -> missing id: {anchor}")
+    return errors
 
 
 def patch_search(docs: Path) -> None:

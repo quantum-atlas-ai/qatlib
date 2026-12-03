@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.QcaDynamics.PeriodicNoGo.FiniteKernel
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.QcaDynamics.PeriodicNoGo.KernelTransport
 
 @[expose] public section

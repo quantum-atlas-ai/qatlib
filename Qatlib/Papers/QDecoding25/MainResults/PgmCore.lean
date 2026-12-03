@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QDecoding25.MainResults.DecodingModel
 public import Qatlib.Papers.QDecoding25.MainResults.TypicalEntropy
 

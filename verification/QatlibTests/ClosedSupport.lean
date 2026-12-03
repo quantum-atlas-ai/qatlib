@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.StarDecompSim10.MainResults.StarSupport
 public import Qatlib.Papers.QAOABddOcc14.MainResults.Aggregate
 public import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum.Parity
 
 @[expose] public section
 

@@ -59,7 +59,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 public import Mathlib.Order.Defs.Lattice
 public import Mathlib.Order.Lattice
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Push

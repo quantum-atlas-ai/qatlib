@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMechSim97.MainResults.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.BQPJonesPoly06.MainResults.Model.Basic
+public import Mathlib.Analysis.InnerProductSpace.Defs
 
 @[expose] public section
 

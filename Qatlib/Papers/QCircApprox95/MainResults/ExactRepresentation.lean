@@ -10,7 +10,7 @@ public import Qatlib.Concepts.LocalCircuits.LocalGateCosts.Costs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

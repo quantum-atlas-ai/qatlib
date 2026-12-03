@@ -9,7 +9,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Data.ZMod.ValMinAbs
 public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

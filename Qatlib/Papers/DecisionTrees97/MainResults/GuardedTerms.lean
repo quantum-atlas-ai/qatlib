@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorLocality
 public import Qatlib.Papers.DecisionTrees97.MainResults.RaisingHamiltonian
 public import Qatlib.Papers.DecisionTrees97.MainResults.ExactCoverGuards
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

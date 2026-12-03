@@ -119,7 +119,7 @@ public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.NormNum.Basic

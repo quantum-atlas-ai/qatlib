@@ -16,7 +16,7 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Order.Minimal
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.SemiDirectHSP06.MainResults.Defs
 public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Algebra.Group.TypeTags.Finite
 
 @[expose] public section
 

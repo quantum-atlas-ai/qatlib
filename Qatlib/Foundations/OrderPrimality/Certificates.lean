@@ -21,7 +21,6 @@ public import Mathlib.Data.ZMod.Defs
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -48,7 +47,7 @@ positive integer below `N` with nontrivial gcd proves nonprimality. See
 set_option autoImplicit false
 namespace Qatlib.Foundations.OrderPrimality.Certificates
 
-open Asymptotics Filter
+open Filter
 
 /-- If `N ≥ 2` and a unit modulo `N` has multiplicative order `N - 1`, then `N` is prime
 [DonisVelaGarciaEscartin2017]. -/

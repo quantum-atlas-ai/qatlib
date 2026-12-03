@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.SpanProgram07.MainResults.Maj3
 public import Qatlib.Papers.SpanProgram07.MainResults.WitnessSize
 public import Mathlib.Algebra.Order.Chebyshev
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

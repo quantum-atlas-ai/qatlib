@@ -2,6 +2,7 @@ module
 
 import Qatlib.Papers.MonteCarloInt20.QaeLaw.QuadraticBias
 import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 The consumer uses an explicit two-sample, non-constant payoff and the exact

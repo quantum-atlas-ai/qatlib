@@ -22,7 +22,7 @@ public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Function.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

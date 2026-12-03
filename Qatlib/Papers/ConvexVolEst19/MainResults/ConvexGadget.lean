@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.ConvexVolEst19.MainResults.LowerBound.SourceLowerBound
 
 @[expose] public section

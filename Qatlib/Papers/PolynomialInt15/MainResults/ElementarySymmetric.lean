@@ -9,7 +9,7 @@ module
 public import Mathlib.RingTheory.Polynomial.Vieta
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

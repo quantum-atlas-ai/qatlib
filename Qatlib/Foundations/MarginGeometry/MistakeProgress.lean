@@ -7,7 +7,6 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

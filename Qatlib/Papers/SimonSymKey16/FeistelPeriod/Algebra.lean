@@ -81,7 +81,7 @@ public import Mathlib.Logic.Function.Defs
 public import Mathlib.Order.Basic
 public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Ineq

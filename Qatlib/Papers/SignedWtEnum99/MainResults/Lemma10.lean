@@ -88,7 +88,7 @@ public import Mathlib.RingTheory.LocalRing.Defs
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.SignedWtEnum99.MainResults.QSEN
 
 @[expose] public section

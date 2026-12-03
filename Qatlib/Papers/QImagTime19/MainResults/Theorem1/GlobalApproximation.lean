@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QImagTime19.MainResults.LinearSpaceStep
 public import Qatlib.Papers.QImagTime19.MainResults.QLanczosBound.QLanczosVariational
 public import Qatlib.Papers.QImagTime19.MainResults.SourceModel

@@ -6,8 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
+public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Data.Nat.Size
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

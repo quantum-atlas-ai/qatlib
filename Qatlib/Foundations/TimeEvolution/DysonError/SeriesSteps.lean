@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Analysis.Normed.Operator.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

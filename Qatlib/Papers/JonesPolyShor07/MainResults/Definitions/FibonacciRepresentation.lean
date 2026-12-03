@@ -25,7 +25,7 @@ public import Mathlib.Data.Nat.Init
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Logic.Function.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.JonesPolyShor07.MainResults.Definitions.SpecialUnitary
 
 @[expose] public section

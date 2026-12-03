@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.Polynomial.AlgebraMap
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

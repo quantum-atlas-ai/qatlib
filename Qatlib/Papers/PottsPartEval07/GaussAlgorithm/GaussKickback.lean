@@ -36,7 +36,7 @@ public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.NumberTheory.MulChar.Basic
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Inv

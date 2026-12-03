@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.Complex.Order
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

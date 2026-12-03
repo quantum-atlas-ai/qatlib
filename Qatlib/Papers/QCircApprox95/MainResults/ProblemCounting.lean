@@ -9,7 +9,7 @@ module
 public import Qatlib.Foundations.BornMetrics.FiniteStats.MetricCore
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

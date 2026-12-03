@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.SearchStopping.KnownCount.ObservedSearchLowerBound
 public import Qatlib.Concepts.SearchStopping.KnownCount.ObservedDecisionLowerBound
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceSearchConsumers
 
 @[expose] public section

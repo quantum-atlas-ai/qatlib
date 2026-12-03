@@ -39,7 +39,7 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Init
 public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Tactic.NormNum.Inv

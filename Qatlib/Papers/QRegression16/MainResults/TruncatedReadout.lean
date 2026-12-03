@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.QRegression16.MainResults.Readout.SourceReadout
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

@@ -11,7 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

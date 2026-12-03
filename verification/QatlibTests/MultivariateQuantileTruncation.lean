@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 import Qatlib.Papers.MultivarMean21.MainResults.QuantileTruncation
+import Mathlib.Tactic.NormNum.RealSqrt
 
 /-!
 # Quantile truncation consumer checks

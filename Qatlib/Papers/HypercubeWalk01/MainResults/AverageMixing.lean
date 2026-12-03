@@ -10,7 +10,7 @@ public import Qatlib.Papers.HypercubeWalk01.MainResults.ContinuousWalk
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

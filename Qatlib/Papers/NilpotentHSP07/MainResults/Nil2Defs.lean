@@ -10,7 +10,9 @@ public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.GroupTheory.Subgroup.Center
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Group.Action.Pi
 
 @[expose] public section
 

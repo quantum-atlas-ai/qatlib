@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Logic.Function.Iterate
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 

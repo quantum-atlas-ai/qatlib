@@ -12,7 +12,7 @@ public import Qatlib.Papers.ExactSat15.MainResults.OracleGateCount
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

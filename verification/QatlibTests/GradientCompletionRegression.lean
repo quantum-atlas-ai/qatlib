@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Concepts.BlockEncoding.Basic
 public import Qatlib.Concepts.FourierRecovery.ModularFourier.FourierGradient
+import Mathlib.Tactic.NormNum.NatLog
 
 @[expose] public section
 

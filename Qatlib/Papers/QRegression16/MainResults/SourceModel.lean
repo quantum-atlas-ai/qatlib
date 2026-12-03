@@ -10,7 +10,7 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Matrix.Diagonal
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

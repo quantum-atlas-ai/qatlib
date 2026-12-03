@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QWalkDiff01.MainResults.Defs
 
 @[expose] public section

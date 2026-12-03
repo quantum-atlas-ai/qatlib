@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.QftPreparation.LocalQft
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QSystemSim96.MainResults.ShortTimeStepFactorization
 
 @[expose] public section

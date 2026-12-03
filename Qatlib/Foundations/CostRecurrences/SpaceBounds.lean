@@ -9,6 +9,9 @@ module
 public import Qatlib.Foundations.CostRecurrences.UniformCosts
 public import Mathlib.Data.Nat.Size
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 

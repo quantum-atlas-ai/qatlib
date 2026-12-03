@@ -6,8 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Data.Matrix.Block
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

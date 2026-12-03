@@ -10,7 +10,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Data.Fintype.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

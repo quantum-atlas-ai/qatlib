@@ -9,7 +9,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

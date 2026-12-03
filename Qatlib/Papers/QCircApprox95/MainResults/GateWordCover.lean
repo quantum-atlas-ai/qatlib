@@ -12,7 +12,7 @@ public import Qatlib.Concepts.LocalCircuits.LocalGateCosts.Costs
 public import Qatlib.Foundations.OperatorErrors.OperatorError
 public import Qatlib.Foundations.PureStateMath.BornBridge.RelabelOperatorNorm
 public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

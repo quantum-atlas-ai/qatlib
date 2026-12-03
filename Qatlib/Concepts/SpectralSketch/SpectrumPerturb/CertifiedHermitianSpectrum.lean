@@ -11,7 +11,7 @@ public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.MatrixComputationDe
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

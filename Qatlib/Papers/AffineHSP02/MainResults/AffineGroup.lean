@@ -10,7 +10,8 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

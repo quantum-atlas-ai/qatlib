@@ -7,6 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NonabelianHSP98.MainResults.VectorModel.Orthogonal
+public import Mathlib.Basic.Complex.Basic
+import Mathlib.Tactic.NormNum.Prime
 
 @[expose] public section
 

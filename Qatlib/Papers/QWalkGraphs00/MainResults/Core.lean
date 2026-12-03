@@ -12,7 +12,8 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Algebra.Order.Field
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.Complex.Basic
 
 @[expose] public section
 

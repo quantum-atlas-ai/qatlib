@@ -11,7 +11,7 @@ public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.ResidualModels
 public import Qatlib.Foundations.PureStateMath.Qubit
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

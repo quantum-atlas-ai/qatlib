@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.ResourceBounds.AsymBounds.ResourceBoundsRefinedDefs
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

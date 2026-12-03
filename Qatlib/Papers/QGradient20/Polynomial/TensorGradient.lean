@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Foundations.MatrixAlgebra.TensorDiff
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
 @[expose] public section
 

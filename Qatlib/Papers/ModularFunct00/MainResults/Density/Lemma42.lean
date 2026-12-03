@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

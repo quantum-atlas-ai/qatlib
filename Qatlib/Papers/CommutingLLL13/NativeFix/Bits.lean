@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Data.Fintype.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

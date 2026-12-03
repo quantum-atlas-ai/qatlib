@@ -14,7 +14,7 @@ public import Qatlib.Papers.DiagPowerBQP06.MainResults.SpectralMoment
 public import Qatlib.Papers.DiagPowerBQP06.MainResults.ReadoutBound
 public import Qatlib.Papers.DiagPowerBQP06.MainResults.Sampling
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

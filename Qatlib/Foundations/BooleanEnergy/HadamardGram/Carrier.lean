@@ -44,7 +44,6 @@ public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Init
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Eq
 public import Mathlib.Tactic.NormNum.Pow

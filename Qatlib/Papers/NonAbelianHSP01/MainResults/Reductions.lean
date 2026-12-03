@@ -12,7 +12,7 @@ public import Qatlib.Papers.NonAbelianHSP01.MainResults.HiddenNormalSubgroup
 public import Qatlib.Papers.NonAbelianHSP01.MainResults.CommutatorExtraSpecial
 public import Qatlib.Papers.NonAbelianHSP01.MainResults.ElementaryAbelianTwo
 public import Qatlib.Papers.NonAbelianHSP01.MainResults.AbelianHSP
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

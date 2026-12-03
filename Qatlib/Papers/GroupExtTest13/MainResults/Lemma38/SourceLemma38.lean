@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GroupExtTest13.MainResults.Cohomology.CohomologyDefs
+import Mathlib.Tactic.Linarith
 
 @[expose] public section
 

@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Asymptotics.Lemmas
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

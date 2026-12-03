@@ -76,7 +76,6 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
 public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.Module

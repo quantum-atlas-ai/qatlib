@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ShortPathOpt18.MainResults.SourceModel
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

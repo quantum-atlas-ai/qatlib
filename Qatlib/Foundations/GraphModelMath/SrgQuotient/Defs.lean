@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

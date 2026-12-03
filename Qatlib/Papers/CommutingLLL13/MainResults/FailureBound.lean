@@ -10,7 +10,7 @@ public import Qatlib.Papers.CommutingLLL13.MainResults.EtaBound
 public import Qatlib.Papers.CommutingLLL13.MainResults.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Nat.Cast.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

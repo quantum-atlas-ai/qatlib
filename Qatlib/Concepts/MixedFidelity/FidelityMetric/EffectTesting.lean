@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelity
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

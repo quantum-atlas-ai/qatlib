@@ -9,7 +9,8 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 @[expose] public section
 

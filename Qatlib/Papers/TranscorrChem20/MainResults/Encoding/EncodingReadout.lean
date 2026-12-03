@@ -11,7 +11,7 @@ public import Qatlib.Concepts.GateVocabulary.GateVocab.GateVocabulary
 public import Qatlib.Concepts.LocalMachine.LocalTransport.ControlledQueryCircuit
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Exponential
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.PauliClifford.PauliBasis
 
 @[expose] public section

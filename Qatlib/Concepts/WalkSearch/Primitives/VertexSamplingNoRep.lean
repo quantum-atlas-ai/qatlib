@@ -11,7 +11,7 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Algebra.Order.Field.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

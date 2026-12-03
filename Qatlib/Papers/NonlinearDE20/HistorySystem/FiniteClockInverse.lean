@@ -8,7 +8,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.Algebra.Ring.GeomSum
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

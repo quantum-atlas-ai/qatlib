@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

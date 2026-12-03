@@ -9,6 +9,7 @@ module
 public import Qatlib.Foundations.GraphFraction.CoverLP.MinimaxDual
 
 public import Qatlib.Foundations.ProbabilityCore.SimplexWeights
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

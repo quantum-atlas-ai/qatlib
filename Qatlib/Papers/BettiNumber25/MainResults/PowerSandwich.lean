@@ -6,7 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
 

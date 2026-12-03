@@ -8,6 +8,10 @@ module
 
 public import Qatlib.Papers.SimonSymKey16.FeistelPeriod.Algebra
 public import Mathlib.Logic.Equiv.Fintype
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section
 

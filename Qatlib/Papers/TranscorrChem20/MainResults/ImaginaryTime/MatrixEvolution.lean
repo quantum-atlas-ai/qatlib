@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.ImaginaryFlow.GroundLimit.SpectralDamping
 
 @[expose] public section

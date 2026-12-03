@@ -13,7 +13,7 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
 public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfacesDefs

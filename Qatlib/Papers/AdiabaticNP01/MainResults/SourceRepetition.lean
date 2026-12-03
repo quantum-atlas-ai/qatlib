@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Order.OrderClosed
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

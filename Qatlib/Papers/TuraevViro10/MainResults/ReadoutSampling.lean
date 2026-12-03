@@ -10,7 +10,7 @@ public import Qatlib.Papers.TuraevViro10.MainResults.HadamardTest
 public import Qatlib.Papers.TuraevViro10.MainResults.ApproximationGuarantee
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Concepts.AmplitudeCore.InvFreeSampling.BernoulliTail
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

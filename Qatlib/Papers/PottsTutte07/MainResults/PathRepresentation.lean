@@ -7,6 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PottsTutte07.MainResults.Definitions
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Analysis.Real.Sqrt
 
 @[expose] public section
 

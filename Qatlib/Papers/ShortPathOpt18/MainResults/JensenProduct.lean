@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.ShortPathOpt18.MainResults.SourceModel
 
 @[expose] public section

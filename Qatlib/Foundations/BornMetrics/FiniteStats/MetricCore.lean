@@ -7,7 +7,6 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Foundations.BornMetrics.FiniteStats.Defs
-public import Mathlib.Tactic
 
 @[expose] public section
 

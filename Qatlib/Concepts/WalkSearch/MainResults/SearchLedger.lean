@@ -9,6 +9,7 @@ module
 public import Qatlib.Concepts.WalkSearch.MainResults.PhaseGap
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Tactic.NormNum.RealSqrt
 
 @[expose] public section
 

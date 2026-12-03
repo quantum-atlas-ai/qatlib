@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import Mathlib.Tactic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

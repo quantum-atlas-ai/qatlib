@@ -9,7 +9,8 @@ module
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 

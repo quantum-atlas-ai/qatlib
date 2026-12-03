@@ -9,7 +9,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Group
 
 @[expose] public section
 

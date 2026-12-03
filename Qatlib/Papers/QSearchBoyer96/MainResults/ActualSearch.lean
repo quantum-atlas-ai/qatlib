@@ -10,7 +10,7 @@ public import Qatlib.Concepts.AmplitudeSearch.InterruptMin.ExpectedQueryCountere
 public import Qatlib.Concepts.SearchStopping.QueryLowerBound.Theorem7Corrected
 public import Qatlib.Concepts.SearchStopping.QueryLowerBound.Theorem8Corrected
 public import Qatlib.Papers.QSearchBoyer96.MainResults.Sec2KnownCountIterations
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

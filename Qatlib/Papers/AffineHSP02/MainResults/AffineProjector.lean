@@ -9,7 +9,7 @@ module
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.AffineHSP02.MainResults.AffineGroup
 
 @[expose] public section

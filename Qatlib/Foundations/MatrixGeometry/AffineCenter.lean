@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Basic.NNReal.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic.Module
 
 @[expose] public section
 

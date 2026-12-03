@@ -969,6 +969,23 @@
     "title": "Distributional property testing in a quantum world",
     "year": "2019"
   },
+  "DivergChaos12": {
+    "arxiv_id": "1203.6774",
+    "arxiv_version_used": "1203.6774v1",
+    "authors": [
+      "A. Kowalewska-Kudlaszyk",
+      "J. K. Kalaga",
+      "W. Leoński",
+      "V. Cao Long"
+    ],
+    "doi": "10.1016/j.physleta.2012.02.049",
+    "modules": [
+      "Qatlib/Papers/DivergChaos12/MainResults/PolynomialProxies.lean"
+    ],
+    "qatlas_paper_id": "qa_01m0qv1kv5rhrg6q176j27kzca",
+    "title": "Kullback-Leibler quantum divergence as an indicator of quantum chaos",
+    "year": "2012"
+  },
   "DnfQuantum99": {
     "authors": [
       "Nader H. Bshouty",
@@ -1495,7 +1512,19 @@
       "Wim van Dam"
     ],
     "modules": [
-      "Qatlib/Papers/GenHidShift05/FiberStats/FiberPgmBounds.lean"
+      "Qatlib/Papers/GenHidShift05/FiberStats/FiberPgmBounds.lean",
+      "Qatlib/Papers/GenHidShift05/FourierLimits/InvertibleReadout.lean",
+      "Qatlib/Papers/GenHidShift05/FourierLimits/ReadoutTarget.lean",
+      "Qatlib/Papers/GenHidShift05/FourierLimits/RectangularReadout.lean",
+      "Qatlib/Papers/GenHidShift05/FourierLimits/SingleCopyFourier.lean",
+      "Qatlib/Papers/GenHidShift05/ShiftPgm/FourierDensity.lean",
+      "Qatlib/Papers/GenHidShift05/ShiftPgm/FourierTarget.lean",
+      "Qatlib/Papers/GenHidShift05/ShiftPgm/OraclePreparation.lean",
+      "Qatlib/Papers/GenHidShift05/ShiftPgm/PgmFrame.lean",
+      "Qatlib/Papers/GenHidShift05/ShiftPgm/PgmSandwich.lean",
+      "Qatlib/Papers/GenHidShift05/ShiftPgm/PgmSupport.lean",
+      "Qatlib/Papers/GenHidShift05/ShiftPgm/PrepTarget.lean",
+      "Qatlib/Papers/GenHidShift05/ShiftPgm/SolutionBlocks.lean"
     ],
     "title": "Quantum algorithm for a generalized hidden shift problem",
     "year": "2005"
@@ -2689,6 +2718,29 @@
     ],
     "title": "Simulation of Many-Body Fermi Systems on a Universal Quantum Computer",
     "year": "1997"
+  },
+  "ManyBodyLearn21": {
+    "arxiv_id": "2106.12627",
+    "arxiv_version_used": "2106.12627v4",
+    "authors": [
+      "Hsin-Yuan Huang",
+      "Richard Kueng",
+      "Giacomo Torlai",
+      "Victor V. Albert",
+      "John Preskill"
+    ],
+    "doi": "10.1126/science.abk3333",
+    "modules": [
+      "Qatlib/Papers/ManyBodyLearn21/GroundLearning/BornTraceConfidence.lean",
+      "Qatlib/Papers/ManyBodyLearn21/GroundLearning/EntangledShadowMoments.lean",
+      "Qatlib/Papers/ManyBodyLearn21/GroundLearning/MatrixTailScope.lean",
+      "Qatlib/Papers/ManyBodyLearn21/GroundLearning/ProductShadowMoments.lean",
+      "Qatlib/Papers/ManyBodyLearn21/GroundLearning/ShadowMomentBounds.lean",
+      "Qatlib/Papers/ManyBodyLearn21/GroundLearning/SimultaneousBound.lean",
+      "Qatlib/Papers/ManyBodyLearn21/GroundLearning/SiteMarginals.lean"
+    ],
+    "title": "Provably efficient machine learning for quantum many-body problems",
+    "year": "2021"
   },
   "MatProdVerify04": {
     "arxiv_id": "quant-ph/0409035",
@@ -5362,6 +5414,26 @@
     "title": "The quantum query complexity of read-many formulas",
     "year": "2011"
   },
+  "RealRandMeas25": {
+    "arxiv_id": "2411.06013",
+    "arxiv_version_used": "2411.06013v2",
+    "authors": [
+      "Jin-Min Liang",
+      "Satoya Imai",
+      "Shuheng Liu",
+      "Shao-Ming Fei",
+      "Otfried Gühne",
+      "Qiongyi He"
+    ],
+    "doi": "10.1103/3nt1-jh38",
+    "modules": [
+      "Qatlib/Papers/RealRandMeas25/OrthogonalFrame.lean",
+      "Qatlib/Papers/RealRandMeas25/SchmidtWitness.lean"
+    ],
+    "qatlas_paper_id": "qa_01m0qvh7n4m6yc9c0v3t2xqrhw",
+    "title": "Real randomized measurements for analyzing properties of quantum states",
+    "year": "2025"
+  },
   "Recommender18": {
     "arxiv_id": "1807.04271",
     "arxiv_version_used": "v3",
@@ -6692,6 +6764,24 @@
     ],
     "title": "Quantum Tutte Embeddings",
     "year": "2023"
+  },
+  "TwoModeCat14": {
+    "arxiv_id": "1410.8421",
+    "arxiv_version_used": "1410.8421v3",
+    "authors": [
+      "E. Oudot",
+      "P. Sekatski",
+      "F. Fröwis",
+      "N. Gisin",
+      "N. Sangouard"
+    ],
+    "doi": "10.1364/josab.32.002190",
+    "modules": [
+      "Qatlib/Papers/TwoModeCat14/MainResults/HardCoherenceMask.lean"
+    ],
+    "qatlas_paper_id": "qa_01m0qv3nve404vbb8p581s9vf8",
+    "title": "Two-mode squeezed states as Schrödinger-cat-like states",
+    "year": "2014"
   },
   "UnambigMeas25": {
     "arxiv_id": "2510.07298",

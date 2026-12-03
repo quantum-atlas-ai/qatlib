@@ -10,7 +10,6 @@ public import Qatlib.Foundations.CbmdAnalysis.Core.KernelBounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
 public import Mathlib.Data.Nat.Factorial.BigOperators
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-public import Mathlib.Tactic
 
 @[expose] public section
 

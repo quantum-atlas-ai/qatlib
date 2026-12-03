@@ -40,7 +40,7 @@ public import Mathlib.Data.Set.Defs
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.GroupTheory.Index
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.Abel
 
 @[expose] public section

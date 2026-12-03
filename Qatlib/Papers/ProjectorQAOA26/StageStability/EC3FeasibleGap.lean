@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.ProjectorQAOA26.StageStability.OpNormBridge
 public import Qatlib.Papers.ProjectorQAOA26.StageStability.RankOneOpNorm
 

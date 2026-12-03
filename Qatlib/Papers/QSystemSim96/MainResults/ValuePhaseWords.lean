@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
 public import Qatlib.Concepts.QftPreparation.LocalQFTImplementation
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

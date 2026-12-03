@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Topology.Algebra.Order.Field
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QWalkGraphs00.MainResults.Core
 
 @[expose] public section

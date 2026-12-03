@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.SingleQuery97.MainResults.LinearCodeProgram
 
 @[expose] public section

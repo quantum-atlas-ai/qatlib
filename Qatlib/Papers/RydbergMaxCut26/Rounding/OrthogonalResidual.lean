@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.RydbergMaxCut26.Rounding.GaussianMatrix
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

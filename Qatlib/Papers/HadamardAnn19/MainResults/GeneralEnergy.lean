@@ -52,7 +52,7 @@ public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Disjoint
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.Lattice
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Eq
 public import Mathlib.Tactic.NormNum.Inv

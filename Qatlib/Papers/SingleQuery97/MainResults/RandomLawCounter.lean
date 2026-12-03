@@ -77,7 +77,7 @@ public import Mathlib.MeasureTheory.OuterMeasure.Defs
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Eq

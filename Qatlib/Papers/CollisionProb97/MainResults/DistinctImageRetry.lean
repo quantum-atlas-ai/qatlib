@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
 public import Qatlib.Concepts.FairRandomBits.GeometricRetry
 public import Mathlib.Probability.Distributions.Uniform
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

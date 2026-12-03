@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Ring.AddAut
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

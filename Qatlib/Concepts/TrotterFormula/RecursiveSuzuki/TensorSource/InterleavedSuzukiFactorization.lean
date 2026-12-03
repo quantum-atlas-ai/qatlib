@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegisters
 public import Qatlib.Concepts.TrotterFormula.RecursiveSuzuki.RecursiveSuzukiConsumers
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

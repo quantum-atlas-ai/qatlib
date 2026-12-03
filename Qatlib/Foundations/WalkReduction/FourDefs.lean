@@ -43,7 +43,6 @@ public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
 
 @[expose] public section
 

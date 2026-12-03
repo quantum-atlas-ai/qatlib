@@ -11,6 +11,7 @@ public import Qatlib.Papers.QWalkGraphs00.MainResults.Distribution
 public import Qatlib.Papers.QWalkGraphs00.MainResults.Times
 public import Mathlib.Algebra.Star.BigOperators
 public import Mathlib.Analysis.Complex.Norm
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

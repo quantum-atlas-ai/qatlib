@@ -11,7 +11,7 @@ public import Qatlib.Papers.CommutingLLL13.MainResults.EntropyChain
 public import Qatlib.Papers.CommutingLLL13.MainResults.FailureBound
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

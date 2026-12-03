@@ -6,9 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.GrpCommTest05.MainResults.GroupProductCounting
 public import Qatlib.Papers.GrpCommTest05.MainResults.CentralizerCommutator
+public import Mathlib.Data.Finset.Prod
 
 @[expose] public section
 

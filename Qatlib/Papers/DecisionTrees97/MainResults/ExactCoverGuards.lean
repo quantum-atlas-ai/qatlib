@@ -9,7 +9,8 @@ module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Data.Fin.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Basic
 
 @[expose] public section
 

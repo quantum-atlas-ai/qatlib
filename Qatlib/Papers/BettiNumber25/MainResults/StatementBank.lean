@@ -6,10 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.BettiNumber25.MainResults.TracePower
 public import Qatlib.Papers.BettiNumber25.MainResults.PowerSandwich
 public import Qatlib.Papers.BettiNumber25.MainResults.ComplementBlock
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section
 

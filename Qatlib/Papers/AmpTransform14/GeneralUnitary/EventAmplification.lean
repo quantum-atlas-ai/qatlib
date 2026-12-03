@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Foundations.OperatorErrors.OperatorError
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

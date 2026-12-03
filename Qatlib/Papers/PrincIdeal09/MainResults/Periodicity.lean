@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PrincIdeal09.MainResults.Framework
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
 

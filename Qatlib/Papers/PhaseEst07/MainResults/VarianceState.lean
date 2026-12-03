@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.PhaseEst07.MainResults.Shared.PathShift
 public import Qatlib.Papers.PhaseEst07.MainResults.Shared.SinusoidSums
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

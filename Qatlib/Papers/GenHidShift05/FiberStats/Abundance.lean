@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.GenHidShift05.MainResults.MatrixSumMoments
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

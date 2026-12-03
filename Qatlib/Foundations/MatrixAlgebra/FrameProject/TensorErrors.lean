@@ -83,7 +83,6 @@ public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.Nat
 public import Mathlib.Order.RelClasses
-public import Mathlib.Tactic
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result

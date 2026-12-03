@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.DihedralSub16.MainResults.DifferenceSetInfluence
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

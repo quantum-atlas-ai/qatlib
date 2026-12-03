@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.SpanProgReich09.MainResults.LinearChange
 public import Qatlib.Papers.SpanProgReich09.MainResults.BipartiteEigen
 public import Qatlib.Papers.SpanProgReich09.MainResults.SwapCompression
+import Mathlib.Tactic.NormNum.RealSqrt
 
 @[expose] public section
 

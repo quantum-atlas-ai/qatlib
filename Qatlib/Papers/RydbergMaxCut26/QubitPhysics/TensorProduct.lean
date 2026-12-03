@@ -9,7 +9,7 @@ module
 public import Qatlib.Foundations.PureStateMath.Qubit
 public import Qatlib.Concepts.ChannelTheory.Stinespring.ShadowEstimator
 public import QuantumInfo.ForMathlib.HermitianMat.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

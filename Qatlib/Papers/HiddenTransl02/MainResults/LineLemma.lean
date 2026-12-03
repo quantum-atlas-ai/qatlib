@@ -12,7 +12,7 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Data.Nat.Prime.Factorial
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fin.Rev
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

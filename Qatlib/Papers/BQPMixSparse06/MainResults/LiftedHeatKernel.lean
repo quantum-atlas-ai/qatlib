@@ -10,7 +10,7 @@ public import Qatlib.Papers.BQPMixSparse06.WalkCounts.LiftedL2WalkBound
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.SpecialFunctions.Exponential
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

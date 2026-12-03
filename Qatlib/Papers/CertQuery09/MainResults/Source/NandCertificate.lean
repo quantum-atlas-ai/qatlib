@@ -32,7 +32,7 @@ public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Lattice
 public import Mathlib.Order.RelClasses
 public import Mathlib.Order.SuccPred.Nat
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -32,7 +32,7 @@ public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Logic.Equiv.Prod
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

@@ -31,7 +31,7 @@ public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Init
 public import Mathlib.Data.ZMod.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Inv
 public import Mathlib.Tactic.NormNum.Result

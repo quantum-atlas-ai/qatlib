@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.QspSimulation.Achievability.MatrixExponentialApproximation
 public import Qatlib.Concepts.TrotterFormula.SuzukiFourth.SuzukiFourthOrder
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

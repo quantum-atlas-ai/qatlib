@@ -21,7 +21,7 @@ public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Data.Matrix.Diagonal
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

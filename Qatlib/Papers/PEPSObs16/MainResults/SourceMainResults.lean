@@ -11,7 +11,7 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

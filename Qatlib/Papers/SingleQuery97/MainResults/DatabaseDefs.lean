@@ -10,7 +10,7 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Nat.ModEq
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,7 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PEPSObs16.MainResults.SourceMainResults
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.Trace
 
 @[expose] public section
 

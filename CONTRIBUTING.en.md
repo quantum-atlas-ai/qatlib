@@ -23,6 +23,21 @@ lake exe get_cache
 lake build Qatlib.Foundations.ChannelTheory.ChoiKraus
 ```
 
+<a id="paper-intake"></a>
+
+## Contribute a paper
+
+Choose a paper by arXiv ID, DOI or title, or draw one from the bundled pool. The [paper contribution skill](.agents/skills/qatlib-public-paper-intake/SKILL.md) covers public duplicate checks, fixing the source edition, writing a Lean theorem and an importing consumer, updating the public catalog, and opening a PR from your fork to `quantum-atlas-ai/qatlib` on `main`.
+
+```sh
+skill=.agents/skills/qatlib-public-paper-intake
+python3 "$skill/scripts/choose_paper.py" --paper 'quant-ph/0005055v1'
+python3 "$skill/scripts/choose_paper.py" --seed my-draw > ../paper-draw.json
+python3 "$skill/scripts/choose_paper.py" --replay ../paper-draw.json
+```
+
+The draw records the public commit, seed and candidate-pool digest. Inspect the linked modules, bibliography and open PRs for the same result. Include the fixed source URL, SHA-256, theorem or page, Lean declarations, tested commit and validation results in your PR.
+
 ## Coding & Formalization Conventions
 
 - **Module placement (one-way dependency `Foundations ← Concepts ← Papers`)**:

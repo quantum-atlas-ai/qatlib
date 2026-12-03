@@ -67,7 +67,6 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.MeasureTheory.OuterMeasure.AE
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Order.Filter.Defs
-public import Mathlib.Tactic
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.Algebra.Monoid.Defs

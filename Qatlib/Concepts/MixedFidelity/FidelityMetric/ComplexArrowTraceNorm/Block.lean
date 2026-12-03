@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ComplexArrowTraceNorm.BlockDefs
 public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

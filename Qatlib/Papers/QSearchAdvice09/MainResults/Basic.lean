@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Finset.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QSearchAdvice09.MainResults.PowSums
 public import Qatlib.Papers.QSearchAdvice09.MainResults.Zalka
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.SearchCore

@@ -27,7 +27,6 @@ public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Init
-public import Mathlib.Tactic
 
 @[expose] public section
 

@@ -111,11 +111,17 @@ jobs:
           REPO_SLUG="quantum-atlas-ai/qatlib"
           S3_BASE="https://423d114d4989f5bc042102b9554f3eef.r2.cloudflarestorage.com/qatlib-cache/revisions/$REPO_SLUG/tc/$TC_DIR"
           if [ "${{ steps.meta.outputs.has_delta }}" = "true" ]; then
-            lake cache put-staged cache-staging --repo="$REPO_SLUG" --toolchain="$TC_RAW" --rev="delta-$TARGET_SHA-${{ github.run_id }}"
+            upload_curl="$(mktemp "$RUNNER_TEMP/qatlib-cache-curl.XXXXXX")"
+            cat > "$upload_curl" <<'SH'
+          #!/usr/bin/env bash
+          exec curl --retry-all-errors --parallel-max 12 "$@"
+          SH
+            chmod 700 "$upload_curl"
+            CURL="$upload_curl" lake cache put-staged cache-staging --repo="$REPO_SLUG" --toolchain="$TC_RAW" --rev="delta-$TARGET_SHA-${{ github.run_id }}"
           fi
-          curl -fsS --retry 3 --retry-delay 1 -X PUT -T cache-staging/full-outputs.jsonl \
+          curl -fsS --retry 3 --retry-all-errors --retry-delay 1 -X PUT -T cache-staging/full-outputs.jsonl \
             -H "Content-Type: application/vnd.reservoir.outputs+json-lines" \
             --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" "$S3_BASE/inputs/$INPUT_TREE.jsonl"
-          curl -fsS --retry 3 --retry-delay 1 -X PUT -T cache-staging/full-outputs.jsonl \
+          curl -fsS --retry 3 --retry-all-errors --retry-delay 1 -X PUT -T cache-staging/full-outputs.jsonl \
             -H "Content-Type: application/vnd.reservoir.outputs+json-lines" \
             --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" "$S3_BASE/$TARGET_SHA.jsonl"

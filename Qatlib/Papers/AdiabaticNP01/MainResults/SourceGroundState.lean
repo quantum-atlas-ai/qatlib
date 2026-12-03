@@ -7,6 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdiabaticNP01.MainResults.SourceExactCover
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity.Basic
+import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section
 

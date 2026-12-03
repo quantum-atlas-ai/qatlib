@@ -10,7 +10,7 @@ public import Qatlib.Papers.DetEstimate25.MainResults.SpectrumStats
 public import Qatlib.Concepts.KrausCompile.BornMoments.IndependentShots
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false

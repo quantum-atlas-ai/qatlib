@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Data.Matrix.Block
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

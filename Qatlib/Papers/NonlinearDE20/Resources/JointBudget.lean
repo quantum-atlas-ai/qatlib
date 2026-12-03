@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NonlinearDE20.Resources.ScalarBudgets
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

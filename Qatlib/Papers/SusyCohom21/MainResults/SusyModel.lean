@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

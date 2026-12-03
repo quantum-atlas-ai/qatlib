@@ -9,7 +9,7 @@ module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

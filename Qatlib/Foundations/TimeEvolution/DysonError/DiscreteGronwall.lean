@@ -7,7 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 

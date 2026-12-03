@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

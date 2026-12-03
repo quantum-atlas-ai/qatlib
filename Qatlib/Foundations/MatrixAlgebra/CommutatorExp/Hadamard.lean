@@ -9,7 +9,6 @@ module
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
-public import Mathlib.Tactic
 
 @[expose] public section
 

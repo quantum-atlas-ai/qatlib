@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.FullLossNuisance
 public import Qatlib.Concepts.SpinorSampling.Retained.LowSpinAccounting
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

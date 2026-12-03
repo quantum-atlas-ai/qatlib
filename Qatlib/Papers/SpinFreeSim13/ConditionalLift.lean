@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
 @[expose] public section
 

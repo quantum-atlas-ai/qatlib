@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QWalkSpeedup02.MainResults.Common.FiniteProbability
 public import Qatlib.Papers.QWalkSpeedup02.MainResults.Common.RpowArith
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

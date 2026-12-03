@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QSystemSim96.MainResults.QftKernelBridge
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

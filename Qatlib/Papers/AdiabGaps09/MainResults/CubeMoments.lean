@@ -7,10 +7,13 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Card
-public import Mathlib.Order.Filter.Basic
-public import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Order.Filter.AtTopBot.Defs
+import Mathlib.Tactic
+public import Mathlib.Algebra.Group.End
 
 @[expose] public section
 

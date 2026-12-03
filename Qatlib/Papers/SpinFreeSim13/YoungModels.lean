@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.ChannelTheory.TwirlChannel
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Algebra.Module.LinearMap.End
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -79,7 +79,7 @@ public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Disjoint
 public import Mathlib.Order.Lattice
 public import Mathlib.Order.RelClasses
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.Linarith.Lemmas

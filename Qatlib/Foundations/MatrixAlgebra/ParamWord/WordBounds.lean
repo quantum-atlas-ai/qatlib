@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Tactic
 
 @[expose] public section
 

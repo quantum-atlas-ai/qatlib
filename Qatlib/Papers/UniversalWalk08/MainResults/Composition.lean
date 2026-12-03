@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.List.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

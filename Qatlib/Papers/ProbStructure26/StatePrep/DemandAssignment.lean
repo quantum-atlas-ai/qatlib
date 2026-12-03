@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Finset.Image
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
 
 @[expose] public section
 

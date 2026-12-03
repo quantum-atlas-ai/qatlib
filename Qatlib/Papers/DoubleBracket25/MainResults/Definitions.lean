@@ -13,7 +13,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

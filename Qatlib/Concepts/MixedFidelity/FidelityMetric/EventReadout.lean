@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.EffectTesting
 public import Mathlib.MeasureTheory.VectorMeasure.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

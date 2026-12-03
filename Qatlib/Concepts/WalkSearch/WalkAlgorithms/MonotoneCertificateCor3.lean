@@ -10,7 +10,7 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

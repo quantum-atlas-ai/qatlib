@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

@@ -10,6 +10,7 @@ public import Qatlib.Papers.PottsTutte07.MainResults.Definitions
 public import Qatlib.Papers.PottsTutte07.MainResults.Scales
 public import Qatlib.Papers.PottsTutte07.MainResults.ComplexityDefs
 public import Qatlib.Papers.PottsTutte07.MainResults.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
 
 @[expose] public section
 

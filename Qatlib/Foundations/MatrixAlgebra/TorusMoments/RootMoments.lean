@@ -64,7 +64,6 @@ public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Order.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-public import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Pow
 public import Mathlib.Tactic.NormNum.Result

@@ -7,8 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

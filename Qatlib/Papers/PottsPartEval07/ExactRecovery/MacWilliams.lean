@@ -67,7 +67,7 @@ public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.Order.Basic
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.CopyEvolution.Discriminate.ParallelQSVT
 public import Qatlib.Concepts.SignalPrimitive.MainResults.Theorem1Simulation
 public import Qatlib.Concepts.SignalPrimitive.MainResults.Theorem1TaylorTruncationLowc

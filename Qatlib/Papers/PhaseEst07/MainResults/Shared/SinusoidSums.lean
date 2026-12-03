@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

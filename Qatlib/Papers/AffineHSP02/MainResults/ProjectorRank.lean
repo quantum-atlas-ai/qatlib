@@ -13,7 +13,7 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.AffineHSP02.HarmonicCore.GaussSums
 
 @[expose] public section

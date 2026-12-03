@@ -9,8 +9,8 @@ module
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Combinatorics.SimpleGraph.Clique
-public import Mathlib.Tactic
 public import Qatlib.Foundations.ProbabilityCore.SimplexWeights
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

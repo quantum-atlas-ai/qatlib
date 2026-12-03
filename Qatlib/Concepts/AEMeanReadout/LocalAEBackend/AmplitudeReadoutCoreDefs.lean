@@ -349,4 +349,20 @@ def effCountBitBudget (N k : ℕ) : ℕ := Nat.clog 2 (N + 1) + k + 8
 /-- The effective counting space budget equal to twice its bit budget plus four. -/
 def effCountSpaceBudget (N k : ℕ) : ℕ := 2 * effCountBitBudget N k + 4
 
+/-- The rational arithmetic mean of the request payoff values, with rational division at zero. -/
+abbrev ReadoutRequest.payoffMean (r : ReadoutRequest) : ℚ :=
+  (∑ i : Fin r.basisSize, r.payoff i) / r.basisSize
+
+/-- The zero-wire program with a single payoff-table layer and a constant mean decoder. -/
+abbrev ReadoutRequest.zeroWireProgram (r : ReadoutRequest) : ReadoutProgram :=
+  ⟨0, r.prec, [], [], ⟨1, r.basisSize, fun _ z => r.payoff z⟩, [], [],
+    fun _ => r.payoffMean, 0⟩
+
+/-- The ledger for the zero-wire program, with one forward and one inverse access. -/
+abbrev ReadoutLedger.zeroWire : ReadoutLedger := ⟨0, 0, 0, 0, 0, 1, 1⟩
+
+/-- The zero-wire program's error record, with no error beyond the input budget. -/
+abbrev ReadoutRequest.zeroWireError (r : ReadoutRequest) : JointErrorRecord :=
+  ⟨r.inputBudget, 0, 0, 0⟩
+
 end Qatlib.Concepts.AEMeanReadout.LocalAEBackend

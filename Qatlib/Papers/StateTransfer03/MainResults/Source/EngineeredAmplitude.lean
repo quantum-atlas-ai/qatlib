@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.StateTransfer03.MainResults.Source.EngineeredChain
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

@@ -11,7 +11,7 @@ public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

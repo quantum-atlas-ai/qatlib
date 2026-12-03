@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Module.Submodule.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Qatlib.Papers.HiddenTransl02.MainResults.LineLemma
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

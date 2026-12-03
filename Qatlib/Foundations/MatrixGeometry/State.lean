@@ -66,7 +66,6 @@ public import Mathlib.Logic.Equiv.Set
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import Mathlib.RingTheory.Coalgebra.IsFrobenius
 public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

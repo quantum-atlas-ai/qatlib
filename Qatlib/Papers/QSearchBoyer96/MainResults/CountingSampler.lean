@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AmplitudeCountingConsumers
 public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Theorem5ApproximateCountingQuan
 public import Qatlib.Concepts.SearchStopping.Gate.Section6SourceGateSubgoal
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

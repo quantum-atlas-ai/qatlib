@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.TuraevViro10.MainResults.WrtBridge
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.TuraevViro10.MainResults.HadamardTest
 
 @[expose] public section

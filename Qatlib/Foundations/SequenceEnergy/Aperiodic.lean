@@ -7,7 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section
 

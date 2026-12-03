@@ -45,7 +45,7 @@ public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Function.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
 public import Qatlib.Concepts.HspRecovery.BackendAudit.FiniteAbelianDuality
 

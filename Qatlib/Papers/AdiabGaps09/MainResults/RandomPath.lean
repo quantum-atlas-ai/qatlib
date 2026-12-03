@@ -10,7 +10,7 @@ public import Qatlib.Papers.AdiabGaps09.MainResults.CubeMoments
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

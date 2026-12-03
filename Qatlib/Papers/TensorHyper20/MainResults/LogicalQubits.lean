@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Data.Nat.Log
 public import Qatlib.Papers.TensorHyper20.MainResults.Definitions
 

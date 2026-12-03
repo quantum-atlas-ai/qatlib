@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

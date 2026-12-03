@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AffineHSP02.MainResults.QHedralGroup
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

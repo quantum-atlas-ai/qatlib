@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential

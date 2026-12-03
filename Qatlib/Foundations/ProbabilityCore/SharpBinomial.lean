@@ -78,7 +78,6 @@ public import Mathlib.Order.Lattice
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Probability.Distributions.Binomial
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
-public import Mathlib.Tactic
 public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.Linarith.Lemmas

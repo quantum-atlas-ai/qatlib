@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.GraphCollis13.QueryBound.Model.GraphCollisionModel
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Finset.Range
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

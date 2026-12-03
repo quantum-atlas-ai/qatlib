@@ -16,6 +16,7 @@ public import QatlibTests.AccessibleEvenBushRegression
 public import QatlibTests.ActualQaeVarianceRegression
 public import QatlibTests.ActualRestartExpectationCoreRegression
 public import QatlibTests.AdaptiveClassicalQueriesRegression
+public import QatlibTests.AdaptiveGaussianInformationRegression
 public import QatlibTests.AdaptiveRecordResponseRegression
 public import QatlibTests.AdaptiveTest26PureCertification
 public import QatlibTests.AdditiveBasis
@@ -132,6 +133,7 @@ public import QatlibTests.CompactSplitRegression
 public import QatlibTests.CompiledDJArtifactRegression
 public import QatlibTests.ComputableDyadicInput
 public import QatlibTests.ComputationTreeRegression
+public import QatlibTests.ConditionalDensityBiasRegression
 public import QatlibTests.ConfFieldStaggeredCAR
 public import QatlibTests.ConnectedCommutatorsConsumer
 public import QatlibTests.ContDiscWalk08OperatorNorm
@@ -180,6 +182,7 @@ public import QatlibTests.DiracEquation16AppendixReadoutRegression
 public import QatlibTests.DirichletPath
 public import QatlibTests.DiscardedPhaseReadout
 public import QatlibTests.DiscountedGbmMartingale
+public import QatlibTests.DiscreteObservables
 public import QatlibTests.DisjointWorkspaceComposeCoreRegression
 public import QatlibTests.DissipativeSimulationRegression
 public import QatlibTests.DistTesting09AmplitudeRegression
@@ -187,6 +190,7 @@ public import QatlibTests.DistinctLB26Execution
 public import QatlibTests.DistinctLB26ExecutionInterfaces
 public import QatlibTests.DistinctLB26WeightedTransfer
 public import QatlibTests.DistributionTestingRegression
+public import QatlibTests.DivergChaos12
 public import QatlibTests.DivideConquerRegression
 public import QatlibTests.DmdGramOverlapRegression
 public import QatlibTests.DouBlockPerturbationRegression
@@ -238,6 +242,7 @@ public import QatlibTests.FeedbackWaveModesConsumer
 public import QatlibTests.FermatLiarIndex
 public import QatlibTests.FiberPgmBoundsConsumer
 public import QatlibTests.FiniteArithmeticRegression
+public import QatlibTests.FiniteCertificateArithmetic
 public import QatlibTests.FiniteCopyHelstromCoverageRegression
 public import QatlibTests.FiniteDiamondQdriftCompletionRegression
 public import QatlibTests.FiniteFieldCutoffConsumer
@@ -284,9 +289,16 @@ public import QatlibTests.GaussBosonic24MomentsRegression
 public import QatlibTests.GaussSumEst02ImprimitiveLiftRegression
 public import QatlibTests.GaussianBinaryFFTRegression
 public import QatlibTests.GaussianCutoffInstrument
+public import QatlibTests.GaussianPrefixPreparationRegression
 public import QatlibTests.GaussianProcessReadout
 public import QatlibTests.GaussianProduct
 public import QatlibTests.GaussianUnitHSPRegression
+public import QatlibTests.GenPgmFrame
+public import QatlibTests.GenPgmSandwich
+public import QatlibTests.GenPgmSupport
+public import QatlibTests.GenShiftFourier
+public import QatlibTests.GenShiftPrep
+public import QatlibTests.GenSingleReadout
 public import QatlibTests.GeneralAdversaryCoreRegression
 public import QatlibTests.GeneralAdversaryRegression
 public import QatlibTests.GeneralizedGraphRegression
@@ -342,6 +354,11 @@ public import QatlibTests.HhlLinearSolveRegression
 public import QatlibTests.HiddenGraphQueriesRegression
 public import QatlibTests.HiddenLinearFourierRegression
 public import QatlibTests.HiddenLinearRegression
+public import QatlibTests.HiddenRectangularReadout
+public import QatlibTests.HiddenShiftBlocks
+public import QatlibTests.HiddenShiftFourier
+public import QatlibTests.HiddenShiftPrep
+public import QatlibTests.HiddenSingleFourier
 public import QatlibTests.HiddenTransl02CosetStateRegression
 public import QatlibTests.HighPrecisionLchsCompletionRegression
 public import QatlibTests.HittingTimes08RotationEuclidean
@@ -426,6 +443,12 @@ public import QatlibTests.MUBCompletion26BoundaryPoints
 public import QatlibTests.MajorityAndRestrictionRegression
 public import QatlibTests.MajorityPhaseTestConsumer
 public import QatlibTests.MajorityReadout
+public import QatlibTests.ManyBodyEntangledMoment
+public import QatlibTests.ManyBodyProductMoment
+public import QatlibTests.ManyBodyShadowMoments
+public import QatlibTests.ManyBodySiteMarginal
+public import QatlibTests.ManyBodyTailScope
+public import QatlibTests.ManyBodyTraceConfidence
 public import QatlibTests.MarkovChainsFlatSpectrum
 public import QatlibTests.MatProdVerify04WrongRowConsumer
 public import QatlibTests.MatrixBackendConsumer
@@ -515,6 +538,11 @@ public import QatlibTests.NonrevGeometricWalk
 public import QatlibTests.NormalKernelSamplingRegression
 public import QatlibTests.NormalizedLikelihoodRegression
 public import QatlibTests.NormalizedNetworkReadout
+public import QatlibTests.NormalizedTargetChoiRankReadoutRegression
+public import QatlibTests.NormalizedTargetFamilyReadoutRegression
+public import QatlibTests.NormalizedTargetHalfPhaseRegression
+public import QatlibTests.NormalizedTargetProbeCalibrationRegression
+public import QatlibTests.NormalizedTargetRegression
 public import QatlibTests.OQAccessCoordinate
 public import QatlibTests.OQAccessLower1
 public import QatlibTests.OQAccessLower2
@@ -549,6 +577,7 @@ public import QatlibTests.ObservedWordCountsConsumer
 public import QatlibTests.OneDimSim15ResidualEvolutionRegression
 public import QatlibTests.OneStepDeclarationRegression
 public import QatlibTests.OneStepMixingRegression
+public import QatlibTests.OpenCubeLattice
 public import QatlibTests.OperatorConsumerRegression
 public import QatlibTests.OptimalFixedPointCompletionRegression
 public import QatlibTests.OptimizerFeedbackReplayRegression
@@ -565,6 +594,7 @@ public import QatlibTests.OrderedSchurConsumerRegression
 public import QatlibTests.OrderedSearch25SymmetryConsumer
 public import QatlibTests.OrderedSearchSourceEndpointsRegression
 public import QatlibTests.OrientedIncidenceConsumer
+public import QatlibTests.OrthogonalBranchCovarianceRegression
 public import QatlibTests.OrthogonalSignMarginConsumer
 public import QatlibTests.OverlapGapGoh26Euclidean
 public import QatlibTests.OverlapGapGoh26SignReadout
@@ -791,6 +821,7 @@ public import QatlibTests.ReactionStrangLogRegression
 public import QatlibTests.ReadManyQry11MatrixProduct
 public import QatlibTests.ReadoutDimensionConsumer
 public import QatlibTests.RealLineQuadrature
+public import QatlibTests.RealRandMeas25Consumer
 public import QatlibTests.Recommender18RejectionSampling
 public import QatlibTests.RecoveryRegionRegression
 public import QatlibTests.RectangularSchattenRegression
@@ -972,6 +1003,7 @@ public import QatlibTests.StreamingCollisionRegression
 public import QatlibTests.SublinearEntropyRegression
 public import QatlibTests.SubstringLceRegression
 public import QatlibTests.SubstringLengthRegression
+public import QatlibTests.SuccessReadoutRank
 public import QatlibTests.SuperGrover22ShortPath
 public import QatlibTests.SuperfluidBundleTwistWrithe
 public import QatlibTests.SuperfluidHel18AnalysisRegression
@@ -1048,6 +1080,7 @@ public import QatlibTests.TuraevViroLogarithmicReadout
 public import QatlibTests.TurbulentConversionRegression
 public import QatlibTests.TutteGroundedRegression
 public import QatlibTests.TwoLevelSearchDynamics
+public import QatlibTests.TwoModeHardMask
 public import QatlibTests.TwoQueryTransferRegression
 public import QatlibTests.UnambiguousFourierOptimumRegression
 public import QatlibTests.UnboundedExecutionRemainderCompletionRegression
@@ -1089,3 +1122,5 @@ public import QatlibTests.YepezLatticeStepRegression
 public import QatlibTests.YoungContent
 public import QatlibTests.ZeroSumGames19ExplicitGame
 public import QatlibTests.ZeroSumGibbsMirrorDescent
+
+@[expose] public section

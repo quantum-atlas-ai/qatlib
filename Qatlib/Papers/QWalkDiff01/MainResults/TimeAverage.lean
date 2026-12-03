@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Basic.Complex.BigOperators
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QWalkDiff01.MainResults.LimitingDistribution
 
 @[expose] public section

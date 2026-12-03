@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.SpanProgram07.MainResults.WitnessSize
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

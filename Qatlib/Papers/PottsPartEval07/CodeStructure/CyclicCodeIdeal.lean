@@ -47,7 +47,7 @@ public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

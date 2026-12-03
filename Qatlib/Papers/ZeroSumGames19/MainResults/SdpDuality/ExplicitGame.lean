@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.ZeroSumGames19.MainResults.SdpDuality.SourceLemma12
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.Lattice
+import Mathlib.Algebra.BigOperators.Field
 
 /-! # The explicit LP normalization and the two game-value branches
 

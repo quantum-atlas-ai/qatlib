@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.SpanProgram07.MainResults.WitnessSize
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

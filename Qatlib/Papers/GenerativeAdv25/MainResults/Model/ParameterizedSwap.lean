@@ -13,7 +13,7 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.GroupTheory.Perm.Support
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

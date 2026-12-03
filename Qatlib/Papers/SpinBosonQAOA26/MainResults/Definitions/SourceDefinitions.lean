@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.BosonFock.BosonOperators.Basic
 
 @[expose] public section

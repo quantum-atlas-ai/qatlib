@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NilpotentHSP07.MainResults.Nil2Defs
+import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section
 

@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.SemiDirectHSP06.MainResults.Proposition6GeneratedInclusion
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
 public import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Tactic.Group
 
 @[expose] public section
 

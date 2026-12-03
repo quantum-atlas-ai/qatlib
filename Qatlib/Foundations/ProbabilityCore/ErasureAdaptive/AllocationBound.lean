@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Foundations.ProbabilityCore.ErasureAdaptive.SurvivalDP
 public import Qatlib.Foundations.ProbabilityCore.ErasureAdaptive.Allocation
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

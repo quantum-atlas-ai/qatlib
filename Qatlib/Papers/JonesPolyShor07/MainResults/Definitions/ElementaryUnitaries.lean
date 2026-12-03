@@ -44,7 +44,7 @@ public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Init
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Logic.Equiv.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Inv
 public import Mathlib.Tactic.NormNum.Result

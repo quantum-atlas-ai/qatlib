@@ -11,7 +11,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Finset.Range
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

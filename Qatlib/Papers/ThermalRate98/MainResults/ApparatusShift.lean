@@ -40,7 +40,7 @@ public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Prod.Basic
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Logic.Equiv.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

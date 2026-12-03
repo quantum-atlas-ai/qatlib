@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.KoopmanSim26.StatePrep.ObservablePreparation
 public import Qatlib.Concepts.LchsSimulation.StaticLchs.BitSampledPreparedSearch
 public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

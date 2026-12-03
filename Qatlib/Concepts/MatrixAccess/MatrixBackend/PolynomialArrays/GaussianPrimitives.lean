@@ -9,7 +9,7 @@ module
 public import Mathlib.Data.Nat.Size
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.Nat.BinaryRec
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.NativeNumerics.PhaseSynthesis.GaussianResponseData
 
 @[expose] public section

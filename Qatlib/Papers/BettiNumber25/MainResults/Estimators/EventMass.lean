@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Papers.BettiNumber25.MainResults.Estimators.SourceEstimator

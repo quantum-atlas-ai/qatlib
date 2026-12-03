@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
+import hashlib
 import gzip
 import html
 from html.parser import HTMLParser
@@ -35,7 +36,8 @@ from collections import defaultdict
 from typing import Any
 from urllib.parse import quote, unquote, urlsplit
 
-from site_docgen import adapt_docgen
+from paper_index import arxiv_reference, identifiers, load_graph, package_intake, project_catalog, release_revision
+from site_docgen import adapt_docgen, verify_state_testing_estimator_link
 
 GITHUB_REPO_URL = "https://github.com/quantum-atlas-ai/qatlib"
 CACHE_CDN_URL = "https://lake-cache.quantum-atlas.ai"
@@ -1048,13 +1050,43 @@ def apply_panel_metadata(catalog: dict[str, Any], metadata: dict[str, Any]) -> d
 
 
 def build_panel_papers(
-    bib_entries: list[dict[str, Any]], catalog: dict[str, Any], metadata: dict[str, Any]
+    bib_entries: list[dict[str, Any]], catalog: dict[str, Any], metadata: dict[str, Any],
+    public_records: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Merge bibliography entries, source paper units, and optional claims."""
     by_key = {entry["key"]: dict(entry) for entry in bib_entries}
     source_papers = {
         unit["id"]: unit for unit in catalog["units"] if unit["level"] == "Papers"
     }
+    # A paper Unit and its BibTeX entry often have different keys. Share evidence only
+    # when an identifier matches unambiguously in both collections; preserve both URLs.
+    cite_ids: dict[tuple[str, str], set[str]] = defaultdict(set)
+    paper_ids: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for key, row in by_key.items():
+        row["cite_key"] = key
+        for ident in identifiers(row.get("doi", ""), row.get("eprint", "")):
+            cite_ids[ident].add(key)
+    for key, identity in (public_records or {}).items():
+        for ident in identifiers(identity.get("doi", ""), arxiv_reference(identity)):
+            paper_ids[ident].add(key)
+    for key, identity in (public_records or {}).items():
+        if not re.fullmatch(r"[\w.-]+", key) or key in {".", ".."}:
+            raise ValueError(f"Invalid public paper ID: {key}")
+        matches = {cite for ident in identifiers(identity.get("doi", ""), arxiv_reference(identity))
+                   if paper_ids[ident] == {key} for cite in cite_ids[ident]}
+        citation = key if key in by_key else next(iter(matches)) if len(matches) == 1 else None
+        if citation:
+            by_key[citation]["evidence_id"] = key
+        row = by_key.setdefault(key, dict(by_key[citation]) if citation else
+                               {"section_id": "00", "section_title": "General"})
+        row.update(key=key, in_catalog=True, evidence_id=key)
+        for dest, src in (("title", "title"), ("doi", "doi"), ("year", "year")):
+            if identity.get(src):
+                row[dest] = str(identity[src])
+        if arxiv := arxiv_reference(identity):
+            row["eprint"] = arxiv
+        if identity.get("authors"):
+            row["authors"] = ", ".join(identity["authors"])
     metadata_papers = {paper.get("id"): paper for paper in metadata.get("papers", [])}
     for key, paper in metadata_papers.items():
         record = by_key.setdefault(
@@ -1087,7 +1119,7 @@ def build_panel_papers(
         if identity.get("authors") and not record.get("authors"):
             record["authors"] = ", ".join(identity["authors"])
     for record in by_key.values():
-        record["source_unit"] = source_papers.get(record["key"])
+        record["source_unit"] = source_papers.get(record.get("evidence_id", record["key"]))
         record.setdefault("metadata", metadata_papers.get(record["key"]))
         record["claims"] = (record.get("metadata") or {}).get("claims", [])
         record["references"] = (record.get("metadata") or {}).get("references", [])
@@ -1500,7 +1532,7 @@ def rewrite_repo_href(href: str, source_rel: str, lang: str, root_prefix: str) -
     anchor = f"#{frag}" if sep else ""
 
     src_dir = Path(source_rel).parent
-    resolved = os.path.normpath((src_dir / path_part).as_posix()).lstrip("./")
+    resolved = os.path.normpath((src_dir / path_part).as_posix())
 
     guides = {
         f"{stem}{locale['md_suffix']}.md": url_for(key, page)
@@ -1508,6 +1540,8 @@ def rewrite_repo_href(href: str, source_rel: str, lang: str, root_prefix: str) -
         for key, locale in LOCALES.items()
     }
     guides["CHANGELOG.md"] = url_for(lang, "changelog.html")
+    if resolved.startswith(".agents/skills/qatlib-public-paper-intake/"):
+        return root_prefix + "assets/skills/" + quote(resolved.removeprefix(".agents/skills/")) + anchor
     if resolved in guides:
         target = guides[resolved]
         return root_prefix + target + (anchor if "#" not in target else "")
@@ -3084,39 +3118,6 @@ SITE_JS = """(() => {
     window.addEventListener("hashchange", focusHashCard);
   }
 
-  // Bibliography Explorer filtering
-  const bibList = document.getElementById("bib-explorer-list");
-  if (bibList) {
-    const searchInput = document.getElementById("explorer-search");
-    const chapterSelect = document.getElementById("chapter-filter");
-    const onlyFormalized = document.getElementById("formalized-only");
-    const statusEl = document.getElementById("explorer-status");
-    const cards = Array.from(bibList.querySelectorAll(".bib-card"));
-
-    const applyBibFilter = () => {
-      const q = (searchInput?.value || "").trim().toLowerCase();
-      const sec = chapterSelect?.value || "all";
-      const reqForm = Boolean(onlyFormalized?.checked);
-      let shown = 0;
-      cards.forEach((c) => {
-        const secOk = sec === "all" || c.dataset.section === sec;
-        const formOk = !reqForm || c.dataset.formalized === "1";
-        const textOk = !q || (c.dataset.search || "").includes(q);
-        const vis = secOk && formOk && textOk;
-        c.style.display = vis ? "" : "none";
-        if (vis) shown++;
-      });
-      if (statusEl) {
-        const tpl = statusEl.dataset.template || "{shown} / {total}";
-        statusEl.textContent = tpl.replace("{shown}", String(shown)).replace("{total}", String(cards.length));
-      }
-    };
-    if (searchInput) searchInput.addEventListener("input", applyBibFilter);
-    if (chapterSelect) chapterSelect.addEventListener("change", applyBibFilter);
-    if (onlyFormalized) onlyFormalized.addEventListener("change", applyBibFilter);
-    applyBibFilter();
-  }
-
   // Nav search form submission via JS navigation (compatible with strict CSP form-action 'none')
   document.querySelectorAll(".nav-search-form").forEach((form) => {
     form.addEventListener("submit", (e) => {
@@ -3753,7 +3754,7 @@ def build_modules_explorer_body(
       </div>
     </div>
 
-    <div id="explorer-status" class="results-status" data-template="{html.escape(status_tpl)}">
+    <div id="explorer-status" role="status" class="results-status" data-template="{html.escape(status_tpl)}">
       {html.escape(status_tpl.format(shown=len(dirs), total=len(dirs)))}
     </div>
 
@@ -3771,11 +3772,13 @@ def build_papers_explorer_body(
     bib_sections: list[dict[str, Any]],
     bib_entries: list[dict[str, Any]],
     panel_papers: list[dict[str, Any]] | None = None,
+    revision: str | None = None, intake_anchor: bool = False, skill_archive: str | None = None,
 ) -> str:
     page_prefix = root_prefix + url_for(lang)
     docs_prefix = f"{root_prefix}docs/"
     copy_lbl = strings_for(lang)["ui"]["copy"]
     paper_rows = panel_papers or bib_entries
+    bib_keys = {entry["key"] for entry in bib_entries}
 
     t = strings_for(lang)["bibliography"]
     counts = {"chapters": len(bib_sections), "references": len(paper_rows)}
@@ -3793,13 +3796,16 @@ def build_papers_explorer_body(
     for sec in bib_sections:
         options_html.append(
             f'<option value="{html.escape(sec["id"])}">'
-            f'{html.escape(sec["id"])}. {html.escape(sec_label(sec["id"], sec["title"]))} ({sec["count"]})</option>'
+            f'{html.escape(sec["id"])}. {html.escape(sec_label(sec["id"], sec["title"]))}</option>'
         )
+
+    if any(p.get("section_id") == "00" for p in paper_rows) and not any(sec["id"] == "00" for sec in bib_sections):
+        options_html.append(f'<option value="00">{html.escape(t["unassigned"])}</option>')
 
     cards_html: list[str] = []
     for ent in paper_rows:
         linked_dirs = ent.get("cited_by_dirs", []) or ent.get("section_related", [])
-        has_direct = "1" if ent.get("cited_by_dirs") else "0"
+        has_direct = "1" if ent.get("cited_by_dirs") or ent.get("source_unit") or ent.get("evidence_id") else "0"
         venue_parts = [p for p in [ent.get("venue", ""), f'vol. {ent.get("volume", "")}' if ent.get("volume") else "", ent.get("year", "")] if p]
         venue_line = ", ".join(venue_parts)
         section_id = ent.get("section_id", "00")
@@ -3836,9 +3842,11 @@ def build_papers_explorer_body(
                 f'<a class="bib-ext-badge" href="{html.escape(ent.get("url", ""))}" '
                 f'target="_blank" rel="noopener">URL ↗</a>'
             )
-        ext_links.append(
-            f'<a class="bib-ext-badge" href="{docs_prefix}references.html#ref_{html.escape(ent.get("key", ""))}">{t["docgen_badge_lbl"]}</a>'
-        )
+        cite_key = ent.get("cite_key") or (ent["key"] if ent["key"] in bib_keys else None)
+        if cite_key:
+            ext_links.append(
+                f'<a class="bib-ext-badge" href="{docs_prefix}references.html#ref_{html.escape(cite_key)}">{t["docgen_badge_lbl"]}</a>'
+            )
 
         dir_chips = ""
         if ent.get("cited_by_dirs"):
@@ -3858,9 +3866,18 @@ def build_papers_explorer_body(
             if ent.get("claims")
         )
 
+        bibtex = (
+            f'<details class="bib-raw-details"><summary>{t["raw_lbl"]}</summary>'
+            f'<div class="code-card" style="margin-top:8px;">'
+            f'<div class="code-card-header"><span class="code-lang">BIBTEX</span>'
+            f'<button type="button" class="copy-btn" data-copy-label="{copy_lbl}">{copy_lbl}</button></div>'
+            f'<pre><code>{html.escape(ent.get("raw_bibtex", ""))}</code></pre></div></details>'
+        ) if ent.get("raw_bibtex") else ""
         cards_html.append(
             f'<article id="{html.escape(ent.get("key", ""))}" class="bib-card" '
             f'data-section="{html.escape(section_id)}" data-formalized="{has_direct}" '
+            f'data-year="{html.escape(str(ent.get("year", "")))}" '
+            f'data-catalog="{int(bool(ent.get("in_catalog")))}" data-reference="{int(ent["key"] in bib_keys)}" data-paper-id="{html.escape(ent.get("evidence_id", ""))}" '
             f'data-search="{html.escape(search_blob)}">'
             f'<div class="bib-meta-top">'
             f'<a class="bib-key" href="#{html.escape(ent.get("key", ""))}">[{html.escape(ent.get("key", ""))}]</a>'
@@ -3870,39 +3887,65 @@ def build_papers_explorer_body(
             f'<p class="bib-authors">{html.escape(ent.get("authors", ""))}</p>'
             f'<p class="bib-venue">{html.escape(venue_line)}</p>'
             f'<div class="bib-links">{"".join(ext_links)}{detail_link}{claim_badges}'
-            f'<details class="bib-raw-details"><summary>{t["raw_lbl"]}</summary>'
-            f'<div class="code-card" style="margin-top:8px;">'
-            f'<div class="code-card-header"><span class="code-lang">BIBTEX</span>'
-            f'<button type="button" class="copy-btn" data-copy-label="{copy_lbl}">{copy_lbl}</button></div>'
-            f'<pre><code>{html.escape(ent.get("raw_bibtex", ""))}</code></pre></div></details></div>'
+            f'{bibtex}</div>'
             f"{dir_chips}</article>"
         )
 
+    def options(pairs: list[tuple[str, str]]) -> str:
+        return "".join(f'<option value="{html.escape(value)}">{html.escape(label)}</option>'
+                       for value, label in pairs)
+
+    years = sorted({str(p["year"]) for p in paper_rows if re.fullmatch(r"\d{4}", str(p.get("year", "")))})
+    year_options = options([("", t["any_year"])] + [(y,y) for y in years])
+    collections = ([("catalog", t["catalog"])] if any(p.get("in_catalog") for p in paper_rows) else [])
+    collections.append(("references", t["references"]))
+    if any(not p.get("in_catalog") and p["key"] not in bib_keys for p in paper_rows):
+        collections.append(("all", t["all_records"]))
+    sorts = [(key, t[key]) for key in ("newest", "oldest", "by_title", "by_concepts")]
+    guide = page_prefix + "contributing.html" + ("#paper-intake" if intake_anchor else "")
+    release = (f'<a href="{root_prefix}site-release.json">{t["release"]} <code>{revision[:10]}</code></a>'
+               if revision else "")
+    download = f'<a href="{root_prefix}{skill_archive}" download>{t["download"]}</a>' if skill_archive else ""
+    ui = html.escape(json.dumps(t["interaction"], ensure_ascii=False))
     return f"""
-  <main class="explorer-wrap">
-    <div class="section-header" style="margin-bottom:16px;">
-      <div class="section-eyebrow">docs/references.bib</div>
-      <h1 style="margin:0 0 8px;font-size:30px;">{html.escape(t["h1"])}</h1>
+  <main class="explorer-wrap paper-explorer" data-paper-explorer data-root="{root_prefix}" data-revision="{revision or ''}" data-ui="{ui}">
+    <link rel="stylesheet" href="{root_prefix}assets/paper-explorer.css">
+    <script type="module" src="{root_prefix}assets/paper-explorer.js"></script>
+    <div class="section-header">
+      <h1>{html.escape(t["h1"])}</h1>
       <p>{html.escape(lead)}</p>
+      <div class="paper-links"><a href="{guide}">{t["contribute"]}</a>{download}{release}</div>
     </div>
-
-    <div class="explorer-toolbar">
-      <input id="explorer-search" class="filter-input" type="search" placeholder="{html.escape(t["placeholder"])}" autocomplete="off">
-      <select id="chapter-filter" class="chapter-select" aria-label="{html.escape(t["select_aria"])}">
-        {"".join(options_html)}
-      </select>
-      <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--fg-muted);cursor:pointer;">
-        <input id="formalized-only" type="checkbox"> {html.escape(t["only_form_lbl"])}
-      </label>
+    <div class="paper-controls" hidden>
+      <label class="paper-query">{t["search"]}<input id="explorer-search" type="search" class="filter-input"
+        placeholder="{html.escape(t["placeholder"])}" autocomplete="off"></label>
+      <label>{t["collection"]}<select id="paper-collection">{options(collections)}</select></label>
+      <label>{t["select_aria"]}<select id="chapter-filter">{"".join(options_html)}</select></label>
+      <label>{t["from_year"]}<select id="paper-from">{year_options}</select></label>
+      <label>{t["to_year"]}<select id="paper-to">{year_options}</select></label>
+      <label>{t["concept"]}<select id="paper-concept"><option value="">{t["any_concept"]}</option></select></label>
+      <label>{t["sort"]}<select id="paper-sort">{options(sorts)}</select></label>
+      <label class="paper-check"><input id="formalized-only" type="checkbox"> {t["only_form_lbl"]}</label>
+      <button type="button" id="paper-reset">{t["reset"]}</button>
     </div>
-
-    <div id="explorer-status" class="results-status" data-template="{html.escape(status_tpl)}">
+    <section id="paper-map" class="paper-map" aria-labelledby="paper-map-title" hidden>
+      <h2 id="paper-map-title">{t["concept_map"]}</h2>
+      <p>{t["map_help"]}</p>
+      <div id="paper-network"></div>
+      <div id="paper-evidence" aria-live="polite"></div>
+    </section>
+    <p id="paper-index-error" role="status" hidden>{t["index_error"]}</p>
+    <div id="explorer-status" role="status" class="results-status" data-template="{html.escape(status_tpl)}">
       {html.escape(status_tpl.format(shown=len(paper_rows), total=len(paper_rows)))}
     </div>
 
     <div id="bib-explorer-list" class="bib-list">
       {"".join(cards_html)}
     </div>
+    <nav id="paper-pages" class="paper-pager" aria-label="{t["pages"]}" hidden>
+      <button type="button" id="paper-prev">{t["prev"]}</button><span id="paper-page"></span>
+      <button type="button" id="paper-next">{t["next"]}</button>
+    </nav>
   </main>
 """
 
@@ -4376,17 +4419,13 @@ def read_lean_toolchain(repo_root: Path) -> str:
     return (repo_root / "lean-toolchain").read_text(encoding="utf-8").strip()
 
 
-def install_dependency_graph_api(docs_dir: Path) -> None:
+def install_dependency_graph_api(docs_dir: Path, graph: dict | None = None) -> None:
     asset = docs_dir / DEPENDENCY_GRAPH_ASSET
     api_search = docs_dir / "search.js"
     if not asset.is_file() or not api_search.is_file():
         return
-    with asset.open("rb") as stream:
-        if stream.peek(2).startswith(b"\x1f\x8b"):
-            with gzip.GzipFile(fileobj=stream) as decoded:
-                graph = json.load(decoded)
-        else:
-            graph = json.load(stream)
+    if graph is None:
+        graph = load_graph(asset)
     shutil.copy2(SITE_ASSETS / DEPENDENCY_GRAPH_API, docs_dir)
     graph_import = f'import {{addQatlibDependencyLinks}} from "./{DEPENDENCY_GRAPH_API}";'
     routes = {
@@ -4419,7 +4458,11 @@ def build_site(
     dependency_graph: Path | None = None,
     site_url: str = DEFAULT_SITE_URL,
     mathjax_dir: Path | None = None,
+    revision: str | None = None, source_repository: str | None = None,
 ) -> None:
+    revision = release_revision(repo_root, revision)
+    if source_repository and not re.fullmatch(r"[\w.-]+/[\w.-]+", source_repository):
+        raise ValueError("Expected a GitHub owner/repository slug")
     base = urlsplit(site_url)
     if base.scheme not in ("http", "https") or not base.netloc or base.query or base.fragment:
         raise ValueError("site URL must be an absolute HTTP(S) URL without a query or fragment")
@@ -4442,7 +4485,17 @@ def build_site(
     if metadata_dir is not None:
         catalog = apply_panel_metadata(catalog, metadata)
     tree_stats["catalog"] = catalog
-    panel_papers = build_panel_papers(bib_entries, catalog, metadata)
+    registry = repo_root / "metadata/papers.json"
+    public_records = json.loads(registry.read_text(encoding="utf-8")) if registry.is_file() else {}
+    panel_papers = build_panel_papers(bib_entries, catalog, metadata, public_records)
+    graph_asset = dependency_graph or (docgen_dir / DEPENDENCY_GRAPH_ASSET if docgen_dir else None)
+    if graph_asset and not graph_asset.is_file():
+        graph_asset = None
+    graph = load_graph(graph_asset) if graph_asset else None
+    if revision and (dependency_graph or not graph or not graph.get("nodes") or not registry.is_file()):
+        raise ValueError("A release requires its paper registry and compiled graph from the mounted API docs")
+    paper_index = project_catalog(public_records, graph, graph_asset, revision,
+                                  repository=source_repository, modules_info=catalog["modules"])
     tree_stats["total_modules"] = catalog["total_modules"]
     tree_stats["total_dirs"] = catalog["total_dirs"]
     for layer in PANEL_LAYERS:
@@ -4457,6 +4510,22 @@ def build_site(
 
     _reset_output_dir(out_dir)
     (out_dir / "assets").mkdir(parents=True, exist_ok=True)
+    for asset_name in ("paper-explorer.js", "paper-explorer.css"):
+        shutil.copy2(SITE_ASSETS / asset_name, out_dir / "assets" / asset_name)
+    index_bytes = (json.dumps(paper_index, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+    (out_dir / "assets/paper-index.json").write_bytes(index_bytes)
+    skill_archive = package_intake(repo_root, out_dir, revision)
+    release = {
+        "revision": revision, "toolchain": tc_raw, "paperIndex": "assets/paper-index.json",
+        "paperIndexSha256": hashlib.sha256(index_bytes).hexdigest(),
+        "graph": f"docs/{DEPENDENCY_GRAPH_ASSET}" if graph_asset else None,
+        "graphSha256": paper_index["graphSha256"], "api": "docs/",
+        "guides": {lang: [url_for(lang, name) for name in ("getting-started.html", "architecture.html",
+                                                           "contributing.html", "changelog.html")]
+                   for lang in LOCALES},
+        "intakeSkill": "assets/skills/qatlib-public-paper-intake/SKILL.md" if skill_archive else None,
+        "intakeArchive": skill_archive,
+    }
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     (out_dir / "assets/style.css").write_text(SITE_CSS, encoding="utf-8")
     (out_dir / "assets/theme-init.js").write_text(THEME_INIT_JS, encoding="utf-8")
@@ -4620,7 +4689,8 @@ def build_site(
                     root_prefix=root_prefix,
                     bib_sections=bib_sections,
                     bib_entries=bib_entries,
-                    panel_papers=panel_papers,
+                    panel_papers=panel_papers, revision=revision, skill_archive=skill_archive,
+                    intake_anchor='id="paper-intake"' in (repo_root / f"CONTRIBUTING{suffix}.md").read_text(encoding="utf-8"),
                 ),
             ),
             encoding="utf-8",
@@ -4687,6 +4757,17 @@ def build_site(
         site_url=site_url,
     )
 
+    # Commit to the rendered bilingual pages, before mounting raw doc-gen4 and redirects.
+    pages = sorted(out_dir.rglob("*.html"))
+    reader_digest = hashlib.sha256()
+    for path in pages:
+        reader_digest.update(path.relative_to(out_dir).as_posix().encode() + b"\0")
+        reader_digest.update(hashlib.sha256(path.read_bytes()).digest())
+    release["readerHtml"] = {"pages": len(pages), "sha256": reader_digest.hexdigest()}
+    if skill_archive:
+        release["intakeArchiveSha256"] = hashlib.sha256((out_dir / skill_archive).read_bytes()).hexdigest()
+    (out_dir / "site-release.json").write_text(json.dumps(release, indent=2) + "\n", encoding="utf-8")
+
     # Each former Chinese route keeps a thin redirect to its canonical page.
     for localized in (out_dir / "en").rglob("*.html"):
         page = localized.relative_to(out_dir / "en").as_posix()
@@ -4717,14 +4798,16 @@ def build_site(
     if dependency_graph is not None:
         docs_target.mkdir(exist_ok=True)
         shutil.copy2(dependency_graph, docs_target / DEPENDENCY_GRAPH_ASSET)
-    install_dependency_graph_api(docs_target)
+    install_dependency_graph_api(docs_target, graph)
 
     if check_links:
         errs = verify_portal_links(out_dir)
+        if docgen_dir is not None:
+            errs.extend(verify_state_testing_estimator_link(repo_root, out_dir, site_url))
         if errs:
             for e in errs[:30]:
                 print(f"ERROR: {e}", file=sys.stderr)
-            raise SystemExit(f"Portal link check failed with {len(errs)} broken link(s).")
+            raise SystemExit(f"Site link check failed with {len(errs)} error(s).")
 
     print(
         f"Built Qatlib site at {out_dir} "
@@ -4742,8 +4825,10 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=Path("_site"), help="Output directory for GitHub Pages artifact")
     parser.add_argument("--dependency-graph", type=Path, help="Use a prebuilt graph asset for local preview")
     parser.add_argument("--metadata-dir", type=Path, default=None, help="Optional Unit/Paper metadata directory to overlay on the source inventory")
-    parser.add_argument("--check", action="store_true", help="Verify all internal relative links in generated portal HTML")
+    parser.add_argument("--check", action="store_true", help="Verify portal links and required API references")
     parser.add_argument("--site-url", default=DEFAULT_SITE_URL, help="Public base URL for canonical and alternate links")
+    parser.add_argument("--source-repository", help="GitHub owner/repository for revision-pinned source links")
+    parser.add_argument("--revision", help="Exact Git commit for a release build")
     parser.add_argument("--mathjax-dir", type=Path, help="Local MathJax 3.2.2 es5 directory for doc-gen4")
     args = parser.parse_args()
 
@@ -4758,6 +4843,7 @@ def main() -> None:
         dependency_graph=args.dependency_graph.resolve() if args.dependency_graph else None,
         site_url=args.site_url,
         mathjax_dir=args.mathjax_dir.resolve() if args.mathjax_dir else None,
+        revision=args.revision, source_repository=args.source_repository,
     )
 
 

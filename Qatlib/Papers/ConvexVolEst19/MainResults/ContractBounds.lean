@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.ConvexVolEst19.MainResults.LowerBound.SourceLowerBound
 public import Qatlib.Papers.ConvexVolEst19.MainResults.Isotropic.SourceIsotropic
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,6 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ZetaCurve04.MainResults.Theorem1.NewtonGirard
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+import Mathlib.Algebra.Polynomial.BigOperators
 
 @[expose] public section
 

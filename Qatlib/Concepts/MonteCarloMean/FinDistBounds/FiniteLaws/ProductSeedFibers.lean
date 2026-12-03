@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.CenteredBinomialFibers
 public import Mathlib.Data.Fintype.Pi
 

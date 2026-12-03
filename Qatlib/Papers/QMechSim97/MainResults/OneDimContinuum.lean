@@ -10,7 +10,7 @@ public import Qatlib.Papers.QMechSim97.MainResults.Defs
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Topology.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

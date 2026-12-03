@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.QMechSim97.MainResults.PotentialWord
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

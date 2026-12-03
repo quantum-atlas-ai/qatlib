@@ -8,6 +8,9 @@ module
 
 public import Qatlib.Papers.PottsTutte07.MainResults.Definitions
 public import Qatlib.Papers.PottsTutte07.MainResults.Scales
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 @[expose] public section
 

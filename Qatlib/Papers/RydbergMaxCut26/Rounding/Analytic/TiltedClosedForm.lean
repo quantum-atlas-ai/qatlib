@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.RydbergMaxCut26.Rounding.Analytic.GaussianPairTilt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

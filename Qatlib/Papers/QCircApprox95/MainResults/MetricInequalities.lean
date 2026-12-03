@@ -9,7 +9,7 @@ module
 public import Qatlib.Foundations.BornMetrics.FiniteStats.MetricCore
 public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
 public import Qatlib.Foundations.OperatorErrors.OperatorError
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

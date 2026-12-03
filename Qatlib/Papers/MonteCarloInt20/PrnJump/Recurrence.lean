@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Finset.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.MonteCarloInt20.PrnJump.Kernel.ModularReversibleWord
 public import Qatlib.Concepts.HspRecovery.RecordExtract.ExecutionSemantics
 

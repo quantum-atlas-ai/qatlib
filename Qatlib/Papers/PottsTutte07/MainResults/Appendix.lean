@@ -9,6 +9,8 @@ module
 public import Qatlib.Papers.PottsTutte07.MainResults.Definitions
 public import Qatlib.Papers.PottsTutte07.MainResults.ComplexityDefs
 public import Qatlib.Papers.PottsTutte07.MainResults.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 @[expose] public section
 

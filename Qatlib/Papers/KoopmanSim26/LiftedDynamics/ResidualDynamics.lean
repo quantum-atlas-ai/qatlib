@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.LchsSimulation.TimeOrdered.TimeOrderedConsumers
 public import Qatlib.Concepts.TimeEvolution.DysonPropagator.ContractiveDuhamel
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

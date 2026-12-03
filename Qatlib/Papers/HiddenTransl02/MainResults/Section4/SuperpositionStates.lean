@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Foundations.PureStateMath.Qubit
 public import Mathlib.Algebra.Group.Subgroup.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

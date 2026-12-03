@@ -75,7 +75,7 @@ public import Mathlib.Order.Defs.Unbundled
 public import Mathlib.Order.Notation
 public import Mathlib.Order.Preorder.Finite
 public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.Linarith.Lemmas

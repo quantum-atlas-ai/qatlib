@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TuraevViro10.MainResults.BqpHardness
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

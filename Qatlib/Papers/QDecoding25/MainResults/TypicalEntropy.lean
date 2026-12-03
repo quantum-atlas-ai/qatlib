@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QDecoding25.MainResults.DecodingModel
 
 @[expose] public section

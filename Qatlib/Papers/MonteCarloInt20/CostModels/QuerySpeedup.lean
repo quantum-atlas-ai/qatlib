@@ -22,7 +22,7 @@ public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 
 @[expose] public section

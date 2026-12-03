@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Nat.Choose.Vandermonde
 public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.ProbStructure26.StatePrep.LocalUpdate
 public import Qatlib.Papers.ProbStructure26.StatePrep.ResourceLedger
 

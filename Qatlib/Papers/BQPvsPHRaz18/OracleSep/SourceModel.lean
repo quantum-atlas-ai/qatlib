@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Probability.Moments.CovarianceBilin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 public import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

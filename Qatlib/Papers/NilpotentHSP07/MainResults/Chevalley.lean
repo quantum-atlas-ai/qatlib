@@ -9,7 +9,7 @@ module
 public import Mathlib.FieldTheory.ChevalleyWarning
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Ring.Parity
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

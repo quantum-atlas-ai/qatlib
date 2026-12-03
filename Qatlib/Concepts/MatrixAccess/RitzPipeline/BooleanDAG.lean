@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.MatrixAccess.RitzPipeline.BooleanDAGNodes
 public import Qatlib.Concepts.CircuitImpl.ReflectionCompile.CleanZeroReflection
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,6 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GroupExtTest13.MainResults.AlgebraParts
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Ring.PUnit
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.NormNum
 
 @[expose] public section
 

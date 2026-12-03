@@ -10,7 +10,7 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Data.Nat.ModEq
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

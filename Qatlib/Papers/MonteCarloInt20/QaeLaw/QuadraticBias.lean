@@ -9,7 +9,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fin.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # A finite quadratic payoff bridge for nested amplitude estimation

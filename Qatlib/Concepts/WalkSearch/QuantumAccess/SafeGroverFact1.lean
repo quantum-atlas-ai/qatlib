@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.WalkSearch.Primitives.TriangleContracts
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

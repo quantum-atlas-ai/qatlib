@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.Analysis.Calculus.Deriv.Pow
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

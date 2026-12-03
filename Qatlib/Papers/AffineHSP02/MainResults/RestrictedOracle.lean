@@ -11,8 +11,9 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Index
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.AffineHSP02.MainResults.QHedralConjugates
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

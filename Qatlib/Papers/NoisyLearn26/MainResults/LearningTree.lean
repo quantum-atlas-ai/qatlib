@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NoisyLearn26.MainResults.Models.InterfaceModels
+import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

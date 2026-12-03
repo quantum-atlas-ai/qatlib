@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Algebra.Order.Ring.GeomSum
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

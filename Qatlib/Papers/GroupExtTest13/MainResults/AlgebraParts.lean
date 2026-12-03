@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GroupExtTest13.MainResults.Lemma38.SourceLemma38
+import Mathlib.Tactic.Abel
 
 @[expose] public section
 

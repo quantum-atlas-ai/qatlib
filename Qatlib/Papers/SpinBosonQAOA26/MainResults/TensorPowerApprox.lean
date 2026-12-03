@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.SpinBosonQAOA26.MainResults.Definitions.SourceDefinitions
 
 @[expose] public section

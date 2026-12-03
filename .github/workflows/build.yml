@@ -267,6 +267,8 @@ jobs:
           PY
             fi
             if ! lake --fail-fast build --wfail Qatlib -o .lake/outputs.jsonl > "$RUNNER_TEMP/build.log" 2>&1; then
+              # A failed shared dependency can fill the end of the log with skipped modules.
+              grep -nEm 40 '(^|[[:space:]])(error:|fatal:|warning:)|No space left|✖' "$RUNNER_TEMP/build.log" || true
               tail -n 100 "$RUNNER_TEMP/build.log"
               exit 1
             fi

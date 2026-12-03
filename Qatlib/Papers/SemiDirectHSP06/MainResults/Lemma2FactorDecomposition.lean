@@ -10,6 +10,7 @@ public import Qatlib.Papers.SemiDirectHSP06.MainResults.Defs
 public import Qatlib.Papers.SemiDirectHSP06.MainResults.Lemma1Componentwise
 public import Qatlib.Papers.SemiDirectHSP06.MainResults.SdpSplitTrivialFirst
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import Mathlib.Algebra.Group.TypeTags.Finite
 
 @[expose] public section
 

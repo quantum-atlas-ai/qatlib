@@ -14,7 +14,7 @@ public import Qatlib.Papers.HiddenTransl02.MainResults.Section3.HiddenTranslatio
 public import Qatlib.Papers.HiddenTransl02.MainResults.Section3.LineLemmaPoly
 public import Qatlib.Papers.HiddenTransl02.MainResults.Section3.Lemma34Ratio
 public import Qatlib.Papers.HiddenTransl02.MainResults.Section3.Prop33Span
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

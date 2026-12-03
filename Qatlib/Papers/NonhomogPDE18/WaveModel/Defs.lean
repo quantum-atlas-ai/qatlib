@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

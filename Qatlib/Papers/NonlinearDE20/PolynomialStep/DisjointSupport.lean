@@ -8,7 +8,8 @@ module
 
 public import Qatlib.Papers.NonlinearDE20.PolynomialStep.InteractionIncidence
 public import Mathlib.Data.Nat.Choose.Cast
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Powerset
 
 @[expose] public section
 

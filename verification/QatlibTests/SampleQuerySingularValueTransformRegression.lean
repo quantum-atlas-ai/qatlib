@@ -11,6 +11,7 @@ public import Qatlib.Concepts.SketchSpectral.EvenSVT.NumericsDefs
 public import Qatlib.Concepts.SketchSpectral.SketchAnalysis.SketchArithmeticDefs
 public import Qatlib.Papers.LowRankMatrix19.SQFramework.GeneralSvtDefs
 public import Qatlib.Papers.LowRankMatrix19.SQFramework.GeneralSvt
+import Mathlib.Tactic.NormNum.RealSqrt
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

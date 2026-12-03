@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.KoopmanSim26.StatePrep.LowerBoundSchedule
 public import Qatlib.Concepts.LinearLearning.ConcisePipeline.RandomizedCost
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

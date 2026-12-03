@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.AmplitudeCore.InvFreePhase.Qubitization
 public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
 public import Qatlib.Concepts.SignalPrimitive.LCUConsumers.InvariantSubspaceSubgoal

@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Finset.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

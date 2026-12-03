@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
 public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.FiberBridge
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -40,7 +40,7 @@ public import Mathlib.Data.Nat.Cast.Order.Basic
 public import Mathlib.Order.Basic
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.RelClasses
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

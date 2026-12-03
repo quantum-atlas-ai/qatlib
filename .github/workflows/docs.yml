@@ -10,6 +10,10 @@ on:
       - 'CHANGELOG.md'
       - 'docs/**'
       - '!docs/references.bib'
+      - 'metadata/papers.json'
+      - '.agents/skills/qatlib-public-paper-intake/**'
+      - 'scripts/paper_index.py'
+      - 'scripts/test_public_paper_intake.py'
       - 'scripts/README*'
       - 'scripts/build_site.py'
       - 'scripts/site_docgen.py'
@@ -85,6 +89,10 @@ jobs:
 
   build-docs:
     name: Build API Docs (doc-gen4)
+    outputs:
+      revision: ${{ steps.portal.outputs.revision }}
+      readers: ${{ steps.portal.outputs.readers }}
+      index: ${{ steps.portal.outputs.index }}
     needs: select
     if: needs.select.outputs.run == 'true'
     runs-on: ${{ fromJSON(vars.QATLIB_DOCS_RUNNERS || '["ubuntu-latest"]') }}
@@ -162,13 +170,25 @@ jobs:
           node-version: '22'
 
       - name: Assemble and verify the documentation portal without modifying raw HTML
+        id: portal
         run: |
           mkdir -p "$RUNNER_TEMP/qatlib-mathjax"
           npm pack mathjax@3.2.2 --ignore-scripts --pack-destination "$RUNNER_TEMP/qatlib-mathjax"
           tar -xf "$RUNNER_TEMP/qatlib-mathjax/mathjax-3.2.2.tgz" -C "$RUNNER_TEMP/qatlib-mathjax" package/es5 package/LICENSE
-          python3 scripts/build_site.py --repo-root . \
+          python3 scripts/build_site.py --repo-root . --revision "$TARGET_SHA" --source-repository "$GITHUB_REPOSITORY" \
             --docgen-dir docbuild/.lake/build/doc --out-dir _site --check \
             --mathjax-dir "$RUNNER_TEMP/qatlib-mathjax/package/es5"
+
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          release = json.loads(Path("_site/site-release.json").read_text())
+          assert release["revision"] == os.environ["TARGET_SHA"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("revision=" + release["revision"], file=output)
+              print("readers=" + release["readerHtml"]["sha256"], file=output)
+              print("index=" + release["paperIndexSha256"], file=output)
+          PYTHON
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -191,3 +211,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Record the deployed documentation revision
+        env:
+          REVISION: ${{ needs.build-docs.outputs.revision }}
+          READER_SHA256: ${{ needs.build-docs.outputs.readers }}
+          INDEX_SHA256: ${{ needs.build-docs.outputs.index }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          {
+            echo "Deployed [documentation]($PAGE_URL) for commit \`$REVISION\`."
+            echo
+            echo "Reader HTML SHA-256: \`$READER_SHA256\`"
+            echo
+            echo "Paper index SHA-256: \`$INDEX_SHA256\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.QWalkDiff01.MainResults.LimitingDistribution
 public import Qatlib.Papers.QWalkDiff01.MainResults.Defs
 public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

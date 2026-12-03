@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.SpanPrograms11.MainResults.LearningGraphStages
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Finset.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

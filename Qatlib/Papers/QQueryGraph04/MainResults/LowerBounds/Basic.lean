@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Finset.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.AdversaryBounds.AdvWitness
 public import Qatlib.Concepts.QueryWordCore.QueryMachinery.NegativeAdversary
 public import Qatlib.Papers.QQueryGraph04.MainResults.ProblemDefs

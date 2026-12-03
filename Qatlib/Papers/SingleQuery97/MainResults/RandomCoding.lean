@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.SingleQuery97.MainResults.CharacterSum
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

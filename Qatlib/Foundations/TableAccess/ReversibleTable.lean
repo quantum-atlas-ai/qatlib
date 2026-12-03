@@ -38,7 +38,6 @@ public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Function.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

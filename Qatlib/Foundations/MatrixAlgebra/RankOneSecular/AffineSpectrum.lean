@@ -7,7 +7,6 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.Tactic
 
 @[expose] public section
 

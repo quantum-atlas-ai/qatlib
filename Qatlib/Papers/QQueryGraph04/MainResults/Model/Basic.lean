@@ -39,7 +39,7 @@ public import Mathlib.Data.Nat.Cast.Order.Ring
 public import Mathlib.Data.Nat.Init
 public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

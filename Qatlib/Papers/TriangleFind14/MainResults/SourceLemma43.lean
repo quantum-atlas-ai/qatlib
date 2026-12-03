@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TriangleFind14.MainResults.SourceModel
+import Mathlib.Data.Nat.Choose.Cast
 
 @[expose] public section
 

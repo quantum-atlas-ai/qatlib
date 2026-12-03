@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.UniversalWalk08.MainResults.Gadgets.GateWidgets
 public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

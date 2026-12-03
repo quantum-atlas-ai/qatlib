@@ -10,7 +10,7 @@ public import Qatlib.Concepts.MixedFidelity.FidelityMetric.EventReadout
 public import QuantumInfo.Channels.Dual
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Logic.Equiv.Fin.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

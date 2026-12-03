@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

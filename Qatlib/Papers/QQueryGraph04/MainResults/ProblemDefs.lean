@@ -19,7 +19,7 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Logic.Relation
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Foundations.QueryWordCore.Circuit
 public import Qatlib.Foundations.PureStateMath.Qubit
 public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude

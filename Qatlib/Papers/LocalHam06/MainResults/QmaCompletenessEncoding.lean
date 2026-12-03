@@ -11,7 +11,7 @@ public import Qatlib.Concepts.QmaCompleteness.HistoryHam.QmaCompletenessRefined
 public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

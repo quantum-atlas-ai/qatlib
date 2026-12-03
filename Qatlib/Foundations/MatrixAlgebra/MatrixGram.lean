@@ -7,7 +7,6 @@ Authors: Qatlib Contributors
 module
 
 public import QuantumInfo.ForMathlib.HermitianMat.Sqrt
-public import Mathlib.Tactic
 
 @[expose] public section
 

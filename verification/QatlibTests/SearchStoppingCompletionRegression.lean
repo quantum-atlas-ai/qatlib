@@ -16,6 +16,7 @@ public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.SearchStopping
 public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.SearchStopping
 public import QatlibTests.ActualRestartExpectationCoreRegression
+import Mathlib.Tactic.NormNum.NatSqrt
 
 @[expose] public section
 

@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SignedWtEnum99.MainResults.Factorization
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ComplexArrowTraceNorm.TransportDefs
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ComplexArrowTraceNorm.Block
 public import Qatlib.Concepts.BlockEncoding.EncodingCore.PrepareUnitary
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

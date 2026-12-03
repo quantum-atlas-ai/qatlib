@@ -10,7 +10,7 @@ public import Qatlib.Papers.KhovanovHom25.MainResults.Model
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -10,6 +10,7 @@ public import Qatlib.Papers.BddDegreeCSP15.FourierTools.SourceLemma22
 public import Qatlib.Papers.BddDegreeCSP15.XorAlgorithms.SourceOddNegation
 public import Qatlib.Papers.BddDegreeCSP15.InfluenceAlgo.SourceLinearMass
 public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.FinCases
 
 @[expose] public section
 

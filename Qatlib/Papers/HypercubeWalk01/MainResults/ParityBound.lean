@@ -11,7 +11,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Algebra.Order.Chebyshev
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

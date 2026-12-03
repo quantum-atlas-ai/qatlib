@@ -9,6 +9,8 @@ module
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.Checkerboard
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.SharedPhases
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
+import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

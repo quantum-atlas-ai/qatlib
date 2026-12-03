@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Tactic
 
 @[expose] public section
 

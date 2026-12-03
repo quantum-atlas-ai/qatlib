@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PottsPartEval07.PottsBridge.PottsWeightEnum
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 

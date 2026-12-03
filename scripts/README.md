@@ -16,6 +16,10 @@
   纯 Python 静态文档门户生成脚本，将中英文指南、全库模块导览、文献索引（`docs/references.bib`）与 `doc-gen4` API 参考文档组装为统一的 GitHub Pages 站点（工作流见 [`.github/workflows/docs.yml`](../.github/workflows/docs.yml)）。
   `/` 直接呈现中文，`/en/` 呈现英文，两者共用 `/assets/` 和 `/docs/`。旧 `/zh/` 地址跳转到对应的中文页面。用 `--site-url` 设置规范链接、分享卡片、站点地图和 `llms.txt` 的公共基址。
   界面文案存放在 `scripts/site/locales/zh-Hans.json` 与 `scripts/site/locales/en.json`，两份文件的键和占位符须对应。双语指南从 Markdown 渲染。组装 API 参考文档时，使用 `--mathjax-dir` 提供 MathJax 3.2.2 的 `es5` 目录。声明索引在输入搜索词或展开关联声明列表时加载，原始 doc-gen4 文档快照可继续复用。
+  中英文书目页 `papers.html`、`en/papers.html` 提供公开论文目录和引用文献。概念关系来自已编译定理类型或证明中的直接引用，每条关系可进入一对 API 声明。发行构建还链接至受测 Git 提交的源码。关闭 JavaScript 后仍可阅读静态条目及详情。
+
+  Docs 工作流从目标提交组装目录、指南、变更记录、API 和已入库的公开贡献 skill。`site-release.json` 记录提交、Lean 工具链、双语读者 HTML 和定理图摘要，`assets/paper-index.json` 保存论文条目和证据。验证指定提交时，在通常的 `--docgen-dir`、`--mathjax-dir` 参数后加入 `--revision "$(git rev-parse HEAD)" --source-repository OWNER/REPO`。本地预览可省略 `--revision`。
+
 - **`build_dependency_graph.py` / `export_theorem_dependencies.lean`**（`python3 scripts/build_dependency_graph.py --output-dir .`）：
   从编译后的 Lean 模块部件中提取公开定理类型与证明项的直接引用，并打包为 `theorem-dependencies.json.gz`，随 API 参考文档一并发布，供定理依赖星图按需加载。前端资源位于 `scripts/site/`。使用单独生成的数据预览时，可向 `build_site.py` 传入 `--dependency-graph <文件>`。
   跨模块同名的定理常量会触发警告，星图省略对应节点及关联边，API 页面也省略这些节点的星图链接。

@@ -9,7 +9,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

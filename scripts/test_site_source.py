@@ -16,6 +16,7 @@ from xml.etree import ElementTree
 
 import build_site
 import docs_cache
+from site_docgen import verify_state_testing_estimator_link
 
 SOURCE = Path(__file__).resolve().parents[1]
 SELECTIVE = Path("Qatlib/Concepts/AbelianDecoders/SelectiveQFT.lean")
@@ -132,6 +133,53 @@ class SiteBrandTests(unittest.TestCase):
         legacy = build_site.build_legacy_redirect("units/Example.html", build_site.DEFAULT_SITE_URL)
         self.assertIn('data-redirect-target="../../units/Example.html"', legacy)
         self.assertIn(f'rel="canonical" href="{build_site.DEFAULT_SITE_URL}units/Example.html"', legacy)
+
+
+class DocgenLinkTests(unittest.TestCase):
+    site_url = "https://example.test/qatlib/"
+    anchor = "Qatlib.Papers.StateTesting26.MainResults.Moments.agpMap"
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.repo = Path(directory.name) / "repo"
+        self.out = Path(directory.name) / "_site"
+        modules = Path("Qatlib/Papers/StateTesting26/MainResults")
+        source = self.repo / modules / "Model/StateModel.lean"
+        source.parent.mkdir(parents=True)
+        source.write_text("/-! StateModel fixture. -/\n", encoding="utf-8")
+        pages = self.out / "docs" / modules
+        self.model = pages / "Model/StateModel.html"
+        self.outcome_maps = pages / "Moments/OutcomeMaps.html"
+        for page in (self.model, self.outcome_maps):
+            page.parent.mkdir(parents=True)
+        self.href = (
+            "../../../../.././Qatlib/Papers/StateTesting26/MainResults/"
+            f"Moments/OutcomeMaps.html#{self.anchor}"
+        )
+        self.model.write_text(f'<a href="{self.href}">agpMap</a>', encoding="utf-8")
+        self.outcome_maps.write_text(f'<div id="{self.anchor}">agpMap</div>', encoding="utf-8")
+
+    def test_rendered_estimator_link_resolves(self):
+        self.assertEqual(verify_state_testing_estimator_link(self.repo, self.out, self.site_url), [])
+
+    def test_rendered_estimator_link_is_required(self):
+        external = urljoin("https://other.test/qatlib/", self.outcome_maps.relative_to(self.out).as_posix())
+        self.model.write_text(
+            f'<a href="{self.href.partition("#")[0]}">OutcomeMaps</a>'
+            f'<a href="{external}#{self.anchor}">External agpMap</a>'
+            f'<link href="{self.href}">', encoding="utf-8",
+        )
+        errors = verify_state_testing_estimator_link(self.repo, self.out, self.site_url)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("StateModel.html -> missing link to ", errors[0])
+        self.assertTrue(errors[0].endswith(f"OutcomeMaps.html#{self.anchor}"))
+
+    def test_rendered_estimator_target_id_is_required(self):
+        self.outcome_maps.write_text(f'<a name="{self.anchor}">agpMap</a>', encoding="utf-8")
+        errors = verify_state_testing_estimator_link(self.repo, self.out, self.site_url)
+        self.assertEqual(len(errors), 1)
+        self.assertTrue(errors[0].endswith(f"OutcomeMaps.html -> missing id: {self.anchor}"))
 
 
 class PortalNavigationTests(unittest.TestCase):

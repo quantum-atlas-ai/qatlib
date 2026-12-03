@@ -11,7 +11,7 @@ public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
 public import Qatlib.Concepts.SignalPrimitive.LCUConsumers.Corollary16LCUSimulationLowc
 public import Qatlib.Concepts.SignalPrimitive.LCUConsumers.Corollary17DensitySimulationLowc
 public import Qatlib.Concepts.OperatorAccess.EncodedAccess
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

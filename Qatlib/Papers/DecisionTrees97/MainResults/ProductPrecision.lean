@@ -10,7 +10,7 @@ public import Qatlib.Papers.DecisionTrees97.MainResults.ActualProductFormula
 public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

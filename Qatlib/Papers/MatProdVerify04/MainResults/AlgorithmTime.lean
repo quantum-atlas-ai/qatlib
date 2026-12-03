@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.MatProdVerify04.MainResults.MarkedCombine
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

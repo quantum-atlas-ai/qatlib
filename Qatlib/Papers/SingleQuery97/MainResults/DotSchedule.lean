@@ -13,6 +13,7 @@ public import Mathlib.Data.Fin.Embedding
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

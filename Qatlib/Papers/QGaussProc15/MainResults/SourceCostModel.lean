@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.Asymptotics.Lemmas
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

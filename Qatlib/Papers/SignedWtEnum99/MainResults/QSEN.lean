@@ -59,7 +59,7 @@ public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Order.Defs.Lattice
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Lattice
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Tactic.Ring.Common

@@ -9,7 +9,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
 @[expose] public section
 

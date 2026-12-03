@@ -114,7 +114,7 @@ public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Order.MinMax
 public import Mathlib.Order.Notation
 public import Mathlib.Order.RelClasses
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.Linarith.Lemmas

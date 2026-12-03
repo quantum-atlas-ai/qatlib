@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.ApproxDegree20.MainResults.Definitions.PaperMeasures
 public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Mathlib.CategoryTheory.Category.Basic
 
 @[expose] public section
 

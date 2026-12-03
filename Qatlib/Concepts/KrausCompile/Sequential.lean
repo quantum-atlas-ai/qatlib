@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureStinespring
 public import Qatlib.Concepts.KrausCompile.BornMoments.BornReadout
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

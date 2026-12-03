@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.BQPJonesPoly06.MainResults.Theorem31
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
 

@@ -34,7 +34,6 @@ public import Mathlib.Data.Set.Insert
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Disjoint
-public import Mathlib.Tactic
 
 @[expose] public section
 

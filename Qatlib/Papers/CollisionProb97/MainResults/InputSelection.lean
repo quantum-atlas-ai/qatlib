@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

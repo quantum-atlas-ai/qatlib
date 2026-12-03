@@ -10,7 +10,7 @@ public import Qatlib.Papers.QMechSim97.MainResults.BlochBranch
 public import Qatlib.Papers.QMechSim97.MainResults.PotentialWord
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.SemiDirectHSP06.MainResults.Proposition3Presentation
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Algebra.Group.Subgroup.Lattice
+import Mathlib.Tactic.Group
 
 @[expose] public section
 

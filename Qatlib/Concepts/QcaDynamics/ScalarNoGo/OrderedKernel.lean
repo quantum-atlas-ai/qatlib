@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Order.PiLex
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 public import Qatlib.Concepts.QcaDynamics.ScalarNoGo.LocalKernel
 

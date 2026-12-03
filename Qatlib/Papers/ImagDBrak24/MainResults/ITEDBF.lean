@@ -8,6 +8,7 @@ module
 public import Qatlib.Papers.ImagDBrak24.MainResults.SourceDynamics
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

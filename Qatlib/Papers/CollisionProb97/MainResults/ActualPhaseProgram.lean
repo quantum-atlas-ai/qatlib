@@ -11,7 +11,7 @@ public import Qatlib.Concepts.CoherentSim.CoherentOAA.QueryCircuit
 public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3SourceFamily
 public import Qatlib.Concepts.TableAccess.LookupCompile.FiniteTableAccess
 public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

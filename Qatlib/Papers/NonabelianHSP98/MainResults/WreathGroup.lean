@@ -36,7 +36,7 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Equiv.PartialEquiv
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.DivMod
 public import Mathlib.Tactic.NormNum.Result

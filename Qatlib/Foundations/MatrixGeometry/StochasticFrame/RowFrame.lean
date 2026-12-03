@@ -9,7 +9,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Stochastic
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Tactic
 
 @[expose] public section
 

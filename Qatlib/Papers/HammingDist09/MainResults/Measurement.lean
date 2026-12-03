@@ -11,7 +11,7 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Basic.Complex.BigOperators
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

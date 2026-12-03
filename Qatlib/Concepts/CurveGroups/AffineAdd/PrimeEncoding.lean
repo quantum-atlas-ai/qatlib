@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.CurveGroups.AffineAdd.XorSchedule
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

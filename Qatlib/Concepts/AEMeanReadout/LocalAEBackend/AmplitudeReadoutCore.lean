@@ -7,11 +7,11 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AmplitudeReadoutCoreDefs
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.Corollary14Quan
 public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.Theorem15ApproxCountQuan
 public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.Theorem17Quan
+import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.Corollary14Quan
 
-@[expose] public section
+public section
 
 /-!
 # Rational readout witnesses and effective counting bounds
@@ -57,8 +57,7 @@ open scoped Classical BigOperators
 
 /-- The rational arithmetic mean of the request payoff values, using rational division also when
 the basis size is zero. -/
-def requestMean (r : ReadoutRequest) : ℚ :=
-  (∑ i : Fin r.basisSize, r.payoff i) / r.basisSize
+@[expose] def requestMean (r : ReadoutRequest) : ℚ := r.payoffMean
 
 /-- The real coercion of the rational request mean equals the request target. -/
 theorem requestMean_eq_target (r : ReadoutRequest) : (requestMean r : ℝ) = r.target := by
@@ -72,13 +71,11 @@ theorem requestMean_eq_target (r : ReadoutRequest) : (requestMean r : ℝ) = r.t
 
 /-- The zero-wire readout program with empty gate words, a single payoff-table layer, and
 constant decoder equal to `requestMean`. -/
-def readoutProgram (r : ReadoutRequest) : ReadoutProgram :=
-  ⟨0, r.prec, [], [], ⟨1, r.basisSize, fun _ z => r.payoff z⟩, [], [],
-    fun _ => requestMean r, 0⟩
+@[expose] def readoutProgram (r : ReadoutRequest) : ReadoutProgram := r.zeroWireProgram
 
 /-- The readout ledger with zero bit, arithmetic, space, and gate entries and one forward and
 one inverse access. -/
-def readoutLedger : ReadoutLedger := ⟨0, 0, 0, 0, 0, 1, 1⟩
+@[expose] def readoutLedger : ReadoutLedger := ReadoutLedger.zeroWire
 
 /-- The constructed readout program satisfies the finite-word legality and inverse-word
 conditions. -/
@@ -110,8 +107,7 @@ theorem readoutProgram_tableFaithful (r : ReadoutRequest) (hr : r.Legal) :
 
 /-- The error record assigning the request input budget to input approximation and zero to all
 program errors. -/
-def readoutError (r : ReadoutRequest) : JointErrorRecord :=
-  ⟨r.inputBudget, 0, 0, 0⟩
+@[expose] def readoutError (r : ReadoutRequest) : JointErrorRecord := r.zeroWireError
 
 /-- For a legal request, the constructed total error is at most its tolerance. -/
 theorem readoutError_total (r : ReadoutRequest) (hr : r.Legal) :

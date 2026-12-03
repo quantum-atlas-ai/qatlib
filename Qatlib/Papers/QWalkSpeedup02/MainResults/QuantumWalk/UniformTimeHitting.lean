@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QWalkSpeedup02.MainResults.QuantumWalk.SpectralHitting
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

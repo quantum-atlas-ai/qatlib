@@ -64,7 +64,7 @@ public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Equiv.Prod
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.NormNum.Basic

@@ -10,7 +10,7 @@ public import Qatlib.Papers.NilpotentHSP07.MainResults.HidingSet
 public import Qatlib.Papers.NilpotentHSP07.MainResults.CharPhase
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

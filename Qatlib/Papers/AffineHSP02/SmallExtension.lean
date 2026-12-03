@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

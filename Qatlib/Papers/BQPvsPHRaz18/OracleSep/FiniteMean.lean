@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.BQPvsPHRaz18.OracleSep.SourceModel
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

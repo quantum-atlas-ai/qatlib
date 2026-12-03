@@ -14,6 +14,41 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-12-03] — Finite Quantum Models, Lattice Tools, and Paper Discovery
+
+### Added
+
+* **Foundations — Finite certificates and discrete dynamics.** Add bounds for
+  integer energies, weighted finite sums, rational polynomial windows and
+  branch covariance, alongside iteration, directed-walk and matrix-power
+  identities.
+* **Concepts — Lattice geometry, readout, and probability.** Bound the size of
+  finite open-cube shells and construct length-minimizing coordinate paths with
+  no repeated vertices. Add finite Gaussian preparation bounds, normalized
+  target precision, calibrated overlaps, the Choi-rank equality for readout
+  Kraus columns, and small-deviation bounds for finite Hermitian matrix laws.
+* **Papers — Hidden shifts and randomized measurements.** Formalize finite
+  hidden-shift query preparation, Fourier output probabilities and the
+  pretty-good measurement on the supported frequency blocks. For independent
+  local Pauli measurements, verify a simultaneous trace-norm confidence bound
+  over bounded-size subsystems. Add real randomized-measurement results and a
+  Schmidt-number witness, plus polynomial divergence proxies and a finite
+  two-mode coherence result.
+* **Verification and paper discovery.** Add strict regression modules and a
+  paper explorer that links source records to concepts and Lean declarations.
+  Contributor guidance now includes a reproducible paper-selection and
+  registration workflow.
+
+### Changed
+
+* **Explicit proof imports.** State direct tactic and lemma dependencies
+  across Foundations, Concepts, Papers and verification modules.
+
+### Fixed
+
+* **Documentation links.** Verify the estimator link used by the
+  state-testing documentation when assembling the portal.
+
 ## [2026-11-30] — Finite Quantum Models, Algorithms, and Proof Coverage
 
 ### Added

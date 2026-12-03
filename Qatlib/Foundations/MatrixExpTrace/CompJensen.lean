@@ -9,7 +9,6 @@ module
 public import QuantumInfo.ForMathlib.HermitianMat.LogExp
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

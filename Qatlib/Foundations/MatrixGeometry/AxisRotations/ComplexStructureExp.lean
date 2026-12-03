@@ -48,7 +48,6 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Data.Nat.Cast.Defs
-public import Mathlib.Tactic
 public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result

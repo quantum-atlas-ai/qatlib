@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

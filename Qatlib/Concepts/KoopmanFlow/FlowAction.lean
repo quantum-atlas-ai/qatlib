@@ -6,12 +6,13 @@ Authors: Qatlib Contributors
 
 module
 
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Exponential
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

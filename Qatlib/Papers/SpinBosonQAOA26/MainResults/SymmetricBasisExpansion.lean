@@ -7,7 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Nat.Choose.Multinomial
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.Complex.Basic
 
 @[expose] public section
 

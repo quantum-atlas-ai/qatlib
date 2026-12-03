@@ -62,7 +62,6 @@ public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 public import Mathlib.MeasureTheory.OuterMeasure.AE
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Order.Filter.Defs
-public import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

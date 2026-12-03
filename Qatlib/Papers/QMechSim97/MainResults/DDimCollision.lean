@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.QMechSim97.MainResults.ActualCollision
 public import Qatlib.Papers.QMechSim97.MainResults.QLGAContinuum
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

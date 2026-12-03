@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Tactic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

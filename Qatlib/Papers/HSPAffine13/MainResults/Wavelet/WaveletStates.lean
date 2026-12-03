@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.HSPAffine13.MainResults.AffineModel.AffineGroup
 public import Mathlib.NumberTheory.MulChar.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

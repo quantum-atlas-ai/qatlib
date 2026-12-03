@@ -48,7 +48,6 @@ public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

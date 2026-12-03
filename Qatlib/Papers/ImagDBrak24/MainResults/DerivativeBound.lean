@@ -8,7 +8,8 @@ module
 
 public import Qatlib.Papers.ImagDBrak24.MainResults.SourceDynamics
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

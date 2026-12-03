@@ -62,7 +62,7 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Function.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

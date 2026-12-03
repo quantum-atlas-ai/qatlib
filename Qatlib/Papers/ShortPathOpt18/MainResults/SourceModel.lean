@@ -12,7 +12,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

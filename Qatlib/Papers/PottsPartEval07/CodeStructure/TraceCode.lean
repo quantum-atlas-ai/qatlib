@@ -51,7 +51,7 @@ public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Notation
 public import Mathlib.RingTheory.Trace.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

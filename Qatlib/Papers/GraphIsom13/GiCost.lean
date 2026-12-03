@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Data.Matrix.PEquiv
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

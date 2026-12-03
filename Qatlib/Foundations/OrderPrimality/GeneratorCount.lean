@@ -24,7 +24,6 @@ public import Mathlib.Data.ZMod.Defs
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.RingTheory.ZMod.UnitsCyclic
-public import Mathlib.Tactic
 
 @[expose] public section
 

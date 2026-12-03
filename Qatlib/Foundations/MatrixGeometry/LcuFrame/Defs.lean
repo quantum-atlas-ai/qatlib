@@ -77,7 +77,6 @@ public import Mathlib.Logic.Function.Defs
 public import Mathlib.Order.Defs.Lattice
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Lattice
-public import Mathlib.Tactic
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Ineq

@@ -17,6 +17,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Qatlib.Papers.PhaseEst07.MainResults.QubitExample
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

@@ -70,7 +70,6 @@ public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.LinearCombination.Lemmas
 public import Mathlib.Tactic.NormNum.Basic

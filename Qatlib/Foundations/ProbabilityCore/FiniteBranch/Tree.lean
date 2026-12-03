@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Basic.ENNReal.BigOperators
-public import Mathlib.Tactic
 
 @[expose] public section
 

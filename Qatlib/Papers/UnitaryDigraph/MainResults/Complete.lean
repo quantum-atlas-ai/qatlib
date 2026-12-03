@@ -57,7 +57,7 @@ public import Mathlib.Logic.Equiv.Sum
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.LinearCombination.Lemmas
 public import Mathlib.Tactic.NormNum.Basic

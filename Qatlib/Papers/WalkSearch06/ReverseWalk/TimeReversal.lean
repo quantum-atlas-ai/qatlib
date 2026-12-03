@@ -43,7 +43,7 @@ public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Order.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Inv

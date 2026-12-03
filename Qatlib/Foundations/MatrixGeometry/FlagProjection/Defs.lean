@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Tactic
 
 @[expose] public section
 

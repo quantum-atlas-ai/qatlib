@@ -863,6 +863,7 @@ theorem native_spin_law_eq_signed (d r : ℕ) (p : Fin 3) (a b c k : (Fin d → 
   apply law_eq_of_prob
   exact native_spin_weight_eq d r p a b c k hz
 
+set_option synthInstance.maxSize 1024 in
 /-- Construction for native Total Record Law in the native born bridge model. -/
 def nativeTotalRecordLaw (d r : ℕ) (a b c k : (Fin d → Fin (2^r)) → ℝ)
     (hz : ∀ x, a x^2+b x^2+c x^2+k x^2=1) (nv Kv ns Ks : ℕ) :

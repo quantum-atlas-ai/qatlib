@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.PolynomialCalc.ChebyshevScale
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section
 

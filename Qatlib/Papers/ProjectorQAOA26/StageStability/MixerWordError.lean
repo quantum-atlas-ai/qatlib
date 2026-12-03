@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.TimeEvolution.DysonPropagator.ContractiveDuhamel
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

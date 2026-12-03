@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.WeighMatrix00.MainResults.WeighingMatrix
 public import Qatlib.Papers.WeighMatrix00.MainResults.Lemma1StateConstruction
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

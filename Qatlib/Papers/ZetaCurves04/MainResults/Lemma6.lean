@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ZetaCurves04.MainResults.Model.CurveZetaDefs
+import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

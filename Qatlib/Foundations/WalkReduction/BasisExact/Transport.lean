@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Foundations.WalkReduction.BasisExact.Orthogonal
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

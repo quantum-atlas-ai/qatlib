@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.SearchCore
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

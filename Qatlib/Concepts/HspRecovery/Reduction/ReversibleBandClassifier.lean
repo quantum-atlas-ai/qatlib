@@ -10,7 +10,7 @@ public import Qatlib.Concepts.MatrixAccess.RitzPipeline.BooleanDAGSplice
 public import Qatlib.Concepts.NumericalWord.MixedWordError.FixedGateSynthesisDefs
 public import Qatlib.Concepts.WalkSearch.MultiBandFilter.MultiBandFilterConsumers
 public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.LocalQFTReadout
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

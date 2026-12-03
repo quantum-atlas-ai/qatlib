@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Finset.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.WeighMatrix00.MainResults.SLSLegendre
 
 @[expose] public section

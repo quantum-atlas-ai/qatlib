@@ -9,6 +9,8 @@ module
 public import Qatlib.Papers.HittingTimes08.MainResults.Rotate
 public import Qatlib.Papers.HittingTimes08.MainResults.Tulsi
 public import Qatlib.Papers.HittingTimes08.MainResults.TulsiSpectrum
+public import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

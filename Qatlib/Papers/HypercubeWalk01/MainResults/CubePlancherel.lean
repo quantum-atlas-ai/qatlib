@@ -10,7 +10,7 @@ public import Qatlib.Papers.HypercubeWalk01.MainResults.CubeFourier
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Algebra.Order.Chebyshev
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

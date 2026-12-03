@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.CircuitImpl.ReflectionCompile.LocalPreparedAmplification
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.GroverSearch96.MainResults.Theorem1Decomposition
 public import Qatlib.Papers.GroverSearch96.MainResults.SearchBounds
 

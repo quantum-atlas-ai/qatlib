@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.Deriv.Comp
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

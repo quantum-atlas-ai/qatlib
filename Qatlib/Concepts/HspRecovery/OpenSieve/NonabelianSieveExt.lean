@@ -11,7 +11,7 @@ public import Qatlib.Concepts.HspRecovery.OpenSieve.NonabelianSieveDefs
 public import Qatlib.Concepts.HspRecovery.OpenSieve.RepresentationSieveContinuationDefs
 public import Qatlib.Concepts.HspRecovery.OpenSieve.RepresentationSieveContinuation
 public import Qatlib.Concepts.HspRecovery.OpenSieve.SubgroupEndpointCounterex
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fin.Basic

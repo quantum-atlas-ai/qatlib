@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Mathlib.Tactic
 
 @[expose] public section
 

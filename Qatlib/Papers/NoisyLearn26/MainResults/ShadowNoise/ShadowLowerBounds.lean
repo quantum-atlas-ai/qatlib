@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.NoisyLearn26.MainResults.Models.InterfaceModels
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

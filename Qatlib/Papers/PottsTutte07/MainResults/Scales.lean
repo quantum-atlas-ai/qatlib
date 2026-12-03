@@ -7,6 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PottsTutte07.MainResults.Definitions
+public import Mathlib.Analysis.Complex.Norm
+import Mathlib.Analysis.Complex.Basic
 
 @[expose] public section
 

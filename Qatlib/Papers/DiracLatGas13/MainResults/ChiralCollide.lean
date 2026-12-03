@@ -10,7 +10,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.OrderedInsert99.MainResults.InvariantDefs
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -29,7 +29,7 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -10,7 +10,6 @@ public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Order.Compact
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

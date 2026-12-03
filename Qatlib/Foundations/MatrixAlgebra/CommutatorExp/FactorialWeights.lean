@@ -7,7 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 

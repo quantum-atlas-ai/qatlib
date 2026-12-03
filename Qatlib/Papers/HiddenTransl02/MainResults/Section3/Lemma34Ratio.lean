@@ -12,7 +12,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.ZMod.Basic
 public import Qatlib.Papers.HiddenTransl02.MainResults.Section3.HiddenTranslationElementaryAbelian
 public import Qatlib.Papers.HiddenTransl02.MainResults.Section3.LineLemmaPoly
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Normed.Algebra.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

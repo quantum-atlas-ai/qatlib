@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.BettiHardness26.MainResults.Model.BettiProblem
 public import Qatlib.Papers.BettiHardness26.MainResults.Reduction.BettiEstimationReduction
+import Mathlib.Tactic.Linarith
 
 @[expose] public section
 

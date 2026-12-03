@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.NonAbelianHSP01.MainResults.Defs
 public import Mathlib.Algebra.Group.Subgroup.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

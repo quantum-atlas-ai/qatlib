@@ -28,7 +28,7 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Init
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.HiddenSubgrp04.MainResults.Defs
 public import Qatlib.Papers.HiddenSubgrp04.MainResults.LemmaA15
 

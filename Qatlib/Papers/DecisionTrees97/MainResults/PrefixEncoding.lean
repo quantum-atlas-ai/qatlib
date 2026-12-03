@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.List.GetD
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Set.Operations
 
 @[expose] public section
 

@@ -10,6 +10,7 @@ public import Qatlib.Foundations.GraphFraction.CoverLP.WeightedCover
 public import QuantumInfo.ForMathlib.Minimax
 
 public import Qatlib.Foundations.ProbabilityCore.SimplexWeights
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

@@ -10,7 +10,7 @@ public import Qatlib.Papers.KoopmanSim26.SpectralRep.DiagonalizedLCHS
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Topology.Order.Compact
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

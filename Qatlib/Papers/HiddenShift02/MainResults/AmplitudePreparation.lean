@@ -10,7 +10,7 @@ public import Qatlib.Foundations.PureStateMath.Qubit
 public import Qatlib.Foundations.QueryWordCore.Circuit
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

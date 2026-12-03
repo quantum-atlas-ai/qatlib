@@ -7,6 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Foundations.BooleanEnergy.HadamardGram.Carrier
+public import Mathlib.Algebra.Module.LinearMap.Defs
+public import Mathlib.Algebra.Module.Pi
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 @[expose] public section
 

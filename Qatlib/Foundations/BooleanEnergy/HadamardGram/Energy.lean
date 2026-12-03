@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Foundations.BooleanEnergy.HadamardGram.Carrier
+public import Mathlib.Data.Matrix.Mul
 
 @[expose] public section
 

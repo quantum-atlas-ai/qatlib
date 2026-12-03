@@ -8,6 +8,8 @@ module
 
 public import Qatlib.Papers.StateTransfer03.MainResults.Defs
 public import Mathlib.NumberTheory.Niven
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Complex.Arg
 
 @[expose] public section
 

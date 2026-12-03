@@ -12,7 +12,7 @@ public import Qatlib.Papers.BQPMixSparse06.MainResults.Lemma3SparseConversion
 public import Qatlib.Papers.BQPMixSparse06.GraphLift
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

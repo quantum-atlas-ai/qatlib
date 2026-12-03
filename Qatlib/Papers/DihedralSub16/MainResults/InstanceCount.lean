@@ -11,7 +11,7 @@ public import Qatlib.Papers.DihedralSub16.MainResults.Injectivization
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

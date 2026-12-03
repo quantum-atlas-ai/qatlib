@@ -10,7 +10,7 @@ public import Mathlib.Data.Rat.Floor
 public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Nat.Size
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.MatrixAccess.MatrixBackend.NativeWords.RationalCircle
 public import Qatlib.Concepts.MatrixAccess.MatrixBackend.NativeWords.HouseholderRotationTable
 public import Qatlib.Concepts.MatrixContour.ContourCalc.ContourModel

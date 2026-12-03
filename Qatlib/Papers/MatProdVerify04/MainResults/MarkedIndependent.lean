@@ -10,7 +10,7 @@ public import Qatlib.Papers.MatProdVerify04.MainResults.MarkedSparse
 public import Qatlib.Papers.MatProdVerify04.MainResults.TailMass
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

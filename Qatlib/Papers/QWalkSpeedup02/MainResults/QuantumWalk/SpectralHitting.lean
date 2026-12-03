@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Algebra.Order.Chebyshev
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

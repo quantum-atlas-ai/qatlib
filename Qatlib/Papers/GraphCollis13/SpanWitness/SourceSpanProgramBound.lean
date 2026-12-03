@@ -12,7 +12,7 @@ public import Mathlib.Combinatorics.SimpleGraph.VertexCover
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

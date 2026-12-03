@@ -11,7 +11,7 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

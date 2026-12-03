@@ -7,6 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NonabelianHSP98.MainResults.Pairing
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 

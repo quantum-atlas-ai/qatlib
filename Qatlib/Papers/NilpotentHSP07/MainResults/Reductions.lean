@@ -12,7 +12,7 @@ public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.GroupTheory.Sylow
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.GroupTheory.Abelianization.Defs
 
 @[expose] public section

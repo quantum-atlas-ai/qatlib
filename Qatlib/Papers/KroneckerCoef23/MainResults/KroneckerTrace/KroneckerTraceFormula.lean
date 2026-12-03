@@ -9,7 +9,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.RepresentationTheory.Character
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 
