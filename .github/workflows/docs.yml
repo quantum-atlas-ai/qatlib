@@ -185,7 +185,85 @@ jobs:
         if: steps.html.outputs.hit != 'true'
         env:
           LAKE_CACHE_KEY: ${{ secrets.LAKE_CACHE_KEY }}
-        run: bash scripts/build_docs.sh
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/normalize-generated-doc-links.py" <<'DOC_LINKS'
+          import json
+          import re
+          import sqlite3
+          import subprocess
+          from pathlib import Path
+
+
+          def restore_source_urls(root: Path, database: Path, release: str) -> int:
+              """Restore the exact GitHub source URLs without forking inside doc-gen4."""
+              locations = {root.resolve(): f"https://github.com/quantum-atlas-ai/qatlib/blob/{release}"}
+              for manifest in ("lake-manifest.json", "docbuild/lake-manifest.json"):
+                  for package in json.loads((root / manifest).read_text())["packages"]:
+                      if package.get("type") != "git":
+                          continue
+                      name = package["name"].strip("«»")
+                      checkout = (root / ".lake/packages" / name).resolve(strict=True)
+                      if checkout in locations:
+                          continue
+                      url = package["url"].rstrip("/").removesuffix(".git")
+                      if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+", url):
+                          raise ValueError(f"{name}: expected a GitHub package in the lock")
+                      actual_revision = subprocess.check_output(
+                          ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True
+                      ).strip()
+                      if actual_revision != package["rev"]:
+                          raise ValueError(f"{name}: package checkout does not match its lock")
+                      locations[checkout] = f"{url}/blob/{actual_revision}"
+
+              updates = []
+              with sqlite3.connect(database) as connection:
+                  for name, url in connection.execute(
+                      "SELECT name, source_url FROM modules WHERE source_url LIKE 'file://%'"
+                  ):
+                      file = Path(url.removeprefix("file://"))
+                      for prefix in (*file.parents, file):
+                          if prefix in locations:
+                              if not file.is_file():
+                                  raise ValueError(f"{name}: source file is absent")
+                              relative = file.relative_to(prefix).as_posix()
+                              updates.append((f"{locations[prefix]}/{relative}", name))
+                              break
+                      else:
+                          raise ValueError(f"{name}: source URL is outside the locked package checkouts")
+                  connection.executemany("UPDATE modules SET source_url = ? WHERE name = ?", updates)
+                  remaining = connection.execute(
+                      "SELECT count(*) FROM modules WHERE source_url LIKE 'file://%'"
+                  ).fetchone()[0]
+                  if remaining:
+                      raise ValueError(f"Found {remaining} unconverted source URLs")
+              return len(updates)
+
+
+          if __name__ == "__main__":
+              import os
+
+              root = Path.cwd().resolve()
+              release = os.environ["TARGET_SHA"]
+              if not re.fullmatch(r"[0-9a-f]{40}", release):
+                  raise ValueError("Missing exact public revision")
+              count = restore_source_urls(root, root / "docbuild/.lake/build/api-docs.db", release)
+              print(f"Restored {count} source links from exact Git package locks")
+          DOC_LINKS
+          python3 - "$RUNNER_TEMP" <<'PATCH_DOC_RUN'
+          import sys
+          from pathlib import Path
+          temp = Path(sys.argv[1])
+          source = Path("scripts/build_docs.sh").read_text()
+          assert source.count("DOCGEN_SRC=github") == 1
+          source = source.replace("DOCGEN_SRC=github", "DOCGEN_SRC=file")
+          anchor = "python3 scripts/docs_cache.py normalize-analysis"
+          assert source.count(anchor) == 1
+          line = 'python3 "$RUNNER_TEMP/normalize-generated-doc-links.py"'
+          source = source.replace(anchor, line + "\n" + anchor)
+          (temp / "build-docs-recovery.sh").write_text(source)
+          PATCH_DOC_RUN
+          bash "$RUNNER_TEMP/build-docs-recovery.sh"
 
       - uses: actions/setup-node@v4
         with:
