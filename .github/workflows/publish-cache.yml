@@ -64,12 +64,18 @@ jobs:
         run: |
           set -euo pipefail
           python3 - "$TARGET_SHA" "$GITHUB_ENV" "$GITHUB_OUTPUT" <<'PY'
-          import json, sys
+          import hashlib, json, subprocess, sys
           from pathlib import Path
           target_sha, gh_env, gh_out = sys.argv[1:]
           meta = json.loads(Path("cache-staging/metadata.json").read_text())
           assert meta["sha"] == target_sha, f"SHA mismatch: {meta['sha']} != {target_sha}"
-          assert Path("cache-staging/full-outputs.jsonl").is_file(), "Missing full-outputs.jsonl"
+          mapping = Path("cache-staging/full-outputs.jsonl").read_bytes()
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == target_sha
+          # Previously completed Build jobs supplied sha, scope and input_tree.
+          if "tree" in meta or "outputs_sha256" in meta:
+              assert hashlib.sha256(mapping).hexdigest() == meta["outputs_sha256"], "Changed outputs mapping"
+              tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+              assert tree == meta["tree"], "Cache producer and publisher source trees differ"
           with open(gh_env, "a") as f:
               f.write(f"CACHE_SCOPE={meta['scope']}\n")
               f.write(f"INPUT_TREE={meta['input_tree']}\n")
@@ -119,9 +125,17 @@ jobs:
             chmod 700 "$upload_curl"
             CURL="$upload_curl" lake cache put-staged cache-staging --repo="$REPO_SLUG" --toolchain="$TC_RAW" --rev="delta-$TARGET_SHA-${{ github.run_id }}"
           fi
-          curl -fsS --retry 3 --retry-all-errors --retry-delay 1 -X PUT -T cache-staging/full-outputs.jsonl \
-            -H "Content-Type: application/vnd.reservoir.outputs+json-lines" \
-            --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" "$S3_BASE/inputs/$INPUT_TREE.jsonl"
-          curl -fsS --retry 3 --retry-all-errors --retry-delay 1 -X PUT -T cache-staging/full-outputs.jsonl \
-            -H "Content-Type: application/vnd.reservoir.outputs+json-lines" \
-            --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" "$S3_BASE/$TARGET_SHA.jsonl"
+          readback="$RUNNER_TEMP/qatlib-cache-mapping.jsonl"
+          put_mapping() {
+            curl -fsS --retry 3 --retry-all-errors --retry-delay 1 -X PUT -T cache-staging/full-outputs.jsonl \
+              -H "Content-Type: application/vnd.reservoir.outputs+json-lines" \
+              --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" "$S3_BASE/$1"
+          }
+          mapping_digest=$(sha256sum cache-staging/full-outputs.jsonl | cut -d' ' -f1)
+          object="mappings/$mapping_digest.jsonl"
+          put_mapping "$object"
+          curl -fsS --retry 3 --retry-all-errors --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" \
+            "$S3_BASE/$object" --output "$readback"
+          cmp cache-staging/full-outputs.jsonl "$readback"
+          put_mapping "$TARGET_SHA.jsonl"
+          put_mapping "inputs/$INPUT_TREE.jsonl"

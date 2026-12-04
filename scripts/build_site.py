@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-from functools import cache
+from functools import cache, lru_cache
 import hashlib
 import gzip
 import html
@@ -30,13 +30,14 @@ from pathlib import Path
 from posixpath import relpath
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 from collections import defaultdict
 from typing import Any
 from urllib.parse import quote, unquote, urlsplit
 
-from paper_index import arxiv_reference, identifiers, load_graph, package_intake, project_catalog, release_revision
+from paper_index import arxiv_reference, identifiers, load_graph, package_intake, project_catalog, public_registry, release_revision
 from site_docgen import adapt_docgen, verify_state_testing_estimator_link
 
 GITHUB_REPO_URL = "https://github.com/quantum-atlas-ai/qatlib"
@@ -694,10 +695,11 @@ def _module_components(name: str) -> list[str]:
     return [part.removeprefix("«").removesuffix("»") for part in NAME_PART_RE.findall(name)]
 
 
-def _parse_source_file(job: tuple[Path, Path]) -> dict[str, Any]:
+def _parse_source_file(job: tuple[Path, Path], text: str | None = None) -> dict[str, Any]:
     """Worker-process parser for one public Lean source file."""
     path, repo_root = job
-    text = path.read_text(encoding="utf-8", errors="ignore")
+    if text is None:
+        text = path.read_text(encoding="utf-8", errors="ignore")
     rel = path.relative_to(repo_root).as_posix()
     parts = Path(rel).parts
     layer = parts[1] if len(parts) > 1 else "Other"
@@ -811,6 +813,63 @@ def _parse_source_file(job: tuple[Path, Path]) -> dict[str, Any]:
     }
 
 
+def _parse_with_digest(job: tuple[Path, Path]) -> tuple[bytes, dict[str, Any]]:
+    raw = job[0].read_bytes()
+    text = raw.decode("utf-8", errors="ignore").replace("\r\n", "\n").replace("\r", "\n")
+    return hashlib.sha256(raw).digest(), _parse_source_file(job, text)
+
+
+def _parse_modules(jobs: list[tuple[Path, Path]]) -> list[tuple[bytes, dict[str, Any]]]:
+    if not jobs:
+        return []
+    workers = min(8, os.cpu_count() or 1, len(jobs))
+    try:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            return list(pool.map(_parse_with_digest, jobs, chunksize=16))
+    except (OSError, RuntimeError):
+        return [_parse_with_digest(job) for job in jobs]
+
+
+def _catalog_modules(repo_root: Path, paths: list[Path]) -> list[dict[str, Any]]:
+    jobs = [(path, repo_root) for path in paths]
+    location = os.environ.get("QATLIB_DOCS_SOURCE_CACHE")
+    if not location:
+        return [record for _, record in _parse_modules(jobs)]
+
+    # Only the stable checkout used for this Docs build writes the cache. Parse results
+    # depend on the file bytes, its module path, and the parser implementation.
+    parser = hashlib.sha256(Path(__file__).read_bytes()).digest()
+    relative_paths = [path.relative_to(repo_root).as_posix() for path in paths]
+    records = {}
+    missing = []
+    connection = None
+    try:
+        connection = sqlite3.connect(location, timeout=5)
+        with connection:
+            connection.execute("CREATE TABLE IF NOT EXISTS modules (path TEXT PRIMARY KEY, digest BLOB, record TEXT)")
+            for path, rel in zip(paths, relative_paths):
+                cached = connection.execute("SELECT digest, record FROM modules WHERE path=?", (rel,)).fetchone()
+                if cached is not None and cached[0] == parser + hashlib.sha256(path.read_bytes()).digest():
+                    records[rel] = json.loads(cached[1])
+                else:
+                    missing.append((path, repo_root))
+            for digest, record in _parse_modules(missing):
+                rel = record["path"]
+                records[rel] = record
+                connection.execute("INSERT OR REPLACE INTO modules VALUES (?,?,?)",
+                                   (rel, parser + digest, json.dumps(record, ensure_ascii=False)))
+            stale = [row for row in connection.execute("SELECT path FROM modules") if row[0] not in records]
+            connection.executemany("DELETE FROM modules WHERE path=?", stale)
+    except (sqlite3.Error, json.JSONDecodeError) as error:
+        print(f"Skipping the local source cache: {error}", file=sys.stderr)
+        return [record for _, record in _parse_modules(jobs)]
+    finally:
+        if connection is not None:
+            connection.close()
+    print(f"Portal source inventory: {len(missing)} parsed, {len(paths) - len(missing)} reused")
+    return [records[rel] for rel in relative_paths]
+
+
 def scan_catalog_sources(repo_root: Path) -> dict[str, Any]:
     """Build the source-first panel inventory using worker processes."""
     paths = sorted(
@@ -818,16 +877,7 @@ def scan_catalog_sources(repo_root: Path) -> dict[str, Any]:
         for layer in PANEL_LAYERS
         for path in (repo_root / "Qatlib" / layer).rglob("*.lean")
     )
-    jobs = [(path, repo_root) for path in paths]
-    if jobs:
-        workers = min(8, os.cpu_count() or 1, len(jobs))
-        try:
-            with ProcessPoolExecutor(max_workers=workers) as pool:
-                modules = list(pool.map(_parse_source_file, jobs, chunksize=16))
-        except (OSError, RuntimeError):
-            modules = [_parse_source_file(job) for job in jobs]
-    else:
-        modules = []
+    modules = _catalog_modules(repo_root, paths)
 
     units: dict[str, dict[str, Any]] = {}
     layers: dict[str, dict[str, Any]] = {
@@ -3773,6 +3823,7 @@ def build_papers_explorer_body(
     bib_entries: list[dict[str, Any]],
     panel_papers: list[dict[str, Any]] | None = None,
     revision: str | None = None, intake_anchor: bool = False, skill_archive: str | None = None,
+    registry_version: str | None = None,
 ) -> str:
     page_prefix = root_prefix + url_for(lang)
     docs_prefix = f"{root_prefix}docs/"
@@ -3905,6 +3956,9 @@ def build_papers_explorer_body(
     guide = page_prefix + "contributing.html" + ("#paper-intake" if intake_anchor else "")
     release = (f'<a href="{root_prefix}site-release.json">{t["release"]} <code>{revision[:10]}</code></a>'
                if revision else "")
+    if registry_version:
+        label = "Metadata" if lang == "en" else "书目版本"
+        release += f'<a href="{root_prefix}site-release.json">{label} <code>{html.escape(registry_version[:10])}</code></a>'
     download = f'<a href="{root_prefix}{skill_archive}" download>{t["download"]}</a>' if skill_archive else ""
     ui = html.escape(json.dumps(t["interaction"], ensure_ascii=False))
     return f"""
@@ -4303,22 +4357,33 @@ class _LinkCollector(HTMLParser):
 def verify_portal_links(out_dir: Path) -> list[str]:
     """Verify every internal relative link on generated portal pages resolves on disk."""
     errors: list[str] = []
-    portal_pages = (p for p in out_dir.rglob("*.html")
-                    if "docs" not in p.relative_to(out_dir).parts)
-    for html_file in portal_pages:
-        parser = _LinkCollector()
-        parser.feed(html_file.read_text(encoding="utf-8"))
-        for raw in parser.links:
-            if raw.startswith(("http://", "https://", "mailto:", "javascript:", "data:", "#")):
+    # Navigation links repeat on sibling pages. Cache their filesystem lookup for this
+    # build only, while still reporting each broken link at its original location.
+    @lru_cache(maxsize=8192)
+    def target_exists(parent: Path, clean: str) -> bool:
+        resolved = (parent / unquote(clean)).resolve()
+        if resolved.is_dir():
+            resolved = resolved / "index.html"
+        return resolved.is_file()
+
+    for directory, subdirs, files in os.walk(out_dir):
+        if "docs" in subdirs:
+            subdirs.remove("docs")
+        parent = Path(directory)
+        for name in files:
+            if not name.endswith(".html"):
                 continue
-            clean = raw.split("#", 1)[0].split("?", 1)[0]
-            if not clean:
-                continue
-            resolved = (html_file.parent / unquote(clean)).resolve()
-            if resolved.is_dir():
-                resolved = resolved / "index.html"
-            if not resolved.is_file():
-                errors.append(f"{html_file.relative_to(out_dir)} -> broken link: {raw}")
+            html_file = parent / name
+            parser = _LinkCollector()
+            parser.feed(html_file.read_text(encoding="utf-8"))
+            for raw in parser.links:
+                if raw.startswith(("http://", "https://", "mailto:", "javascript:", "data:", "#")):
+                    continue
+                clean = raw.split("#", 1)[0].split("?", 1)[0]
+                if not clean:
+                    continue
+                if not target_exists(parent, clean):
+                    errors.append(f"{html_file.relative_to(out_dir)} -> broken link: {raw}")
     return errors
 
 
@@ -4486,7 +4551,7 @@ def build_site(
         catalog = apply_panel_metadata(catalog, metadata)
     tree_stats["catalog"] = catalog
     registry = repo_root / "metadata/papers.json"
-    public_records = json.loads(registry.read_text(encoding="utf-8")) if registry.is_file() else {}
+    public_records, metadata_source = public_registry(repo_root)
     panel_papers = build_panel_papers(bib_entries, catalog, metadata, public_records)
     graph_asset = dependency_graph or (docgen_dir / DEPENDENCY_GRAPH_ASSET if docgen_dir else None)
     if graph_asset and not graph_asset.is_file():
@@ -4518,6 +4583,7 @@ def build_site(
     release = {
         "revision": revision, "toolchain": tc_raw, "paperIndex": "assets/paper-index.json",
         "paperIndexSha256": hashlib.sha256(index_bytes).hexdigest(),
+        "metadata": metadata_source,
         "graph": f"docs/{DEPENDENCY_GRAPH_ASSET}" if graph_asset else None,
         "graphSha256": paper_index["graphSha256"], "api": "docs/",
         "guides": {lang: [url_for(lang, name) for name in ("getting-started.html", "architecture.html",
@@ -4690,6 +4756,8 @@ def build_site(
                     bib_sections=bib_sections,
                     bib_entries=bib_entries,
                     panel_papers=panel_papers, revision=revision, skill_archive=skill_archive,
+                    registry_version=(metadata_source.get("revision", metadata_source["sha256"])
+                                      if revision and metadata_source else None),
                     intake_anchor='id="paper-intake"' in (repo_root / f"CONTRIBUTING{suffix}.md").read_text(encoding="utf-8"),
                 ),
             ),

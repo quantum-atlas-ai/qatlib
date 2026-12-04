@@ -31,8 +31,12 @@ jobs:
           TAG_NAME: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
+          [[ "$TAG_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid toolchain tag" >&2; exit 1; }
+          tag_commit=$(git rev-parse --verify "refs/tags/$TAG_NAME^{commit}")
+          expected=$(git show "$tag_commit:lean-toolchain")
+          [[ "leanprover/lean4:$TAG_NAME" == "$expected" ]] || { echo "Tag does not match its recorded lean-toolchain" >&2; exit 1; }
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             echo "::error::Release $TAG_NAME already exists; releases are append-only." >&2
             exit 1
           fi
-          gh release create "$TAG_NAME" --title "$TAG_NAME" --generate-notes
+          gh release create "$TAG_NAME" --verify-tag --title "$TAG_NAME" --generate-notes

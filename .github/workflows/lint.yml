@@ -28,35 +28,7 @@ jobs:
         run: git clean -ffdx -e .lake
 
       - name: Reuse complete local Lake package mirrors
-        run: |
-          set -euo pipefail
-          MIRROR="${QATLAS_PKG_MIRROR:-$HOME/pkg-mirror}"
-          if [ -d "$MIRROR/.lake/packages" ]; then
-            python3 - "$MIRROR/.lake/packages" <<'PY'
-          import json, os, subprocess, sys
-          from pathlib import Path
-
-          root = Path(sys.argv[1])
-          manifest = json.loads(Path("lake-manifest.json").read_text(encoding="utf-8"))
-          mapping = {}
-          for package in manifest.get("packages", []):
-              name, rev = package.get("name"), package.get("rev")
-              if not name or not rev or package.get("type", "git") != "git":
-                  continue
-              candidate = root / name.strip("«»")
-              try:
-                  head = subprocess.check_output(
-                      ["git", "-C", str(candidate), "rev-parse", "HEAD"],
-                      text=True, stderr=subprocess.DEVNULL).strip()
-              except (OSError, subprocess.CalledProcessError):
-                  continue
-              if head == rev:
-                  mapping[name] = str(candidate.resolve())
-          if mapping:
-              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-                  env.write("LAKE_PKG_URL_MAP=" + json.dumps(mapping, separators=(",", ":")) + "\n")
-          PY
-          fi
+        run: python3 scripts/ci_package_mirrors.py
 
       - name: Install elan
         run: |
@@ -122,6 +94,7 @@ jobs:
           python3 scripts/test_docs_pipeline.py
           python3 scripts/test_site_typography.py
           python3 scripts/test_site_source.py
+          python3 scripts/paper_index.py
           python3 scripts/test_paper_explorer.py
           if [ -f scripts/test_public_paper_intake.py ]; then
             python3 scripts/test_public_paper_intake.py

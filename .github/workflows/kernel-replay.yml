@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 3 * * 0'
   workflow_dispatch:
+    inputs:
+      module:
+        description: "Optional Qatlib or QatlibTests module. Leave empty for the full release audit."
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -11,21 +16,55 @@ permissions:
 jobs:
   replay:
     name: Fresh build and kernel replay
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.QATLIB_BUILD_RUNNERS || '["ubuntu-latest"]') }}
+    defaults:
+      run:
+        working-directory: kernel-replay
     timeout-minutes: 360
     env:
+      REPLAY_MODULE: ${{ inputs.module }}
       LAKE_ARTIFACT_CACHE: "false"
       LEAN_ABORT_ON_PANIC: "1"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          path: kernel-replay
+          clean: false
+          fetch-depth: 1
+          persist-credentials: false
           ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
+
+      - name: Clear project outputs and retain dependency checkouts
+        run: git clean -ffdx -e .lake/packages/
+
+      - name: Reuse complete local Lake package mirrors
+        run: python3 scripts/ci_package_mirrors.py
+
+      - name: Identify the selected source and revision
+        run: |
+          python3 - <<'PYTHON'
+          import os, subprocess
+          from pathlib import Path
+          name = os.environ.get("REPLAY_MODULE", "")
+          if name:
+              parts = name.split(".")
+              roots = {"Qatlib": Path("."), "QatlibTests": Path("verification")}
+              if parts[0] not in roots or not all(p.isidentifier() for p in parts):
+                  raise SystemExit("Expected a Qatlib or QatlibTests module name")
+              path = (roots[parts[0]] / Path(*parts)).with_suffix(".lean")
+              subprocess.run(["git", "ls-files", "--error-unmatch", "--", str(path)], check=True)
+          print("Kernel replay:", name or "full release", subprocess.check_output(
+              ["git", "rev-parse", "HEAD"], text=True).strip())
+          PYTHON
 
       - name: Install elan
         run: |
           set -o pipefail
+          if command -v lean >/dev/null && command -v lake >/dev/null; then
+            lean --version && lake --version
+            exit 0
+          fi
           ELAN_VERSION="v4.1.2"
           ELAN_SHA256="4bacca9502cb89736fe63d2685abc2947cfbf34dc87673504f1bb4c43eda9264"
           ELAN_SCRIPT="$RUNNER_TEMP/elan-init.sh"
@@ -40,27 +79,36 @@ jobs:
         run: lake exe get_cache --no-qatlib
 
       - name: Build Qatlib from source with warnings as errors
-        run: lake --fail-fast build --wfail Qatlib
+        run: lake --fail-fast build --wfail "${REPLAY_MODULE:-Qatlib}"
 
       - name: Run kernel soundness and transitive axiom audit
-        run: lake exe test
+        run: |
+          if [[ -n "$REPLAY_MODULE" ]]; then
+            lake exe test "$REPLAY_MODULE"
+          else
+            lake exe test
+          fi
 
       - name: Replay Qatlib in a fresh kernel environment
         run: |
           set -euo pipefail
+          if [[ -n "$REPLAY_MODULE" ]]; then
+            lake env leanchecker --fresh "$REPLAY_MODULE"
+            exit 0
+          fi
           TC_TAG="$(sed 's/.*://' lean-toolchain | tr -d '[:space:]')"
           CHECKER_DIR="$RUNNER_TEMP/lean4checker"
           CHECKER_BIN=""
-          if env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY git ls-remote --exit-code \
+          if git ls-remote --exit-code \
               https://github.com/leanprover/lean4checker.git "refs/heads/$TC_TAG" "refs/tags/$TC_TAG" \
               >/dev/null 2>&1; then
-            env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY git clone --depth 1 --branch "$TC_TAG" \
+            git clone --depth 1 --branch "$TC_TAG" \
               https://github.com/leanprover/lean4checker.git "$CHECKER_DIR"
             (cd "$CHECKER_DIR" && lake --fail-fast build)
             CHECKER_BIN="$CHECKER_DIR/.lake/build/bin/lean4checker"
           fi
           if [ -n "$CHECKER_BIN" ] && [ -x "$CHECKER_BIN" ]; then
-            lake env "$CHECKER_BIN" --fresh Qatlib
+            lake env "$CHECKER_BIN" --fresh "${REPLAY_MODULE:-Qatlib}"
           else
-            lake env leanchecker --fresh Qatlib
+            lake env leanchecker --fresh "${REPLAY_MODULE:-Qatlib}"
           fi

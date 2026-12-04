@@ -3,14 +3,15 @@
 # Released under Apache 2.0 license as described in the file LICENSE.
 """Self-maintained doc-gen4 snapshots, scoped by toolchain under docs/<repo>/tc/<tc>.
 
-html/<fingerprint>.{tar.gz,json} stores exact raw HTML; analysis/<compatible>/
-latest.{tar.gz,json} stores a SQLite backup and its analysis markers together.
+html/<fingerprint>/current.json selects exact raw HTML. analysis/<compatible>/
+current.json selects a SQLite backup and its analysis markers together. Both
+point to immutable objects/<sha256>.tar.gz archives.
 Analysis .trace JSON keeps only schemaVersion/depHash: Lake v4.35 marker checks
 need the hash and marker existence; input captions and replay logs may hold paths.
 Archives have sorted entries, normalized ownership/modes and zero tar/gzip times.
 Upload and read back the archive before publishing SHA-256 metadata. Readers
 reject mismatched pairs before replacing local output; writers must be serialized.
-Only analysis has a read-only fallback to the previous metadata/object layout.
+Readers fall back to the previous pointer layouts when no current pointer exists.
 Keep FORMAT stable for that migration. On Lean/doc-gen4 upgrades, review srcUri
 generation, DB/Schema.lean, Lake/Build/Common.lean trace parsing, marker selection
 and assert_analysis_schema, then
@@ -65,10 +66,21 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
+def public_source_commit() -> str:
+    """Use a public first-parent commit with the same Lean source tree across metadata edits."""
+    if os.environ.get("DOCS_PUBLIC_CHECKOUT") != "true":
+        return ""
+    sha = subprocess.check_output(["git", "log", "-1", "--first-parent", "--format=%H",
+                                   "--", "Qatlib", "Qatlib.lean"], text=True).strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise RuntimeError("Cannot resolve the source revision of the public checkout")
+    return sha
+
+
 def identity() -> tuple[str, str, str]:
     tree = subprocess.check_output(["git", "ls-files", "-s", "--", *INPUTS])
     graph_settings = json.dumps([DEPENDENCY_GRAPH_ASSET, PANEL_LAYERS]).encode()
-    fingerprint = hashlib.sha256(FORMAT.encode() + graph_settings + tree).hexdigest()
+    fingerprint = hashlib.sha256(FORMAT.encode() + graph_settings + tree + public_source_commit().encode()).hexdigest()
     lock = hashlib.sha256(FORMAT.encode())
     for name in ("lean-toolchain", "lake-manifest.json", "docbuild/lakefile.toml",
                  "docbuild/lake-manifest.json"):
@@ -167,11 +179,12 @@ def assert_analysis_schema(connection: sqlite3.Connection) -> None:
 
 def restore(kind: str) -> bool:
     prefix, fingerprint, compatible = identity()
-    key = (f"{prefix}/html/{fingerprint}.json" if kind == "html"
-           else f"{prefix}/analysis/{compatible}/latest.json")
+    folder = f"{prefix}/{kind}/{fingerprint if kind == 'html' else compatible}"
+    legacy = f"{prefix}/html/{fingerprint}" if kind == "html" else f"{folder}/latest"
     with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as directory:
         tmp = Path(directory)
-        if not get(key, tmp / "manifest.json"):
+        current = get(f"{folder}/current.json", tmp / "manifest.json")
+        if not current and not get(f"{legacy}.json", tmp / "manifest.json"):
             return False
         meta = json.loads((tmp / "manifest.json").read_text())
         if (meta["format"] != FORMAT or meta["compatible"] != compatible or
@@ -180,11 +193,10 @@ def restore(kind: str) -> bool:
         sha = meta["sha256"]
         if not re.fullmatch(r"[0-9a-f]{64}", sha):
             raise RuntimeError("Invalid snapshot digest")
-        archive_key = (f"{prefix}/html/{fingerprint}.tar.gz" if kind == "html"
-                       else f"{prefix}/analysis/{compatible}/latest.tar.gz")
-        if not get(f"{archive_key}?sha256={sha}", tmp / "snapshot.tar.gz"):
-            # Read the previous analysis layout once; the next publish migrates it.
-            if kind != "analysis" or not get(f"{prefix}/objects/{sha}.tar.gz", tmp / "snapshot.tar.gz"):
+        object_key = f"{prefix}/objects/{sha}.tar.gz"
+        archive_key = object_key if current else f"{legacy}.tar.gz?sha256={sha}"
+        if not get(archive_key, tmp / "snapshot.tar.gz"):
+            if current or kind != "analysis" or not get(object_key, tmp / "snapshot.tar.gz"):
                 raise RuntimeError("Snapshot metadata points at a missing archive")
         if digest(tmp / "snapshot.tar.gz") != sha:
             raise RuntimeError("Snapshot checksum mismatch")
@@ -222,9 +234,43 @@ def checkpoint(connection: sqlite3.Connection) -> None:
 
 
 def reset_analysis() -> None:
+    (BUILD / "analysis-input.sha256").unlink(missing_ok=True)
     for path in BUILD.glob("api-docs.db*"):
         trash(path)
     trash(BUILD / "doc-data")
+
+
+def prepare_analysis(*, cold: bool) -> None:
+    """Resume the exact local SQLite/marker pair before replacing it from R2."""
+    _, fingerprint, _ = identity()
+    stamp = BUILD / "analysis-input.sha256"
+    db = BUILD / "api-docs.db"
+    data = BUILD / "doc-data"
+    if (not cold and stamp.is_file() and stamp.read_bytes() == fingerprint.encode("ascii")
+            and db.is_file() and data.is_dir()):
+        try:
+            with database(db) as connection:
+                assert_analysis_schema(connection)
+                if connection.execute("PRAGMA quick_check").fetchone() != ("ok",):
+                    raise RuntimeError("invalid local analysis database")
+                modules = {row[0] for row in connection.execute("SELECT name FROM modules")}
+            # doc-gen4 commits a module before writing its marker; Lake checks the trace hash.
+            # A missing marker is rebuilt. Never trust a completed marker absent from the DB.
+            markers = {path.stem for path in data.glob("*.doc") if not path.stem.startswith("core-")}
+            if modules and markers and markers <= modules:
+                print(f"Resuming local analysis for {fingerprint}: {len(markers)} module markers")
+                return
+        except (sqlite3.DatabaseError, RuntimeError):
+            print("Local analysis failed validation; restoring the compatible snapshot")
+    # Invalidate provenance before any reset/restore. A failed transfer may not certify a pair.
+    stamp.unlink(missing_ok=True)
+    if cold or not restore("analysis"):
+        reset_analysis()
+        print("Starting with an empty analysis database")
+    BUILD.mkdir(parents=True, exist_ok=True)
+    pending = stamp.with_suffix(".tmp")
+    pending.write_bytes(fingerprint.encode("ascii"))
+    pending.replace(stamp)
 
 
 def copy_analysis_trace(source: Path, destination: Path) -> None:
@@ -279,7 +325,7 @@ def normalize_analysis(connection: sqlite3.Connection) -> None:
     connection.execute(
         "UPDATE modules SET source_url = ? || replace(name, '.', '/') || '.lean' "
         "WHERE name = 'Qatlib' OR name LIKE 'Qatlib.%'",
-        (f"https://github.com/{REPO}/blob/main/",))
+        (f"https://github.com/{REPO}/blob/{public_source_commit() or 'main'}/",))
     checkpoint(connection)
 
 
@@ -321,7 +367,7 @@ def publish(kind: str) -> None:
                     else:
                         shutil.copy2(path, data / path.name)
             paths = [tmp / "api-docs.db", data]
-            base = f"{prefix}/analysis/{compatible}/latest"
+            base = f"{prefix}/analysis/{compatible}"
         else:
             verify_html()
             paths = [BUILD / "doc"]
@@ -344,16 +390,17 @@ def publish(kind: str) -> None:
                         else:
                             tar.addfile(entry)
         sha = digest(archive)
-        put(f"{base}.tar.gz", archive)
-        # The digest query avoids serving a previous cached latest.tar.gz.
+        object_key = f"{prefix}/objects/{sha}.tar.gz"
+        put(object_key, archive)
+        # Publish the pointer only after reading back the complete immutable archive.
         uploaded = tmp / "uploaded.tar.gz"
-        if not get(f"{base}.tar.gz?sha256={sha}", uploaded) or digest(uploaded) != sha:
+        if not get(object_key, uploaded) or digest(uploaded) != sha:
             raise RuntimeError("Uploaded snapshot checksum verification failed")
         metadata = tmp / "manifest.json"
         metadata.write_text(json.dumps(dict(format=FORMAT, fingerprint=fingerprint,
                                             compatible=compatible, sha256=sha)) + "\n")
         # A partial publication fails closed at restore, preserving local output.
-        put(f"{base}.json", metadata)
+        put(f"{base}/current.json", metadata)
         print(f"Published {kind} snapshot ({archive.stat().st_size // 1048576} MiB)")
 
 
@@ -375,9 +422,7 @@ def main() -> None:
         with open(os.environ["GITHUB_OUTPUT"], "a") as output:
             output.write(f"hit={str(hit).lower()}\n")
     elif args.action == "restore-analysis":
-        if not restore("analysis"):
-            reset_analysis()
-            print("No compatible analysis snapshot; starting clean")
+        prepare_analysis(cold=os.environ.get("DOCS_REHEARSAL_COLD") == "true")
     elif args.action == "normalize-analysis":
         with database(BUILD / "api-docs.db") as connection:
             normalize_analysis(connection)

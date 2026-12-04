@@ -38,6 +38,48 @@ def load_graph(asset: Path) -> dict:
         return json.load(stream)
 
 
+def public_registry(repo: Path):
+    """Read the released bibliography and the optional metadata export receipt."""
+    directory = repo / "metadata"
+    registry = directory / "papers.json"
+    receipt = directory / "source.json"
+    if not registry.is_file():
+        if receipt.exists():
+            raise ValueError("Public metadata source.json has no papers.json")
+        return {}, None
+    data = registry.read_bytes()
+    source = {"file": "metadata/papers.json", "sha256": hashlib.sha256(data).hexdigest()}
+    if receipt.exists():
+        export = json.loads(receipt.read_text(encoding="utf-8"))
+        if (not isinstance(export, dict) or not isinstance(export.get("revision"), str)
+                or not re.fullmatch(r"[0-9a-f]{40}", export["revision"])
+                or export.get("sha256") != source["sha256"]):
+            raise ValueError("Public metadata export does not match metadata/papers.json")
+        source["revision"] = export["revision"]
+    records = json.loads(data)
+    if receipt.exists():
+        # A pinned public export contains bibliography and paths to released source.
+        fields = {"title", "authors", "year", "arxiv_id", "arxiv_version_used", "doi", "modules", "qatlas_paper_id"}
+        if not isinstance(records, dict):
+            raise ValueError("Expected a public paper registry")
+        for key, row in records.items():
+            if not isinstance(row, dict) or row.keys() - fields:
+                raise ValueError(f"Unexpected public bibliography fields for {key}")
+            authors, modules = row.get("authors", []), row.get("modules", [])
+            if (not isinstance(authors, list) or not all(isinstance(name, str) for name in authors)
+                    or not isinstance(modules, list)
+                    or not all(isinstance(value, str) for name, value in row.items()
+                               if name not in {"modules", "authors"})):
+                raise ValueError(f"Invalid public bibliography values for {key}")
+            for module in modules:
+                path = Path(module) if isinstance(module, str) else Path()
+                if (path.parts[:3] != ("Qatlib", "Papers", key) or ".." in path.parts
+                        or path.suffix != ".lean" or not (repo / path).is_file()
+                        or not (repo / path).resolve().is_relative_to((repo / "Qatlib").resolve())):
+                    raise ValueError(f"Missing public Lean module for {key}: {module!r}")
+    return records, source
+
+
 def release_revision(repo: Path, expected: str | None) -> str | None:
     """Only attach a release revision when building from its clean checkout."""
     if expected is None:
@@ -129,3 +171,7 @@ def package_intake(repo: Path, out: Path, revision: str | None) -> str | None:
             info.external_attr = (0o100755 if path.stat().st_mode & 0o111 else 0o100644) << 16
             bundle.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
     return archive.relative_to(out).as_posix()
+
+
+if __name__ == "__main__":
+    public_registry(Path.cwd())

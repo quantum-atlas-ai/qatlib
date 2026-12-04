@@ -12,9 +12,10 @@ export DISABLE_EQUATIONS=1 DOCGEN_SRC=github MATHLIB_NO_CACHE_ON_UPDATE=1
 # The dependency exporter reads the public, server, and private module parts from the build tree.
 export LAKE_RESTORE_ARTIFACTS=true
 ROOT="$PWD"
-LOG="$RUNNER_TEMP/docgen.log"
+monitor="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/docs_stage.py"
+step() { python3 "$monitor" "$@"; }
 exec 9>"${DOCS_PACKAGE_CACHE:?}/.build.lock"
-flock 9
+python3 "$monitor" --lock-fd 9 cache-lock flock 9
 
 # Each Docs checkout has its own package directory and analysis DB. Build never
 # reads or cleans this cache. Hosted runners can use the same read-only fallback.
@@ -26,7 +27,7 @@ cp docs/references.bib docbuild/docs/references.bib
 # the canonical public remote; credentials are not persisted by checkout.
 git remote set-url origin https://github.com/quantum-atlas-ai/qatlib.git
 
-lake exe get_cache --no-qatlib
+step restore-dependencies lake exe get_cache --no-qatlib
 TC_DIR="$(sed -e 's|/|--|g' -e 's|:|---|g' < lean-toolchain | tr -d '[:space:]')"
 INPUT_TREE="$(git rev-parse HEAD:Qatlib HEAD:Qatlib.lean HEAD:lakefile.toml HEAD:lean-toolchain HEAD:lake-manifest.json | sha256sum | cut -d' ' -f1)"
 BASE="https://lake-cache.quantum-atlas.ai/revisions/quantum-atlas-ai/qatlib/tc/$TC_DIR"
@@ -52,27 +53,23 @@ PY
 done
 export LAKE_CONFIG="$ROOT/lake-cache.toml"
 if [ "$FOUND" = true ]; then
-  lake cache get "$CANDIDATE" --package=Qatlib --repo=quantum-atlas-ai/qatlib
+  step restore-qatlib lake cache get "$CANDIDATE" --package=Qatlib --repo=quantum-atlas-ai/qatlib
 fi
 # Lake validates restored dependency hashes. Reuse complete artifacts or compile
 # only missing/stale modules, including when no precompiled mapping is available.
-if ! lake --no-build build Qatlib; then
-  lake --fail-fast build --wfail Qatlib
+if ! step check-qatlib lake --no-build build Qatlib; then
+  step compile-qatlib lake --fail-fast build --wfail Qatlib
 fi
 # Materialize exactly the checked-in docbuild manifest, never lake update.
-lake --dir docbuild env lean --version
+step prepare-doc-toolchain lake --dir docbuild env lean --version
 git diff --exit-code -- docbuild/lake-manifest.json
-python3 scripts/docs_cache.py restore-analysis
-python3 scripts/docs_cache.py prune
+step restore-analysis python3 scripts/docs_cache.py restore-analysis
+step prune-analysis python3 scripts/docs_cache.py prune
 
 phase() {
-  local label="$1" threads="$2" target="$3" started=$SECONDS
-  echo "Starting $label (threads=$threads)"
-  if ! LEAN_NUM_THREADS="$threads" lake --dir docbuild build "$target" > "$LOG" 2>&1; then
-    tail -n 100 "$LOG"
-    return 1
-  fi
-  echo "$label completed in $((SECONDS - started))s" | tee -a "$GITHUB_STEP_SUMMARY"
+  local label="$1" threads="$2" target="$3"
+  failed_phase="$label"
+  LEAN_NUM_THREADS="$threads" step "$label" lake --dir docbuild build "$target"
 }
 
 analyze() {
@@ -80,18 +77,18 @@ analyze() {
     phase docInfo "$LEAN_NUM_THREADS" @Qatlib/+Qatlib:docInfo
 }
 if ! analyze; then
-  if grep -q 'Database schema is outdated' "$LOG"; then
-    python3 scripts/docs_cache.py reset
+  if grep -q '"schema_outdated": true' "$RUNNER_TEMP/docs-stages/$failed_phase.jsonl"; then
+    step reset-analysis python3 scripts/docs_cache.py reset
     analyze
   else
     exit 1
   fi
 fi
 # Canonical source links are also needed for read-only builds without an upload key.
-python3 scripts/docs_cache.py normalize-analysis
+step source-links python3 scripts/docs_cache.py normalize-analysis
 # Persist expensive analysis before rendering HTML when this runner can publish.
 if [ -n "${LAKE_CACHE_KEY:-}" ]; then
-  python3 scripts/docs_cache.py publish-analysis
+  step upload-analysis python3 scripts/docs_cache.py publish-analysis
 else
   echo 'No LAKE_CACHE_KEY; generating Docs without publishing R2 snapshots'
 fi
@@ -100,8 +97,8 @@ python3 scripts/docs_cache.py clean-html
 mkdir -p docbuild/.lake/build/doc
 cp docs/references.bib docbuild/.lake/build/doc/references.bib
 phase fromDb "$LEAN_NUM_THREADS" @Qatlib/Qatlib:docs
-python3 scripts/build_dependency_graph.py --output-dir docbuild/.lake/build/doc
-python3 scripts/docs_cache.py verify-html
+step dependency-graph python3 scripts/build_dependency_graph.py --output-dir docbuild/.lake/build/doc
+step verify-html python3 scripts/docs_cache.py verify-html
 if [ -n "${LAKE_CACHE_KEY:-}" ]; then
-  python3 scripts/docs_cache.py publish-html
+  step upload-html python3 scripts/docs_cache.py publish-html
 fi

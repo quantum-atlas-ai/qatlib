@@ -12,10 +12,34 @@ import unittest
 import zipfile
 
 import build_site
-from paper_index import arxiv_reference, load_graph, package_intake, project_catalog, release_revision
+from paper_index import arxiv_reference, load_graph, package_intake, project_catalog, public_registry, release_revision
 
 
 class PaperExplorerTests(unittest.TestCase):
+    def test_pinned_public_export_checks_fields_and_source_modules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            metadata = root / "metadata"
+            metadata.mkdir()
+            module = "Qatlib/Papers/Source/Result.lean"
+            source = root / module
+            source.parent.mkdir(parents=True)
+            source.touch()
+            row = {"title": "Source", "year": "2024", "authors": ["A"], "modules": [module]}
+            def write(record):
+                data = json.dumps({"Source": record}).encode()
+                (metadata / "papers.json").write_bytes(data)
+                (metadata / "source.json").write_text(json.dumps({
+                    "revision": "a" * 40, "sha256": hashlib.sha256(data).hexdigest()}))
+            write(row)
+            self.assertEqual(public_registry(root)[0], {"Source": row})
+            write({**row, "private_notes": "internal"})
+            with self.assertRaisesRegex(ValueError, "Unexpected public bibliography fields"):
+                public_registry(root)
+            write({**row, "modules": ["Qatlib/Papers/Source/Missing.lean"]})
+            with self.assertRaisesRegex(ValueError, "Missing public Lean module"):
+                public_registry(root)
+
     def test_projection_preserves_reference_without_promoting_transitive_or_textual_matches(self):
         modules = [
             ["Qatlib/Papers/P/Main", 0], ["Qatlib/Concepts/A/Main", 1],
@@ -103,7 +127,7 @@ class PaperExplorerTests(unittest.TestCase):
         self.assertEqual(build_site.rewrite_repo_href("./"+skill, "CONTRIBUTING.en.md", "en", "../"),
                          "../assets/skills/qatlib-public-paper-intake/SKILL.md")
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/docs.yml").read_text()
-        for trigger in ["metadata/papers.json", ".agents/skills/qatlib-public-paper-intake/**",
+        for trigger in ["metadata/papers.json", "metadata/source.json", ".agents/skills/qatlib-public-paper-intake/**",
                         "CONTRIBUTING*", "scripts/paper_index.py", "scripts/test_public_paper_intake.py"]:
             self.assertIn(f"- '{trigger}'", workflow)
         self.assertIn('--revision "$TARGET_SHA"', workflow)

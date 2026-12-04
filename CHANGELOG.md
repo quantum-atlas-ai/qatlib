@@ -14,6 +14,16 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-12-04] — Reproducible Paper and API Documentation
+
+### Changed
+
+* **Paper catalogue.** The documentation release manifest records the version and checksum of its bibliography. Updates to paper metadata can reuse the existing Lean API and previously parsed source modules.
+* **API documentation.** Source links point to the public revision used to build the declarations. Interrupted analysis can resume from its checked database and module markers.
+* **Verification.** A manual kernel replay can select one released module and its imports. Scheduled runs continue to replay the complete library.
+* **Binary cache.** Builds record the tested Git tree and the checksum of the compiled output mapping. The publisher reads back the mapping before updating the revision and input indexes.
+* **Contributing.** The paper intake guide explains how to complete an assigned draft proof and validate a submission with multiple Lean files.
+
 ## [2026-12-03] — Finite Quantum Models, Lattice Tools, and Paper Discovery
 
 ### Added

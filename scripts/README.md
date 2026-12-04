@@ -33,16 +33,18 @@
   对象位于 `docs/quantum-atlas-ai/qatlib/tc/<toolchain>/`：
 
   ```text
-  html/<fingerprint>.tar.gz
-  html/<fingerprint>.json
-  analysis/<compatible>/latest.tar.gz
-  analysis/<compatible>/latest.json
+  objects/<sha256>.tar.gz
+  html/<fingerprint>/current.json
+  analysis/<compatible>/current.json
   ```
 
-  每份 JSON 只记录协议标识、输入指纹、兼容键和归档 SHA-256。归档按路径排序，固定 tar/gzip 时间为零、uid/gid 为零、用户名与组名为空，并统一文件权限。发布者须串行运行：先上传归档并回读校验，再更新 JSON；读取者在替换本地产物前校验兼容性、校验和与内容。两次写入之间的中断可能导致校验失败，重新发布完整快照即可修复。分析数据库通过 SQLite backup 保存已提交的 WAL 内容，与 `.doc` 分析标记共同归档；不带 HTML 渲染标记。仅在新分析归档缺失时，读取者可通过旧 `latest.json` 读取 `objects/<sha256>.tar.gz`；下次发布自然转为直存格式，不再写入旧对象路径。
+  每份 JSON 只记录协议标识、输入指纹、兼容键和归档 SHA-256。归档按路径排序，固定 tar/gzip 时间为零、uid/gid 为零、用户名与组名为空，并统一文件权限。发布者须串行运行：先上传归档并回读校验，再更新 JSON；读取者在替换本地产物前校验兼容性、校验和与内容。两次写入之间发生中断时，旧清单仍指向完整归档。SQLite backup 保存已提交的 WAL 内容，并与分析标记一起归档。没有 current 清单时，读取器仍可恢复旧的直存归档和更早的按摘要存储的分析文件。
 
   `DOCGEN_SRC=github` 和规范的 Git remote 决定源码仓库地址。锁定的 `doc-gen4` v4.35 仍将链接固定到构建提交，无法通过环境变量指定分支，因此渲染 HTML 前将 Qatlib 的 `source_url` 统一为公开仓库的 `main` 链接，无上传凭据时也执行。恢复、裁剪和发布前，`assert_analysis_schema` 集中检查 `modules(name TEXT PRIMARY KEY, source_url TEXT)` 及依赖行的级联删除约定；不符合时给出明确升级提示。其余表与序列化数据仍交由 `doc-gen4` 自身校验。
 
   打包分析快照时，`.doc.trace` 及引用预处理的 `.trace` JSON 副本只保留 `schemaVersion` 和 `depHash`。Lake v4.35 对这些标记文件的命中检查使用依赖哈希与文件是否存在，`inputs` 和 `log` 缺省为空，`outputs` 缺省为空值；因此移除依赖路径说明与日志不会改变命中结果。本地 trace 保持原样；归档中的数据库、标记与 HTML 仍须全部通过严格的发布内容检查。
 
   升级 Lean 或 `doc-gen4` 时，核对 `lakefile.lean` 的 `srcUri.github`、`DocGen4/DB/Schema.lean`、`Lake/Build/Common.lean` 的 `BuildMetadata` 解析与标记命中检查、`.doc`/渲染标记约定及本脚本的 schema 断言；运行 `python3 scripts/test_docs_pipeline.py`，验证冷启动、增量恢复、已删除模块清理和最终源码链接。若协议语义不再兼容，更新 `FORMAT` 并重建分析；仅迁移存储布局或移除 trace 诊断字段时保留兼容键，以便接续已有分析成果。
+
+
+维护者可从 Staging main 手动预热已公开版本的 API 与分析快照。在 `replay_release` 填写 Public main 历史中的完整提交，并启用 `publish_replay_cache`。普通预演默认只读；站点部署走后续正式工作流。

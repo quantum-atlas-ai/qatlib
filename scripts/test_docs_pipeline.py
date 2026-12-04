@@ -21,6 +21,8 @@ import textwrap
 import unittest
 from unittest.mock import patch
 
+import docs_stage
+import docs_checkpoint
 import build_site
 import docs_cache as cache
 
@@ -81,7 +83,7 @@ def snapshot_store():
 
 
 def analysis_files() -> None:
-    cache.BUILD.mkdir(parents=True)
+    cache.BUILD.mkdir(parents=True, exist_ok=True)
     data = cache.BUILD / "doc-data"
     data.mkdir()
     (data / "Qatlib.Example.doc").write_text("analysis marker")
@@ -91,6 +93,33 @@ def analysis_files() -> None:
 
 
 class DocsPipelineTests(unittest.TestCase):
+    def test_checkpoint_survives_checkout_cleanup_and_rejects_mixed_pairs(self):
+        with fixture() as root:
+            analysis_files()
+            key = cache.identity()[1]
+            stamp = cache.BUILD / "analysis-input.sha256"
+            stamp.write_text(key)
+            location = root / "runner-cache" / "last"
+            docs_checkpoint.transfer(cache.BUILD, location, key, restoring=False)
+            saved = location / "api-docs.db"
+            original = saved.read_bytes()
+            marker = cache.BUILD / "doc-data/Missing.doc"
+            marker.touch()
+            docs_checkpoint.transfer(cache.BUILD, location, key, restoring=False)
+            self.assertEqual(saved.read_bytes(), original)
+            self.assertFalse((location / "doc-data/Missing.doc").exists())
+            shutil.rmtree(cache.BUILD)
+            docs_checkpoint.transfer(location, cache.BUILD, "different", restoring=True)
+            self.assertFalse(cache.BUILD.exists())
+            cache.BUILD.mkdir(parents=True)
+            (cache.BUILD / "unrelated").touch()
+            docs_checkpoint.transfer(location, cache.BUILD, key, restoring=True)
+            self.assertEqual(stamp.read_text(), key)
+            self.assertTrue((cache.BUILD / "unrelated").is_file())
+            self.assertTrue((cache.BUILD / "doc-data/Qatlib.Example.doc").is_file())
+            with patch.object(cache, "restore", side_effect=AssertionError("unexpected fetch")):
+                cache.prepare_analysis(cold=False)
+
     def test_clean_html_batches_recycling_and_preserves_analysis(self):
         with fixture() as root:
             doc = cache.BUILD / "doc"
@@ -162,7 +191,7 @@ class DocsPipelineTests(unittest.TestCase):
             self.assertFalse(doc.exists())
             script = (SOURCE / "scripts/build_docs.sh").read_text()
             rendering = script.split("python3 scripts/docs_cache.py clean-html\n", 1)[1]
-            rendering = rendering.split("python3 scripts/build_dependency_graph.py", 1)[0]
+            rendering = rendering.split("step dependency-graph python3 scripts/build_dependency_graph.py", 1)[0]
             # Simulate cached bibPrepass: fromDb checks its inputs without recreating the Bib file.
             phase = '''phase() {
                 test "$1" = fromDb
@@ -205,6 +234,32 @@ class DocsPipelineTests(unittest.TestCase):
             Path("docbuild/lake-manifest.json").write_text('{"packages": [1]}')
             self.assertNotEqual(cache.identity()[2], original[2])
 
+    def test_two_registry_only_updates_reuse_the_same_api_input(self):
+        import hashlib
+        from paper_index import public_registry
+
+        with fixture() as root:
+            raw_id = cache.identity()
+            directory = root / "metadata"
+            directory.mkdir(exist_ok=True)
+            catalog = directory / "papers.json"
+            receipt = directory / "source.json"
+            inputs = []
+            for i in (1, 2):
+                catalog.write_text(json.dumps({"Example": {"title": f"Public title {i}"}}))
+                sha = hashlib.sha256(catalog.read_bytes()).hexdigest()
+                receipt.write_text(json.dumps({"revision": f"{i:040x}", "sha256": sha}))
+                subprocess.run(["git", "add", "metadata"], check=True)
+                self.assertEqual(cache.identity(), raw_id)
+                rows, info = public_registry(root)
+                self.assertEqual(rows["Example"]["title"], f"Public title {i}")
+                self.assertEqual(info["revision"], f"{i:040x}")
+                inputs.append(info["sha256"])
+            self.assertNotEqual(*inputs)
+            catalog.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                public_registry(root)
+
     def test_html_round_trip_and_corruption_leave_existing_output_untouched(self):
         with fixture() as root:
             doc = cache.BUILD / "doc"
@@ -217,8 +272,9 @@ class DocsPipelineTests(unittest.TestCase):
             with snapshot_store() as objects, patch.object(cache, "trash", side_effect=retire):
                 cache.publish("html")
                 prefix, fingerprint, _ = cache.identity()
-                self.assertEqual(set(objects), {f"{prefix}/html/{fingerprint}.tar.gz",
-                                                f"{prefix}/html/{fingerprint}.json"})
+                pointer = f"{prefix}/html/{fingerprint}/current.json"
+                sha = json.loads(objects[pointer])["sha256"]
+                self.assertEqual(set(objects), {f"{prefix}/objects/{sha}.tar.gz", pointer})
                 self.assertTrue(cache.restore("html"))
                 self.assertEqual((doc / "Qatlib.html").read_text(), "raw API\n")
                 key = next(k for k in objects if k.endswith(".tar.gz"))
@@ -228,6 +284,55 @@ class DocsPipelineTests(unittest.TestCase):
                 self.assertTrue((doc / "Qatlib.html").is_file())
                 objects.clear()
                 self.assertFalse(cache.restore("html"))
+
+    def test_public_source_links_follow_lean_edits_and_survive_a_metadata_only_commit(self):
+        with fixture(), patch.dict(os.environ, {"DOCS_PUBLIC_CHECKOUT": "true"}):
+            def commit():
+                subprocess.run(["git", "add", "."], check=True)
+                subprocess.run(["git", "-c", "user.name=Docs", "-c", "user.email=docs@example.org",
+                                "commit", "-qm", "Fixture"], check=True)
+                return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+
+            source = commit()
+            key = cache.identity()
+            Path("bibliography.json").write_text("{}")
+            self.assertNotEqual(commit(), source)
+            self.assertEqual(cache.identity(), key)
+            analysis_files()
+            with cache.database(cache.BUILD / "api-docs.db") as conn:
+                cache.normalize_analysis(conn)
+                link = conn.execute("SELECT source_url FROM modules WHERE name='Qatlib.Example'").fetchone()[0]
+            self.assertEqual(link, f"https://github.com/{cache.REPO}/blob/{source}/Qatlib/Example.lean")
+            Path("Qatlib/Example.lean").write_text("def example := 2")
+            new_source = commit()
+            self.assertEqual(cache.public_source_commit(), new_source)
+            self.assertNotEqual(cache.identity()[1], key[1])
+            self.assertEqual(cache.identity()[2], key[2])
+
+    def test_interrupted_analysis_resumes_only_the_exact_valid_local_pair(self):
+        with fixture(), patch.object(cache, "restore", return_value=False) as remote:
+            cache.prepare_analysis(cold=True)
+            analysis_files()
+            db = cache.BUILD / "api-docs.db"
+            before = db.stat().st_ino
+            cache.prepare_analysis(cold=False)
+            remote.assert_not_called()
+            self.assertEqual(db.stat().st_ino, before)
+            (cache.BUILD / "doc-data/Gone.doc").touch()
+            cache.prepare_analysis(cold=False)
+            remote.assert_called_once_with("analysis")
+            self.assertFalse(db.exists())
+
+    def test_cold_or_changed_input_cannot_reuse_old_analysis(self):
+        for cold in [False, True]:
+            with self.subTest(cold=cold), fixture(), patch.object(cache, "restore", return_value=False) as remote:
+                cache.prepare_analysis(cold=True)
+                analysis_files()
+                if not cold:
+                    (cache.BUILD / "analysis-input.sha256").write_text("obsolete")
+                cache.prepare_analysis(cold=cold)
+                self.assertEqual(remote.call_count, int(not cold))
+                self.assertFalse((cache.BUILD / "api-docs.db").exists())
 
     def test_analysis_backup_includes_wal_and_only_analysis_markers(self):
         with fixture() as root:
@@ -247,11 +352,12 @@ class DocsPipelineTests(unittest.TestCase):
             with snapshot_store() as objects:
                 cache.publish("analysis")
             connection.close()
-            self.assertTrue(next(reversed(objects)).endswith("/latest.json"))
+            self.assertTrue(next(reversed(objects)).endswith("/current.json"))
             prefix, _, compatible = cache.identity()
-            self.assertEqual(set(objects), {f"{prefix}/analysis/{compatible}/latest.tar.gz",
-                                            f"{prefix}/analysis/{compatible}/latest.json"})
-            archive = objects[f"{prefix}/analysis/{compatible}/latest.tar.gz"]
+            pointer = f"{prefix}/analysis/{compatible}/current.json"
+            key = f'{prefix}/objects/{json.loads(objects[pointer])["sha256"]}.tar.gz'
+            self.assertEqual(set(objects), {key, pointer})
+            archive = objects[key]
             with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
                 names = tar.getnames()
                 self.assertIn("doc-data/Qatlib.Example.doc.trace", names)
@@ -355,7 +461,7 @@ class DocsPipelineTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "upload failed"):
                     cache.publish("html")
                 self.assertEqual(upload.call_count, 1)
-                self.assertIn("/html/", upload.call_args.args[0])
+                self.assertIn("/objects/", upload.call_args.args[0])
                 self.assertTrue(upload.call_args.args[0].endswith(".tar.gz"))
 
     def test_archives_are_deterministic_across_file_metadata_and_creation_order(self):
@@ -386,37 +492,57 @@ class DocsPipelineTests(unittest.TestCase):
                     self.assertEqual((member.mtime, member.uid, member.gid, member.uname, member.gname),
                                      (0, 0, 0, "", ""))
 
-    def test_legacy_analysis_restores_and_republishes_only_direct_archives(self):
+    def test_old_analysis_layouts_restore_without_modifying_remote_archives(self):
+        for direct in (True, False):
+            with self.subTest(direct=direct), fixture() as root, snapshot_store() as objects:
+                analysis_files()
+                cache.publish("analysis")
+                prefix, _, compatible = cache.identity()
+                base = f"{prefix}/analysis/{compatible}"
+                metadata = objects.pop(f"{base}/current.json")
+                sha = json.loads(metadata)["sha256"]
+                objects[f"{base}/latest.json"] = metadata
+                if direct:
+                    objects[f"{base}/latest.tar.gz"] = objects.pop(f"{prefix}/objects/{sha}.tar.gz")
+                before = dict(objects)
+                shutil.move(str(cache.BUILD), root / "previous")
+                self.assertTrue(cache.restore("analysis"))
+                self.assertEqual(objects, before)
+                if direct:
+                    # A corrupt direct archive must not be rescued by a stale fallback.
+                    objects[f"{prefix}/objects/{sha}.tar.gz"] = objects[f"{base}/latest.tar.gz"]
+                    objects[f"{base}/latest.tar.gz"] = b"corrupt"
+                    with self.assertRaisesRegex(RuntimeError, "checksum"):
+                        cache.restore("analysis")
+                self.assertEqual((cache.BUILD / "doc-data/Qatlib.Example.doc").read_text(), "analysis marker")
+
+    def test_interrupted_pointer_update_restores_last_successful_analysis(self):
         with fixture() as root, snapshot_store() as objects:
             analysis_files()
             cache.publish("analysis")
             prefix, _, compatible = cache.identity()
-            base = f"{prefix}/analysis/{compatible}/latest"
-            metadata = objects[f"{base}.json"]
-            sha = json.loads(metadata)["sha256"]
-            legacy = f"{prefix}/objects/{sha}.tar.gz"
-            objects[legacy] = objects.pop(f"{base}.tar.gz")
-            shutil.move(str(cache.BUILD), root / "original-build")
-            # Matches the previous writer's format, compatibility key and pointer.
+            pointer = f"{prefix}/analysis/{compatible}/current.json"
+            original = objects[pointer]
+            marker = cache.BUILD / "doc-data/Qatlib.Example.doc"
+            marker.write_text("a later analysis")
+            def interrupt(key, path):
+                if key == pointer:
+                    raise RuntimeError("interrupted before pointer update")
+                objects[key] = path.read_bytes()
+            with patch.object(cache, "put", side_effect=interrupt):
+                with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                    cache.publish("analysis")
+            self.assertEqual(original, objects[pointer])
+            shutil.move(str(cache.BUILD), root / "later-build")
             self.assertTrue(cache.restore("analysis"))
-            self.assertEqual((cache.BUILD / "doc-data/Qatlib.Example.doc").read_text(), "analysis marker")
-            with cache.database(cache.BUILD / "api-docs.db") as connection:
-                self.assertEqual(connection.execute("SELECT name FROM modules").fetchall(), [("Qatlib.Example",)])
-            objects.clear()
-            cache.publish("analysis")
-            self.assertEqual(set(objects), {f"{base}.tar.gz", f"{base}.json"})
-            shutil.move(str(cache.BUILD), root / "migrated-build")
-            self.assertTrue(cache.restore("analysis"))
+            self.assertEqual(marker.read_text(), "analysis marker")
 
-    def test_analysis_mismatch_preserves_local_pair_and_never_uses_legacy(self):
+    def test_corruption_in_current_analysis_preserves_local_pair(self):
         with fixture(), snapshot_store() as objects:
             analysis_files()
             cache.publish("analysis")
-            prefix, _, compatible = cache.identity()
-            base = f"{prefix}/analysis/{compatible}/latest"
-            sha = json.loads(objects[f"{base}.json"])["sha256"]
-            objects[f"{prefix}/objects/{sha}.tar.gz"] = objects[f"{base}.tar.gz"]
-            objects[f"{base}.tar.gz"] = b"corrupt"
+            key = next(k for k in objects if k.endswith(".tar.gz"))
+            objects[key] = b"corrupt"
             before = (cache.BUILD / "api-docs.db").read_bytes()
             with patch.object(cache, "trash") as retire:
                 with self.assertRaisesRegex(RuntimeError, "checksum"):
@@ -494,8 +620,9 @@ class DocsPipelineTests(unittest.TestCase):
                 with tarfile.open(archive, "w:gz") as tar:
                     for path in unpacked.iterdir():
                         tar.add(path, arcname=path.name)
-                objects[key] = archive.read_bytes()
-                meta_key = key.removesuffix(".tar.gz") + ".json"
+                prefix, _, compatible = cache.identity()
+                objects[f"{prefix}/objects/{cache.digest(archive)}.tar.gz"] = archive.read_bytes()
+                meta_key = f"{prefix}/analysis/{compatible}/current.json"
                 meta = json.loads(objects[meta_key])
                 meta["sha256"] = cache.digest(archive)
                 objects[meta_key] = json.dumps(meta).encode()
@@ -542,12 +669,83 @@ class DocsPipelineTests(unittest.TestCase):
             (nested / "example.html").write_text('<a href="missing.html">broken</a>')
             self.assertEqual(len(build_site.verify_portal_links(root / "out")), 1)
 
+    def test_repeated_links_are_reported_per_page_and_rechecked_on_the_next_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "docs/Example.html").write_text('<a href="not-checked-by-portal">API</a>')
+            for name in ("a.html", "b.html"):
+                (root / name).write_text('<a href="two%20words/?a=b#top">shared</a>')
+            self.assertEqual(len(build_site.verify_portal_links(root)), 2)
+            (root / "two words").mkdir()
+            (root / "two words/index.html").write_text("now available")
+            self.assertEqual(build_site.verify_portal_links(root), [])
+
+    def test_source_inventory_reuses_only_unchanged_paths_and_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            src = root / "Qatlib/Papers/Test"
+            src.mkdir(parents=True)
+            a, b = src / "A.lean", src / "B.lean"
+            a.write_bytes(b"module\r\npublic theorem a : True := trivial\r\n")
+            b.write_text("module\npublic theorem b : True := trivial\n")
+            expected = build_site.scan_catalog_sources(root)
+            with patch.dict(os.environ, {"QATLIB_DOCS_SOURCE_CACHE": str(root / "inventory.sqlite")}), \
+                    patch.object(build_site, "_parse_modules", wraps=build_site._parse_modules) as parse:
+                self.assertEqual(expected, build_site.scan_catalog_sources(root))
+                self.assertEqual(len(parse.call_args.args[0]), 2)
+                (root / "extra-metadata.json").write_text("{}")
+                self.assertEqual(expected, build_site.scan_catalog_sources(root))
+                self.assertEqual(parse.call_args.args[0], [])
+                a.write_text("module\npublic theorem changed : True := trivial\n")
+                changed = build_site.scan_catalog_sources(root)
+                self.assertEqual(parse.call_args.args[0], [(a, root)])
+                self.assertNotEqual(changed, expected)
+                b.rename(src / "Moved.lean")
+                moved = build_site.scan_catalog_sources(root)
+                self.assertEqual(parse.call_args.args[0], [(src / "Moved.lean", root)])
+            self.assertEqual(moved, build_site.scan_catalog_sources(root))
+            with sqlite3.connect(root / "inventory.sqlite") as db:
+                self.assertEqual(db.execute("SELECT count(*) FROM modules").fetchone()[0], 2)
+
     def test_checked_in_lock_matches_root_dependencies(self):
         root = json.loads((SOURCE / "lake-manifest.json").read_text())
         docs = json.loads((SOURCE / "docbuild/lake-manifest.json").read_text())
         locked = {p["name"]: p for p in docs["packages"]}
         for package in root["packages"]:
             self.assertEqual(locked[package["name"]]["rev"], package["rev"])
+
+    def test_build_retries_partial_cache_transfers_in_the_same_directory(self):
+        workflow = (SOURCE / ".github/workflows/build.yml").read_text()
+        step = workflow.split("      - name: Fetch Mathlib, Physlib, and Qatlib caches\n", 1)[1]
+        command = textwrap.dedent(step.split("        run: |\n", 1)[1].split("\n      - name:", 1)[0])
+        command = (command.replace("${{ steps.check_r2.outputs.found }}", "true")
+                   .replace("${{ github.workspace }}", "$PWD")
+                   .replace("${{ steps.check_r2.outputs.mapping }}", "mapping"))
+        lake = """#!/bin/sh
+echo "$1" >> "$RUNNER_TEMP/calls"
+if [ "$1" = exe ]; then exit "$UPSTREAM_EXIT"; fi
+if [ ! -f "$LAKE_CACHE_DIR/first-object" ]; then
+  touch "$LAKE_CACHE_DIR/first-object"
+  exit 55
+fi
+exit "$RETRY_EXIT"
+"""
+        for upstream, retry, result, calls in ((0, 0, 0, ["exe", "cache", "cache"]),
+                                                (0, 55, 55, ["exe", "cache", "cache", "cache"]),
+                                                (1, 0, 1, ["exe"])):
+            with self.subTest(upstream=upstream, retry=retry), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for name, script in (("lake", lake), ("sleep", "#!/bin/sh\nexit 0\n")):
+                    (root / name).write_text(script)
+                    (root / name).chmod(0o755)
+                env = {**os.environ, "PATH": directory + os.pathsep + os.environ["PATH"],
+                       "LAKE_CACHE_DIR": str(root / "cache"), "RUNNER_TEMP": directory,
+                       "CACHE_REPO": "quantum-atlas-ai/qatlib", "UPSTREAM_EXIT": str(upstream),
+                       "RETRY_EXIT": str(retry)}
+                run = subprocess.run(["bash", "-c", command], cwd=root, env=env, capture_output=True)
+                self.assertEqual(run.returncode, result, run.stderr)
+                self.assertEqual((root / "calls").read_text().splitlines(), calls)
 
     def test_selector_covers_all_build_triggers(self):
         workflow = (SOURCE / ".github/workflows/docs.yml").read_text()
@@ -668,6 +866,81 @@ class DocsPipelineTests(unittest.TestCase):
             self.assertNotIn("runner.environment", step)
         self.assertNotIn("Require prebuilt HTML on hosted runners", workflow)
 
+    def test_stage_records_stalls_and_preserves_a_command_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cmd = [sys.executable, "-c", "import time; time.sleep(.7); raise SystemExit(13)"]
+            self.assertEqual(docs_stage.monitor("waiting", cmd, root, interval=.1, stall=.2), 13)
+            rows = [json.loads(line) for line in (root / "waiting.jsonl").read_text().splitlines()]
+            self.assertEqual(rows[0]["event"], "start")
+            self.assertEqual(sum(row["event"] == "no-observed-progress" for row in rows), 1)
+            self.assertEqual(rows[-1]["exit_code"], 13)
+            self.assertIn("disk_free_mib", rows[0])
+
+    def test_prewarm_requires_the_configured_private_repository_main_and_published_input(self):
+        workflow = (SOURCE / ".github/workflows/docs.yml").read_text()
+        guard = workflow.split("      - name: Check rehearsal revision", 1)[1]
+        guard = textwrap.dedent(guard.split("        run: |\n", 1)[1].split("\n      - ", 1)[0])
+        apply = workflow.split("      - name: Apply candidate tools", 1)[1]
+        boundary = apply.split("          if [[", 1)[1].split("          fi", 1)[0]
+        self.assertIn('git merge-base --is-ancestor "$TARGET_SHA" refs/remotes/origin/main', boundary)
+        self.assertIn("TRUSTED_PREWARM: ${{ github.event.repository.private && "
+                      "vars.QATLIB_DOCS_PREWARM_REPOSITORY_ID != '' && "
+                      "github.repository_id == vars.QATLIB_DOCS_PREWARM_REPOSITORY_ID }}", workflow)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for trusted, ref, revision, publish, expected in (
+                ("true", "main", "a"*40, "true", 0),
+                ("false", "main", "a"*40, "true", 1),
+                ("true", "test", "a"*40, "true", 1),
+                ("true", "main", "", "true", 1),
+                ("true", "test", "a"*40, "false", 0),
+            ):
+                env = dict(os.environ, TRUSTED_PREWARM=trusted,
+                           GITHUB_REF="refs/heads/"+ref, REPLAY_RELEASE=revision,
+                           PUBLISH_REPLAY=publish, TARGET_SHA=revision or "b"*40,
+                           GITHUB_ENV=str(root/"env"))
+                with self.subTest(trusted=trusted, ref=ref, publish=publish):
+                    self.assertEqual(subprocess.run(["bash", "-ec", guard], env=env).returncode, expected)
+        self.assertIn("github.ref == 'refs/heads/main' && (!inputs.replay_release || "
+                      "(inputs.publish_replay_cache && env.TRUSTED_PREWARM == 'true'))",
+                      workflow)
+        deploy = workflow.split("  deploy:", 1)[1]
+        self.assertIn("!inputs.replay_release", deploy.split("needs: build-docs", 1)[0])
+
+    def test_rehearsal_deadline_preserves_interrupted_stage_telemetry(self):
+        workflow = (SOURCE / ".github/workflows/docs.yml").read_text()
+        block = workflow.split("      - name: Generate incrementally", 1)[1]
+        command = textwrap.dedent(block.split("        run: |\n", 1)[1].split("\n      - ", 1)[0])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "scripts").mkdir()
+            script = root / "scripts/build_docs.sh"
+            monitor = SOURCE / "scripts/docs_stage.py"
+            script.write_text(f'exec "{sys.executable}" "{monitor}" docInfo sleep 30\n')
+            env = dict(os.environ, RUNNER_TEMP=directory)
+            # Bash computes the absolute deadline so setup time counts toward the budget.
+            ret = subprocess.run(["bash", "-ec", "export DOCS_REPLAY_DEADLINE=$(($(date +%s)+2))\n" + command],
+                                 cwd=root, env=env, capture_output=True, timeout=15)
+            self.assertEqual(ret.returncode, 124, ret.stderr)
+            events = [json.loads(line) for line in (root / "docs-stages/docInfo.jsonl").read_text().splitlines()]
+            self.assertEqual(events[-1]["interrupted_by"], "SIGTERM")
+            self.assertEqual(events[-1]["event"], "finish")
+            self.assertIn("io_pressure", events[0])
+            script.write_text("exit 17\n")
+            self.assertEqual(subprocess.run(["bash", "-ec", command], cwd=root, env=env).returncode, 17)
+
+    def test_stage_artifact_excludes_credentials_and_reports_schema_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            secret = "fixture-credential-0123456"
+            cmd = [sys.executable, "-c", f"print('{secret} Database schema is outdated'); exit(1)"]
+            with patch.dict(os.environ, {"LAKE_CACHE_KEY": secret}):
+                self.assertEqual(docs_stage.monitor("analysis", cmd, root), 1)
+            text = (root / "analysis.jsonl").read_text()
+            self.assertNotIn(secret, text)
+            self.assertTrue(json.loads(text.splitlines()[-1])["schema_outdated"])
+
     def test_read_only_docs_build_without_exact_cache_still_renders(self):
         with fixture() as root:
             calls = root / "calls.log"
@@ -679,6 +952,7 @@ class DocsPipelineTests(unittest.TestCase):
                 "lake": '#!/bin/bash\nprintf "lake %s\\n" "$*" >> "$CALLS"\n'
                         'if [ "$*" = "--no-build build Qatlib" ]; then exit 1; fi\n',
                 "python3": '#!/bin/bash\nprintf "python3 %s\\n" "$*" >> "$CALLS"\n'
+                           'if [[ "$1" == */docs_stage.py ]]; then exec "$REAL_PYTHON" "$@"; fi\n'
                            'if [ "$1" = scripts/docs_cache.py ] || [ "$1" = scripts/build_dependency_graph.py ]; then exit 0; fi\nexit 1\n',
             }
             for name, content in programs.items():
@@ -687,7 +961,7 @@ class DocsPipelineTests(unittest.TestCase):
                 path.chmod(0o755)
             env = {key: value for key, value in os.environ.items() if key != "LAKE_CACHE_KEY"}
             env.update(PATH=f"{bin_dir}:{env['PATH']}", LEAN_NUM_THREADS="2", CALLS=str(calls),
-                       RUNNER_TEMP=str(root), DOCS_PACKAGE_CACHE=str(root),
+                       REAL_PYTHON=sys.executable, RUNNER_TEMP=str(root), DOCS_PACKAGE_CACHE=str(root),
                        GITHUB_STEP_SUMMARY=str(root / "summary"))
             result = subprocess.run(["bash", str(SOURCE / "scripts/build_docs.sh")],
                                     env=env, capture_output=True, text=True)

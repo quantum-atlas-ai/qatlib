@@ -31,6 +31,10 @@ gh pr list --repo quantum-atlas-ai/qatlib --state open \
 
 For a partial formalization, identify the precise new obligation and coordinate overlapping files. If a random candidate is fully covered or its fixed source is inaccessible, record the reason and draw again with its canonical work ID in `--exclude` and the original `--seed`. Preserve a user-specified paper when reporting a duplicate or access limitation.
 
+## Work on an assigned statement
+
+When a planner has opened a draft PR, use its pinned Qatlib version, source locator and Lean statements. Fill the assigned proofs on that branch. For a multi-file submission, include every file in the scoped build and axiom audit, including independent appendices. The collector checks the original types and records the accepted names and source locations in the batch metadata at integration. Public contributors can read the bibliography shipped in `metadata/papers.json`; when present, `metadata/source.json` identifies its reviewed revision and checksum.
+
 ## From the source to a Lean consumer
 
 1. Read the fixed arXiv version or publisher edition and any supplement on which the result depends. Record a public edition URL, SHA-256 of the bytes actually read, and a theorem, equation or page locator. For arXiv, use a versioned PDF such as `https://arxiv.org/pdf/quant-ph/0005055v1`. Verify the document's title and edition before hashing it. Keep the full text locally.

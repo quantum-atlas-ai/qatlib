@@ -116,35 +116,7 @@ jobs:
         run: git clean -ffdx -e .lake
 
       - name: Reuse complete local Lake package mirrors
-        run: |
-          set -euo pipefail
-          MIRROR="${QATLAS_PKG_MIRROR:-$HOME/pkg-mirror}"
-          if [ -d "$MIRROR/.lake/packages" ]; then
-            python3 - "$MIRROR/.lake/packages" <<'PY'
-          import json, os, subprocess, sys
-          from pathlib import Path
-
-          root = Path(sys.argv[1])
-          manifest = json.loads(Path("lake-manifest.json").read_text(encoding="utf-8"))
-          mapping = {}
-          for package in manifest.get("packages", []):
-              name, rev = package.get("name"), package.get("rev")
-              if not name or not rev or package.get("type", "git") != "git":
-                  continue
-              candidate = root / name.strip("«»")
-              try:
-                  head = subprocess.check_output(
-                      ["git", "-C", str(candidate), "rev-parse", "HEAD"],
-                      text=True, stderr=subprocess.DEVNULL).strip()
-              except (OSError, subprocess.CalledProcessError):
-                  continue
-              if head == rev:
-                  mapping[name] = str(candidate.resolve())
-          if mapping:
-              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-                  env.write("LAKE_PKG_URL_MAP=" + json.dumps(mapping, separators=(",", ":")) + "\n")
-          PY
-          fi
+        run: python3 scripts/ci_package_mirrors.py
 
       - name: Compute cache path and find a read-only R2 mapping candidate
         id: check_r2
@@ -229,16 +201,28 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$LAKE_CACHE_DIR"
-          fetch() {
-            lake exe get_cache --no-qatlib
-            if [ "${{ steps.check_r2.outputs.found }}" = "true" ]; then
-              TMP_CURL="$(mktemp -d "$RUNNER_TEMP/curlrc.XXXXXX")"
-              trap 'rm -rf "$TMP_CURL"' RETURN
-              printf 'connect-timeout = 15\nspeed-time = 20\nspeed-limit = 1024\nretry = 3\nretry-delay = 1\n' > "$TMP_CURL/.curlrc"
-              LAKE_CONFIG="${{ github.workspace }}/lake-cache.toml" CURL_HOME="$TMP_CURL" lake cache get "${{ steps.check_r2.outputs.mapping }}" --package=Qatlib --repo="$CACHE_REPO"
-            fi
-          }
-          if command -v flock >/dev/null 2>&1; then flock "$LAKE_CACHE_DIR/.fetch.lock" -c "$(declare -f fetch); fetch"; else fetch; fi
+          if command -v flock >/dev/null 2>&1; then
+            exec 9>"$LAKE_CACHE_DIR/.fetch.lock"
+            flock 9
+          fi
+          lake exe get_cache --no-qatlib
+          if [[ "${{ steps.check_r2.outputs.found }}" == "true" ]]; then
+            CURL_HOME="$(mktemp -d "$RUNNER_TEMP/curlrc.XXXXXX")"
+            export CURL_HOME
+            export LAKE_CONFIG="${{ github.workspace }}/lake-cache.toml"
+            printf '%s\n' http1.1 'parallel-max = 16' 'connect-timeout = 15' 'speed-time = 20' 'speed-limit = 1024' 'retry = 3' 'retry-delay = 1' > "$CURL_HOME/.curlrc"
+            # Lake persists verified objects and requests only missing ones on the next pass.
+            for delay in 0 3 9; do
+              sleep "$delay"
+              if lake cache get "${{ steps.check_r2.outputs.mapping }}" --package=Qatlib --repo="$CACHE_REPO"; then
+                exit 0
+              else
+                status=$?
+              fi
+              echo "::warning::Qatlib cache transfer incomplete (Lake exited $status)."
+            done
+            exit "$status"
+          fi
 
       - name: Materialize cached artifacts and build Qatlib incrementally
         id: build
@@ -303,11 +287,13 @@ jobs:
             HAS_DELTA="false"
           fi
           python3 - "${{ github.sha }}" "$CACHE_SCOPE" "$INPUT_TREE" "$HAS_DELTA" cache-staging/metadata.json <<'PY'
-          import json, sys
+          import hashlib, json, subprocess, sys
           from pathlib import Path
           sha, scope, input_tree, has_delta, out = sys.argv[1:]
           Path(out).write_text(json.dumps({
               "sha": sha,
+              "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "outputs_sha256": hashlib.sha256(Path("cache-staging/full-outputs.jsonl").read_bytes()).hexdigest(),
               "scope": scope,
               "input_tree": input_tree,
               "has_delta": has_delta == "true",

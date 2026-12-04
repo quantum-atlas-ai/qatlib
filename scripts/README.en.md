@@ -33,16 +33,18 @@ This directory contains the Lean maintenance and verification executables regist
   Objects live under `docs/quantum-atlas-ai/qatlib/tc/<toolchain>/`:
 
   ```text
-  html/<fingerprint>.tar.gz
-  html/<fingerprint>.json
-  analysis/<compatible>/latest.tar.gz
-  analysis/<compatible>/latest.json
+  objects/<sha256>.tar.gz
+  html/<fingerprint>/current.json
+  analysis/<compatible>/current.json
   ```
 
-  Each JSON contains only the protocol identifier, input fingerprint, compatibility key and archive SHA-256. Archives sort paths, zero tar/gzip timestamps and uid/gid, clear user/group names and normalize permissions. Writers must run serially: upload the archive, read it back to verify its checksum, then publish JSON. Readers validate compatibility, checksums and contents before replacing local output. An interruption between the two writes can cause a checksum failure; publishing a complete snapshot again repairs the pair. SQLite backup captures committed WAL data together with `.doc` analysis markers, excluding HTML rendering markers. Only when the direct analysis archive is absent, readers may follow the previous `latest.json` to `objects/<sha256>.tar.gz`. The next publication migrates it to direct storage without writing the old object path.
+  Each JSON contains only the protocol identifier, input fingerprint, compatibility key and archive SHA-256. Archives sort paths, zero tar/gzip timestamps and uid/gid, clear user/group names and normalize permissions. Writers must run serially: upload the archive, read it back to verify its checksum, then publish JSON. Readers validate compatibility, checksums and contents before replacing local output. An interrupted upload leaves the previous object and pointer usable. SQLite backup captures committed WAL data together with the analysis markers. When the current pointer is absent, readers can restore the previous direct archives and the earlier digest-addressed analysis files.
 
   `DOCGEN_SRC=github` and the canonical Git remote select the source repository. The pinned doc-gen4 v4.35 still embeds the build commit and has no environment override for a branch, so Qatlib `source_url` values are normalized to public `main` links before HTML rendering, including builds without upload credentials. Before restore, pruning or publication, `assert_analysis_schema` checks `modules(name TEXT PRIMARY KEY, source_url TEXT)` and cascading deletion of dependent rows, with explicit upgrade instructions on mismatch. doc-gen4 retains responsibility for validating other tables and serialized data.
 
   Analysis packaging keeps only `schemaVersion` and `depHash` in copies of `.doc.trace` and bibliography preprocessing `.trace` JSON. Lake v4.35 checks these markers using the dependency hash and file existence; omitted `inputs` and `log` default to empty, and `outputs` defaults to null. Removing dependency path captions and logs therefore preserves cache hits. Local traces remain intact; the archived database, markers and HTML must still pass strict publication content checks.
 
   When upgrading Lean or doc-gen4, review `srcUri.github` in `lakefile.lean`, `DocGen4/DB/Schema.lean`, `BuildMetadata` parsing and marker checks in `Lake/Build/Common.lean`, analysis/rendering marker conventions and the script's schema guards. Run `python3 scripts/test_docs_pipeline.py` and verify cold builds, incremental restore, deleted-module pruning and final source links. Bump `FORMAT` and rebuild analysis for incompatible protocol semantics; preserve compatibility keys for storage-only migrations or removal of trace diagnostic fields so existing analysis remains reusable.
+
+
+Maintainers can prewarm raw API and analysis snapshots from Staging main for an existing Public release by supplying its exact commit in `replay_release` and enabling `publish_replay_cache`. The release input must already be reachable from Public main. Standalone rehearsals keep their default read-only behavior. This cache operation does not deploy Pages.
