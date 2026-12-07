@@ -150,6 +150,10 @@ Surface-code coverage in Qatlib is scoped to resource estimates under specified 
 
 Contributions via issues and pull requests are welcome. Please see [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md) ([中文版](./CONTRIBUTING.md)) for development workflow and style conventions.
 
+## <a id="acknowledgements"></a>Acknowledgements
+
+We thank [Thomas J. Wang](https://github.com/JunkaiWang-TheoPhy) for clarifying the normalization conventions of KMS/GKSL generators and contributing the accompanying Lean proofs and Pauli counterexample.
+
 ## <a id="citation"></a>Citation & License
 
 If you use Qatlib in your research, please cite:

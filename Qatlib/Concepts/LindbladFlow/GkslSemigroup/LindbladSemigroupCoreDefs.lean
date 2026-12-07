@@ -143,7 +143,12 @@ noncomputable def gibbsDensity {D : ℕ} (H : Operator D) (β : ℝ) : Operator 
     NormedSpace.exp (-(β : ℂ) • H)
 
 /-- A full-rank density reference of Gibbs form for which the Lindblad map is KMS-self-adjoint
-and has the same KMS Dirichlet form as its jump-family generator. -/
+and has the same KMS Dirichlet form as its jump-family generator.
+
+The equal-form condition is an additional normalization constraint. With a scalar
+square-root reference and Hermitian jumps at zero Hamiltonian, the same jumps in
+the commutator convention give twice the standard GKSL generator. See
+`kmsGeneratorFam_eq_two_lindbladApply`. -/
 def KMSNormalForm {D : ℕ} (G : GKSL D) (ρ : Operator D) : Prop :=
   IsDensityOperator ρ ∧ ρ.PosDef ∧
     ∃ (H : Operator D) (β : ℝ), ρ = gibbsDensity H β ∧

@@ -2275,6 +2275,7 @@ public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupDirich
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupEntropy
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupExt
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupKmsMixing
+public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupNormalization
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.MeasuredMetropolisChannel
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.QuantumGibbs
 public import Qatlib.Concepts.LindbladFlow.WaveMatrixProgram

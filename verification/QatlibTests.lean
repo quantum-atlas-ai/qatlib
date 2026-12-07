@@ -892,6 +892,7 @@ public import QatlibTests.ParticleNumberBlocksConsumer
 public import QatlibTests.PartitionGreedyRegression
 public import QatlibTests.PatternCopyReadout
 public import QatlibTests.PauliMixtureSpectrumRegression
+public import QatlibTests.PauliNormalization
 public import QatlibTests.PauliNormalizerCodesRegression
 public import QatlibTests.PauliRepeatVariance
 public import QatlibTests.PcaGridReadoutRegression

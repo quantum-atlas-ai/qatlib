@@ -14,6 +14,21 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-12-08.2] — KMS/GKSL Normalization for Tracial Models
+
+### Added
+
+* **Concepts — Dissipative evolution.** Make the same-jump normalization
+  convention explicit, with Lean identities and Pauli examples for
+  tracial KMS/GKSL generators under the stated normal-form assumptions.
+
+### Changed
+
+* Acknowledge Thomas J. Wang's contribution in the English and Chinese
+  project READMEs.
+
+---
+
 ## [2026-12-08] — Expanded Quantum Formalizations and Theorem-Centred Metadata
 
 ### Added

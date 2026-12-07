@@ -150,6 +150,10 @@ Lean 内核可直接核验二元高斯消元算出的 `GF(2)` 精确秩，以及
 
 欢迎通过 Issue 或 Pull Request 参与贡献。提交流程、代码风格与模块编写约定请阅读 [`CONTRIBUTING.md`](./CONTRIBUTING.md)（[English](./CONTRIBUTING.en.md)）。
 
+## <a id="acknowledgements"></a>致谢
+
+感谢 [Thomas J. Wang](https://github.com/JunkaiWang-TheoPhy) 对 KMS/GKSL 生成元归一化约定的澄清，以及相关 Lean 证明和 Pauli 反例的贡献。
+
 ## <a id="citation"></a>引用与协议
 
 如果你在研究中使用了 Qatlib，欢迎引用本项目：
