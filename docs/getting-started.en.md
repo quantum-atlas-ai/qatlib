@@ -75,7 +75,7 @@ lake build Qatlib
 lake lint
 
 # Run kernel-level zero-sorryAx and standard-axiom verification on compiled .olean files
-lake test
+lake exe audit
 ```
 
 ## 4. VS Code Setup & Troubleshooting

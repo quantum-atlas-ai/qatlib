@@ -24,67 +24,117 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ${{ fromJSON(vars.QATLIB_LIGHT_RUNNERS || '["ubuntu-latest"]') }}
     timeout-minutes: 30
-    env:
-      TARGET_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - name: Check whether LAKE_CACHE_KEY is configured
-        id: upload_gate
+      - name: Require LAKE_CACHE_KEY for cache publication
         env:
           LAKE_CACHE_KEY_RAW: ${{ secrets.LAKE_CACHE_KEY }}
         run: |
           set -euo pipefail
           KEY="$(printf %s "$LAKE_CACHE_KEY_RAW" | sed -e 's/[[:space:]]*$//')"
-          if [ -n "$KEY" ]; then
-            echo "::add-mask::$KEY"
-            echo "has_key=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::No LAKE_CACHE_KEY configured; skipping Cloudflare R2 cache publication."
-            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          if [ -z "$KEY" ]; then
+            echo "::error::LAKE_CACHE_KEY is required for cache publication."
+            exit 1
           fi
-
-      - uses: actions/checkout@v4
-        if: steps.upload_gate.outputs.has_key == 'true'
-        with:
-          ref: ${{ env.TARGET_SHA }}
-          fetch-depth: 1
-          ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
+          echo "::add-mask::$KEY"
 
       - name: Download delta cache bundle from Build workflow
-        if: steps.upload_gate.outputs.has_key == 'true'
         uses: actions/download-artifact@v4
         with:
-          name: qatlib-cache-delta-${{ env.TARGET_SHA }}
-          path: cache-staging
+          name: qatlib-cache-delta-${{ github.event.workflow_run.head_sha }}
+          path: ${{ runner.temp }}/cache-staging
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
 
-      - name: Validate delta cache metadata
-        id: meta
-        if: steps.upload_gate.outputs.has_key == 'true'
+      - name: Read and validate delta cache metadata
+        id: metadata
+        working-directory: ${{ runner.temp }}
+        env:
+          PRODUCER_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          python3 - "$TARGET_SHA" "$GITHUB_ENV" "$GITHUB_OUTPUT" <<'PY'
-          import hashlib, json, subprocess, sys
+          python3 - "$PRODUCER_SHA" "$GITHUB_ENV" "$GITHUB_OUTPUT" <<'PY'
+          import hashlib, json, re, sys
           from pathlib import Path
-          target_sha, gh_env, gh_out = sys.argv[1:]
+          producer_sha, gh_env, gh_out = sys.argv[1:]
           meta = json.loads(Path("cache-staging/metadata.json").read_text())
-          assert meta["sha"] == target_sha, f"SHA mismatch: {meta['sha']} != {target_sha}"
-          mapping = Path("cache-staging/full-outputs.jsonl").read_bytes()
-          assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == target_sha
-          # Previously completed Build jobs supplied sha, scope and input_tree.
-          if "tree" in meta or "outputs_sha256" in meta:
-              assert hashlib.sha256(mapping).hexdigest() == meta["outputs_sha256"], "Changed outputs mapping"
-              tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
-              assert tree == meta["tree"], "Cache producer and publisher source trees differ"
+          required = {
+              "target_sha", "producer_sha", "tree", "outputs_sha256",
+              "scope", "input_tree", "has_delta",
+          }
+          assert required <= meta.keys(), f"Missing metadata fields: {sorted(required - meta.keys())}"
+          assert meta["producer_sha"] == producer_sha, "Build workflow SHA mismatch"
+          assert re.fullmatch(r"[0-9a-f]{40}", producer_sha), "Invalid producer SHA"
+          assert re.fullmatch(r"[0-9a-f]{40}", meta["target_sha"]), "Invalid target SHA"
+          assert re.fullmatch(r"[0-9a-f]{40}", meta["tree"]), "Invalid target tree"
+          assert re.fullmatch(r"[0-9a-f]{64}", meta["input_tree"]), "Invalid input tree digest"
+          assert re.fullmatch(r"[0-9a-f]{64}", meta["outputs_sha256"]), "Invalid outputs digest"
+          assert isinstance(meta["scope"], str) and "\n" not in meta["scope"] and "\r" not in meta["scope"], "Invalid cache scope"
+          mapping = Path("cache-staging/full-outputs.jsonl")
+          assert mapping.is_file(), "Missing full-outputs.jsonl"
+          assert hashlib.sha256(mapping.read_bytes()).hexdigest() == meta["outputs_sha256"], "Changed outputs mapping"
+          assert isinstance(meta["has_delta"], bool), "Invalid has_delta value"
+          values = {
+              "TARGET_SHA": meta["target_sha"],
+              "PRODUCER_SHA": meta["producer_sha"],
+              "TARGET_TREE": meta["tree"],
+              "CACHE_SCOPE": meta["scope"],
+              "INPUT_TREE": meta["input_tree"],
+              "OUTPUTS_SHA256": meta["outputs_sha256"],
+          }
+          for key, value in values.items():
+              with open(gh_env, "a") as env_file:
+                  env_file.write(f"{key}={value}\n")
           with open(gh_env, "a") as f:
-              f.write(f"CACHE_SCOPE={meta['scope']}\n")
-              f.write(f"INPUT_TREE={meta['input_tree']}\n")
+              f.write(f"HAS_DELTA={'true' if meta['has_delta'] else 'false'}\n")
           with open(gh_out, "a") as f:
+              f.write(f"target_sha={meta['target_sha']}\n")
               f.write(f"has_delta={'true' if meta['has_delta'] else 'false'}\n")
           PY
 
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.metadata.outputs.target_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PRODUCER_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+          ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
+          path: producer-workflow
+
+      - name: Validate target source and producer checkout
+        id: target
+        run: |
+          set -euo pipefail
+          python3 - "$GITHUB_OUTPUT" <<'PY'
+          import hashlib, os, subprocess, sys
+          from pathlib import Path
+          gh_out = sys.argv[1]
+          git = lambda *args: subprocess.check_output(["git", *args], text=True).strip()
+          assert git("rev-parse", "HEAD") == os.environ["TARGET_SHA"], "Target checkout SHA mismatch"
+          assert git("rev-parse", "HEAD^{tree}") == os.environ["TARGET_TREE"], "Target tree mismatch"
+          assert git("-C", "producer-workflow", "rev-parse", "HEAD") == os.environ["PRODUCER_SHA"], "Producer checkout SHA mismatch"
+          assert Path("producer-workflow/.github/workflows/build.yml").is_file(), "Missing producer Build workflow"
+          toolchain = Path("lean-toolchain").read_text(encoding="utf-8").strip()
+          tc_dir = toolchain.replace("/", "--").replace(":", "---")
+          expected_scope = f"quantum-atlas-ai/qatlib/tc/{tc_dir}"
+          assert os.environ["CACHE_SCOPE"] == expected_scope, "Cache scope mismatch"
+          input_paths = ("Qatlib", "Qatlib.lean", "lakefile.toml", "lean-toolchain", "lake-manifest.json")
+          input_tree = hashlib.sha256(subprocess.check_output(["git", "rev-parse", *[f"HEAD:{path}" for path in input_paths]])).hexdigest()
+          assert input_tree == os.environ["INPUT_TREE"], "Target input tree mismatch"
+          assert hashlib.sha256((Path(os.environ["RUNNER_TEMP"]) / "cache-staging/full-outputs.jsonl").read_bytes()).hexdigest() == os.environ["OUTPUTS_SHA256"], "Outputs digest mismatch"
+          with open(gh_out, "a") as output:
+              output.write("target_sha=" + os.environ["TARGET_SHA"] + "\n")
+              output.write("input_tree=" + os.environ["INPUT_TREE"] + "\n")
+              output.write("outputs_sha256=" + os.environ["OUTPUTS_SHA256"] + "\n")
+          PY
+
       - name: Install elan (only when new .ltar artifacts exist)
-        if: steps.upload_gate.outputs.has_key == 'true' && steps.meta.outputs.has_delta == 'true'
+        if: steps.metadata.outputs.has_delta == 'true'
         run: |
           set -o pipefail
           if command -v lake >/dev/null 2>&1; then
@@ -103,39 +153,52 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Publish delta artifacts and full revision manifest to Cloudflare R2
-        if: steps.upload_gate.outputs.has_key == 'true'
+        working-directory: producer-workflow
         env:
           LAKE_CACHE_KEY_RAW: ${{ secrets.LAKE_CACHE_KEY }}
-          LAKE_CONFIG: ${{ github.workspace }}/lake-cache.toml
+          LAKE_CONFIG: ${{ github.workspace }}/producer-workflow/lake-cache.toml
         run: |
           set -euo pipefail
           KEY="$(printf %s "$LAKE_CACHE_KEY_RAW" | sed -e 's/[[:space:]]*$//')"
           echo "::add-mask::$KEY"
           export LAKE_CACHE_KEY="$KEY"
-          TC_RAW="$(tr -d '[:space:]' < lean-toolchain)"
+          STAGING="$RUNNER_TEMP/cache-staging"
+          TC_RAW="$(tr -d '[:space:]' < "$GITHUB_WORKSPACE/lean-toolchain")"
           TC_DIR="$(printf %s "$TC_RAW" | sed -e 's|/|--|g' -e 's|:|---|g')"
-          REPO_SLUG="quantum-atlas-ai/qatlib"
+          REPO_SLUG="quantum-atlas-ai/qatlib" # shared published artifact namespace
           S3_BASE="https://423d114d4989f5bc042102b9554f3eef.r2.cloudflarestorage.com/qatlib-cache/revisions/$REPO_SLUG/tc/$TC_DIR"
-          if [ "${{ steps.meta.outputs.has_delta }}" = "true" ]; then
+          if [ "$HAS_DELTA" = "true" ]; then
             upload_curl="$(mktemp "$RUNNER_TEMP/qatlib-cache-curl.XXXXXX")"
             cat > "$upload_curl" <<'SH'
           #!/usr/bin/env bash
           exec curl --retry-all-errors --parallel-max 12 "$@"
           SH
             chmod 700 "$upload_curl"
-            CURL="$upload_curl" lake cache put-staged cache-staging --repo="$REPO_SLUG" --toolchain="$TC_RAW" --rev="delta-$TARGET_SHA-${{ github.run_id }}"
+            CURL="$upload_curl" lake cache put-staged "$STAGING" --repo="$REPO_SLUG" --toolchain="$TC_RAW" --rev="delta-$TARGET_SHA-${{ github.run_id }}"
           fi
-          readback="$RUNNER_TEMP/qatlib-cache-mapping.jsonl"
-          put_mapping() {
-            curl -fsS --retry 3 --retry-all-errors --retry-delay 1 -X PUT -T cache-staging/full-outputs.jsonl \
+          put_and_verify_mapping() {
+            key="$1"
+            readback="$RUNNER_TEMP/qatlib-cache-readback.jsonl"
+            curl -fsS --retry 3 --retry-all-errors --retry-delay 1 -X PUT -T "$STAGING/full-outputs.jsonl" \
               -H "Content-Type: application/vnd.reservoir.outputs+json-lines" \
-              --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" "$S3_BASE/$1"
+              --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" "$S3_BASE/$key"
+            curl -fsS --retry 3 --retry-all-errors --retry-delay 1 --aws-sigv4 "aws:amz:auto:s3" \
+              --user "$KEY" "$S3_BASE/$key" --output "$readback"
+            cmp "$STAGING/full-outputs.jsonl" "$readback"
+            echo "R2 readback verified: $key"
           }
-          mapping_digest=$(sha256sum cache-staging/full-outputs.jsonl | cut -d' ' -f1)
+          mapping_digest=$(sha256sum "$STAGING/full-outputs.jsonl" | cut -d' ' -f1)
           object="mappings/$mapping_digest.jsonl"
-          put_mapping "$object"
-          curl -fsS --retry 3 --retry-all-errors --aws-sigv4 "aws:amz:auto:s3" --user "$KEY" \
-            "$S3_BASE/$object" --output "$readback"
-          cmp cache-staging/full-outputs.jsonl "$readback"
-          put_mapping "$TARGET_SHA.jsonl"
-          put_mapping "inputs/$INPUT_TREE.jsonl"
+          put_and_verify_mapping "$object"
+          put_and_verify_mapping "$TARGET_SHA.jsonl"
+          put_and_verify_mapping "inputs/$INPUT_TREE.jsonl"
+          echo "target_sha=$TARGET_SHA"
+          echo "input_tree=$INPUT_TREE"
+          echo "outputs_sha256=$mapping_digest"
+          {
+            echo "### Cache publication verified"
+            echo "- Target SHA: \`$TARGET_SHA\`"
+            echo "- Input tree digest: \`$INPUT_TREE\`"
+            echo "- Outputs digest: \`$mapping_digest\`"
+            echo "- Readback verified: content-addressed mapping, target mapping, and input-tree mapping."
+          } >> "$GITHUB_STEP_SUMMARY"

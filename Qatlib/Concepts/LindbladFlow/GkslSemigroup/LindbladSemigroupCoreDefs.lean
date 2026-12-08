@@ -145,10 +145,12 @@ noncomputable def gibbsDensity {D : ℕ} (H : Operator D) (β : ℝ) : Operator 
 /-- A full-rank density reference of Gibbs form for which the Lindblad map is KMS-self-adjoint
 and has the same KMS Dirichlet form as its jump-family generator.
 
-The equal-form condition is an additional normalization constraint. With a scalar
+The equal-form condition is an additional normalization constraint. With a nonzero scalar
 square-root reference and Hermitian jumps at zero Hamiltonian, the same jumps in
 the commutator convention give twice the standard GKSL generator. See
-`kmsGeneratorFam_eq_two_lindbladApply`. -/
+`Qatlib.Concepts.LindbladFlow.GkslSemigroup.kmsGeneratorFam_eq_two_lindbladApply`.
+In finite dimension the normal-form hypotheses force the Lindblad map to vanish, as shown by
+`Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupCore.lindbladMap_eq_zero_of_kmsNormalForm`. -/
 def KMSNormalForm {D : ℕ} (G : GKSL D) (ρ : Operator D) : Prop :=
   IsDensityOperator ρ ∧ ρ.PosDef ∧
     ∃ (H : Operator D) (β : ℝ), ρ = gibbsDensity H β ∧
@@ -165,7 +167,10 @@ def IsStationary {D : ℕ} (G : GKSL D) (ρ : Operator D) : Prop :=
   ∀ t : ℝ, 0 ≤ t → lindbladSemigroup G t ρ = ρ
 
 /-- A positive KMS gap lower bound together with equality of the Lindblad and jump-family KMS
-Dirichlet forms. -/
+Dirichlet forms. The extra equality can fail even when the Lindblad generator has a positive
+Poincaré gap in the KMS pairing. For Hermitian jumps at zero Hamiltonian and a nonzero scalar
+square-root reference, the jump-family form equals twice the Lindblad form. See
+`Qatlib.Concepts.LindbladFlow.GkslSemigroup.kmsGeneratorFam_dirichlet_eq_two`. -/
 def SpectralGapPositive {D : ℕ} (G : GKSL D) (ρ : Operator D) (γ : ℝ) : Prop :=
   0 < γ ∧ KmsGapAtLeast ρ (lindbladMap G) γ ∧
     ∀ O : Operator D, kmsDirichlet ρ (lindbladMap G) O

@@ -23,20 +23,26 @@ lake exe get_cache
 lake build Qatlib.Foundations.ChannelTheory.ChoiKraus
 ```
 
+## 维护者候选缓存验证
+
+如需为尚未合入 `main` 的 `next/*` 分支生成精确缓存，请在 `main` 上手动运行 `Build` workflow，并同时填写 `candidate_ref` 与 40 位十六进制的 `candidate_sha`。Build 会使用 `main` 上的 workflow 代码，校验同仓分支与 SHA 对齐后 checkout 该精确提交，并完整执行现有编译与 `lake exe test` 审计。
+
+Cache workflow 只接受同仓 `main` 上成功的 Build run。发布前会校验 producer workflow SHA、真实 target SHA/tree、input-tree digest 与 outputs digest；缺少 `LAKE_CACHE_KEY` 时严格失败。三个映射对象均执行 PUT 后 GET 并逐字节比较。
+
 <a id="paper-intake"></a>
 
 ## 贡献论文证明
 
-可以用 arXiv 编号、DOI 或题名指定论文，也可以从随包候选池抽选。[论文入库技能](.agents/skills/qatlib-public-paper-intake/SKILL.md) 给出了公开查重、固定原文版本、编写 Lean 定理与独立导入该定理的消费者、更新公开论文目录，以及从个人 fork 向 `quantum-atlas-ai/qatlib` 的 `main` 提交 PR 的流程。
+可以用 arXiv 编号、DOI 或题名指定论文，也可以从随包候选池抽选。[论文入库技能](.agents/skills/qatlib-public-paper-intake/SKILL.md) 给出了公开查重、固定原文版本、在公开 `Qatlib` 模块树中编写 Lean 定理、准备外部 Metadata proposal，以及从个人 fork 向 `quantum-atlas-ai/qatlib` 的 `main` 提交 PR 的流程。
 
 ```sh
 skill=.agents/skills/qatlib-public-paper-intake
-python3 "$skill/scripts/choose_paper.py" --paper 'quant-ph/0005055v1'
-python3 "$skill/scripts/choose_paper.py" --seed my-draw > ../paper-draw.json
-python3 "$skill/scripts/choose_paper.py" --replay ../paper-draw.json
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired --paper 'quant-ph/0005055v1'
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired --seed my-draw > ../paper-draw.json
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired --replay ../paper-draw.json
 ```
 
-抽选回执记录公开提交、种子和候选池摘要。动手前请核对已有模块、书目及开放 PR 是否已覆盖同一结论。PR 中列出原文固定链接、SHA-256、定理或页码、Lean 声明、受测提交和验证结果。
+抽选回执记录公开提交、种子和候选池摘要。动手前请核对已有模块、书目及开放 PR 是否已覆盖同一结论。PR 中列出原文固定链接、SHA-256、定理或页码、精确 Lean 声明 FQN、受测提交和验证结果；Metadata 与 Lean 变更分开准备。
 
 ## 代码与证明规范
 
@@ -58,7 +64,7 @@ lake --wfail build <YourModule>
 
 # 2. 运行静态风格、模块导入、语义忠实度检查，并验证内核公理合规
 lake lint
-lake test
+lake exe audit
 ```
 
 ## 开源协议

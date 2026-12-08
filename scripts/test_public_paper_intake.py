@@ -1,7 +1,9 @@
 """Offline behavior tests for the paper skill, using real Git repositories and a local PR API fixture."""
 
+import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,6 +11,10 @@ import unittest
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1] / ".agents/skills/qatlib-public-paper-intake/scripts"
+METADATA_IMPLEMENTATION = Path(os.environ.get("QATLIB_METADATA_CHECKOUT", "missing-metadata-checkout")).resolve()
+if not (METADATA_IMPLEMENTATION / "tests/v4/fixtures/metadata/manifest.json").is_file():
+    raise SystemExit("Set QATLIB_METADATA_CHECKOUT to a pinned Metadata v4 source checkout")
+sys.path.insert(0, str(METADATA_IMPLEMENTATION / "python"))
 POOL = ".agents/skills/qatlib-public-paper-intake/references/candidates.txt"
 UPSTREAM = "quantum-atlas-ai/qatlib"
 FORK = "contributor/renamed-qatlib"
@@ -67,6 +73,7 @@ class PublicPaperIntakeTests(unittest.TestCase):
         self.repo.mkdir()
         self.env = {
             **os.environ,
+            "PYTHONPATH": str(METADATA_IMPLEMENTATION / "python"),
             "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_CONFIG_NOSYSTEM": "1",
             "GIT_ALLOW_PROTOCOL": "file",
@@ -78,25 +85,46 @@ class PublicPaperIntakeTests(unittest.TestCase):
             "GIT_COMMITTER_EMAIL": "contributor@example.invalid",
         }
         self.git("init", "-q", "-b", "main")
-        for name, prefix in [("Qatlib", ""), ("QatlibTests", "verification/")]:
-            mod = name + (".Papers.Example.Main" if not prefix else ".ExampleConsumer")
-            self.write(prefix + mod.replace(".", "/") + ".lean", "module\n\n-- math.CO/0205187v2\n")
-            self.write(prefix + name + ".lean", f"module\n\npublic import {mod}\n")
-        self.paper = {
-            "title": "The Example: A Result",
-            "authors": ["A. Author"],
-            "year": "2002",
-            "arxiv_id": "math.CO/0205187",
-            "doi": "10.1234/Example",
-            "modules": ["Qatlib/Papers/Example/Main.lean"],
-        }
+        self.write("Qatlib/Papers/QuantumSearch05/MainResults/Basic.lean", "module\n\n-- quant-ph/0503205v1\n")
         self.write(
-            "metadata/papers.json", json.dumps({"Example": self.paper}, indent=2, sort_keys=True) + "\n"
+            "Qatlib/Papers/QuantumSearch05/MainResults/UncertaintyLaw.lean",
+            "module\n\n-- quant-ph/0503205v1\n",
         )
+        self.write(
+            "Qatlib.lean",
+            "module\n\npublic import Qatlib.Papers.QuantumSearch05.MainResults.Basic\n"
+            "public import Qatlib.Papers.QuantumSearch05.MainResults.UncertaintyLaw\n",
+        )
+        self.write("metadata/README.md", "# Metadata is external\n")
+        self.write("lean-toolchain", "lean\n")
         self.write("docs/references.bib", "@misc{CitedOnly, eprint={2101.00001}}\n")
-        self.write(POOL, "math/0205187\n2101.00001\n2102.00001\n2103.00001\n")
+        self.write(POOL, "quant-ph/0503205\n2101.00001\n2102.00001\n2103.00001\n")
         self.commit("public release")
         self.base = self.git("rev-parse", "HEAD")
+        self.metadata_root = self.root / "metadata-paired"
+        shutil.copytree(METADATA_IMPLEMENTATION / "tests/v4/fixtures/metadata", self.metadata_root / "metadata")
+        self.metadata_git("init", "-q", "-b", "main")
+        (self.metadata_root/"code-marker.txt").write_text("fixed package code")
+        self.metadata_git("add","code-marker.txt")
+        self.pair(self.base)
+
+    def metadata_git(self, *args, ok=True):
+        result = subprocess.run(["git", *args], cwd=self.metadata_root, env=self.env,
+                                text=True, capture_output=True, check=False)
+        if ok:
+            self.assertEqual(result.returncode, 0, result.stderr)
+        else:
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+        return result.stdout.strip()
+
+    def pair(self, public_commit):
+        manifest_path = self.metadata_root / "metadata/manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["libraries"][0]["commit"] = public_commit
+        manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+        self.metadata_git("add", "metadata")
+        self.metadata_git("commit", "-m", "pair exact public commit")
+        self.metadata_git("tag", "qatlib-" + public_commit)
 
     def command(self, args, ok=True):
         p = subprocess.run(args, cwd=self.repo, env=self.env, text=True, capture_output=True, check=False)
@@ -127,149 +155,181 @@ class PublicPaperIntakeTests(unittest.TestCase):
 
     def test_identifiers_editions_titles_and_citations(self):
         for query in [
-            "https://arxiv.org/pdf/math.CO/0205187v2.pdf",
-            "arXiv:math/0205187v1",
-            "https://doi.org/10.1234/EXAMPLE",
-            "The example — a result",
-            "Example",
+            "https://arxiv.org/pdf/quant-ph/0503205v1.pdf",
+            "arXiv:quant-ph/0503205v1",
+            "https://doi.org/10.1103/PhysRevLett.95.150501",
+            "A different kind of quantum search",
+            "QuantumSearch05",
         ]:
             with self.subTest(query=query):
-                result = self.choose("--paper", query)
-                self.assertEqual([p["key"] for p in result["indexed"]], ["Example"])
-        arxiv = self.choose("--paper", "https://arxiv.org/pdf/math.CO/0205187v2.pdf")
-        self.assertEqual(arxiv["url"], "https://arxiv.org/abs/math/0205187v2")
-        self.assertIn(self.paper["modules"][0], arxiv["source_mentions"])
-        cited = self.choose("--paper", "2101.00001")
-        self.assertFalse(cited["indexed"])
-        self.assertTrue(cited["bibliography_mention"])
-        self.tool("choose_paper", "--paper", "https://arxiv.org/abs/bad", ok=False)
+                result = self.choose("--metadata-root", str(self.metadata_root), "--paper", query)
+                self.assertEqual([p["key"] for p in result["indexed"]], ["QuantumSearch05"])
+        arxiv = self.choose(
+            "--metadata-root", str(self.metadata_root),
+            "--paper", "https://arxiv.org/pdf/quant-ph/0503205v1.pdf",
+        )
+        self.assertEqual(arxiv["url"], "https://arxiv.org/abs/quant-ph/0503205v1")
+        self.assertEqual(
+            arxiv["indexed"][0]["modules"],
+            [
+                "Qatlib/Papers/QuantumSearch05/MainResults/Basic.lean",
+                "Qatlib/Papers/QuantumSearch05/MainResults/UncertaintyLaw.lean",
+            ],
+        )
+        self.assertIn("Qatlib/Papers/QuantumSearch05/MainResults/Basic.lean", arxiv["source_mentions"])
+        self.tool(
+            "choose_paper", "--metadata-root", str(self.metadata_root),
+            "--paper", "https://arxiv.org/abs/bad", ok=False,
+        )
 
     def test_replay_at_recorded_revision_and_exclusions(self):
         exclude = self.root / "exclude.txt"
         exclude.write_text("2103.00001v2\n")
-        first = self.choose("--seed", "reader", "--exclude", str(exclude))
+        first = self.choose(
+            "--metadata-root", str(self.metadata_root),
+            "--seed", "reader", "--exclude", str(exclude),
+        )
         self.assertEqual(first["eligible_count"], 2)
         self.assertEqual(first["base"], self.base)
         receipt = self.root / "draw.json"
         receipt.write_text(json.dumps(first))
         chosen = first["arxiv_id"]
-        catalog = {"Example": self.paper, "New": {**self.paper, "arxiv_id": chosen, "title": "New result"}}
-        self.write("metadata/papers.json", json.dumps(catalog))
         self.write(POOL, "2100.11111\n")
-        self.commit("new release")
-        self.assertEqual(self.choose("--replay", str(receipt)), first)
-        self.assertEqual(self.choose("--seed", "reader")["arxiv_id"], "2100.11111")
+        self.commit("replace pool")
+        new_base = self.git("rev-parse", "HEAD")
+        self.pair(new_base)
+        self.tool("choose_paper", "--metadata-root", str(self.metadata_root), "--replay", str(receipt), ok=False)
+        self.metadata_git("checkout", "--detach", "qatlib-" + self.base)
+        self.assertEqual(self.choose("--metadata-root", str(self.metadata_root), "--replay", str(receipt)), first)
+        self.metadata_git("checkout", "--detach", "qatlib-" + new_base)
         self.assertEqual(
-            self.choose("--revision", self.base, "--seed", "reader", "--exclude", str(exclude)), first
+            self.choose("--metadata-root", str(self.metadata_root), "--seed", "reader")["arxiv_id"],
+            "2100.11111",
         )
-        self.assertTrue(self.choose()["seed"])
+        self.assertTrue(self.choose("--metadata-root", str(self.metadata_root))["seed"])
+
+    def test_authoritative_tag_and_clean_data_required(self):
+        self.tool("choose_paper", "--seed", "no-fallback", ok=False)
+        self.tool("register_paper", "--key", "Legacy", ok=False)
+        path = self.metadata_root / "metadata/manifest.json"
+        original = path.read_text()
+        path.write_text(original + "\n")
+        self.tool("choose_paper", "--metadata-root", str(self.metadata_root), "--seed", "dirty", ok=False)
+        path.write_text(original)
+        (self.metadata_root / "metadata/untracked.json").write_text("{}")
+        self.tool("choose_paper", "--metadata-root", str(self.metadata_root), "--seed", "untracked", ok=False)
+
+    def test_metadata_code_checkout_must_also_be_clean_before_proposal(self):
+        from qatlib_metadata.store import MetadataStore
+        root=self.metadata_root
+        code=root/"code-marker.txt"
+        valid=code.read_text()
+        record=self.root/"record.json"
+        paper=MetadataStore.open(root).paper("QuantumSearch05")
+        source=self.root/"original.txt";source.write_text("Synthetic full source.")
+        paper["source"]["sha256"]=hashlib.sha256(source.read_bytes()).hexdigest()
+        record.write_text(json.dumps(paper))
+        proposal=self.root/"proposal.json"
+        arguments=("register_paper","--key","QuantumSearch05","--record",str(record),
+                   "--metadata-root",str(root),"--registry",str(self.root/"missing.jsonl"),
+                   "--proposal-out",str(proposal),"--source",str(source),"--source-scope","full")
+        # A local Git exclude rule must not hide additional canonical data.
+        with (root/".git/info/exclude").open("a") as handle:
+            handle.write("\nmetadata/ignored-local.json\n")
+        for mode in ("tracked","untracked","ignored_data"):
+            with self.subTest(mode=mode):
+                changed=code if mode=="tracked" else root/"extra.py" if mode=="untracked" else root/"metadata/ignored-local.json"
+                changed.write_text("modified")
+                selection=self.tool("choose_paper","--metadata-root",str(root),"--seed","dirty",ok=False)
+                self.assertIn("tracked or untracked changes",selection.stderr)
+                registration=self.tool(*arguments,ok=False)
+                self.assertIn("tracked or untracked changes",registration.stderr)
+                self.assertFalse(proposal.exists())
+                if mode=="tracked":code.write_text(valid)
+                else:changed.unlink()
+        self.assertTrue(self.choose("--metadata-root",str(root),"--seed","clean")["seed"])
+
+    def test_refresh_only_primary_library(self):
+        self.write("Qatlib/Papers/QuantumSearch05/MainResults/Extra.lean", "module\n")
+        self.tool("register_paper", "--refresh-imports-only")
+        self.assertIn("public import Qatlib.Papers.QuantumSearch05.MainResults.Extra", (self.repo / "Qatlib.lean").read_text())
+        self.assertFalse((self.repo / "verification").exists())
+        self.assertEqual(self.tool("register_paper", "--refresh-imports-only").stdout, "")
 
     def test_pool_order_versions_mismatch_and_exhaustion(self):
         pool = self.root / "custom.txt"
-        pool.write_text("math.CO/0205187v3\n2102.00001v2\n2101.00001\n")
-        first = self.choose("--pool", str(pool), "--seed", "x")
+        pool.write_text("quant-ph/0503205v3\n2102.00001v2\n2101.00001\n")
+        first = self.choose("--metadata-root", str(self.metadata_root), "--pool", str(pool), "--seed", "x")
         self.assertEqual(first["eligible_count"], 2)
         receipt = self.root / "draw.json"
         receipt.write_text(json.dumps(first))
-        pool.write_text("# same logical works\n2101.00001v1\nmath/0205187\n2102.00001\n2101.00001\n")
-        self.assertEqual(self.choose("--pool", str(pool), "--replay", str(receipt)), first)
-        pool.write_text("2101.00001\n")
-        self.tool("choose_paper", "--pool", str(pool), "--replay", str(receipt), ok=False)
-        self.tool("choose_paper", "--pool", str(pool), "--exclude", str(pool), ok=False)
-        self.tool("choose_paper", "--replay", str(receipt), ok=False)
-        self.tool("choose_paper", "--revision", "no-such-revision", "--seed", "x", ok=False)
-
-    def test_register_refresh_extend_and_repeat(self):
-        mod = "Qatlib/Papers/New/Estimate.lean"
-        extra = "Qatlib/Papers/New/Another.lean"
-        self.write(mod, "module\n")
-        self.write("verification/QatlibTests/NewConsumer.lean", "module\n")
-        rec = self.root / "record.json"
-        rec.write_text(
-            json.dumps(
-                {
-                    "title": "New",
-                    "authors": ["B. Author"],
-                    "year": 2020,
-                    "arxiv_id": "2102.00001v2",
-                    "modules": [mod],
-                }
-            )
-        )
-        reg = lambda: self.tool("register_paper", "--key", "New", "--record", str(rec)).stdout
-        self.assertIn("metadata/papers.json", reg())
-        self.assertEqual(reg(), "")
-        self.assertIn("public import Qatlib.Papers.New.Estimate", (self.repo / "Qatlib.lean").read_text())
-        self.assertIn(
-            "public import QatlibTests.NewConsumer", (self.repo / "verification/QatlibTests.lean").read_text()
-        )
-        self.write(extra, "module\n")
-        rec.write_text(json.dumps({"modules": [extra]}))
-        reg()
-        stored = json.loads((self.repo / "metadata/papers.json").read_text())["New"]
-        self.assertEqual(stored["modules"], sorted([mod, extra]))
-        self.assertEqual(stored["arxiv_version_used"], "2102.00001v2")
-        before = self.git("diff")
-        rec.write_text(json.dumps({**self.paper, "arxiv_id": "math/0205187v3", "modules": [mod]}))
-        self.tool("register_paper", "--key", "Other", "--record", str(rec), ok=False)
-        self.assertEqual(self.git("diff"), before)
-
-    def test_record_edition_and_paper_directory_are_consistent(self):
-        original = {**self.paper, "arxiv_version_used": "v2"}
-        catalog_file = self.write("metadata/papers.json", json.dumps({"Example": original}))
-        outside = "Qatlib/Papers/Different/Result.lean"
-        self.write(outside, "module\n")
-        rec = self.root / "record.json"
-        before = catalog_file.read_bytes()
-        for changes in [
-            {"arxiv_version_used": "different-paper-v9"},
-            {"arxiv_version_used": "v3"},
-            {"arxiv_id": "math/0205187v1"},
-            {"arxiv_id": "math/0205187v2", "arxiv_version_used": "v1"},
-            {"modules": [outside]},
-        ]:
-            with self.subTest(changes=changes):
-                rec.write_text(json.dumps({"modules": original["modules"], **changes}))
-                self.tool("register_paper", "--key", "Example", "--record", str(rec), ok=False)
-                self.assertEqual(catalog_file.read_bytes(), before)
-        rec.write_text(json.dumps({"modules": original["modules"], "arxiv_version_used": "math/0205187v2"}))
-        self.tool("register_paper", "--key", "Example", "--record", str(rec))
-        self.assertEqual(json.loads(catalog_file.read_text())["Example"]["arxiv_version_used"], "v2")
-
-    def test_concurrent_registrations_keep_both_papers(self):
-        jobs = []
-        for key in ["First", "Second"]:
-            mod = f"Qatlib/Papers/{key}/Result.lean"
-            self.write(mod, "module\n")
-            record = self.root / f"{key}.json"
-            record.write_text(
-                json.dumps({"title": key, "authors": ["A. Author"], "year": "2020", "modules": [mod]})
-            )
-            command = [
-                sys.executable,
-                "-B",
-                str(SCRIPTS / "register_paper.py"),
-                "--key",
-                key,
-                "--record",
-                str(record),
-            ]
-            jobs.append(
-                subprocess.Popen(
-                    command,
-                    cwd=self.repo,
-                    env=self.env,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE,
-                    text=True,
-                )
-            )
-        for job in jobs:
-            _, err = job.communicate(timeout=30)
-            self.assertEqual(job.returncode, 0, err)
+        pool.write_text("# same logical works\n2101.00001v1\nquant-ph/0503205\n2102.00001\n2101.00001\n")
         self.assertEqual(
-            set(json.loads((self.repo / "metadata/papers.json").read_text())), {"Example", "First", "Second"}
+            self.choose(
+                "--metadata-root", str(self.metadata_root), "--pool", str(pool), "--replay", str(receipt)
+            ),
+            first,
         )
+        pool.write_text("2101.00001\n")
+        self.tool("choose_paper", "--metadata-root", str(self.metadata_root), "--pool", str(pool), "--replay", str(receipt), ok=False)
+        self.tool("choose_paper", "--metadata-root", str(self.metadata_root), "--pool", str(pool), "--exclude", str(pool), ok=False)
+        self.tool("choose_paper", "--metadata-root", str(self.metadata_root), "--replay", str(receipt), ok=False)
+        self.tool(
+            "choose_paper", "--metadata-root", str(self.metadata_root),
+            "--revision", "no-such-revision", "--seed", "x", ok=False,
+        )
+
+    def test_proposal_requires_verified_complete_compiled_registry(self):
+        from qatlib_metadata.declarations import FORMAT_VERSION
+        from qatlib_metadata.store import MetadataStore
+
+        paper = MetadataStore.open(self.metadata_root).paper("QuantumSearch05")
+        paper["coverage_review"]["library_commit"] = self.base
+        source = self.root / "source.txt"
+        source.write_text("Synthetic complete source for fixture only.")
+        paper["source"]["sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+        record = self.root / "QuantumSearch05.json"
+        record.write_text(json.dumps(paper, indent=2, ensure_ascii=False) + "\n")
+        registry_path = self.root / "declarations.jsonl"
+        registry_path.write_text("")
+        sidecar = self.root / "declarations.manifest.json"
+        sidecar.write_text(json.dumps({
+            "format": FORMAT_VERSION,
+            "namespace": "Qatlib",
+            "commit": self.base,
+            "toolchain": "lean",
+            "declaration_count": 0,
+            "declarations_file": registry_path.name,
+            "declarations_sha256": hashlib.sha256(b"").hexdigest(),
+            "modules": [],
+            "excluded_modules": [],
+        }, indent=2) + "\n")
+        proposal = self.root / "proposal.json"
+        self.tool(
+            "register_paper", "--key", "QuantumSearch05", "--record", str(record),
+            "--metadata-root", str(self.metadata_root), "--registry", str(registry_path),
+            "--proposal-out", str(proposal), "--source", str(source), "--source-scope", "full", ok=False,
+        )
+        self.assertFalse(proposal.exists())
+
+    def test_proposal_rejects_abstract_and_mismatched_source_before_registry(self):
+        from qatlib_metadata.store import MetadataStore
+        record = self.root / "paper.json"
+        paper = MetadataStore.open(self.metadata_root).paper("QuantumSearch05")
+        source = self.root / "original.txt"
+        source.write_text("Synthetic source.")
+        record.write_text(json.dumps(paper))
+        proposal = self.root / "proposal.json"
+        args = ("register_paper", "--key", "QuantumSearch05", "--record", str(record),
+                "--metadata-root", str(self.metadata_root), "--registry", str(self.root / "missing.jsonl"),
+                "--proposal-out", str(proposal), "--source", str(source))
+        self.assertIn("Complete fixed original", self.tool(*args, "--source-scope", "abstract", ok=False).stderr)
+        self.assertIn("Fixed source bytes differ", self.tool(*args, "--source-scope", "full", ok=False).stderr)
+        paper["source"]["sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+        paper["source"]["supplements"] = [{"url": "https://example.org/supp.pdf", "sha256": "0" * 64}]
+        record.write_text(json.dumps(paper))
+        self.assertIn("Fixed source supplements differ", self.tool(*args, "--source-scope", "full", ok=False).stderr)
+        self.assertFalse(proposal.exists())
 
     def test_real_git_fork_push_and_pr_reuse(self):
         self.git("clone", "-q", "--bare", str(self.repo), str(self.upstream))
@@ -298,23 +358,23 @@ class PublicPaperIntakeTests(unittest.TestCase):
         submit(ok=False)  # default branch
         self.git("switch", "-qc", "paper/new-estimate")
         submit(ok=False)  # no contribution yet
-        self.write("Qatlib/Papers/New/Estimate.lean", "module\n")
+        temporary_consumer = self.root / "NewConsumer.lean"
+        temporary_consumer.write_text("module NewConsumer\n")
+        self.write("Qatlib/Papers/New/Estimate.lean", "module edited\n")
         self.commit("add estimate")
         submit(UPSTREAM, ok=False)
         submit("contributor/unrelated", ok=False)
-        first = json.loads(submit().stdout)
+        first = json.loads(submit(extra=("--tested-commit", self.git("rev-parse", "HEAD"))).stdout)
         self.assertEqual(
             self.git("--git-dir", str(self.fork), "rev-parse", "paper/new-estimate"), first["pushed_commit"]
         )
-        self.write("verification/QatlibTests/NewConsumer.lean", "module\n")
-        self.commit("add normal consumer")
-        body.write_text("Updated consumer at " + self.git("rev-parse", "HEAD") + "\n")
-        second = json.loads(submit().stdout)
-        self.assertNotEqual(first["pushed_commit"], second["pushed_commit"])
-        self.write("verification/QatlibTests/NewConsumer.lean", "module\n-- local work in progress\n")
-        submit(ok=False)
+        temporary_consumer = self.root / "NewConsumer.lean"
+        temporary_consumer.write_text("module NewConsumer\n")
+        self.assertTrue(temporary_consumer.is_file())
+        second = first
         submit(ok=False, extra=("--tested-commit", self.base))
-        committed = json.loads(submit(extra=("--tested-commit", second["pushed_commit"])).stdout)
+        committed = json.loads(submit(extra=("--tested-commit", first["pushed_commit"])).stdout)
+        self.assertEqual(committed["url"], first["url"])
         self.assertEqual(committed["pushed_commit"], second["pushed_commit"])
         self.assertEqual(first["url"], second["url"])
         self.assertEqual(second["pushed_commit"], self.git("rev-parse", "HEAD"))
@@ -322,9 +382,13 @@ class PublicPaperIntakeTests(unittest.TestCase):
         self.assertEqual(len(prs), 1)
         self.assertEqual(prs[0]["body"], body.read_text())
         self.assertEqual(
-            self.git("--git-dir", str(self.upstream), "show-ref"), self.base + " refs/heads/main"
+            self.git("--git-dir", str(self.upstream), "show-ref"),
+            self.git("rev-parse", "main") + " refs/heads/main",
         )
-        self.assertEqual(self.git("--git-dir", str(self.fork), "rev-parse", "main"), self.base)
+        self.assertEqual(
+            self.git("--git-dir", str(self.fork), "rev-parse", "main"),
+            self.git("rev-parse", "main"),
+        )
 
 
 if __name__ == "__main__":

@@ -185,7 +185,7 @@
     ],
     "sec_arch_eye": "三层单向架构",
     "sec_arch_h2": "严格单向依赖：Foundations ← Concepts ← Papers",
-    "sec_arch_p": "由 lake lint 秒级静态校验分层与导入规范，并由 lake test 调用 Lean 4 内核验证全库公理闭包。",
+    "sec_arch_p": "由 lake lint 秒级静态校验分层与导入规范，并由 lake exe audit 调用 Lean 4 内核验证全库公理闭包。",
     "layer_cards": {
       "foundations": {
         "count": "{dirs} 子目录 · {modules} 模块",

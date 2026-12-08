@@ -9,7 +9,7 @@ Use a public checkout of `quantum-atlas-ai/qatlib`. The helpers use Python 3.11+
 
 ## Select and check the paper
 
-For a supplied PDF, read its title page and use the arXiv work, DOI or title to look it up. Start a new contribution from current public `main`. Record its commit, `lean-toolchain` and `lake-manifest.json`. Keep draw receipts and source files outside the checkout.
+For a supplied PDF, read its title page and use the arXiv work, DOI or title to look it up. Start a new contribution from a released public commit on `main`. Record its commit, `lean-toolchain` and `lake-manifest.json`. Use a clean official Metadata Git checkout at `qatlib-<that-public-commit>`; the reader verifies both the tag and the manifest pin and never falls back to a bundled catalog. Keep draw receipts and source files outside the checkout.
 
 ```sh
 # A supplied arXiv work or edition, DOI, public catalog key or title
@@ -33,50 +33,60 @@ For a partial formalization, identify the precise new obligation and coordinate 
 
 ## Work on an assigned statement
 
-When a planner has opened a draft PR, use its pinned Qatlib version, source locator and Lean statements. Fill the assigned proofs on that branch. For a multi-file submission, include every file in the scoped build and axiom audit, including independent appendices. The collector checks the original types and records the accepted names and source locations in the batch metadata at integration. Public contributors use the external Metadata v4 checkout pinned to their exact Qatlib release. The shared reader is authoritative; the legacy bundled catalog is read-only.
+When a planner has opened a draft PR, use its pinned Qatlib version, source locator and Lean statements. Fill the assigned proofs on that branch. For a multi-file submission, include every file in the scoped build and axiom audit, including independent appendices. The collector checks the original types and records the accepted names and source locations in the batch metadata at integration. Public contributors use the external Metadata v4 checkout pinned to their exact Qatlib release. The external Metadata reader is authoritative; historical bundled data is not a fallback.
 
 ## From the source to a Lean consumer
 
-1. Read the fixed arXiv version or publisher edition and any supplement on which the result depends. Record a public edition URL, SHA-256 of the bytes actually read, and a theorem, equation or page locator. For arXiv, use a versioned PDF such as `https://arxiv.org/pdf/quant-ph/0005055v1`. Verify the document's title and edition before hashing it. Keep the full text locally.
+1. Read the fixed arXiv version or publisher edition and any supplement on which the result depends. Record a public edition URL, SHA-256 of the bytes actually read, and a theorem, equation or page locator. For arXiv, use a versioned PDF such as `https://arxiv.org/pdf/quant-ph/0005055v1`. Verify the document's title and edition before hashing it. Keep the full text locally. An absent, unreadable, abstract-only or mismatched original/supplement blocks the proposal; an explicitly approved exclusion is documented in the PR and is not a completed Paper.
 2. Write down the quantifiers, hypotheses, conclusion, and the model in which they hold. For an algorithm, identify its oracle, error metric and normalization. For a cost claim, identify the counted operations. Use the public library's existing types and interfaces where their mathematical meaning agrees. Mark uncovered assumptions, corrections and additional proved consequences distinctly in the PR.
-3. Create the paper module under `Qatlib/Papers/<PaperKey>/...`. Place genuinely reusable definitions in `Qatlib/Concepts` or `Qatlib/Foundations`. Copy the Apache copyright and authors header from a neighboring paper module, then follow its `module`, `public import` and visibility conventions. Give the public declarations English mathematical docstrings and cite the fixed source using the public `docs/references.bib` key and locator. Add a bibliography entry if required.
-4. Create a separate ordinary `module` in `verification/QatlibTests`. Import the public leaf by name and apply its theorem at meaningful inputs, for instance a boundary case or a nontrivial consumer with the source hypotheses. An existing example is [the one-item amplitude-estimation consumer](https://github.com/quantum-atlas-ai/qatlib/blob/main/verification/QatlibTests/AmpEstBrass00OneItemConsumer.lean). Check that the proof needs no access to local helpers from its defining file.
-5. Refresh both sorted Lean aggregate import lists. Do not write Metadata into the Lean repository.
+3. Create the paper module under `Qatlib/Papers/<PaperKey>/...`. Place genuinely reusable definitions in `Qatlib/Concepts` or `Qatlib/Foundations`. Copy the Apache copyright and authors header from a neighboring paper module, then follow its `module`, `public import` and visibility conventions. Give the public declarations English mathematical docstrings and cite the fixed source using the paired Metadata bibliography key and locator. Propose a needed new bibliography entry in the PR; only the maintainer updates the authoritative Metadata bibliography and synchronizes its compatibility mirror.
+4. Where a reusable API needs a consumer check, use a disposable ordinary `module` outside the repository. Import the public leaf by name, apply its theorem at meaningful inputs, and check that no private helpers are required. Independent mathematical results deserve ordinary library modules, not permanent test targets.
+5. Refresh the single sorted Lean aggregate import list. Do not write Metadata into the Lean repository.
 
 ```sh
 python3 "$skill/scripts/register_paper.py" --refresh-imports-only
 git diff --check
 ```
 
-Review both import lists and all intended source changes, then stage and commit that diff on your topic branch. From the committed tree run the following checks.
+Review the import list and intended source changes, then stage and commit them on your topic branch. From the committed tree run the following checks (substitute all affected real leaf module names):
 
 ```sh
 git rev-parse HEAD
 lake exe get_cache
-lake --wfail build Qatlib.Papers.PaperKey.Block.Result QatlibTests.PaperKeyConsumer
+lake --wfail build Qatlib.Papers.PaperKey.Block.Result
 lake lint
-lake test
+lake exe audit Qatlib.Papers.PaperKey.Block.Result
+# If needed, build an ordinary disposable consumer against the compiled library:
+lake --no-build lean ../PaperConsumer.lean
 ```
 
-Substitute the two real module names. Report the exact commands, their outcomes, the commit tested, the exported declaration names and the importing consumer. Record a failed or unavailable gate explicitly.
+Report the exact commands, their outcomes, the commit tested, the exported declaration names and any importing consumer. Record failed or unavailable gates explicitly. The full integration audit and periodic kernel replay remain maintainer acceptance gates.
 
 After testing the committed candidate, prepare the complete Metadata v4
 Paper JSON using the shared schemas. It must contain the fixed source
 digest, natural-language claims and source locators, actual FQN bindings
 (or supplemental results), and four paper-level coverage assessments.
 Export the actual compiled declaration registry for every module of the
-Paper using the Metadata tool. Submit a digest-bound **proposal** outside
+Paper using the shared Metadata tool and actual compiled artifacts (include any other modules that supply cited binding evidence). For example:
+
+```sh
+git ls-files -- Qatlib/Papers/PaperKey | grep '\.lean$' > ../paper-modules.txt
+qatlib-metadata declarations --repo-root . --commit "$(git rev-parse HEAD)" \
+  --namespace Qatlib --modules ../paper-modules.txt --out ../declarations.jsonl
+```
+
+Submit a digest-bound **proposal** outside
 the Lean checkout, not a modification of bundled legacy JSON:
 
 ```sh
 python3 "$skill/scripts/register_paper.py" --key PaperKey \
   --record ../paper-v4.json --metadata-root ../qatlib-metadata-paired \
-  --registry ../declarations.jsonl --proposal-out ../paper-proposal.json
+  --registry ../declarations.jsonl --proposal-out ../paper-proposal.json \
+  --source ../paper.pdf --source-scope full
 ```
 
-Install the shared package from the paired Metadata checkout first.
-The maintainer integrates the proposal into the next exact library/data
-pair. For paper selection pass `--metadata-root ../qatlib-metadata-paired`
+Repeat `--supplement PATH` for each pinned supplement. The helper verifies the actual bytes against the Paper digests; the contributor and maintainer must independently confirm completeness of the fixed original. Install the shared package from the paired Metadata checkout first.
+The maintainer independently verifies the candidate inventory, determines the affected-paper set, reviews its four-dimensional assessments and applies the shared Metadata transition before publication. This public-fork helper requires the paired Public commit to be an ancestor; it is not the maintainer’s cross-history integration tool. For paper selection pass `--metadata-root ../qatlib-metadata-paired`
 to the selection helper, using the tag `qatlib-<base Public commit>`.
 
 ## Submit the requested public PR

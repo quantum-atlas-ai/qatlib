@@ -22,6 +22,9 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.ODE.Gronwall
 public import QuantumInfo.ForMathlib.HermitianMat.Inner
 public import QuantumInfo.Entropy.DPI
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+import Mathlib.LinearAlgebra.Matrix.StdBasis
+import Mathlib.LinearAlgebra.Trace
 
 @[expose] public section
 
@@ -43,6 +46,8 @@ It also relates Kraus representations to Choi positivity and derives stationarit
 * `lindbladSemigroup_cptp`: obtain Kraus, trace, and density-preservation guarantees.
 * `hasKrausFamily_iff_choi_posSemidef`: characterize Kraus form by Choi positivity.
 * `g1`: collect the semigroup, error, channel, norm, and KMS properties.
+* `lindbladMap_eq_zero_of_kmsNormalForm`: show that the same-jump normal form forces the
+  generator to vanish.
 
 ## References
 
@@ -813,9 +818,9 @@ private theorem inner_inv_left {D : ℕ} {ρ : Operator D} (hρ : ρ.PosDef) (Y 
   rw [hρ.isHermitian.inv.eq, Matrix.trace_mul_comm _ S]
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hSI, Matrix.one_mul]
 
-/-- A reference in KMS normal form is annihilated by the Lindblad generator. -/
-private theorem normal_form_generator_zero {D : ℕ} (G : GKSL D) (ρ : Operator D)
-    (h : KMSNormalForm G ρ) : lindbladApply G ρ = 0 := by
+/-- Each jump of a KMS normal form commutes with the reference. -/
+private theorem normal_form_jumps_commute {D : ℕ} (G : GKSL D) (ρ : Operator D)
+    (h : KMSNormalForm G ρ) (j : Fin (D * D)) : Commute (G.jumps j) ρ := by
   have hρ := h.2.1
   have heq := normal_form_map_eq G ρ h
   have hdir0 : kmsDirichlet ρ (kmsGeneratorFam ρ G.jumps) ρ⁻¹ = 0 := by
@@ -836,15 +841,186 @@ private theorem normal_form_generator_zero {D : ℕ} (G : GKSL D) (ρ : Operator
   have hunit : IsUnit ρ.det := IsUnit.mk0 _ (Matrix.PosDef.det_pos hρ).ne'
   have hL : ρ⁻¹ * ρ = 1 := Matrix.nonsing_inv_mul _ hunit
   have hR : ρ * ρ⁻¹ = 1 := Matrix.mul_nonsing_inv _ hunit
-  have hcomm (j : Fin (D * D)) : G.jumps j * ρ = ρ * G.jumps j := by
-    calc
-      _ = (ρ * ρ⁻¹) * G.jumps j * ρ := by rw [hR, Matrix.one_mul]
-      _ = ρ * (ρ⁻¹ * G.jumps j) * ρ := by noncomm_ring
-      _ = ρ * (G.jumps j * ρ⁻¹) * ρ := by rw [hinv]
-      _ = ρ * G.jumps j := by rw [Matrix.mul_assoc, Matrix.mul_assoc, hL, Matrix.mul_one]
+  show G.jumps j * ρ = ρ * G.jumps j
+  calc
+    _ = (ρ * ρ⁻¹) * G.jumps j * ρ := by rw [hR, Matrix.one_mul]
+    _ = ρ * (ρ⁻¹ * G.jumps j) * ρ := by noncomm_ring
+    _ = ρ * (G.jumps j * ρ⁻¹) * ρ := by rw [hinv]
+    _ = ρ * G.jumps j := by rw [Matrix.mul_assoc, Matrix.mul_assoc, hL, Matrix.mul_one]
+
+/-- A reference in KMS normal form is annihilated by the Lindblad generator. -/
+private theorem normal_form_generator_zero {D : ℕ} (G : GKSL D) (ρ : Operator D)
+    (h : KMSNormalForm G ρ) : lindbladApply G ρ = 0 := by
   change lindbladMap G ρ = 0
+  rw [normal_form_map_eq G ρ h]
+  exact (kmsGeneratorFam_kernel h.2.1 G.jumps ρ).mpr
+    (fun j => (normal_form_jumps_commute G ρ h j).eq)
+
+/-- The endomorphism trace of `X ↦ B * X * C` is the product of the two matrix traces. -/
+private theorem trace_mulLeftRight {D : ℕ} (B C : Operator D) :
+    LinearMap.trace ℂ (Operator D) (LinearMap.mulLeftRight ℂ (B, C)) =
+      Matrix.trace B * Matrix.trace C := by
+  let b := Matrix.stdBasis ℂ (Fin D) (Fin D)
+  have hunit (p : Fin D × Fin D) : b p = Matrix.single p.1 p.2 1 := by
+    exact Matrix.stdBasis_eq_single _ _ _
+  have hcoord (X : Operator D) (p : Fin D × Fin D) : b.repr X p = X p.1 p.2 := by
+    have h := congrArg (fun M : Operator D => M p.1 p.2) (b.sum_repr X)
+    change (∑ q, b.repr X q • b q) p.1 p.2 = X p.1 p.2 at h
+    simpa [Matrix.sum_apply, hunit, Matrix.smul_apply, smul_eq_mul, Matrix.single_apply,
+      ← Prod.ext_iff, mul_ite] using h
+  simp only [LinearMap.trace_eq_matrix_trace ℂ b, Matrix.trace, Fintype.sum_prod_type,
+    Fintype.sum_mul_sum, Matrix.diag_apply]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [LinearMap.toMatrix_apply, hcoord, hunit, LinearMap.mulLeftRight_apply]
+  have hentry (k : Fin D) :
+      (B * Matrix.single i j (1 : ℂ)) i k = if j = k then B i i else 0 := by
+    by_cases hj : j = k
+    · subst k
+      simp
+    · rw [ite_eq_right hj]
+      exact Matrix.mul_single_apply_of_ne 1 i j i k (Ne.symm hj) B
+  rw [Matrix.mul_apply]
+  simp [hentry, ite_mul]
+
+/-- The contribution of one jump to the endomorphism trace of the GKSL generator. -/
+private noncomputable def jumpTrace {D : ℕ} (A : Operator D) : ℂ :=
+  Matrix.trace A * star (Matrix.trace A) - (D : ℂ) * Matrix.trace (Aᴴ * A)
+
+/-- The Hamiltonian commutator has zero endomorphism trace, leaving the sum of the jump
+contributions to the GKSL trace. -/
+private theorem trace_lindbladMap {D : ℕ} (G : GKSL D) :
+    LinearMap.trace ℂ (Operator D) (lindbladMap G) = ∑ j, jumpTrace (G.jumps j) := by
+  have hmap : lindbladMap G =
+      (-Complex.I) • (LinearMap.mulLeftRight ℂ (G.ham, 1) -
+        LinearMap.mulLeftRight ℂ (1, G.ham)) +
+      ∑ j, (LinearMap.mulLeftRight ℂ (G.jumps j, (G.jumps j)ᴴ) -
+        (1 / 2 : ℂ) • (LinearMap.mulLeftRight ℂ ((G.jumps j)ᴴ * G.jumps j, 1) +
+          LinearMap.mulLeftRight ℂ (1, (G.jumps j)ᴴ * G.jumps j))) := by
+    ext1 X
+    change lindbladApply G X = _
+    simp [lindbladApply, LinearMap.mulLeftRight_apply, Matrix.mul_assoc]
+  rw [hmap]
+  simp only [map_add, map_sub, map_smul, map_sum, trace_mulLeftRight, Matrix.trace_one,
+    Fintype.card_fin, smul_eq_mul]
+  rw [mul_comm (Matrix.trace G.ham), sub_self, mul_zero, zero_add]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [jumpTrace, Matrix.trace_conjTranspose]
+  ring
+
+/-- For a jump commuting with the full-rank reference, the square-root conjugations cancel
+and the KMS endomorphism trace is twice the GKSL jump contribution. -/
+private theorem trace_kmsGenerator_of_commute {D : ℕ} {ρ A : Operator D}
+    (hρ : ρ.PosDef) (hA : Commute A ρ) :
+    LinearMap.trace ℂ (Operator D) (kmsGenerator ρ A) = 2 * jumpTrace A := by
+  let S := CFC.sqrt ρ
+  have hS : S * S = ρ := CFC.sqrt_mul_sqrt_self ρ hρ.posSemidef.nonneg
+  have hSunit : IsUnit S.det := by
+    apply IsUnit.mk0
+    intro hz
+    exact (Matrix.PosDef.det_pos hρ).ne' (by rw [← hS, Matrix.det_mul, hz, zero_mul])
+  have hAdj : Commute ρ Aᴴ := by
+    have hc := hA.star_star.symm
+    change Commute ρᴴ Aᴴ at hc
+    simpa only [hρ.isHermitian.eq] using hc
+  have hc : Commute S Aᴴ := hAdj.cfcₙ_nnreal NNReal.sqrt
+  have hright : S * Aᴴ * S⁻¹ = Aᴴ := by
+    rw [hc.eq, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hSunit, Matrix.mul_one]
+  have hleft : S⁻¹ * Aᴴ * S = Aᴴ := by
+    rw [Matrix.mul_assoc, ← hc.eq, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hSunit,
+      Matrix.one_mul]
+  have hmap : kmsGenerator ρ A =
+      LinearMap.mulLeftRight ℂ (A, Aᴴ) - LinearMap.mulLeftRight ℂ (1, A * Aᴴ) -
+        (LinearMap.mulLeftRight ℂ (Aᴴ * A, 1) - LinearMap.mulLeftRight ℂ (Aᴴ, A)) := by
+    ext1 X
+    rw [kmsGenerator_apply, show CFC.sqrt ρ = S from rfl, hright, hleft]
+    simp [LinearMap.mulLeftRight_apply, Matrix.mul_assoc, Matrix.mul_sub, Matrix.sub_mul]
+  rw [hmap]
+  simp only [map_sub, trace_mulLeftRight, jumpTrace, Matrix.trace_one, Fintype.card_fin,
+    Matrix.trace_conjTranspose, Matrix.trace_mul_comm A Aᴴ]
+  ring
+
+/-- Centering a jump by its normalized trace writes its endomorphism trace contribution as
+minus the dimension times a squared Hilbert–Schmidt norm. -/
+private theorem jumpTrace_eq_neg_centered_trace {D : ℕ} (hD : (D : ℂ) ≠ 0)
+    (A : Operator D) :
+    jumpTrace A =
+      -(D : ℂ) *
+        Matrix.trace ((A - (Matrix.trace A / D) • 1)ᴴ * (A - (Matrix.trace A / D) • 1)) := by
+  simp only [jumpTrace, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul,
+    Matrix.conjTranspose_one, Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
+    Matrix.one_mul, Matrix.mul_one, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one,
+    Matrix.trace_conjTranspose, Fintype.card_fin, smul_eq_mul, star_div₀, star_natCast]
+  field_simp
+  ring
+
+/-- In finite dimension a KMS normal form with the same jumps in both generators forces the
+entire Lindblad map to vanish. Equality of the two endomorphism traces forces every jump to
+be scalar, so each jump commutator vanishes. -/
+theorem lindbladMap_eq_zero_of_kmsNormalForm {D : ℕ} {G : GKSL D} {ρ : Operator D}
+    (h : KMSNormalForm G ρ) : lindbladMap G = 0 := by
+  have hD : (D : ℂ) ≠ 0 := by
+    intro hz
+    have hzero : D = 0 := Nat.cast_eq_zero.mp hz
+    subst D
+    simpa [Matrix.trace] using h.1.2
+  have heq := normal_form_map_eq G ρ h
+  have htr := congrArg (LinearMap.trace ℂ (Operator D)) heq
+  have htrK (j : Fin (D * D)) := trace_kmsGenerator_of_commute h.2.1
+    (normal_form_jumps_commute G ρ h j)
+  rw [trace_lindbladMap, kmsGeneratorFam, map_sum] at htr
+  simp_rw [htrK] at htr
+  rw [← Finset.mul_sum] at htr
+  have hz : ∑ j, jumpTrace (G.jumps j) = 0 := by linear_combination -htr
+  let centered (j : Fin (D * D)) := G.jumps j - (Matrix.trace (G.jumps j) / D) • 1
+  have hz' : ∑ j, Matrix.trace ((centered j)ᴴ * centered j) = 0 := by
+    simp_rw [jumpTrace_eq_neg_centered_trace hD, ← Finset.mul_sum] at hz
+    exact (mul_eq_zero.mp hz).resolve_left (neg_ne_zero.mpr hD)
+  have htrace_nonneg (j : Fin (D * D)) :
+      (0 : ℂ) ≤ Matrix.trace ((centered j)ᴴ * centered j) :=
+    (Matrix.posSemidef_conjTranspose_mul_self (centered j)).trace_nonneg
+  have hre := congrArg Complex.re hz'
+  rw [complex_re_sum, Complex.zero_re] at hre
+  have hcenter (j : Fin (D * D)) : centered j = 0 := by
+    apply Matrix.trace_conjTranspose_mul_self_eq_zero_iff.mp
+    have hnonneg (k : Fin (D * D)) := Complex.le_def.mp (htrace_nonneg k)
+    apply Complex.ext
+    · simpa only [Complex.zero_re] using
+        (Finset.sum_eq_zero_iff_of_nonneg (fun k _ => by simpa using (hnonneg k).1)).mp hre
+          j (Finset.mem_univ j)
+    · simpa only [Complex.zero_im] using (hnonneg j).2.symm
   rw [heq]
-  exact (kmsGeneratorFam_kernel hρ G.jumps ρ).mpr hcomm
+  ext1 X
+  change kmsGeneratorFam ρ G.jumps X = 0
+  apply (kmsGeneratorFam_kernel h.2.1 G.jumps X).mpr
+  intro j
+  have hscalar : G.jumps j = (Matrix.trace (G.jumps j) / D) • 1 := sub_eq_zero.mp (hcenter j)
+  conv_lhs => rw [hscalar]
+  conv_rhs => rw [hscalar]
+  simp
+
+/-- In dimension at least two a generator in the same-jump KMS normal form has no positive
+Poincaré gap. A matrix unit off the diagonal has nonzero centered part and positive KMS
+variance, whereas the zero generator has zero Dirichlet form. -/
+theorem not_kmsGapAtLeast_of_kmsNormalForm {D : ℕ} {G : GKSL D} {ρ : Operator D}
+    (hD : 2 ≤ D) (h : KMSNormalForm G ρ) {γ : ℝ} (hγ : 0 < γ) :
+    ¬ KmsGapAtLeast ρ (lindbladMap G) γ := by
+  intro hgap
+  let i : Fin D := ⟨0, by omega⟩
+  let j : Fin D := ⟨1, by omega⟩
+  have hij : i ≠ j := by simp [i, j]
+  let X : Operator D := Matrix.single i j 1
+  have hX : kmsCenter ρ X ≠ 0 := by
+    intro hz
+    have hc := congrArg (fun M : Operator D => M i j) hz
+    simp [kmsCenter, X, Matrix.sub_apply, Matrix.smul_apply, hij] at hc
+  have hn : kmsNorm ρ (kmsCenter ρ X) ≠ 0 :=
+    fun hz => hX ((kmsNorm_eq_zero_iff h.2.1 _).mp hz)
+  have hv : 0 < kmsVariance ρ X := sq_pos_of_ne_zero hn
+  have hbound := hgap X
+  have hz : kmsDirichlet ρ (0 : Operator D →ₗ[ℂ] Operator D) X = 0 := by
+    simp [kmsDirichlet, kmsInner]
+  rw [lindbladMap_eq_zero_of_kmsNormalForm h, hz] at hbound
+  exact (not_lt_of_ge hbound) (mul_pos hγ hv)
 
 /-- An operator annihilated by the generator is stationary under all nonnegative-time Lindblad
 evolution. -/

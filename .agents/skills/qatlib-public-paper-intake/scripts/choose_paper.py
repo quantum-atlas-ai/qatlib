@@ -138,6 +138,36 @@ def bundled_pool(repo, base):
     return read_ids((SKILL / "references/candidates.txt").read_text(encoding="utf-8"))
 
 
+def verify_paired_checkout(root, public_commit=None):
+    """Check the entire tracked Git checkout before importing the Metadata package."""
+    root = Path(root).resolve()
+    if Path(git(root, "rev-parse", "--show-toplevel")).resolve() != root:
+        raise ValueError("Metadata root must be its own Git checkout")
+    if (git(root, "status", "--porcelain=v1", "--untracked-files=all")
+            or git(root, "ls-files", "--others", "--", "metadata")):
+        # Data records are authoritative even when a local ignore rule hides
+        # an extra file from ordinary Git status; reject it before import.
+        raise ValueError("Metadata checkout contains tracked or untracked changes")
+    head=git(root, "rev-parse", "HEAD")
+    if public_commit is None:
+        tags=[name for name in git(root, "tag", "--points-at", head).splitlines()
+              if re.fullmatch(r"qatlib-[0-9a-f]{40}", name)]
+        if len(tags)!=1:
+            raise ValueError("Metadata checkout must select exactly one Public pairing tag")
+        public_commit=tags[0].removeprefix("qatlib-")
+    tag = "refs/tags/qatlib-" + public_commit
+    if git(root, "rev-parse", "--verify", tag + "^{commit}") != head:
+        raise ValueError("Metadata checkout does not match its exact Public pairing tag")
+    return root,public_commit
+
+
+def paired_store(root, public_commit):
+    """Read only an exact, immutable public Metadata pairing checkout."""
+    root,public_commit=verify_paired_checkout(root,public_commit)
+    from qatlib_metadata.store import MetadataStore
+    return MetadataStore.open(root, {"public_commit": public_commit})
+
+
 def select(args):
     replay = None
     if args.replay:
@@ -150,17 +180,12 @@ def select(args):
             raise ValueError("For a custom draw, pass the original --pool file on replay.")
     revision = replay["base"] if replay else args.revision or "HEAD"
     base = git(args.repo, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}")
-    v4 = subprocess.run(["git","-C",str(args.repo),"cat-file","-e",base+":metadata/README.md"],
-                        check=False,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
-    if v4:
-        root=getattr(args,"metadata_root",None)
-        if root is None:
-            raise ValueError("This release requires --metadata-root at the exact published Metadata tag qatlib-"+base)
-        from qatlib_metadata.store import MetadataStore
-        from qatlib_metadata.reader_view import make_reader_view,bibliography_view
-        catalog=bibliography_view(make_reader_view(MetadataStore.open(root,base)))
-    else:
-        catalog = json.loads(git(args.repo, "show", base + ":metadata/papers.json"))
+    root = getattr(args, "metadata_root", None)
+    if root is None:
+        raise ValueError("This release requires --metadata-root at the exact published Metadata tag qatlib-" + base)
+    store=paired_store(root,base)
+    from qatlib_metadata.reader_view import make_reader_view, bibliography_view
+    catalog = bibliography_view(make_reader_view(store))
     if args.paper is not None:
         if args.seed is not None or args.pool or args.exclude:
             raise ValueError("Selection by paper takes no random-draw options.")

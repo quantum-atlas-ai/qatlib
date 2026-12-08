@@ -34,7 +34,7 @@
 
 ### <a id="status-provenance"></a>项目现状、覆盖边界与来源说明（Status & Provenance）
 
-- **内核健全性保证**：本仓所有合入模块均通过 Lean 4 内核级环境审计（[`lake test`](./scripts/test.lean)），确保传递公理闭包严格落于三条标准公理 `{propext, Classical.choice, Quot.sound}` 之内（零 `sorryAx`、零 `native_decide`、零自定义公理），并配合静态语义与卫生门禁（[`scripts/lint.lean`](./scripts/lint.lean)）。
+- **内核健全性保证**：本仓所有合入 `Qatlib` 模块均通过 Lean 4 内核级环境审计（[`lake exe audit`](./scripts/audit.lean)），确保传递公理闭包严格落于三条标准公理 `{propext, Classical.choice, Quot.sound}` 之内（零 `sorryAx`、零 `native_decide`、零自定义公理），并配合静态语义与卫生门禁（[`scripts/lint.lean`](./scripts/lint.lean)）。
 - **文献形式化粒度说明**：`Qatlib/Papers/` 各文献子目录反映不同的形式化深度——部分目录已完成核心定理与资源上下界的端到端证明，部分目录侧重于局部关键引理、条件归约定理、参数算术或原文漏前提修正与反例（详见各模块顶部 `/-! ... -/` 范围说明及研发主仓的结构化 Claim 元数据）。如发现陈述与原文献存在偏差，欢迎使用 [**Statement Fidelity Report**](./.github/ISSUE_TEMPLATE/statement_fidelity.md) 提交反馈。
 - **AI 辅助构建披露**：本库大规模采用 AI 智能体辅助形式化撰写与重构，由 Lean 4 内核类型检查器、自动化静态/语义门禁与人工抽检共同把关（参见 [`Physlib`](https://github.com/leanprover-community/physlib) 与 [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) 的社区披露实践）。
 - **第三方开源致谢**：部分复分析与逼近论基础组件改编自 [TauCeti](https://github.com/TauCetiProject/TauCeti) 与 [CausalSmith / Causalean](https://github.com/Jiyuan-Tan/CausalSmith)（均为 Apache-2.0），完整归属与上游版本记录见根目录 [`NOTICE`](./NOTICE)。
@@ -84,7 +84,7 @@ lake build Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 
 # 3. 运行静态代码风格与导入检查（秒级）及内核公理验证
 lake lint
-lake test
+lake exe audit
 ```
 
 在 Visual Studio Code 中开发时，请通过 **File → Open Folder** 直接打开仓库根目录（切勿只打开子文件夹，以确保 Lean 4 扩展正确识别 `lean-toolchain`、`lakefile.toml` 与 `.lake` 缓存）。
@@ -113,37 +113,11 @@ lake test
 
 详细模块组织与命名约定参见 [`docs/architecture.md`](./docs/architecture.md)。
 
-## <a id="quantum-error-correction"></a>量子纠错组件导览
-
-### 稳定子代数与码构造
-
-带相位的 Pauli 算子与带符号的 Clifford tableau 刻画了稳定子投影与测量的精确语义；二元线性码接口则通过生成子空间与奇偶校验矩阵，由经典线性码系统化构造 Calderbank–Shor–Steane（CSS）量子码。[稳定子代数](./Qatlib/Concepts/PauliClifford/PauliAlgebra/CliffordStabilizer.lean) · [经典线性码](./Qatlib/Concepts/ErrorCorrection/CssBuild/Classical.lean) · [CSS 构造](./Qatlib/Concepts/ErrorCorrection/CssBuild/Constructions.lean)
-
-已收录的具体码与构造涵盖经典重复码、Hamming 码、Steane `[[7,1,3]]` 码以及非 CSS 的五量子比特 `[[5,1,3]]` 完美码；在满足显式配对条件的前提下，Armillary 通用置换分块构造给出了校验秩上界，以及逻辑量子比特数与码率的下界。[重复码](./Qatlib/Papers/CssCodeCS96/Construction/Repetition.lean) · [Hamming 码](./Qatlib/Papers/CssCodeCS96/Construction/Hamming.lean) · [Steane 码](./Qatlib/Papers/CssCodeCS96/Construction/Steane.lean) · [五量子比特码](./Qatlib/Papers/PerfectQEC96/FiveQubit.lean) · [Armillary 参数界](./Qatlib/Papers/Armillary26/Instances/Construction.lean)
-
-### 相干误差恢复
-
-当编码映射为等距映射、噪声与恢复的 Kraus 算子族均完备，且每个噪声 Kraus 算子均落在恢复映射的可纠子空间内时，恢复过程严格保持编码态不变（涵盖混合态及其与任意有限维参考系统的纠缠）。将同一 CSS 译码程序迁移至带符号 tableau 表示后，可证明两种表示诱导的恢复信道对任意输入算子作用等价。[Kraus 恢复与有限维参考系统](./Qatlib/Concepts/ErrorCorrection/Recovery/Kraus.lean) · [CSS 与 tableau 恢复信道等价](./Qatlib/Concepts/ErrorCorrection/Recovery/CssChannel.lean)
-
-### 码参数证书
-
-Lean 内核可直接核验二元高斯消元算出的 `GF(2)` 精确秩，以及由两侧校验秩决定的 CSS 逻辑量子比特数 `k`。分支定界证书用于验证 CSS 码距下界，结合达到该下界的逻辑 Pauli 算子见证即可认证精确码距；Tanner 图模块通过排除奇偶校验矩阵中的四元矩形来证明无 4 圈，配合显式 6 圈见证即可认证精确围长为 6；置换分块模块则提供分块行消元与秩上界工具。[秩与 CSS 维数](./Qatlib/Concepts/CodeCert/RankCert/Binary.lean) · [码距证书](./Qatlib/Concepts/CodeCert/DistCert/Branch.lean) · [Tanner 围长](./Qatlib/Concepts/CodeCert/DistCert/Tanner.lean) · [置换分块秩界](./Qatlib/Concepts/CodeCert/PermBlocks/Rank.lean)
-
-### 综合征提取与译码
-
-当两轮门序列分别实现 `X` 与 `Z` 校验矩阵时，有序 CNOT 网络与逐量子比特 Hadamard 层即构成 CSS 综合征提取的量子测量仪器。按门位点索引的比特翻转模型同步追踪读出偏移与数据残余误差：在每处故障至多翻转一个数据比特的条件下，两轮提取后的残余 Pauli 权重不超过故障门总数。[CSS 综合征线路](./Qatlib/Concepts/CodingDecoding/CssRecovery/CssCircuit.lean) · [CNOT 故障传播](./Qatlib/Concepts/CodingDecoding/CssRecovery/ParityCircuit.lean)
-
-译码组件涵盖可执行的 CSS 贪心翻转算法、满足统一参数条件的量子局部可测试码（qLTC）码族接口，以及量子 Tanner 码与提升积（lifted-product）码的译码规范。含噪综合征接口刻画了给定数据误差与测量误差预算下的单轮（single-shot）译码正确性，量子 LDPC 论文模块则给出了选定模型下的残余误差界。[CSS 贪心译码](./Qatlib/Concepts/CssGreedyDecode/SyndromeGreedy/QuantumLDPCDecoding.lean) · [qLTC 码族](./Qatlib/Concepts/CodingDecoding/FamilyAssembly/AsymptoticallyGoodQLTCFamily.lean) · [量子 Tanner 与提升积译码](./Qatlib/Papers/QCodeDecoding22/MainResults/DecoderModel.lean) · [含噪综合征译码接口](./Qatlib/Concepts/CodingDecoding/CssTesters/CodingDecodingCoreDefs.lean) · [单轮 LDPC 残差界](./Qatlib/Papers/OneShotLDPC23/MainResults/ResidualBound.lean)
-
-### 表面码资源估算
-
-库中的表面码相关内容限于给定参数下的物理资源开销估算（涵盖 RSA 分解与量子化学模拟成本），不含独立的表面码族构造实现。[RSA 分解成本](./Qatlib/Papers/RSAFactoring19/MainResults/ResourceEstimate/SurfaceCodeCost.lean) · [量子化学模拟估算](./Qatlib/Papers/TensorHyper20/MainResults/SurfaceCodeEstimate.lean)
-
 ## <a id="documentation"></a>文档与工具索引
 
 - **[快速上手与缓存指南 (`docs/getting-started.md`)](./docs/getting-started.md)**：环境准备（`elan` 与 VS Code 配置）、三层缓存拉取机制（`lake-cache.toml`）、按需导入与增量构建说明。
 - **[库架构与模块设计 (`docs/architecture.md`)](./docs/architecture.md)**：`Foundations / Concepts / Papers` 目录划分与模块命名约定。
-- **[开发脚本与检查工具说明 (`scripts/README.md`)](./scripts/README.md)**：缓存拉取工具 `lake exe get_cache`、静态风格与导入检查器 `lake lint` 以及内核级零 `sorryAx` / 标准公理集验证器 `lake test` 详细说明。
+- **[开发脚本与检查工具说明 (`scripts/README.md`)](./scripts/README.md)**：缓存拉取工具 `lake exe get_cache`、静态风格与导入检查器 `lake lint` 以及内核级零 `sorryAx` / 标准公理集验证器 `lake exe audit` 详细说明。
 - **研究索引**：GitHub Pages 按需读取 [Qatlib Metadata](https://github.com/quantum-atlas-ai/qatlib-metadata) 的固定发行 tag，展示 Paper、Unit、Claim、Supplemental Result 与实际 Lean 定理；源码链接指向发版对应的精确代码。
 
 ## <a id="contributing"></a>参与贡献

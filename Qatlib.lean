@@ -2277,6 +2277,7 @@ public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupExt
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupKmsMixing
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupNormalization
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.MeasuredMetropolisChannel
+public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.PauliNormalization
 public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.QuantumGibbs
 public import Qatlib.Concepts.LindbladFlow.WaveMatrixProgram
 public import Qatlib.Concepts.LinearLearning.ConcisePipeline.ConciseFitSelection
@@ -5979,6 +5980,8 @@ public import Qatlib.Papers.AbelianStabil95.CosetSlice
 public import Qatlib.Papers.AbelianStabil95.PrecisionExt.Lemma3EuclideanState
 public import Qatlib.Papers.AbelianStabil95.PrecisionExt.Lemma5CleanInput
 public import Qatlib.Papers.AbelianStabil95.PrecisionExt.PartialChain
+public import Qatlib.Papers.AdaptiveFCS25.SlrwSpectrum
+public import Qatlib.Papers.AdaptiveFCS25.SourceStatements
 public import Qatlib.Papers.AdaptiveTest26.MainResults.AdaptiveFidelityTesting
 public import Qatlib.Papers.AdaptiveTest26.MainResults.AdaptiveFidelityTestingDefs
 public import Qatlib.Papers.AdaptiveTest26.MainResults.LowerBound.Typicality
@@ -6820,6 +6823,8 @@ public import Qatlib.Papers.ArxivCs0506068.MainResults.SupportedOutcomes
 public import Qatlib.Papers.ArxivCs0506068.MarkovAmp
 public import Qatlib.Papers.ArxivCs0506068.ParallelRep
 public import Qatlib.Papers.ArxivCs0506068.TraceSpectrum
+public import Qatlib.Papers.AvdicCST25.NuclearSlack
+public import Qatlib.Papers.AvdicCST25.SourceStatements
 public import Qatlib.Papers.BKFermion17.CycleBasis.OrientedSplice
 public import Qatlib.Papers.BKFermion17.CycleSupport
 public import Qatlib.Papers.BKFermion17.Dictionary
@@ -6891,6 +6896,10 @@ public import Qatlib.Papers.BayesDeepNet18.MainResults.CopyBudget
 public import Qatlib.Papers.BayesDeepNet18.MainResults.CopyEvolutionModel
 public import Qatlib.Papers.BayesDeepNet18.MainResults.DiagOuterDefect
 public import Qatlib.Papers.BayesDeepNet18.MainResults.SourceOperators
+public import Qatlib.Papers.BayesSetShad25.BayesPosterior
+public import Qatlib.Papers.BayesSetShad25.BipartiteSwap
+public import Qatlib.Papers.BayesSetShad25.GhzShadowVariance
+public import Qatlib.Papers.BayesSetShad25.SourceStatements
 public import Qatlib.Papers.BayesianPDEAn26.LossBounds.InterferenceReadout
 public import Qatlib.Papers.BayesianPDEAn26.LossBounds.LossDefinitions
 public import Qatlib.Papers.BayesianPDEAn26.LossBounds.NormalizedLossError
@@ -7054,6 +7063,9 @@ public import Qatlib.Papers.BoundedForm17.MainResults.CommutingLowerBound
 public import Qatlib.Papers.BoundedForm17.MainResults.Symmetrization
 public import Qatlib.Papers.BoundedLearn24.Separation
 public import Qatlib.Papers.BoundedLearn24.Separation.ZeroLogBound
+public import Qatlib.Papers.BoydSSE24.MixedReadout
+public import Qatlib.Papers.BoydSSE24.SourceStatements
+public import Qatlib.Papers.BoydSSE24.SpectralPair
 public import Qatlib.Papers.BracketFlow22.MainResults.FlowGenerator
 public import Qatlib.Papers.BracketFlow22.MainResults.PauliWitness
 public import Qatlib.Papers.BrickShad23.SourceStatements
@@ -7512,6 +7524,8 @@ public import Qatlib.Papers.CompQSPBernt25.MainResults.RootPhaseCount
 public import Qatlib.Papers.CompQSPBernt25.MainResults.RootTransfer
 public import Qatlib.Papers.CompQSPBernt25.MainResults.SchwarzPV
 public import Qatlib.Papers.CompQSPBernt25.MainResults.SimpleCircleRoot
+public import Qatlib.Papers.CompShadTom26.SamplingModel
+public import Qatlib.Papers.CompShadTom26.SourceStatements
 public import Qatlib.Papers.CompTree25.ExpandedWalk
 public import Qatlib.Papers.Completion26.SignCompletion
 public import Qatlib.Papers.ConfFieldSim21.CARMaps.LatticeFourier
@@ -7560,6 +7574,8 @@ public import Qatlib.Papers.ContourSim25.ContourSeries.MatrixCauchy
 public import Qatlib.Papers.ContourSim25.LcuCircuit.CorrectedLCU
 public import Qatlib.Papers.ContourSim25.LcuCircuit.PhaseCounter
 public import Qatlib.Papers.ContourSim25.LcuCircuit.PrepareSandwich
+public import Qatlib.Papers.ContractShad24.ContractiveSize
+public import Qatlib.Papers.ContractShad24.SourceStatements
 public import Qatlib.Papers.ConvexOpt18.MainResults.Discretization.SourceMaxNormConvex
 public import Qatlib.Papers.ConvexOpt18.MainResults.HeightFunction.SourceHeightEvaluation
 public import Qatlib.Papers.ConvexOpt18.MainResults.LowerBound.SourceClassicalSubgradient
@@ -7708,6 +7724,8 @@ public import Qatlib.Papers.DecisionTrees97.MainResults.RunwayBoundStates
 public import Qatlib.Papers.DecisionTrees97.MainResults.SpectralInputs
 public import Qatlib.Papers.DecisionTrees97.MainResults.WalkStages
 public import Qatlib.Papers.DecisionTrees97.UniformQueryBound
+public import Qatlib.Papers.DenseDualShad25.Reconstruction
+public import Qatlib.Papers.DenseDualShad25.SourceStatements
 public import Qatlib.Papers.DenseOutSim26.FreeTruncation.Core.DenseOutput
 public import Qatlib.Papers.DenseOutSim26.FreeTruncation.FiniteL2
 public import Qatlib.Papers.DenseOutSim26.FreeTruncation.FreeLightCone.NormBoundIntegral
@@ -8190,6 +8208,8 @@ public import Qatlib.Papers.FermRDShadow22.MainResults.OccupationTriple
 public import Qatlib.Papers.FermiHubbard20.MainResults.DampingLaw
 public import Qatlib.Papers.FermiHubbard20.MainResults.SourceFermiHubbardModel
 public import Qatlib.Papers.FermiHubbard20.MainResults.SourceFloquetCalibration
+public import Qatlib.Papers.FermiShadDyn25.FastCore
+public import Qatlib.Papers.FermiShadDyn25.SourceStatements
 public import Qatlib.Papers.FermionQFT17.MainResults.FewLevelBound
 public import Qatlib.Papers.FermionQFT17.MainResults.RabiFirstOrder
 public import Qatlib.Papers.FermionQFT17.MainResults.TotalError
@@ -8325,6 +8345,8 @@ public import Qatlib.Papers.GateEffSim12.MeasureError.DepthBudget
 public import Qatlib.Papers.GateEffSim12.MeasureError.RecordDistance
 public import Qatlib.Papers.GateNoiseShad23.MainResults.LocalPauliVariance
 public import Qatlib.Papers.GateSetTomo20.MainResults.SequenceObservation
+public import Qatlib.Papers.GaugeInvShad25.DualPairShadow
+public import Qatlib.Papers.GaugeInvShad25.SourceStatements
 public import Qatlib.Papers.GaugeSim21.MainResults.ProjectionUnionBound
 public import Qatlib.Papers.GaugeSim21.MainResults.SegmentDecomposition
 public import Qatlib.Papers.GaugeSim21.MainResults.TruncationModel
@@ -9185,7 +9207,11 @@ public import Qatlib.Papers.HittingTimes08.MainResults.SpectralBridges
 public import Qatlib.Papers.HittingTimes08.MainResults.Tulsi
 public import Qatlib.Papers.HittingTimes08.MainResults.TulsiBounds
 public import Qatlib.Papers.HittingTimes08.MainResults.TulsiSpectrum
+public import Qatlib.Papers.HolographShad24.LearningRate
+public import Qatlib.Papers.HolographShad24.SourceStatements
 public import Qatlib.Papers.HomodyneShad25.VacuumBins
+public import Qatlib.Papers.HuHamShad21.SourceStatements
+public import Qatlib.Papers.HuHamShad21.ZeroTimeReadout
 public import Qatlib.Papers.HuLocalShad22.PosteriorMoments
 public import Qatlib.Papers.HunzikerMeyer02.ModularReadout
 public import Qatlib.Papers.HybridQuery26.QueryModel.ClassificationLowerBound
@@ -9398,6 +9424,8 @@ public import Qatlib.Papers.Influence26.Sharpness.TribeReverseHull
 public import Qatlib.Papers.Influence26.Sharpness.TwoBitRows
 public import Qatlib.Papers.Influence26.Sharpness.VarianceExponent
 public import Qatlib.Papers.InfoLearnHKP21.RiskModels.BellMagnitude
+public import Qatlib.Papers.InstOptShad26.ErrorBounds
+public import Qatlib.Papers.InstOptShad26.SourceStatements
 public import Qatlib.Papers.Instantaneous08.MainResults.ClassicalApprox.RankBias
 public import Qatlib.Papers.Instantaneous08.MainResults.ClassicalApprox.YDistribution
 public import Qatlib.Papers.Instantaneous08.MainResults.ConstantAction.Bias
@@ -9860,6 +9888,9 @@ public import Qatlib.Papers.LinSolverCF26.KernelReflect.QueryRepeat
 public import Qatlib.Papers.LinSolverCF26.KernelReflect.SourceAugmentation
 public import Qatlib.Papers.LinSolverCF26.KernelReflect.SuccessBounds
 public import Qatlib.Papers.LinSolverCF26.KernelReflect.ThetaDecomposition
+public import Qatlib.Papers.LindShadExp26.PauliIndexedJump
+public import Qatlib.Papers.LindShadExp26.PauliRoleKraus
+public import Qatlib.Papers.LindShadExp26.SourceStatements
 public import Qatlib.Papers.LindbladSim16.MainResults.AmplifyBounds
 public import Qatlib.Papers.LindbladSim16.MainResults.SourceLcuConstruction
 public import Qatlib.Papers.LinearDiseq07.MainResults.CarryPolynomial
@@ -9957,6 +9988,8 @@ public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessSize
 public import Qatlib.Papers.LocalHam06.MainResults.SpectralWeyl
 public import Qatlib.Papers.LocalHam06.MainResults.TwoLocalGadget
 public import Qatlib.Papers.LocalQLBM26.MainResults.RelativeStreaming
+public import Qatlib.Papers.LocalW1Shad23.PrimalBound
+public import Qatlib.Papers.LocalW1Shad23.SourceStatements
 public import Qatlib.Papers.LogConcave22.MainResults.InitialAnnealingOverlap
 public import Qatlib.Papers.LogConcave22.MainResults.Markov.EffectiveGap
 public import Qatlib.Papers.LogspaceInv13.InverseReadout
@@ -11060,6 +11093,8 @@ public import Qatlib.Papers.PhaseEst07.MainResults.Shared.SinusoidSums
 public import Qatlib.Papers.PhaseEst07.MainResults.ShorOptimal
 public import Qatlib.Papers.PhaseEst07.MainResults.VarianceState
 public import Qatlib.Papers.PhaseEst07.MainResults.WindowState
+public import Qatlib.Papers.PhaseShadow26.LocalTrace
+public import Qatlib.Papers.PhaseShadow26.SourceStatements
 public import Qatlib.Papers.PhotonLearn25.PhotonicReadout.Transmission
 public import Qatlib.Papers.PhotonicThom26.MainResults.OneMode
 public import Qatlib.Papers.PoissonEq12.MainResults.DyadicTrunc
@@ -11204,6 +11239,8 @@ public import Qatlib.Papers.ProdFormSpec21.MainResults.SourceProposition1
 public import Qatlib.Papers.ProdFormSpec21.MainResults.SourceTheorem1
 public import Qatlib.Papers.ProdFormula24.MainResults.ClosedResults
 public import Qatlib.Papers.ProdFormula24.MainResults.WeakCouplingDerivatives
+public import Qatlib.Papers.ProjectedCS25.ProjectionError
+public import Qatlib.Papers.ProjectedCS25.SourceStatements
 public import Qatlib.Papers.ProjectorQAOA26.FeasibleGap.AffineGap
 public import Qatlib.Papers.ProjectorQAOA26.FeasibleGap.CrossingSpectrum
 public import Qatlib.Papers.ProjectorQAOA26.FeasibleGap.CrossingUpper
@@ -12786,6 +12823,8 @@ public import Qatlib.Papers.RandMeasRev23.MainResults.LocalPurity
 public import Qatlib.Papers.RandomFermEth15.MainResults.ProjectorCovariance
 public import Qatlib.Papers.RandomLayers26.MainResults.CircleModes
 public import Qatlib.Papers.RandomMeasJl25.TraceTerms
+public import Qatlib.Papers.RandomQFI21.SourceStatements
+public import Qatlib.Papers.RandomQFI21.Superfidelity
 public import Qatlib.Papers.RapidState24.MainResults.PhaseEstimationWindows.SourceKaiserProlate
 public import Qatlib.Papers.RapidState24.MainResults.ResourceEstimate.SourceFeMocoCost
 public import Qatlib.Papers.RapidState24.MainResults.SamplingFiltering.SourceDirectBinaryCosts
@@ -12919,6 +12958,8 @@ public import Qatlib.Papers.RobustQLearn14.MainResults.QuantumNoiseless.SingleQu
 public import Qatlib.Papers.RobustQLearn14.MainResults.Separation.SourceSeparation
 public import Qatlib.Papers.RobustShadow25.CoverDecoder
 public import Qatlib.Papers.RobustShadow25.RemovalAndTrim
+public import Qatlib.Papers.RydPhaseCls25.ShadowModel
+public import Qatlib.Papers.RydPhaseCls25.SourceStatements
 public import Qatlib.Papers.RydbergMaxCut26.MainResults.FiniteHybrid
 public import Qatlib.Papers.RydbergMaxCut26.MainResults.GaussianBov
 public import Qatlib.Papers.RydbergMaxCut26.MainResults.GaussianHybrid
@@ -13206,6 +13247,8 @@ public import Qatlib.Papers.SeqQsdJeong26.Consistency.OneStepDeclaration
 public import Qatlib.Papers.SeqQsdJeong26.TrineExample.Counterexample
 public import Qatlib.Papers.SeqQsdJeong26.TrineExample.GraphScope
 public import Qatlib.Papers.ShadowBoot25.Resampling
+public import Qatlib.Papers.ShadowChange26.BettingIncrement
+public import Qatlib.Papers.ShadowChange26.SourceStatements
 public import Qatlib.Papers.ShadowChannel26.MainResults.InverseFreeSemantics
 public import Qatlib.Papers.ShadowChannel26.MainResults.PTMPrediction
 public import Qatlib.Papers.ShadowChannel26.MainResults.PureTraceDistance
@@ -13213,6 +13256,8 @@ public import Qatlib.Papers.ShadowChannel26.MainResults.SourceModel
 public import Qatlib.Papers.ShadowChannel26.MainResults.TracelessReduction
 public import Qatlib.Papers.ShadowFront25.PauliCostMoments
 public import Qatlib.Papers.ShadowFront25.PrefixCost
+public import Qatlib.Papers.ShadowGPT24.PauliReconstruction
+public import Qatlib.Papers.ShadowGPT24.SourceStatements
 public import Qatlib.Papers.ShadowHam24.MainResults.CopyBoundary
 public import Qatlib.Papers.ShadowHam24.MainResults.Definitions
 public import Qatlib.Papers.ShadowHam24.MainResults.Lemma3Hermitian
@@ -13222,6 +13267,8 @@ public import Qatlib.Papers.ShadowHam24.MainResults.Lemma7Correlation
 public import Qatlib.Papers.ShadowHam24.MainResults.PauliShadowRotation
 public import Qatlib.Papers.ShadowHam24.MainResults.Theorem1ShadowEvolution
 public import Qatlib.Papers.ShadowHam24.MainResults.Theorem2TwoTimeCorrelators
+public import Qatlib.Papers.ShadowNOQE25.AuxiliaryOverlap
+public import Qatlib.Papers.ShadowNOQE25.SourceStatements
 public import Qatlib.Papers.ShadowTomoAar18.ClassicalMean
 public import Qatlib.Papers.ShadowTomog26.EnergyEstimate.ActualPauli
 public import Qatlib.Papers.ShadowTomog26.EnergyEstimate.AllocationInequality
@@ -13359,6 +13406,8 @@ public import Qatlib.Papers.SingleQuery97.MainResults.WalshProgram
 public import Qatlib.Papers.SingleQuery97.MainResults.WalshResources
 public import Qatlib.Papers.SingleQuery97.MainResults.WalshSearch
 public import Qatlib.Papers.SingleQuery97.MainResults.ZeroCodeExist
+public import Qatlib.Papers.SketchTomo26.ObservableError
+public import Qatlib.Papers.SketchTomo26.SourceStatements
 public import Qatlib.Papers.SlowHamSim26.Amplification.Definitions
 public import Qatlib.Papers.SlowHamSim26.Amplification.FullOutputError
 public import Qatlib.Papers.SlowHamSim26.Amplification.HermitianPbc
@@ -13432,6 +13481,8 @@ public import Qatlib.Papers.SpacetimeLB26.ScalarSupport.GeneralNoiseSupplement
 public import Qatlib.Papers.SpacetimeLB26.ScalarSupport.SchmidtEuclidean
 public import Qatlib.Papers.SpacetimeLB26.ScalarSupport.Subsystem
 public import Qatlib.Papers.SpacetimeLB26.ScalarSupport.SubsystemSupplement
+public import Qatlib.Papers.SpacetimeShad23.CausalBreak
+public import Qatlib.Papers.SpacetimeShad23.SourceStatements
 public import Qatlib.Papers.SpanProgForm09.MainResults.Model.Core
 public import Qatlib.Papers.SpanProgForm09.MainResults.Model.Formula
 public import Qatlib.Papers.SpanProgForm09.MainResults.Model.PathBound
@@ -13667,6 +13718,8 @@ public import Qatlib.Papers.SpoofedXEB24.MainResults.CycleTrace
 public import Qatlib.Papers.SpoofedXEB24.MainResults.FourierAlgebra
 public import Qatlib.Papers.SpoofedXEB24.MainResults.LemmaOne
 public import Qatlib.Papers.SpoofedXEB24.MainResults.PauliTrace
+public import Qatlib.Papers.StabAnalytic26.PoleResidue
+public import Qatlib.Papers.StabAnalytic26.SourceStatements
 public import Qatlib.Papers.StabRank21.ExactRank.MagicStateAmplitudeDefs
 public import Qatlib.Papers.StabRank21.ExactRank.Theorem11ExactStabilizerRankLowe
 public import Qatlib.Papers.StabRank21.ExactRank.Theorem11ExactStabilizerRankStat
@@ -14020,6 +14073,8 @@ public import Qatlib.Papers.TensorPCA19.MainResults.Source.Recovery
 public import Qatlib.Papers.TensorPCA19.MainResults.Source.RecoverySampling
 public import Qatlib.Papers.TensorPCA19.MainResults.TailConstants
 public import Qatlib.Papers.TensorPCA19.MainResults.VarianceBalance
+public import Qatlib.Papers.TensorXZ25.RealTomography
+public import Qatlib.Papers.TensorXZ25.SourceStatements
 public import Qatlib.Papers.ThermalDrift26.ThermalSampling.ClaimC006GibbsNormalizationStability
 public import Qatlib.Papers.ThermalDrift26.ThermalSampling.ClaimC007LikelihoodRatio
 public import Qatlib.Papers.ThermalDrift26.ThermalSampling.Intake.DirectThermalHistory
@@ -14076,6 +14131,9 @@ public import Qatlib.Papers.Thermalize11.MainResults.Corollary
 public import Qatlib.Papers.Thermalize11.MainResults.Microcanonical
 public import Qatlib.Papers.Thermalize11.MainResults.SourceModel.SourceMicrocanonical
 public import Qatlib.Papers.Thermalize11.MainResults.TraceOne
+public import Qatlib.Papers.ThirdOrderEnt26.BipartiteTrace
+public import Qatlib.Papers.ThirdOrderEnt26.MomentWitness
+public import Qatlib.Papers.ThirdOrderEnt26.SourceStatements
 public import Qatlib.Papers.ThreeClaw03.Intermediate.MarkedRegister
 public import Qatlib.Papers.ThreeSatTn12.MainResults.ClauseTensor
 public import Qatlib.Papers.ThriftyMagic24.CrossMoment
@@ -14085,6 +14143,8 @@ public import Qatlib.Papers.ThriftyShadow22.MainResults.FreshSettings
 public import Qatlib.Papers.ThriftyShadow22.MainResults.GroupedShots
 public import Qatlib.Papers.ThriftyShadow22.MainResults.MomentGrowth
 public import Qatlib.Papers.ThriftyShadow22.MainResults.OptimalReuse
+public import Qatlib.Papers.TimeAvgShad22.SourceStatements
+public import Qatlib.Papers.TimeAvgShad22.SpectralAverage
 public import Qatlib.Papers.TimeDepHamSim19.MainResults.ContinuousPerturbation
 public import Qatlib.Papers.TimeDepHamSim19.MainResults.EqualMassTime
 public import Qatlib.Papers.TimeDepHamSim19.MainResults.Model.TimeDepHamSimModel
@@ -14586,6 +14646,9 @@ public import Qatlib.Papers.YepezCovariant.LatticeStep.GridConditions
 public import Qatlib.Papers.YepezCovariant.LatticeStep.MatchedLimit
 public import Qatlib.Papers.YepezCovariant.LatticeStep.ModeRotations
 public import Qatlib.Papers.YepezCovariant.VacuumEnergy.SpectralWeight
+public import Qatlib.Papers.ZecsDiag24.RankOneZecs
+public import Qatlib.Papers.ZecsDiag24.SourceStatements
+public import Qatlib.Papers.ZecsDiag24.ZecsEntropy
 public import Qatlib.Papers.ZeroSumGames19.MainResults.ClassicalBackend.SourceLemma3
 public import Qatlib.Papers.ZeroSumGames19.MainResults.ClassicalBackend.SourceLemma4
 public import Qatlib.Papers.ZeroSumGames19.MainResults.GameModel.SourceGameModel

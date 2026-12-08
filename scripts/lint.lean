@@ -27,8 +27,10 @@ Runs fast, read-only static checks across the repository (~1 second):
    - Every `import Qatlib.*` statement resolves to an existing `.lean` file on disk.
    - Dependencies follow Foundations ← Concepts ← Papers; reverse imports report `ERR_LAY`.
 
-For kernel-level `.olean` soundness and axiom auditing across all compiled declarations,
-run `lake test` (`lake exe test`, implemented in `scripts/test.lean`).
+For kernel-level `.olean` soundness and axiom auditing across all compiled
+`Qatlib` declarations, run `lake exe audit` (implemented in
+`scripts/audit.lean`). Historical sources under `verification/` are retained
+read-only and are not treated as the public library target.
 -/
 
 open System

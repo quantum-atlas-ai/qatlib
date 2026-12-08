@@ -3553,7 +3553,6 @@ def build_home_body(
     bib_count: int,
     areas: list[dict[str, Any]],
     bibtex_str: str,
-    qec_html: str,
     kpi_html: str | None = None,
 ) -> str:
     page_prefix = root_prefix + url_for(lang)
@@ -3618,12 +3617,6 @@ def build_home_body(
             f'<p class="area-topics">{html.escape(area["topics"])}</p>'
             f'<div class="chip-list">{chips}</div></div>'
         )
-    qec_section = (
-        '<section class="section" aria-labelledby="quantum-error-correction">'
-        f'<div class="prose">{qec_html}</div></section>'
-        if qec_html else ""
-    )
-
     return f"""
   <section class="hero">
     <div class="hero-inner">
@@ -3690,8 +3683,6 @@ def build_home_body(
   </section>
 
   {kpi_html if kpi_html is not None else build_catalog_kpi_panel(lang=lang, tree_stats=tree_stats)}
-
-  {qec_section}
 
   <section class="section">
     <div class="section-header">
@@ -5132,9 +5123,6 @@ def build_site(
         )
 
         # 1. Overview (index.html)
-        _, qec_html, _ = process_markdown_guide(
-            readme, repo_root, lang, root_prefix, section_id="quantum-error-correction",
-        )
         home_body = build_home_body(
             lang=lang,
             root_prefix=root_prefix,
@@ -5144,7 +5132,6 @@ def build_site(
             bib_count=len(bib_entries),
             areas=areas,
             bibtex_str=bibtex_str,
-            qec_html=qec_html,
         )
         (sub_dir / "index.html").write_text(
             render_page_shell(

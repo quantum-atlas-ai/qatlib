@@ -75,7 +75,7 @@ lake build Qatlib
 lake lint
 
 # 运行内核级零 sorryAx 与标准公理集验证（加载已编译的 .olean 环境）
-lake test
+lake exe audit
 ```
 
 ## 4. VS Code 编辑器配置与常见问题排查
