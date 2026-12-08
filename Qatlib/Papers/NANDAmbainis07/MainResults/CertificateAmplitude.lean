@@ -6,8 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.NANDAmbainis07.MainResults.Certificates
+public import Mathlib.Analysis.Real.Sqrt
 
 @[expose] public section
 

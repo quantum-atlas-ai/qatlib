@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3RestartExpectedSubgoal
 
 @[expose] public section

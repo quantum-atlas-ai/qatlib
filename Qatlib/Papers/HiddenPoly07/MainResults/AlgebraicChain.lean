@@ -11,7 +11,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.MvPolynomial.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.HiddenPoly07.MainResults.CountingLemmas
 public import Qatlib.Papers.HiddenPoly07.MainResults.GoodSetCardinality
 public import Qatlib.Papers.HiddenPoly07.MainResults.MeasurementSuccessBound

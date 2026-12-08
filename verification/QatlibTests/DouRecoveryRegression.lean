@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.HspRecovery.CfOrder.FiniteOrderRecovery.ConvergentFacts
 public import Qatlib.Concepts.GramQueryCore.GramRealization.MatrixFactors.GramDimension
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.ProductSeedFibers
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

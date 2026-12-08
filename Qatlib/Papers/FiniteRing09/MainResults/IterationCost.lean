@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.GroupTheory.Index
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Algebra.Group.Subgroup.Map
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

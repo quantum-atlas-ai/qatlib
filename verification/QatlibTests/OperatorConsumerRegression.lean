@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.LcuPostselect.ScaledLCU.PaidSlot.NativeWeightedLCUSlot
 public import Qatlib.Concepts.NonNormalSpec.ResolventWord.NeumannProgram.NativeNeumannLogCutoff
 public import Qatlib.Papers.InfiniteQSP26.MainResults
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

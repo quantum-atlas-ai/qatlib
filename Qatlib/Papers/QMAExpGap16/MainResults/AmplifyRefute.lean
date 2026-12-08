@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMAExpGap16.MainResults.SourceModel
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

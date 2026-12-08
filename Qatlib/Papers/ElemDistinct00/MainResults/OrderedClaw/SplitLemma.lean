@@ -7,7 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Int.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Order.Bounds.Defs
 
 @[expose] public section
 

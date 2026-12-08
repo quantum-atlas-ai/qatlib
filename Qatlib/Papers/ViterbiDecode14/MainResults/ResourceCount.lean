@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

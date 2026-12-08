@@ -15,7 +15,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

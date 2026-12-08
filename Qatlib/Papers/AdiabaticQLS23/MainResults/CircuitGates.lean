@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.AdiabaticQLS23.MainResults.BlockEncoding
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

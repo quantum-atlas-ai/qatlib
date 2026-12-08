@@ -9,6 +9,7 @@ module
 public import Qatlib.Foundations.OrderPrimality.Certificates
 public import Qatlib.Concepts.OrderPrimality.UniformTrial
 public import Qatlib.Papers.PrimalityOrd17.TotientBound
+import Mathlib.Tactic.NormNum.Prime
 
 @[expose] public section
 

@@ -13,7 +13,8 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
 public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 public import Qatlib.Papers.AdiabaticQLS23.MainResults.BlockEncoding
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

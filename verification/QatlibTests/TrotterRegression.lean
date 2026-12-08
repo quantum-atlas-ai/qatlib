@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.FinitePrecision.ComputableInput.NativeArithmetic.IntegerFourthRootSelector
 public import Qatlib.Concepts.TrotterFormula.RecursiveSuzuki.TensorSource.TensorPhaseLowerBound
 public import Qatlib.Concepts.TrotterFormula.RecursiveSuzuki.TensorSource.InterleavedSuzukiFactorization
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

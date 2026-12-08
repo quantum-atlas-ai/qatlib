@@ -11,7 +11,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Data.Matrix.Block
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

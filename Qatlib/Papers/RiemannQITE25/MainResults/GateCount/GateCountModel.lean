@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Data.Rat.Defs
 
 @[expose] public section

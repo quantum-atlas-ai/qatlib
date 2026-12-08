@@ -17,7 +17,7 @@ public import Mathlib.RingTheory.Ideal.Maximal
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Algebra.Group.Units.Basic
 public import Mathlib.Algebra.Group.Subgroup.Map
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

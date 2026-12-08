@@ -12,7 +12,7 @@ public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.Interval.Finset.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

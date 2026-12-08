@@ -13,7 +13,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Probability.Moments.Basic
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.LatticeSieve21.MainResults.Definitions
 
 @[expose] public section

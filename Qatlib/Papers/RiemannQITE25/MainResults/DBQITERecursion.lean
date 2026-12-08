@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 

@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Data.Nat.Choose.Bounds
 public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

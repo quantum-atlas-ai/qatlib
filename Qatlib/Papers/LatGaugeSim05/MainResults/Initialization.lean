@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

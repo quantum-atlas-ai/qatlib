@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Analysis.Matrix.Order
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

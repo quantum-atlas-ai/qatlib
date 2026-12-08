@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Analysis.Normed.Module.Normalize
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -10,7 +10,7 @@ public import Qatlib.Papers.CircCompLiu24.MainResults.ParameterCompressionModel
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Asymptotics.Lemmas
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

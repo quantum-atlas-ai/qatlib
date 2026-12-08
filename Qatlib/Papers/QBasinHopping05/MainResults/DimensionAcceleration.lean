@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.GradientOracle.C2GradientAlg.NumericalGradientAlgorithmFast
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

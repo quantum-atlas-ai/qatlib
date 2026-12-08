@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MaxCutGirth25.MainResults.GirthMaxCut.SourceMainBound
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

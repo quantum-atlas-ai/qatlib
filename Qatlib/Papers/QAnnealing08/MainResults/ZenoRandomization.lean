@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Algebra.Field.GeomSum
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QAnnealing08.MainResults.SzegedyPhaseGap
 
 @[expose] public section

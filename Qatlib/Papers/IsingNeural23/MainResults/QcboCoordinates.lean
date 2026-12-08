@@ -9,6 +9,9 @@ module
 public import Qatlib.Papers.IsingNeural23.MainResults.SpaceComplexity
 public import Qatlib.Concepts.BinaryOptEncode.BitCoordinates
 public import Mathlib.Basic.Finite.Prod
+import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 

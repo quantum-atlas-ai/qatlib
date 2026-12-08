@@ -14,7 +14,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Data.Finset.Interval
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

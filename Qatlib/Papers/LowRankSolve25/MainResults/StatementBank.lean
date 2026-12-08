@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.LowRankSolve25.MainResults.RowSampling
 public import Qatlib.Papers.LowRankSolve25.MainResults.SecondMoment
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section
 

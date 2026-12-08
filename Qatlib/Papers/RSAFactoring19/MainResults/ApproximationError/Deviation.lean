@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Nat.Cast.Order.Field
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

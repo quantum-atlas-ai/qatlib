@@ -7,6 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SemidirectHSP05.MainResults.MatrixSumCount.Lemma5
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.FieldTheory.Finiteness
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.LaurentPolys.ProfileFftBound.ProfileHelpers.AnnulusFourierDecay
 public import Qatlib.Concepts.LaurentPolys.ProfileFftBound.ProfileHelpers.PositiveLaurentAnnulus
 public import Qatlib.Concepts.LaurentPolys.ProfileFftBound.ProfileHelpers.PositiveLaurentOuterFactor
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

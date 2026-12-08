@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.QAOABoolSAT22.MainResults.Definitions.SourceDefinitions
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

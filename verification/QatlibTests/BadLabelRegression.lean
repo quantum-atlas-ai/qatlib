@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.BadLabelMixtureBound
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

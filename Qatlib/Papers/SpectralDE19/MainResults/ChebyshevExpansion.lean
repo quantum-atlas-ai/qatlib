@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.SpectralDE19.MainResults.ConditionNumber
 public import Qatlib.Papers.SpectralDE19.MainResults.MainComplexity
 public import Qatlib.Papers.SpectralDE19.MainResults.SolutionError

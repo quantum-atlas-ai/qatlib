@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.QSearchBoyer98.MainResults.RestartAsymptotics
 public import Qatlib.Concepts.SearchStopping.PaidRestart.ActualRestartExpectedReceipt
 public import Qatlib.Concepts.SearchStopping.PaidRestart.ActualRestartSearchWord
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

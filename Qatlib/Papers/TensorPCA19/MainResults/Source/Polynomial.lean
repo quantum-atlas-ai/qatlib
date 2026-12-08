@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.TensorPCA19.MainResults.Model.SpectralModel
 public import Qatlib.Papers.TensorPCA19.MainResults.Model.TensorPCAConfig
 public import Qatlib.Papers.TensorPCA19.MainResults.Source.Detection

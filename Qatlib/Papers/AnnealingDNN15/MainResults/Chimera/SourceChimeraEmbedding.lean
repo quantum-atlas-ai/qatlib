@@ -10,7 +10,8 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.Prod
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Sigma
 
 @[expose] public section
 

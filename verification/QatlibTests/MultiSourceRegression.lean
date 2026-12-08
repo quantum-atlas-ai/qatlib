@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.MultiSource.DenseHistoryOracleDirections
 public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.ForwardHybrid.AmplitudeExpectedHybrid
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

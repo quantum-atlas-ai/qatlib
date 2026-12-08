@@ -15,10 +15,6 @@ on:
       - 'lake-cache.toml'
       - 'scripts/*.lean'
       - 'scripts/complete_outputs.py'
-      - 'scripts/build_docs.sh'
-      - 'scripts/docs_cache.py'
-      - 'scripts/test_docs_pipeline.py'
-      - 'docbuild/**'
       - 'docs/references.bib'
       - '.github/workflows/build.yml'
       - '.github/workflows/publish-cache.yml'
@@ -57,13 +53,11 @@ jobs:
           import fnmatch, os, subprocess
           if os.path.lexists('lakefile.lean'):
               raise SystemExit('::error file=lakefile.lean::Root lakefile.lean is unsupported. Use lakefile.toml instead.')
-          # Keep aligned with push paths and Docs routing (covered by tests).
+          # Keep aligned with push paths (covered by tests).
           patterns = ('Qatlib/**', 'Qatlib.lean', 'verification/**',
                       'lakefile.toml', 'lakefile.lean', 'lean-toolchain',
                       'lake-manifest.json', 'lake-cache.toml', 'scripts/*.lean',
-                      'scripts/complete_outputs.py', 'scripts/build_docs.sh',
-                      'scripts/docs_cache.py', 'scripts/test_docs_pipeline.py',
-                      'docbuild/**', 'docs/references.bib',
+                      'scripts/complete_outputs.py', 'docs/references.bib',
                       '.github/workflows/build.yml', '.github/workflows/publish-cache.yml')
           build = True
           if os.environ['EVENT_NAME'] == 'pull_request':
@@ -250,7 +244,7 @@ jobs:
                   except OSError: shutil.copy2(src, dst)
           PY
             fi
-            if ! lake --fail-fast build --wfail Qatlib -o .lake/outputs.jsonl > "$RUNNER_TEMP/build.log" 2>&1; then
+            if ! lake build --wfail Qatlib -o .lake/outputs.jsonl > "$RUNNER_TEMP/build.log" 2>&1; then
               # A failed shared dependency can fill the end of the log with skipped modules.
               grep -nEm 40 '(^|[[:space:]])(error:|fatal:|warning:)|No space left|✖' "$RUNNER_TEMP/build.log" || true
               tail -n 100 "$RUNNER_TEMP/build.log"
@@ -259,6 +253,15 @@ jobs:
           fi
           python3 scripts/complete_outputs.py "$GITHUB_WORKSPACE" .lake/outputs.jsonl "$LAKE_CACHE_DIR" "${{ steps.check_r2.outputs.mapping }}"
           test -s .lake/outputs.jsonl
+
+      - name: Preserve complete compilation diagnostics on failure
+        if: failure() && github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-build-diagnostics-${{ github.sha }}
+          path: ${{ runner.temp }}/build.log
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: Run kernel soundness and transitive axiom audit
         id: audit

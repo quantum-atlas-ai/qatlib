@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TrotterSuzuki14.MainResults.TrotterErrorOperator.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

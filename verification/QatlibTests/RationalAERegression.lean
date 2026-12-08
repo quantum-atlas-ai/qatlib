@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Tactic.NormNum.NatLog
 public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.RationalMultiSourceAE
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

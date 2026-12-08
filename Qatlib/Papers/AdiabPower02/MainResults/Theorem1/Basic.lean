@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Complex.Order
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.TrotterFormula.LieStrang.CommutatorProductFormula
 
 @[expose] public section

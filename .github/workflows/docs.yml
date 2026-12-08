@@ -6,321 +6,107 @@ on:
     paths:
       - 'README*'
       - 'CONTRIBUTING*'
-      - 'CITATION.cff'
+      - '.agents/skills/qatlib-public-paper-intake/**'
       - 'CHANGELOG.md'
       - 'docs/**'
-      - '!docs/references.bib'
-      - 'metadata/papers.json'
-      - 'metadata/source.json'
-      - '.agents/skills/qatlib-public-paper-intake/**'
-      - 'scripts/paper_index.py'
-      - 'scripts/test_public_paper_intake.py'
-      - 'scripts/README*'
+      - 'scripts/build_live_portal.py'
       - 'scripts/build_site.py'
-      - 'scripts/site_docgen.py'
-      - 'scripts/build_dependency_graph.py'
       - 'scripts/site/**'
       - '.github/assets/**'
       - '.github/workflows/docs.yml'
-      - 'scripts/docs_stage.py'
-      - 'scripts/docs_checkpoint.py'
-  workflow_run:
-    workflows: ["Build"]
-    types: [completed]
-    branches: [main]
+  repository_dispatch:
+    types: [metadata-pair-finalized]
   workflow_dispatch:
-    inputs:
-      replay_release:
-        description: Exact public release commit for the documentation rehearsal
-        type: string
-        required: false
-      cold_analysis:
-        description: Start with an empty analysis database during a release rehearsal
-        type: boolean
-        default: false
-      publish_replay_cache:
-        description: Prewarm snapshots for an already published Qatlib commit (designated private release repository, main only)
-        type: boolean
-        default: false
+  pull_request:
+    paths:
+      - 'scripts/build_live_portal.py'
+      - 'scripts/test_live_portal.py'
+      - 'scripts/build_site.py'
+      - 'scripts/site/**'
+      - '.github/workflows/docs.yml'
 
 permissions:
   contents: read
 
-# Mixed portal/Lean commits are handled only by workflow_run. Serialize the
-# remaining events without cancelling a successful analysis/upload in flight.
+env:
+  METADATA_REPOSITORY: ${{ vars.QATLIB_METADATA_REPOSITORY || 'quantum-atlas-ai/qatlib-metadata' }}
+
 concurrency:
-  group: docs-${{ github.ref }}
+  group: portal-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  select:
-    if: >-
-      (github.event_name == 'push' && vars.QATLIB_SKIP_DOCS != 'true') ||
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'workflow_run' && vars.QATLIB_SKIP_DOCS != 'true' &&
-       github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_branch == 'main' &&
-       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
-       github.event.workflow_run.head_repository.full_name == github.repository)
+  check:
+    name: Metadata reader contracts
     runs-on: ${{ fromJSON(vars.QATLIB_LIGHT_RUNNERS || '["ubuntu-latest"]') }}
-    defaults:
-      run:
-        working-directory: docs-select
-    outputs:
-      run: ${{ steps.select.outputs.run }}
     steps:
-      - name: Checkout documentation source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          path: docs-select
-          fetch-depth: 0
-          clean: false
           persist-credentials: false
           ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
-      - id: select
-        name: Route mixed commits through Build completion
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
-        run: |
-          python3 - <<'PY'
-          import fnmatch, os, subprocess
-          # Keep this list aligned with Build's push paths (covered by tests).
-          patterns = ('Qatlib/**', 'Qatlib.lean', 'verification/**',
-                      'lakefile.toml', 'lakefile.lean', 'lean-toolchain',
-                      'lake-manifest.json', 'lake-cache.toml', 'scripts/*.lean',
-                      'scripts/complete_outputs.py', 'scripts/build_docs.sh',
-                      'scripts/docs_cache.py', 'scripts/test_docs_pipeline.py',
-                      'docbuild/**', 'docs/references.bib',
-                      '.github/workflows/build.yml', '.github/workflows/publish-cache.yml')
-          run = True
-          if os.environ['EVENT_NAME'] == 'push':
-              changed = os.fsdecode(subprocess.check_output([
-                  'git', 'diff', '--no-renames', '--name-status', '-z', os.environ['BEFORE'], os.environ['AFTER']
-              ])).split('\0')[1::2]
-              run = not any(fnmatch.fnmatchcase(p, glob) for p in changed for glob in patterns)
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              output.write(f'run={str(run).lower()}\n')
-          PY
-
-  build-docs:
-    name: Build API Docs (doc-gen4)
-    outputs:
-      revision: ${{ steps.portal.outputs.revision }}
-      readers: ${{ steps.portal.outputs.readers }}
-      index: ${{ steps.portal.outputs.index }}
-      graph: ${{ steps.portal.outputs.graph }}
-      manifest: ${{ steps.portal.outputs.manifest }}
-    needs: select
-    if: needs.select.outputs.run == 'true'
-    # A trusted replay may reuse a prepared Docs runner without changing the default pool.
-    runs-on: ${{ fromJSON((inputs.publish_replay_cache && github.ref == 'refs/heads/main' && github.event.repository.private && vars.QATLIB_DOCS_PREWARM_REPOSITORY_ID != '' && github.repository_id == vars.QATLIB_DOCS_PREWARM_REPOSITORY_ID && vars.QATLIB_DOCS_PREWARM_RUNNERS) || vars.QATLIB_DOCS_RUNNERS || '["ubuntu-latest"]') }}
-    # The rehearsal stops generation at 90 minutes. Keep the job alive to archive its logs.
-    timeout-minutes: ${{ inputs.replay_release && 100 || 360 }}
-    defaults:
-      run:
-        working-directory: ${{ inputs.replay_release && 'docs-replay' || 'docs-work' }}
-    env:
-      LEAN_NUM_THREADS: ${{ vars.QATLIB_DOCS_THREADS || '2' }}
-      TRUSTED_PREWARM: ${{ github.event.repository.private && vars.QATLIB_DOCS_PREWARM_REPOSITORY_ID != '' && github.repository_id == vars.QATLIB_DOCS_PREWARM_REPOSITORY_ID }}
-      DOCS_PUBLIC_CHECKOUT: ${{ github.repository == 'quantum-atlas-ai/qatlib' || (inputs.replay_release && true) || false }}
-      TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || inputs.replay_release || github.sha }}
-    steps:
-      - name: Check rehearsal revision
-        if: inputs.replay_release || inputs.publish_replay_cache
-        working-directory: ${{ github.workspace }}
-        env:
-          PUBLISH_REPLAY: ${{ inputs.publish_replay_cache }}
-          REPLAY_RELEASE: ${{ inputs.replay_release }}
-        run: |
-          if [[ "$PUBLISH_REPLAY" == true ]]; then
-            [[ "$TRUSTED_PREWARM" == true &&
-               "$GITHUB_REF" == refs/heads/main && -n "$REPLAY_RELEASE" ]]
-          fi
-          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
-          echo "DOCS_REPLAY_DEADLINE=$(( $(date +%s) + 90*60 ))" >> "$GITHUB_ENV"
-      - name: Checkout documentation source
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ inputs.replay_release && 'quantum-atlas-ai/qatlib' || github.repository }}
-          ref: ${{ env.TARGET_SHA }}
-          path: ${{ inputs.replay_release && 'docs-replay' || 'docs-work' }}
-          fetch-depth: 0
-          clean: false
-          persist-credentials: false
-          ssh-key: ${{ !inputs.replay_release && secrets.GH_CHECKOUT_DEPLOY_KEY || '' }}
-      - name: Checkout candidate documentation scripts
-        if: inputs.replay_release
-        uses: actions/checkout@v4
-        with:
-          path: docs-candidate
-          ref: ${{ github.sha }}
-          fetch-depth: 1
-          persist-credentials: false
-      - name: Apply candidate tools to the exact public input
-        if: inputs.replay_release
-        env:
-          PUBLISH_REPLAY: ${{ inputs.publish_replay_cache }}
-        run: |
-          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
-          test "$(git -C ../docs-candidate rev-parse HEAD)" = "$GITHUB_SHA"
-          if [[ "$PUBLISH_REPLAY" == true ]]; then
-            git merge-base --is-ancestor "$TARGET_SHA" refs/remotes/origin/main
-          fi
-          for file in build_docs.sh docs_cache.py docs_stage.py docs_checkpoint.py build_dependency_graph.py; do
-            cp "../docs-candidate/scripts/$file" "scripts/$file"
-            git add -- "scripts/$file"
-          done
-          git diff --quiet HEAD -- Qatlib Qatlib.lean lean-toolchain lake-manifest.json
-          echo "Rehearsing public $TARGET_SHA with tools from $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Prepare isolated Docs cache and Python environment
-        run: |
-          set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/docs-venv"
-          "$RUNNER_TEMP/docs-venv/bin/pip" install --quiet markdown-it-py==4.0.0 trash-cli==0.24.5.26
-          echo "$RUNNER_TEMP/docs-venv/bin" >> "$GITHUB_PATH"
-          # Build's git clean cannot remove this Docs-only dependency cache.
-          LOCK="$(sha256sum lean-toolchain lake-manifest.json docbuild/lake-manifest.json | sha256sum | cut -d' ' -f1)"
-          DOCS_CACHE="${RUNNER_TOOL_CACHE:-$HOME/.cache}/qatlib-docs/$LOCK"
-          mkdir -p "$DOCS_CACHE/packages" "$DOCS_CACHE/artifacts" .lake
-          if [ -e .lake/packages ] && [ ! -L .lake/packages ]; then
-            "$RUNNER_TEMP/docs-venv/bin/trash-put" .lake/packages
-          fi
-          ln -sfn "$DOCS_CACHE/packages" .lake/packages
-          echo "DOCS_PACKAGE_CACHE=$DOCS_CACHE" >> "$GITHUB_ENV"
-          echo "QATLIB_DOCS_SOURCE_CACHE=$DOCS_CACHE/portal-sources.sqlite" >> "$GITHUB_ENV"
-          echo "LAKE_CACHE_DIR=$DOCS_CACHE/artifacts" >> "$GITHUB_ENV"
-
-      - name: Restore exact raw doc-gen4 HTML from R2 before installing Lean
-        id: html
-        if: ${{ !inputs.replay_release || !inputs.cold_analysis }}
-        run: |
-          set -euo pipefail
-          # Force HTTP/1.1 for this R2 probe and reuse its existing curl retry count.
-          CURL_CONFIG_DIR="$(mktemp -d "$RUNNER_TEMP/docs-curl.XXXXXX")"
-          trap 'trash-put -- "$CURL_CONFIG_DIR"' EXIT
-          printf '%s\n' 'http1.1' 'retry-all-errors' > "$CURL_CONFIG_DIR/.curlrc"
-          CURL_HOME="$CURL_CONFIG_DIR" python3 scripts/docs_stage.py html-cache-probe python3 scripts/docs_cache.py probe
-
-      - name: Install elan on analysis cache miss
-        if: steps.html.outputs.hit != 'true'
-        run: |
-          set -euo pipefail
-          if command -v lean >/dev/null 2>&1 && command -v lake >/dev/null 2>&1; then
-            lean --version
-            lake --version
-            exit 0
-          fi
-          ELAN_VERSION="v4.1.2"
-          ELAN_SHA256="4bacca9502cb89736fe63d2685abc2947cfbf34dc87673504f1bb4c43eda9264"
-          ELAN_SCRIPT="$RUNNER_TEMP/elan-init.sh"
-          curl --fail --silent --show-error --location --retry 3 \
-            "https://raw.githubusercontent.com/leanprover/elan/$ELAN_VERSION/elan-init.sh" \
-            --output "$ELAN_SCRIPT"
-          printf '%s  %s\n' "$ELAN_SHA256" "$ELAN_SCRIPT" | sha256sum --check --strict
-          sh "$ELAN_SCRIPT" --default-toolchain none -y
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Recover interrupted analysis from the runner tool cache
-        if: runner.environment == 'self-hosted' && steps.html.outputs.hit != 'true' && !inputs.cold_analysis
-        run: |
-          flock "$DOCS_PACKAGE_CACHE/.build.lock" python3 scripts/docs_checkpoint.py restore \
-            "$DOCS_PACKAGE_CACHE/interrupted/$GITHUB_REPOSITORY/$RUNNER_NAME"
-
-      - name: Generate incrementally and publish snapshots when credentials are available
-        id: generate
-        if: steps.html.outputs.hit != 'true'
-        env:
-          LAKE_CACHE_KEY: ${{ github.ref == 'refs/heads/main' && (!inputs.replay_release || (inputs.publish_replay_cache && env.TRUSTED_PREWARM == 'true')) && secrets.LAKE_CACHE_KEY || '' }}
-          DOCS_REHEARSAL_COLD: ${{ inputs.replay_release && inputs.cold_analysis || false }}
-        run: |
-          if [[ -n "${DOCS_REPLAY_DEADLINE:-}" ]]; then
-            remaining=$((DOCS_REPLAY_DEADLINE - $(date +%s)))
-            if (( remaining <= 0 )); then
-              echo "::error::The Docs rehearsal budget expired during preparation"
-              exit 124
-            fi
-            exec timeout --kill-after=30s "${remaining}s" bash scripts/build_docs.sh
-          fi
-          exec bash scripts/build_docs.sh
-
+      - run: python3 scripts/test_live_portal.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --check scripts/site/metadata-live-reader.js
+      - run: python3 scripts/test_paper_explorer.py PaperExplorerTests
 
-      - name: Assemble and verify the documentation portal without modifying raw HTML
-        id: portal
+  build:
+    name: Build lightweight Metadata portal
+    if: >-
+      github.repository == 'quantum-atlas-ai/qatlib' &&
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      vars.QATLIB_SKIP_PAGES != 'true' &&
+      (github.event_name != 'repository_dispatch' || github.event.client_payload.public_commit == github.sha)
+    needs: check
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.pair.outputs.ready }}
+      manifest: ${{ steps.portal.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate the exact companion Metadata release
+        id: pair
         env:
-          SITE_GENERATOR: ${{ inputs.replay_release && '../docs-candidate/scripts/build_site.py' || 'scripts/build_site.py' }}
-          SOURCE_REPOSITORY: ${{ inputs.replay_release && 'quantum-atlas-ai/qatlib' || github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
         run: |
-          export SITE_SOURCE="$PWD"
-          if [[ "$SITE_GENERATOR" != scripts/build_site.py ]]; then
-            # The analysis checkout contains candidate scripts. Give the portal a
-            # clean checkout so its release checks cover the actual public bytes.
-            SITE_SOURCE=$(mktemp -d "$RUNNER_TEMP/portal-source.XXXXXXXX")
-            git worktree add --quiet --detach "$SITE_SOURCE" "$TARGET_SHA"
-            trap 'git worktree remove "$SITE_SOURCE"' EXIT
+          set -euo pipefail
+          if ! gh release view "qatlib-$TARGET" --repo "$METADATA_REPOSITORY" >/dev/null 2>&1; then
+            if [[ "$EVENT" == push ]]; then
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              echo "Waiting for the exact companion Metadata release." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "::error::Cannot find the exact Metadata pairing"
+            exit 1
           fi
-          mkdir -p "$RUNNER_TEMP/qatlib-mathjax"
-          npm pack mathjax@3.2.2 --ignore-scripts --pack-destination "$RUNNER_TEMP/qatlib-mathjax"
-          tar -xf "$RUNNER_TEMP/qatlib-mathjax/mathjax-3.2.2.tgz" -C "$RUNNER_TEMP/qatlib-mathjax" package/es5 package/LICENSE
-          python3 scripts/docs_stage.py assemble-portal python3 "$SITE_GENERATOR" --repo-root "$SITE_SOURCE" --revision "$TARGET_SHA" --source-repository "$SOURCE_REPOSITORY" \
-            --docgen-dir docbuild/.lake/build/doc --out-dir _site --check \
-            --mathjax-dir "$RUNNER_TEMP/qatlib-mathjax/package/es5"
-
-          python3 - <<'PYTHON'
-          import hashlib, json, os, shutil
-          from pathlib import Path
-          manifest = Path("_site/site-release.json")
-          release = json.loads(manifest.read_text())
-          assert release["revision"] == os.environ["TARGET_SHA"]
-          receipt_file = Path(os.environ["SITE_SOURCE"]) / "metadata/source.json"
-          if receipt_file.is_file():
-              receipt = json.loads(receipt_file.read_bytes())
-              assert all(release["metadata"][key] == receipt[key] for key in ("revision", "sha256"))
-          shutil.copyfile(manifest, Path(os.environ["RUNNER_TEMP"])/"docs-stages"/"site-release.json")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print("revision=" + release["revision"], file=output)
-              print("readers=" + release["readerHtml"]["sha256"], file=output)
-              print("index=" + release["paperIndexSha256"], file=output)
-              print("graph=" + release["graphSha256"], file=output)
-              print("manifest=" + hashlib.sha256(manifest.read_bytes()).hexdigest(), file=output)
-          PYTHON
-
-      - name: Save interrupted analysis outside the checkout
-        if: always() && runner.environment == 'self-hosted' && steps.generate.outcome == 'failure'
+          gh release download "qatlib-$TARGET" --repo "$METADATA_REPOSITORY" --pattern metadata-pairing.json --dir "$RUNNER_TEMP"
+          python3 - "$RUNNER_TEMP/metadata-pairing.json" "$TARGET" <<'PY'
+          import json,sys
+          pair=json.load(open(sys.argv[1]))
+          assert pair["public_commit"]==sys.argv[2]
+          PY
+          meta=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["metadata_commit"])' "$RUNNER_TEMP/metadata-pairing.json")
+          git ls-remote "https://github.com/$METADATA_REPOSITORY.git" "refs/tags/qatlib-$TARGET" "refs/tags/qatlib-$TARGET^{}" | cut -f1 | grep -Fx "$meta"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Generate only page shells and verify routes
+        id: portal
+        if: steps.pair.outputs.ready == 'true'
         run: |
-          flock "$DOCS_PACKAGE_CACHE/.build.lock" python3 scripts/docs_checkpoint.py save \
-            "$DOCS_PACKAGE_CACHE/interrupted/$GITHUB_REPOSITORY/$RUNNER_NAME"
-
-      - name: Preserve bounded stage telemetry
-        if: always()
-        uses: actions/upload-artifact@v4
+          python3 scripts/build_live_portal.py --repo-root . --out-dir _site --pairing "$RUNNER_TEMP/metadata-pairing.json" --metadata-repository "$METADATA_REPOSITORY"
+          printf 'manifest=%s\n' "$(sha256sum _site/site-release.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pair.outputs.ready == 'true'
         with:
-          name: docs-stages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/docs-stages/*.jsonl
-            ${{ runner.temp }}/docs-stages/site-release.json
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Upload assembled documentation
-        if: ${{ !inputs.replay_release }}
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs-work/_site
+          path: _site
 
   deploy:
-    name: Deploy to GitHub Pages
-    if: ${{ !inputs.replay_release && vars.QATLIB_SKIP_PAGES != 'true' && github.ref == 'refs/heads/main' }}
-    needs: build-docs
+    name: Deploy lightweight portal
+    if: needs.build.outputs.ready == 'true'
+    needs: build
     runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
@@ -328,41 +114,18 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy assembled documentation
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Verify and record the deployed documentation revision
-        timeout-minutes: 8
+      - name: Verify deployed release manifest
         env:
-          REVISION: ${{ needs.build-docs.outputs.revision }}
-          READER_SHA256: ${{ needs.build-docs.outputs.readers }}
-          INDEX_SHA256: ${{ needs.build-docs.outputs.index }}
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
-          MANIFEST_SHA256: ${{ needs.build-docs.outputs.manifest }}
-          GRAPH_SHA256: ${{ needs.build-docs.outputs.graph }}
+          EXPECTED: ${{ needs.build.outputs.manifest }}
         run: |
           set -euo pipefail
-          check_published() {
-            local path="$1" expected="$2" actual attempt
-            for attempt in 1 2 3 4; do
-              if actual=$(curl --fail --silent --show-error --location --max-time 25 \
-                  "${PAGE_URL%/}/$path?release=$REVISION&attempt=$attempt" | sha256sum) &&
-                 [[ "${actual%% *}" == "$expected" ]]; then
-                echo "Verified $path at $REVISION"
-                return 0
-              fi
-              if [[ "$attempt" != 4 ]]; then sleep 4; fi
-            done
-            echo "::error::Published $path did not match the assembled release"
-            return 1
-          }
-          check_published site-release.json "$MANIFEST_SHA256"
-          check_published assets/paper-index.json "$INDEX_SHA256"
-          check_published docs/theorem-dependencies.json.gz "$GRAPH_SHA256"
-          {
-            echo "Deployed [documentation]($PAGE_URL) for commit \`$REVISION\`."
-            echo
-            echo "Reader HTML SHA-256: \`$READER_SHA256\`"
-            echo
-            echo "Paper index SHA-256: \`$INDEX_SHA256\`"
-          } >> "$GITHUB_STEP_SUMMARY"
+          for attempt in 1 2 3 4; do
+            if actual=$(curl --fail --silent --show-error --location --max-time 25 "${PAGE_URL%/}/site-release.json?release=$GITHUB_SHA&attempt=$attempt" | sha256sum) && [[ "${actual%% *}" == "$EXPECTED" ]]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

@@ -748,13 +748,9 @@ exit "$RETRY_EXIT"
                 self.assertEqual((root / "calls").read_text().splitlines(), calls)
 
     def test_selector_covers_all_build_triggers(self):
-        workflow = (SOURCE / ".github/workflows/docs.yml").read_text()
-        selector = workflow.split("          patterns = ", 1)[1].split("          run = True", 1)[0]
-        patterns = ast.literal_eval(selector.strip())
         build = (SOURCE / ".github/workflows/build.yml").read_text()
         paths = build.split("paths: &build-paths\n", 1)[1].split("  pull_request:", 1)[0]
         expected = [line.split("'", 2)[1] for line in paths.splitlines() if "- '" in line]
-        self.assertEqual(set(patterns), set(expected))
         build_selector = build.split("          patterns = ", 1)[1].split("          build = True", 1)[0]
         self.assertEqual(set(ast.literal_eval(build_selector.strip())), set(expected))
 
@@ -771,8 +767,8 @@ exit "$RETRY_EXIT"
                     (b"M\0verification/QatlibTests/PublicModuleInterface.lean\0", True),
                     (b"A\0verification/QatlibTests/NewConsumer.lean\0", True),
                     (b"M\0verification/QatlibTests.lean\0", True),
-                    (b"M\0docbuild/lakefile.toml\0", True),
-                    (b"M\0scripts/docs_cache.py\0", True),
+                    (b"M\0docbuild/lakefile.toml\0", False),
+                    (b"M\0scripts/docs_cache.py\0", False),
                     (b"R100\0Qatlib/Example.lean\0docs/Example.lean\0", True),
                     (b"R095\0docs/Example.lean\0Qatlib/Example.lean\0", True),
                     (b"R100\0README.md\0docs/new\nname.md\0", False),
@@ -829,7 +825,6 @@ exit "$RETRY_EXIT"
             output = root / "output"
             for workflow, event, expected in (
                     ("build", "pull_request", "build=true\n"),
-                    ("docs", "push", "run=false\n"),
             ):
                 with self.subTest(workflow=workflow):
                     text = (SOURCE / f".github/workflows/{workflow}.yml").read_text()
@@ -856,15 +851,6 @@ exit "$RETRY_EXIT"
                         exec(compile(textwrap.dedent(selector), f"{workflow}-selector", "exec"), {})
                     self.assertEqual(output.read_text(), expected)
 
-    def test_docs_miss_generates_on_hosted_runners_and_changelog_triggers_docs(self):
-        workflow = (SOURCE / ".github/workflows/docs.yml").read_text()
-        self.assertIn("- 'CHANGELOG.md'", workflow.split("  workflow_run:", 1)[0])
-        for name in ("Install elan on analysis cache miss",
-                     "Generate incrementally and publish snapshots when credentials are available"):
-            step = workflow.split(f"      - name: {name}\n", 1)[1].split("      - ", 1)[0]
-            self.assertIn("if: steps.html.outputs.hit != 'true'\n", step)
-            self.assertNotIn("runner.environment", step)
-        self.assertNotIn("Require prebuilt HTML on hosted runners", workflow)
 
     def test_stage_records_stalls_and_preserves_a_command_failure(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -877,58 +863,7 @@ exit "$RETRY_EXIT"
             self.assertEqual(rows[-1]["exit_code"], 13)
             self.assertIn("disk_free_mib", rows[0])
 
-    def test_prewarm_requires_the_configured_private_repository_main_and_published_input(self):
-        workflow = (SOURCE / ".github/workflows/docs.yml").read_text()
-        guard = workflow.split("      - name: Check rehearsal revision", 1)[1]
-        guard = textwrap.dedent(guard.split("        run: |\n", 1)[1].split("\n      - ", 1)[0])
-        apply = workflow.split("      - name: Apply candidate tools", 1)[1]
-        boundary = apply.split("          if [[", 1)[1].split("          fi", 1)[0]
-        self.assertIn('git merge-base --is-ancestor "$TARGET_SHA" refs/remotes/origin/main', boundary)
-        self.assertIn("TRUSTED_PREWARM: ${{ github.event.repository.private && "
-                      "vars.QATLIB_DOCS_PREWARM_REPOSITORY_ID != '' && "
-                      "github.repository_id == vars.QATLIB_DOCS_PREWARM_REPOSITORY_ID }}", workflow)
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for trusted, ref, revision, publish, expected in (
-                ("true", "main", "a"*40, "true", 0),
-                ("false", "main", "a"*40, "true", 1),
-                ("true", "test", "a"*40, "true", 1),
-                ("true", "main", "", "true", 1),
-                ("true", "test", "a"*40, "false", 0),
-            ):
-                env = dict(os.environ, TRUSTED_PREWARM=trusted,
-                           GITHUB_REF="refs/heads/"+ref, REPLAY_RELEASE=revision,
-                           PUBLISH_REPLAY=publish, TARGET_SHA=revision or "b"*40,
-                           GITHUB_ENV=str(root/"env"))
-                with self.subTest(trusted=trusted, ref=ref, publish=publish):
-                    self.assertEqual(subprocess.run(["bash", "-ec", guard], env=env).returncode, expected)
-        self.assertIn("github.ref == 'refs/heads/main' && (!inputs.replay_release || "
-                      "(inputs.publish_replay_cache && env.TRUSTED_PREWARM == 'true'))",
-                      workflow)
-        deploy = workflow.split("  deploy:", 1)[1]
-        self.assertIn("!inputs.replay_release", deploy.split("needs: build-docs", 1)[0])
 
-    def test_rehearsal_deadline_preserves_interrupted_stage_telemetry(self):
-        workflow = (SOURCE / ".github/workflows/docs.yml").read_text()
-        block = workflow.split("      - name: Generate incrementally", 1)[1]
-        command = textwrap.dedent(block.split("        run: |\n", 1)[1].split("\n      - ", 1)[0])
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            (root / "scripts").mkdir()
-            script = root / "scripts/build_docs.sh"
-            monitor = SOURCE / "scripts/docs_stage.py"
-            script.write_text(f'exec "{sys.executable}" "{monitor}" docInfo sleep 30\n')
-            env = dict(os.environ, RUNNER_TEMP=directory)
-            # Bash computes the absolute deadline so setup time counts toward the budget.
-            ret = subprocess.run(["bash", "-ec", "export DOCS_REPLAY_DEADLINE=$(($(date +%s)+2))\n" + command],
-                                 cwd=root, env=env, capture_output=True, timeout=15)
-            self.assertEqual(ret.returncode, 124, ret.stderr)
-            events = [json.loads(line) for line in (root / "docs-stages/docInfo.jsonl").read_text().splitlines()]
-            self.assertEqual(events[-1]["interrupted_by"], "SIGTERM")
-            self.assertEqual(events[-1]["event"], "finish")
-            self.assertIn("io_pressure", events[0])
-            script.write_text("exit 17\n")
-            self.assertEqual(subprocess.run(["bash", "-ec", command], cwd=root, env=env).returncode, 17)
 
     def test_stage_artifact_excludes_credentials_and_reports_schema_failure(self):
         with tempfile.TemporaryDirectory() as directory:

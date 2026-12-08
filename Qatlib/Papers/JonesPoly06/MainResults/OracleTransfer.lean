@@ -10,7 +10,7 @@ public import Qatlib.Papers.JonesPoly06.MainResults.AmplitudeApprox
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

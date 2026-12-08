@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Data.Nat.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Group.Nat.Defs
 
 @[expose] public section
 

@@ -14,7 +14,10 @@ module
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Fintype.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
 
 @[expose] public section
 

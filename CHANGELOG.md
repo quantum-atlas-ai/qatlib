@@ -14,6 +14,51 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-12-08] — Expanded Quantum Formalizations and Theorem-Centred Metadata
+
+### Added
+
+* **Foundations — Spectral forms, operators, matrices, and probability.** Add
+  reusable lemmas for symmetric congruence, Hilbert-space estimates, operator
+  bounds, finite sums, matrix algebra, channels, and semidefinite duality.
+* **Concepts — Quantum measurements, group algorithms, and circuit models.**
+  Expand real-valued measurement and channel laws, supported pretty-good
+  measurements for semidirect hidden-subgroup models, finite sampling,
+  dissipative evolution, query models, circuit export, graph algorithms,
+  coding, and approximation. Interface lemmas state the access assumptions
+  explicitly.
+* **Papers — Adiabatic evolution and quantum query complexity.** Extend the
+  formalizations of clock Hamiltonians and spectral-gap estimates, finite
+  Abelian stabilizer and hidden-shift constructions, inverse-amplitude access
+  models, Boolean influence and approximation, and adversary semidefinite
+  bounds. The additions include conditional results with their precise model
+  assumptions and supporting lemmas, rather than assertions of unrestricted
+  algorithmic equivalence.
+* **Papers — Measurement, simulation, and computation.** Extend finite
+  randomized-measurement models, matrix and dynamical constructions, graph
+  search, matching, distinctness, ground-state estimates, and quantum
+  polynomial transformations.
+* **Verification and discovery.** Add regression modules for promoted
+  developments and a theorem-centred reader that links source claims and
+  supplemental mathematical results to importable Lean declarations.
+
+### Changed
+
+* **Metadata and documentation.** Paper and Unit pages are rendered from a
+  separately versioned, immutable Metadata release paired with the exact
+  library revision. Paper-level mathematical, asymptotic, circuit, and
+  resource coverage remain distinct from verified Lean statements. The
+  reader supports claim and supplemental-result navigation, source
+  identifiers, and on-demand display of full declaration statements.
+* **Release reproducibility.** Public documentation publication is gated on
+  an exact data/code pair, with deterministic indexes and verifiable release
+  receipts. Large theorem inventories use deterministic shards.
+
+### Fixed
+
+* Modernize promoted proofs and explicit section-variable scopes for the
+  current Lean toolchain, retaining strict compilation and kernel checks.
+
 ## [2026-12-04] — Reproducible Paper and API Documentation
 
 ### Changed

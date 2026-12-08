@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.TensorNetworkCoreDefs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

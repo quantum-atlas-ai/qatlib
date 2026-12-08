@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.PrimalityOrd17.NativeTrial
 public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
 public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

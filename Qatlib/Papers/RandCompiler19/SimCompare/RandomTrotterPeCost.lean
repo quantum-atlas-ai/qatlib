@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.RandCompiler19.PhaseCosts.QdriftPhaseCost
 
 @[expose] public section

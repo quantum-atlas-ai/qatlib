@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

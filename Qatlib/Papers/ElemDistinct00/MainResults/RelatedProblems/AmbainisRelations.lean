@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ElemDistinct00.MainResults.RelatedProblems.FibreCounting
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

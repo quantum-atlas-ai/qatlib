@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.QMatSemiring13.MainResults.DominanceReduction
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Ring.Rat
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

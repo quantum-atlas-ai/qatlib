@@ -37,7 +37,8 @@ from collections import defaultdict
 from typing import Any
 from urllib.parse import quote, unquote, urlsplit
 
-from paper_index import arxiv_reference, identifiers, load_graph, package_intake, project_catalog, public_registry, release_revision
+from paper_index import (arxiv_reference, identifiers, load_graph, metadata_v4_view, package_intake, project_catalog,
+                         public_registry, release_revision)
 from site_docgen import adapt_docgen, verify_state_testing_estimator_link
 
 GITHUB_REPO_URL = "https://github.com/quantum-atlas-ai/qatlib"
@@ -3553,6 +3554,7 @@ def build_home_body(
     areas: list[dict[str, Any]],
     bibtex_str: str,
     qec_html: str,
+    kpi_html: str | None = None,
 ) -> str:
     page_prefix = root_prefix + url_for(lang)
     docs_prefix = f"{root_prefix}docs/"
@@ -3687,7 +3689,7 @@ def build_home_body(
     </div>
   </section>
 
-  {build_catalog_kpi_panel(lang=lang, tree_stats=tree_stats)}
+  {kpi_html if kpi_html is not None else build_catalog_kpi_panel(lang=lang, tree_stats=tree_stats)}
 
   {qec_section}
 
@@ -4471,6 +4473,499 @@ def write_panel_detail_pages(
             )
 
 
+METADATA_V4_DIMENSIONS = ("math", "asymptotic", "circuit", "resource")
+METADATA_V4_GRADES = {"A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "not_applicable"}
+
+
+def _metadata_escape(value: Any) -> str:
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def _metadata_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _metadata_api_url(api_prefix: str, theorem: dict[str, Any], fqn: str) -> str:
+    module = theorem["module"].split(".")
+    return f"{api_prefix}{'/'.join(quote(part) for part in module)}.html#{quote(fqn, safe='')}"
+
+
+def _metadata_source_url(repository: str | None, revision: str | None, file: str) -> str | None:
+    if not repository or not revision:
+        return None
+    return f"https://github.com/{repository}/blob/{revision}/{quote(file)}"
+
+
+def _metadata_theorem_card(fqn: str, theorem: dict[str, Any], *, api_prefix: str,
+                           repository: str | None, revision: str | None,
+                           paper_prefix: str, paper_id: str | None = None) -> str:
+    # Keep the detailed declaration in its canonical paired Metadata shard.
+    # A small static, accessible fallback link works without JavaScript; the
+    # statement, copy actions and paper links are hydrated on disclosure.
+    shard = hashlib.sha256(fqn.encode()).hexdigest()[0]
+    note = theorem.get("note") or theorem["statement"]
+    note_source = theorem.get("note_source", "formal_statement")
+    label = {"docstring": "Note", "curated_note": "Note · curated description"}.get(note_source, "Note · formal statement (no docstring)")
+    # Keep the existing card compact. The full note remains in the exact
+    # Metadata shard and is shown on disclosure if the excerpt is shortened.
+    note_excerpt = note if len(note) <= 280 else note[:280].rstrip() + "…"
+    refs = []
+    for relation in theorem.get("paper_links", []):
+        owner = relation["paper_id"]
+        for key, kind, cls in [(key, "Claim", "claim") for key in relation.get("claims", [])] + (
+                [(relation["supplemental"], "Supplemental Result", "supp")] if relation.get("supplemental") else []):
+            href = f"#{key}" if owner == paper_id else f"{paper_prefix}{quote(owner, safe='')}/#{quote(key, safe='')}"
+            caption = f"{kind} {key}" if owner == paper_id else f"{owner} · {kind} {key}"
+            refs.append(f'<a class="mr-pill {cls}" data-theorem-relation="{cls}" href="{_metadata_escape(href)}">{_metadata_escape(caption)}</a>')
+    relation_html = "".join(refs) if refs else '<span class="mr-muted">No linked Paper Claim or Supplemental Result</span>'
+    return (
+        '<details class="mr-item mr-theorem" data-theorem-fqn="'
+        + _metadata_escape(fqn) + '" data-shard="' + shard + '"' + (' data-note-truncated="true"' if len(note) > 280 else '') + '>' + '<summary>'
+        + '<span class="mr-theorem-name">' + _metadata_escape(fqn) + '</span>'
+        + '<span class="mr-theorem-note" data-theorem-note-source="' + _metadata_escape(note_source) + '"><strong>'
+        + _metadata_escape(label) + ':</strong> ' + _metadata_escape(note_excerpt) + '</span>'
+        + '<span class="mr-theorem-relations"><strong>Related:</strong> ' + relation_html + '</span>'
+        + '</summary><p><a href="' + _metadata_api_url(api_prefix, theorem, fqn)
+        + '">API reference</a></p><div data-theorem-detail aria-live="polite"></div></details>'
+    )
+
+
+def _metadata_reader_attributes(*, repository, revision, paper_prefix, paper_id=None):
+    source = f"https://github.com/{repository}/blob/{revision}/" if repository and revision else ""
+    return (f' data-reader-paper-prefix="{_metadata_escape(paper_prefix)}"'
+            f' data-reader-paper-id="{_metadata_escape(paper_id or "")}"'
+            f' data-reader-source-prefix="{_metadata_escape(source)}"')
+
+
+def _metadata_grade_cards(paper: dict[str, Any], theorems: dict[str, Any], *, api_prefix: str,
+                          repository: str | None, revision: str | None) -> str:
+    cards = []
+    for dimension in METADATA_V4_DIMENSIONS:
+        coverage = paper["coverage_claims"][dimension]
+        rank = coverage["rank"]
+        if rank not in METADATA_V4_GRADES:
+            raise ValueError(f"Paper {paper['id']} has unsupported {dimension} grade {rank!r}")
+        display_rank = "N/A" if rank == "not_applicable" else rank
+        if rank == "not_applicable":
+            cards.append(f'<article class="mr-card" data-dimension="{dimension}"><div class="mr-meta"><h3>{dimension.title()}</h3><span class="mr-grade" data-grade="N/A">N/A</span></div><p>{_metadata_escape(coverage["reason"])}</p></article>')
+            continue
+        evidence = []
+        for item in coverage.get("covered_by", []):
+            theorem = theorems.get(item["fqn"])
+            if theorem is None:
+                raise ValueError(f"Paper {paper['id']} coverage references unknown FQN {item['fqn']}")
+            evidence.append(
+                f'<li><a href="{_metadata_api_url(api_prefix, theorem, item["fqn"])}">'
+                f'{_metadata_escape(item["fqn"])}</a>'
+                + (f' · {_metadata_escape(item["coverage"])}' if item.get("coverage") else "")
+                + (f' · {_metadata_escape(item["note"])}' if item.get("note") else "")
+                + '</li>')
+        cards.append(
+            '<article class="mr-card" data-dimension="'
+            + dimension
+            + '"><div class="mr-meta"><h3>'
+            + dimension.title()
+            + '</h3><span class="mr-grade" data-grade="'
+            + _metadata_escape(display_rank)
+            + '">'
+            + _metadata_escape(display_rank)
+            + '</span></div><p><strong>Target</strong> '
+            + _metadata_escape(coverage["target"])
+            + '</p><p><strong>Boundary</strong> '
+            + _metadata_escape(coverage["boundary"])
+            + '</p><p><strong>Evidence</strong></p><ul>'
+            + "".join(evidence)
+            + '</ul></article>')
+    return '<div class="mr-grades">' + "".join(cards) + '</div>'
+
+
+def _metadata_paper_page(paper: dict[str, Any], theorems: dict[str, Any], *, api_prefix: str,
+                         paper_prefix: str, unit_prefix: str, repository: str | None,
+                         revision: str | None, paper_ids: set[str] | None = None,
+                         units: dict[str, Any] | None = None) -> str:
+    claims = {claim["id"]: claim for claim in paper["claims"]}
+    supplementals = {row["id"]: row for row in paper["supplemental_results"]}
+    bindings = paper["theorem_bindings"]
+    claim_theorems: dict[str, list[str]] = {key: [] for key in claims}
+    supplemental_theorems: dict[str, list[str]] = {key: [] for key in supplementals}
+    for binding in bindings:
+        for claim in binding.get("claims", []):
+            claim_theorems[claim].append(binding["fqn"])
+        if binding.get("supplemental"):
+            supplemental_theorems[binding["supplemental"]].append(binding["fqn"])
+    bound_fqns = {binding["fqn"] for binding in bindings}
+    paper_fqns = sorted(fqn for fqn, theorem in theorems.items()
+                        if any(link["paper_id"] == paper["id"] for link in theorem.get("paper_links", [])))
+    if bound_fqns - set(paper_fqns):
+        raise ValueError(f"Paper {paper['id']} theorem index has no reverse links for {sorted(bound_fqns - set(paper_fqns))}")
+
+    def theorem_links(fqns: list[str]) -> str:
+        if not fqns:
+            return '<p class="mr-muted">No linked declaration.</p>'
+        return '<div class="mr-links">' + " · ".join(
+            f'<a href="{_metadata_api_url(api_prefix, theorems[fqn], fqn)}">{_metadata_escape(fqn)}</a>'
+            for fqn in fqns) + '</div>'
+
+    claim_items = []
+    for claim in paper["claims"]:
+        errata = [row["id"] for row in paper["errata"] if claim["id"] in row.get("claims", [])]
+        claim_items.append(
+            '<article class="mr-item" id="'
+            + claim["id"]
+            + '" data-key="'
+            + claim["id"]
+            + '"><div class="mr-meta"><span class="mr-pill claim">'
+            + claim["id"]
+            + '</span><span>'
+            + _metadata_escape(claim["locator"])
+            + '</span>'
+            + (f'<span class="mr-pill">{_metadata_escape(claim["kind"])}</span>' if claim.get("kind") else "")
+            + '</div><p>'
+            + _metadata_escape(claim["statement"])
+            + '</p><p class="mr-muted">Aspects: '
+            + _metadata_escape(", ".join(claim["aspects"]))
+            + '</p>'
+            + theorem_links(claim_theorems[claim["id"]])
+            + ('<p>' + " · ".join(f'<a href="#{key}">{key}</a>' for key in errata) + '</p>' if errata else "")
+            + '</article>')
+    supplemental_items = []
+    for row in paper["supplemental_results"]:
+        basis = row.get("basis", {})
+        supplemental_items.append(
+            '<article class="mr-item" id="'
+            + row["id"]
+            + '" data-key="'
+            + row["id"]
+            + '"><div class="mr-meta"><span class="mr-pill supp">'
+            + row["id"]
+            + '</span>'
+            + (f'<span>{_metadata_escape(basis["locator"])}</span>' if basis.get("locator") else "")
+            + '</div><p>'
+            + _metadata_escape(row["statement"])
+            + '</p><p class="mr-muted">Aspects: '
+            + _metadata_escape(", ".join(row["aspects"]))
+            + '</p>'
+            + (f'<p>{_metadata_escape(basis["note"])}</p>' if basis.get("note") else "")
+            + theorem_links(supplemental_theorems[row["id"]])
+            + '</article>')
+    errata_items = []
+    for row in paper["errata"]:
+        evidence = []
+        for item in row.get("lean_evidence", []):
+            theorem = theorems[item["fqn"]]
+            evidence.append(f'<li><a href="{_metadata_api_url(api_prefix, theorem, item["fqn"])}">{_metadata_escape(item["fqn"])}</a></li>')
+        urls = " · ".join(f'<a href="{_metadata_escape(url)}">{_metadata_escape(url)}</a>'
+                          for url in row.get("source", {}).get("evidence_urls", []))
+        errata_items.append(
+            '<article class="mr-item" id="'
+            + row["id"]
+            + '" data-key="'
+            + row["id"]
+            + '"><div class="mr-meta"><span class="mr-pill err">'
+            + row["id"]
+            + '</span><span>'
+            + _metadata_escape(row["classification"])
+            + '</span>'
+            + (f'<span>repair: {_metadata_escape(row["repair"]["status"])}</span>' if row.get("repair") else '')
+            + '</div><p>'
+            + _metadata_escape(row["summary"])
+            + '</p><p class="mr-muted">'
+            + _metadata_escape(row["source"].get("locator", ""))
+            + ' · '
+            + _metadata_escape(row["assessment"]["status"])
+            + ' · '
+            + _metadata_escape(row["assessment"]["basis"])
+            + '</p><div class="mr-links">'
+            + " · ".join(f'<a href="#{key}">{key}</a>' for key in row.get("claims", []))
+            + '</div>'
+            + (f'<p>{urls}</p>' if urls else "")
+            + ('<ul>' + "".join(evidence) + '</ul>' if evidence else "")
+            + '</article>')
+    theorem_cards = "".join(
+        _metadata_theorem_card(fqn, theorems[fqn], api_prefix=api_prefix, repository=repository,
+                               revision=revision, paper_prefix=paper_prefix, paper_id=paper["id"])
+        for fqn in paper_fqns)
+    source = paper["source"]
+    identifiers = []
+    if paper.get("doi"):
+        identifiers.append(f'<a href="https://doi.org/{quote(paper["doi"], safe="/")}">DOI</a>')
+    if paper.get("arxiv_id"):
+        identifiers.append(f'<a href="https://arxiv.org/abs/{quote(paper["arxiv_id"], safe="/")}">arXiv</a>')
+    if source.get("url"):
+        identifiers.append(f'<a href="{_metadata_escape(source["url"])}">Pinned source</a>')
+    elif source.get("commit") or source.get("edition"):
+        identifiers.append(_metadata_escape(source.get("commit") or source["edition"]))
+    for supplement in source.get("supplements", []):
+        identifiers.append(f'<a href="{_metadata_escape(supplement["url"])}">{_metadata_escape(supplement.get("title","Supplement"))}</a>')
+    provenance = " · ".join(_metadata_escape(str(value)) for value in
+        (source.get("kind"),source.get("version"),source.get("edition"),source.get("commit")) if value)
+    source_detail = f'<p class="mr-muted mr-source">{provenance} · SHA-256 <code>{_metadata_escape(source["sha256"])}</code></p>'
+    relations = []
+    for relation in paper["relations"]:
+        target = relation["target"]
+        if target in claims or target in supplementals or target in {row["id"] for row in paper["errata"]}:
+            href = "#" + target
+        elif target in (paper_ids or set()):
+            href = f"{paper_prefix}{target}/"
+        elif units and target in units:
+            href = f"{unit_prefix}{units[target]['level']}/{target}/"
+        elif ":" in target and target.split(":", 1)[0] in (paper_ids or set()) and re.fullmatch(r"[cse]\d+", target.split(":", 1)[1]):
+            owner, key = target.split(":", 1)
+            href = f"{paper_prefix}{owner}/#{key}"
+        else:
+            href = None
+        label = _metadata_escape(target)
+        relations.append(f'<li>{label if href is None else f"<a href={chr(34)}{_metadata_escape(href)}{chr(34)}>{label}</a>"} · {_metadata_escape(relation["kind"])} { _metadata_escape(relation.get("note", "")) }</li>')
+    stats = ((len(paper["claims"]), "Claims"), (len([key for key in claim_theorems if claim_theorems[key]]), "Linked claims"),
+             (len(paper_fqns), "Theorems"), (len(paper["supplemental_results"]), "Supplemental"))
+    return (
+        '<div class="metadata-reader" data-reader-kind="paper" data-reader-id="'
+        + paper["id"] + '"' + _metadata_reader_attributes(repository=repository, revision=revision, paper_prefix=paper_prefix, paper_id=paper["id"])
+        + '><p class="mr-muted"><a href="../../papers.html">Papers</a> › '
+        + paper["id"]
+        + '</p><h1>'
+        + _metadata_escape(paper["title"])
+        + '</h1><p>'
+        + _metadata_escape(", ".join(paper["authors"]))
+        + ' · '
+        + _metadata_escape(paper["year"])
+        + (f' · {_metadata_escape(paper["venue"])}' if paper.get("venue") else "")
+        + '</p>'
+        + (f'<p>{_metadata_escape(paper["summary"])}</p>' if paper.get("summary") else "")
+        + '<div class="mr-links">'
+        + " · ".join(identifiers)
+        + '</div>' + source_detail + '<div class="mr-stats">'
+        + "".join(f'<div class="mr-stat"><strong>{count}</strong>{label}</div>' for count, label in stats)
+        + '</div><nav class="mr-actions" aria-label="Paper sections"><a href="#coverage">Coverage</a><a href="#claims">Claims</a><a href="#supplemental">Supplemental results</a><a href="#errata">Errata</a><a href="#theorems">Theorems</a><a href="#relations">Relations</a></nav><h2 id="coverage">Coverage</h2>'
+        + _metadata_grade_cards(paper, theorems, api_prefix=api_prefix, repository=repository, revision=revision)
+        + '<h2 id="claims">Claims</h2>'
+        + "".join(claim_items)
+        + '<h2 id="supplemental">Supplemental Results</h2>'
+        + ("".join(supplemental_items) or '<p class="mr-empty">No supplemental results.</p>')
+        + '<h2 id="errata">Errata</h2>'
+        + ("".join(errata_items) or '<p class="mr-empty">No errata.</p>')
+        + '<h2 id="theorems">Theorems</h2>'
+        + (theorem_cards or '<p class="mr-empty">No indexed theorems.</p>')
+        + '<h2 id="relations">Relations</h2><ul>' + "".join(relations) + '</ul></div>'
+    )
+
+
+def _metadata_unit_page(unit: dict[str, Any], units: dict[str, dict[str, Any]], domains: dict[str, Any],
+                        theorems: dict[str, Any], view_papers: dict[str, dict[str, Any]], *, api_prefix: str, unit_prefix: str,
+                        paper_prefix: str, repository: str | None, revision: str | None) -> str:
+    modules = {row["module"] for row in unit["modules"]}
+    unit_theorems = sorted(fqn for fqn, theorem in theorems.items() if theorem["module"] in modules)
+    domain_rows = {row["id"]: row for row in domains.get("domains", [])}
+    for domain in unit["domains"]:
+        if domain not in domain_rows:
+            raise ValueError(f"Unit {unit['id']} references unknown domain {domain}")
+    related_papers = sorted({link["paper_id"] for fqn in unit_theorems
+                             for link in theorems[fqn].get("paper_links", [])})
+    module_items = []
+    first_by_module = {}
+    for fqn in unit_theorems:
+        first_by_module.setdefault(theorems[fqn]["module"], fqn)
+    for module in unit["modules"]:
+        first = first_by_module.get(module["module"])
+        theorem = theorems.get(first) if first else None
+        actions = [f'<button type="button" data-copy="{_metadata_escape("import " + module["module"])}">Copy import</button>']
+        if theorem:
+            actions.append(f'<a href="{_metadata_api_url(api_prefix, theorem, first)}">API</a>')
+        module_items.append(
+            '<article class="mr-item"><h3>'
+            + _metadata_escape(module["module"])
+            + '</h3><p class="mr-muted">'
+            + _metadata_escape(module["file"])
+            + '</p>'
+            + (f'<p>{_metadata_escape(module["summary"])}</p>' if module.get("summary") else "")
+            + '<div class="mr-actions">'
+            + "".join(actions)
+            + '</div></article>')
+    relation_items = []
+    for relation in unit.get("relations", []):
+        target = relation["target"]
+        if target in units:
+            href = f"../../{units[target]['level']}/{target}/"
+        elif target in view_papers:
+            href = f"{paper_prefix}{target}/"
+        elif ":" in target:
+            owner, key = target.split(":", 1)
+            href = f"{paper_prefix}{owner}/#{key}" if owner in view_papers and any(claim["id"] == key for claim in view_papers[owner]["claims"]) else None
+        else:
+            href = None
+        target_html = (f'<a href="{href}">{_metadata_escape(target)}</a>' if href
+                       else f'<span>{_metadata_escape(target)}</span>')
+        relation_items.append(
+            f'<li>{target_html} · {_metadata_escape(relation["kind"])}'
+            + (f' · {_metadata_escape(relation["note"])}' if relation.get("note") else "") + '</li>')
+    return (
+        '<div class="metadata-reader" data-reader-kind="unit" data-reader-id="'
+        + unit["id"] + '"' + _metadata_reader_attributes(repository=repository, revision=revision, paper_prefix=paper_prefix)
+        + '><p class="mr-muted"><a href="../../../units.html">Units</a> › '
+        + _metadata_escape(unit["level"])
+        + ' › '
+        + unit["id"]
+        + '</p><h1>'
+        + _metadata_escape(unit["title"])
+        + '</h1><p>'
+        + _metadata_escape(unit.get("summary", ""))
+        + '</p><div class="mr-links">'
+        + " · ".join(f'<span class="mr-pill">{_metadata_escape(domain_rows[domain]["title"])}</span>' for domain in unit["domains"])
+        + '</div><div class="mr-stats"><div class="mr-stat"><strong>'
+        + str(len(unit["modules"]))
+        + '</strong>Modules</div><div class="mr-stat"><strong>'
+        + str(len(unit_theorems))
+        + '</strong>Theorems</div><div class="mr-stat"><strong>'
+        + str(len(unit["domains"]))
+        + '</strong>Domains</div><div class="mr-stat"><strong>'
+        + str(len(related_papers))
+        + '</strong>Related papers</div></div><h2>Related papers</h2><ul>'
+        + "".join(f'<li><a href="{paper_prefix}{pid}/">{_metadata_escape(view_papers[pid]["title"])}</a></li>'
+                  for pid in related_papers if pid in view_papers)
+        + '</ul><h2>Modules</h2>'
+        + ("".join(module_items) or '<p class="mr-empty">No promoted modules.</p>')
+        + '<h2>Theorems</h2>'
+        + ("".join(_metadata_theorem_card(fqn, theorems[fqn], api_prefix=api_prefix, repository=repository,
+                                          revision=revision, paper_prefix=paper_prefix)
+                   for fqn in unit_theorems) or '<p class="mr-empty">No indexed theorems.</p>')
+        + '<h2>Relations</h2><ul>'
+        + "".join(relation_items)
+        + '</ul></div>'
+    )
+
+
+def _metadata_catalog_page(kind: str, view: dict[str, Any], *, prefix: str) -> str:
+    domains = {row["id"] for row in view["domains"].get("domains", [])}
+    items = []
+    if kind == "papers":
+        for paper_id, row in sorted(view["papers_index"].items()):
+            paper = view["papers"][paper_id]
+            grades = " ".join(paper["coverage_claims"][dimension]["rank"] for dimension in METADATA_V4_DIMENSIONS)
+            search = " ".join((paper_id, row["title"], " ".join(row["authors"]), row["year"], grades)).lower()
+            items.append(
+                f'<a data-reader-item data-search="{_metadata_escape(search)}" data-level="" data-grade="{_metadata_escape(grades)}" data-domain="" href="{prefix}papers/{paper_id}/"><span class="mr-pill">{paper_id}</span><h3>{_metadata_escape(row["title"])}</h3><p class="mr-muted">{_metadata_escape(row["year"])} · {row["claims"]} claims · {row["theorems"]} theorems · {row["supplemental_results"]} supplemental</p><p>{_metadata_escape(grades)}</p></a>')
+        levels = ""
+        grade_values = sorted({paper["coverage_claims"][dimension]["rank"] for paper in view["papers"].values()
+                               for dimension in METADATA_V4_DIMENSIONS})
+        grade_options = '<option value="">All grades</option>' + "".join(
+            f'<option value="{_metadata_escape(grade)}">{_metadata_escape(grade)}</option>' for grade in grade_values)
+        domain_options = ""
+    else:
+        for unit_id, row in sorted(view["units_index"].items()):
+            search = " ".join((unit_id, row["title"], row["level"], " ".join(row["domains"]))).lower()
+            items.append(
+                f'<a data-reader-item data-search="{_metadata_escape(search)}" data-level="{_metadata_escape(row["level"])}" data-grade="" data-domain="{_metadata_escape(" ".join(row["domains"]))}" href="{prefix}units/{row["level"]}/{unit_id}/"><span class="mr-pill">{unit_id}</span><h3>{_metadata_escape(row["title"])}</h3><p class="mr-muted">{_metadata_escape(row["level"])} · {len(row["domains"])} domains</p></a>')
+        levels = '<option value="">All levels</option><option value="Concepts">Concepts</option><option value="Foundations">Foundations</option>'
+        grade_options = ""
+        domain_options = '<option value="">All domains</option>' + "".join(
+            f'<option value="{_metadata_escape(domain)}">{_metadata_escape(domain)}</option>' for domain in sorted(domains))
+    return (
+        '<div class="metadata-reader" data-reader-catalog="'
+        + kind
+        + '"><h1>'
+        + ("Papers" if kind == "papers" else "Units")
+        + '</h1><div class="mr-filter"><label>Search<input type="search" data-reader-filter="search"></label>'
+        + (f'<label>Level<select data-reader-filter="level">{levels}</select></label>' if kind != "papers" else '<label>Level<select data-reader-filter="level"><option value="">All papers</option></select></label>')
+        + f'<label>Grade<select data-reader-filter="grade">{grade_options}</select></label>'
+        + f'<label>Domain<select data-reader-filter="domain">{domain_options}</select></label></div>'
+        + f'<p class="mr-muted" data-reader-status>{len(items)} / {len(items)}</p><div class="mr-catalog">'
+        + "".join(items)
+        + '</div></div>'
+    )
+
+
+def write_metadata_v4_pages(out_dir: Path, loaded: dict[str, Any], *, lang: str,
+                            repository: str | None, revision: str | None) -> dict[str, Any]:
+    """Render every Paper and Unit from the generated v4 view and reconcile routes."""
+    root = loaded["root"]
+    view = loaded["view"]
+    pairing = loaded["pairing"]
+    theorems = view["theorems"]
+    locale_root = out_dir / LOCALES[lang]["prefix"]
+    locale_root.mkdir(parents=True, exist_ok=True)
+    assets = out_dir / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    for name in ("metadata-reader.js", "metadata-reader.css"):
+        shutil.copy2(SITE_ASSETS / name, assets / name)
+    data_root = out_dir / "metadata-v4"
+    if not data_root.exists():
+        shutil.copytree(root / "metadata", data_root)
+
+    # Project once by usage instead of scanning >100k declarations for
+    # each paper and each module on both locales.
+    by_paper = {}
+    by_module = {}
+    for fqn, declaration in theorems.items():
+        by_module.setdefault(declaration["module"], {})[fqn] = declaration
+        for link in declaration.get("paper_links", []):
+            by_paper.setdefault(link["paper_id"], {})[fqn] = declaration
+    paper_ids = set(view["papers"])
+    unit_records = view["units"]
+    paper_pages = set()
+    for paper_id, paper in sorted(view["papers"].items()):
+        relevant = dict(by_paper.get(paper_id, {}))
+        for grade in paper["coverage_claims"].values():
+            for evidence in grade.get("covered_by", []):
+                relevant[evidence["fqn"]] = theorems[evidence["fqn"]]
+        for erratum in paper["errata"]:
+            for evidence in erratum.get("lean_evidence", []):
+                relevant[evidence["fqn"]] = theorems[evidence["fqn"]]
+        target = locale_root / "papers" / paper_id / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        body = _metadata_paper_page(
+            paper, relevant, api_prefix="../../docs/" if lang == "zh" else "../../../docs/",
+            paper_prefix="../", unit_prefix="../../units/", repository=repository, revision=revision,
+            paper_ids=paper_ids, units=unit_records)
+        target.write_text(_metadata_shell("Paper · " + paper["title"], lang, body, root_prefix="../../" if lang == "zh" else "../../../"), encoding="utf-8")
+        paper_pages.add(paper_id)
+    if paper_pages != set(view["papers_index"]):
+        raise ValueError("Generated Paper pages do not match papers.json")
+
+    unit_records = view["units"]
+    unit_pages = set()
+    for unit_id, row in sorted(view["units_index"].items()):
+        unit = unit_records[unit_id]
+        target = locale_root / "units" / row["level"] / unit_id / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        relevant = {fqn:decl for item in unit["modules"] for fqn,decl in by_module.get(item["module"],{}).items()}
+        body = _metadata_unit_page(
+            unit, unit_records, view["domains"], relevant, view["papers"],
+            api_prefix="../../../docs/" if lang == "zh" else "../../../../docs/",
+            unit_prefix="../../", paper_prefix="../../../papers/", repository=repository,
+            revision=revision)
+        target.write_text(_metadata_shell("Unit · " + unit["title"], lang, body, root_prefix="../../../" if lang == "zh" else "../../../../"), encoding="utf-8")
+        unit_pages.add(unit_id)
+    if unit_pages != set(view["units_index"]):
+        raise ValueError("Generated Unit pages do not match units.json")
+
+    (locale_root / "papers.html").write_text(
+        _metadata_shell("Papers", lang, _metadata_catalog_page("papers", view, prefix=""), root_prefix="" if lang == "zh" else "../"), encoding="utf-8")
+    (locale_root / "units.html").write_text(
+        _metadata_shell("Units", lang, _metadata_catalog_page("units", view, prefix=""), root_prefix="" if lang == "zh" else "../"), encoding="utf-8")
+    return {"papers": len(paper_pages), "units": len(unit_pages), "theorems": len(theorems),
+            "metadataCommit": pairing["metadata_commit"], "publicCommit": pairing["public_commit"],
+            "treeSha256": pairing["tree_sha256"]}
+
+
+def _metadata_shell(title: str, lang: str, body: str, *, root_prefix: str) -> str:
+    root = root_prefix
+    return (
+        '<!doctype html><html lang="'
+        + LOCALES[lang]["tag"]
+        + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        + '<title>'
+        + _metadata_escape(title)
+        + '</title><link rel="stylesheet" href="'
+        + root
+        + 'assets/style.css"><link rel="stylesheet" href="'
+        + root
+        + 'assets/metadata-reader.css"></head><body><main>'
+        + body
+        + '</main><script src="'
+        + root
+        + 'assets/metadata-reader.js" defer></script></body></html>'
+    )
+
 def _reset_output_dir(path: Path) -> None:
     """Move a prior generated site to the desktop trash before rebuilding."""
     if not path.exists():
@@ -4524,10 +5019,13 @@ def build_site(
     site_url: str = DEFAULT_SITE_URL,
     mathjax_dir: Path | None = None,
     revision: str | None = None, source_repository: str | None = None,
+    metadata_v4_receipt: Path | None = None, metadata_package: Path | None = None,
 ) -> None:
     revision = release_revision(repo_root, revision)
     if source_repository and not re.fullmatch(r"[\w.-]+/[\w.-]+", source_repository):
         raise ValueError("Expected a GitHub owner/repository slug")
+    loaded_metadata_v4 = (metadata_v4_view(metadata_v4_receipt, metadata_package, revision)
+                          if metadata_v4_receipt is not None else None)
     base = urlsplit(site_url)
     if base.scheme not in ("http", "https") or not base.netloc or base.query or base.fragment:
         raise ValueError("site URL must be an absolute HTTP(S) URL without a query or fragment")
@@ -4551,13 +5049,18 @@ def build_site(
         catalog = apply_panel_metadata(catalog, metadata)
     tree_stats["catalog"] = catalog
     registry = repo_root / "metadata/papers.json"
-    public_records, metadata_source = public_registry(repo_root)
+    if loaded_metadata_v4 is None:
+        public_records, metadata_source = public_registry(repo_root)
+    else:
+        public_records = loaded_metadata_v4["bibliography"]
+        metadata_source = {"revision": loaded_metadata_v4["pairing"]["metadata_commit"],
+                           "sha256": loaded_metadata_v4["pairing"]["tree_sha256"]}
     panel_papers = build_panel_papers(bib_entries, catalog, metadata, public_records)
     graph_asset = dependency_graph or (docgen_dir / DEPENDENCY_GRAPH_ASSET if docgen_dir else None)
     if graph_asset and not graph_asset.is_file():
         graph_asset = None
     graph = load_graph(graph_asset) if graph_asset else None
-    if revision and (dependency_graph or not graph or not graph.get("nodes") or not registry.is_file()):
+    if revision and (dependency_graph or not graph or not graph.get("nodes") or (not registry.is_file() and loaded_metadata_v4 is None)):
         raise ValueError("A release requires its paper registry and compiled graph from the mounted API docs")
     paper_index = project_catalog(public_records, graph, graph_asset, revision,
                                   repository=source_repository, modules_info=catalog["modules"])
@@ -4584,6 +5087,7 @@ def build_site(
         "revision": revision, "toolchain": tc_raw, "paperIndex": "assets/paper-index.json",
         "paperIndexSha256": hashlib.sha256(index_bytes).hexdigest(),
         "metadata": metadata_source,
+        "metadataV4": None,
         "graph": f"docs/{DEPENDENCY_GRAPH_ASSET}" if graph_asset else None,
         "graphSha256": paper_index["graphSha256"], "api": "docs/",
         "guides": {lang: [url_for(lang, name) for name in ("getting-started.html", "architecture.html",
@@ -4825,6 +5329,17 @@ def build_site(
         site_url=site_url,
     )
 
+    metadata_v4_release = None
+    if loaded_metadata_v4 is not None:
+        metadata_v4_release = {}
+        for lang in LOCALES:
+            metadata_v4_release[lang] = write_metadata_v4_pages(
+                out_dir, loaded_metadata_v4, lang=lang, repository=source_repository, revision=revision)
+        expected = metadata_v4_release["zh"]
+        release["metadataV4"] = expected
+        if any(value != expected for value in metadata_v4_release.values()):
+            raise ValueError("Localized Metadata v4 page inventories differ")
+
     # Commit to the rendered bilingual pages, before mounting raw doc-gen4 and redirects.
     pages = sorted(out_dir.rglob("*.html"))
     reader_digest = hashlib.sha256()
@@ -4893,6 +5408,8 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=Path("_site"), help="Output directory for GitHub Pages artifact")
     parser.add_argument("--dependency-graph", type=Path, help="Use a prebuilt graph asset for local preview")
     parser.add_argument("--metadata-dir", type=Path, default=None, help="Optional Unit/Paper metadata directory to overlay on the source inventory")
+    parser.add_argument("--metadata-v4-receipt", type=Path, help="Verified Metadata v4 public pairing receipt")
+    parser.add_argument("--metadata-package", type=Path, help="Pinned qatlib_metadata package root")
     parser.add_argument("--check", action="store_true", help="Verify portal links and required API references")
     parser.add_argument("--site-url", default=DEFAULT_SITE_URL, help="Public base URL for canonical and alternate links")
     parser.add_argument("--source-repository", help="GitHub owner/repository for revision-pinned source links")
@@ -4912,6 +5429,8 @@ def main() -> None:
         site_url=args.site_url,
         mathjax_dir=args.mathjax_dir.resolve() if args.mathjax_dir else None,
         revision=args.revision, source_repository=args.source_repository,
+        metadata_v4_receipt=(args.metadata_v4_receipt.resolve() if args.metadata_v4_receipt else None),
+        metadata_package=(args.metadata_package.resolve() if args.metadata_package else None),
     )
 
 

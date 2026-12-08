@@ -7,6 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.RiemannQITE25.MainResults.GateCount.GateCountModel
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section
 

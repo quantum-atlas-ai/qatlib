@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

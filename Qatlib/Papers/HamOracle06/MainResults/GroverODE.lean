@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.HamOracle06.MainResults.ContinuousGrover
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

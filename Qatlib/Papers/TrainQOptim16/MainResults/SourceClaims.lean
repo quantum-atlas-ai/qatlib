@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.TrainQOptim16.MainResults.Ratio.OverlapRatio
 public import Qatlib.Papers.TrainQOptim16.MainResults.Schedule.TrotterSchedule
 public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

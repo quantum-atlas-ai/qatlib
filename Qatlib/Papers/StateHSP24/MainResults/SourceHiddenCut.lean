@@ -10,7 +10,9 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Rat.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Group.Action.Pi
 
 @[expose] public section
 

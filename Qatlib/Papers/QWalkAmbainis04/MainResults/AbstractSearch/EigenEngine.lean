@@ -66,7 +66,7 @@ public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Lattice
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.LinearCombination.Lemmas

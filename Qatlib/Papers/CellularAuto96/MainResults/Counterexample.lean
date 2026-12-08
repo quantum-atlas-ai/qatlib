@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Foundations.PureStateMath.Tensor
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

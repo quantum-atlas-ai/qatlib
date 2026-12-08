@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Complex.Trigonometric
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

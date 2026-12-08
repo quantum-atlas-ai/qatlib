@@ -13,7 +13,7 @@ public import Mathlib.Probability.Moments.Variance
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

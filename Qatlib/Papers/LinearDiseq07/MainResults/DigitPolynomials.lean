@@ -65,7 +65,7 @@ public import Mathlib.Data.ZMod.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
 public import Mathlib.Order.Basic
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

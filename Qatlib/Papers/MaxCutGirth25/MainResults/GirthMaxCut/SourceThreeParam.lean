@@ -7,7 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MaxCutGirth25.MainResults.GirthMaxCut.SourceIndependence
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 @[expose] public section
 

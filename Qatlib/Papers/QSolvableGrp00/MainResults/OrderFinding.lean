@@ -11,7 +11,7 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Foundations.PureStateMath.Qubit
 
 @[expose] public section

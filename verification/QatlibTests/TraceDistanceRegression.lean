@@ -10,7 +10,7 @@ public import Qatlib.Concepts.MixedFidelity.FidelityMetric.FourierLabelHelpers.N
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.InstrumentPureDistance
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ComplexArrowTraceNorm.Transport
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Schoning2SAT16.MainResults.SourceSpinModel
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

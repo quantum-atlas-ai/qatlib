@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.WeightEnum07.OrbitSieve.CosetSieve
 public import Mathlib.Data.Nat.Log
+import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section
 

@@ -10,7 +10,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section
 

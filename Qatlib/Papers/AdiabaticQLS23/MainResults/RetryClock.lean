@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.FairRandomBits.GeometricRetry
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Qatlib.Papers.AdiabaticQLS23.MainResults.FilterCost
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Foundations.ProbabilityCore.CoinLaw
 
 @[expose] public section

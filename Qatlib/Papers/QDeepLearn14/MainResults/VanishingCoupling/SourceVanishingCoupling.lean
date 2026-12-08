@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Topology.Algebra.Field
 public import Mathlib.Topology.Order.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 @[expose] public section
 

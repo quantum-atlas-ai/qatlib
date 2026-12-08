@@ -10,7 +10,7 @@ public import Qatlib.Papers.QBoltzmann16.MainResults.VisibleSector
 public import Qatlib.Concepts.GateVocabulary.GateVocab.GateVocabulary
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

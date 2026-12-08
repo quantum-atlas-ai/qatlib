@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

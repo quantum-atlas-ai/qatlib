@@ -10,7 +10,7 @@ public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

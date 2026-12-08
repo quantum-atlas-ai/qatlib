@@ -12,7 +12,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.MagicDistill24.Triorthogonal.QuditQubitTranslation
 public import Mathlib.GroupTheory.Index
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

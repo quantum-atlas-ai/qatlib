@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.JuntaLearning07.MainResults.JuntaLearningAlgorithm
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

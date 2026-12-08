@@ -10,7 +10,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Finset.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.PolySysCrypto18.MainResults.SourceModel
 public import Mathlib.FieldTheory.Finite.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

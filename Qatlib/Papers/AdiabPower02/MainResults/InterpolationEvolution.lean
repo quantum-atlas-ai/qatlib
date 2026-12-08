@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Complex.Order
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.AdiabPower02.MainResults.Lemma1
 public import Qatlib.Papers.AdiabPower02.MainResults.Theorem1.Approximation
 public import Qatlib.Papers.AdiabPower02.MainResults.Theorem1.Basic

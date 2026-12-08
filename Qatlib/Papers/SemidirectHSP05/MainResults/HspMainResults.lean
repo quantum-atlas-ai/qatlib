@@ -47,7 +47,7 @@ public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Notation
 public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

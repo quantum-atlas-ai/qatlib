@@ -7,6 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowRankSolve25.MainResults.RowSampling
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section
 

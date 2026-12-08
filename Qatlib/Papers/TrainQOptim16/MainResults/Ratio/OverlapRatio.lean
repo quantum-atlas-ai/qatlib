@@ -9,7 +9,8 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.Complex.Norm
 
 @[expose] public section
 

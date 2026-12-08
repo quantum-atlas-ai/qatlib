@@ -1,0 +1,43 @@
+.metadata-reader { --mr-line:#d9e2df; --mr-muted:#5d7072; --mr-teal:#08796b; --mr-teal-bg:#e8f5ef; --mr-blue:#285e8a; --mr-blue-bg:#eaf2fa; --mr-amber:#936216; --mr-amber-bg:#fff3d9; --mr-red:#925045; --mr-red-bg:#f9ebe5; max-width: 1180px; margin: 0 auto; }
+.metadata-reader [hidden] { display:none !important; }
+.metadata-reader a { color:var(--mr-teal); }
+.metadata-reader h1 { margin:.2rem 0 .8rem; line-height:1.2; }
+.metadata-reader h2 { margin:2rem 0 .8rem; font-size:1.35rem; }
+.metadata-reader h3 { margin:0 0 .5rem; font-size:1rem; overflow-wrap:anywhere; }
+.metadata-reader .mr-muted { color:var(--mr-muted); }
+.metadata-reader .mr-meta,.metadata-reader .mr-links,.metadata-reader .mr-actions { display:flex; gap:.5rem .8rem; flex-wrap:wrap; align-items:center; }
+.metadata-reader .mr-pill { display:inline-flex; padding:.15rem .5rem; border-radius:.35rem; background:var(--mr-teal-bg); color:var(--mr-teal); font-weight:650; font-size:.78rem; }
+.metadata-reader .mr-pill.claim { background:var(--mr-blue-bg); color:var(--mr-blue); }
+.metadata-reader .mr-pill.supp { background:var(--mr-amber-bg); color:var(--mr-amber); }
+.metadata-reader .mr-pill.err { background:var(--mr-red-bg); color:var(--mr-red); }
+.metadata-reader .mr-stats,.metadata-reader .mr-grades { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; margin:1.2rem 0; }
+.metadata-reader .mr-stat,.metadata-reader .mr-card,.metadata-reader .mr-item { border:1px solid var(--mr-line); border-radius:.65rem; background:var(--bg); padding:1rem; min-width:0; }
+.metadata-reader .mr-stat strong { display:block; font-size:1.5rem; }
+.metadata-reader .mr-grade { font:700 1.45rem ui-monospace,monospace; color:var(--mr-blue); }
+.metadata-reader .mr-item { margin:.7rem 0; }
+.metadata-reader .mr-item p:last-child { margin-bottom:0; }
+.metadata-reader .mr-statement { white-space:pre-wrap; overflow-wrap:anywhere; background:#122b40; color:#e7f2f6; padding:1rem; border-radius:.55rem; overflow:auto; }
+.metadata-reader .mr-statement[hidden] { display:none; }
+.metadata-reader button { min-height:2.2rem; border:1px solid var(--mr-line); border-radius:.4rem; background:var(--bg); color:var(--fg); padding:.35rem .7rem; cursor:pointer; }
+.metadata-reader button:focus-visible,.metadata-reader a:focus-visible { outline:3px solid #40a998; outline-offset:2px; }
+.metadata-reader .mr-filter { display:grid; grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)); gap:.7rem; margin:1rem 0; }
+.metadata-reader .mr-filter label { display:grid; gap:.2rem; font-size:.85rem; color:var(--mr-muted); }
+.metadata-reader input,.metadata-reader select { min-height:2.2rem; width:100%; min-width:0; box-sizing:border-box; border:1px solid var(--mr-line); border-radius:.4rem; background:var(--bg); color:var(--fg); padding:.35rem .6rem; }
+.metadata-reader .mr-catalog { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:.8rem; }
+.metadata-reader .mr-catalog a { border:1px solid var(--mr-line); border-radius:.65rem; padding:1rem; color:inherit; }
+.metadata-reader .mr-catalog a:hover { border-color:var(--mr-teal); text-decoration:none; }
+.metadata-reader .mr-empty { border:1px dashed var(--mr-line); padding:1rem; color:var(--mr-muted); }
+@media(max-width:800px) { .metadata-reader .mr-stats,.metadata-reader .mr-grades { grid-template-columns:repeat(2,minmax(0,1fr)); } .metadata-reader .mr-filter { grid-template-columns:1fr 1fr; } }
+@media(max-width:480px) { .metadata-reader .mr-stats,.metadata-reader .mr-grades,.metadata-reader .mr-filter { grid-template-columns:1fr; } }
+
+.metadata-reader .mr-source { font-size: .82rem; overflow-wrap: anywhere; }
+.metadata-reader .mr-source code { word-break: break-all; }
+
+.metadata-reader .mr-theorem summary { cursor: pointer; font-weight: 650; overflow-wrap: anywhere; }
+.metadata-reader .mr-theorem[open] summary { margin-bottom: .75rem; }
+
+/* Compact contextual metadata inside the existing theorem disclosure. */
+.metadata-reader .mr-theorem-name { overflow-wrap:anywhere; }
+.metadata-reader .mr-theorem-note { display:block; margin:.45rem 0; font-weight:400; white-space:pre-wrap; overflow-wrap:anywhere; }
+.metadata-reader .mr-theorem-note strong,.metadata-reader .mr-theorem-relations strong { font-weight:650; }
+.metadata-reader .mr-theorem-relations { display:flex; flex-wrap:wrap; gap:.35rem .55rem; align-items:center; margin:.35rem 0; font-size:.85rem; font-weight:400; }

@@ -59,7 +59,7 @@ public import Mathlib.Data.Set.Operations
 public import Mathlib.GroupTheory.GroupAction.Hom
 public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 
 @[expose] public section

@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Notation
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

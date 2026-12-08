@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.QAOACSP16.PredicateFour.Typicality.SourceTypicality
 public import Qatlib.Papers.QAOACSP16.TypicalQaoa.Concentration.SourceCSPConcentration
 public import Qatlib.Papers.QAOACSP16.PredicateFour.FamilySupport
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

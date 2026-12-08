@@ -39,7 +39,7 @@ public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.InnerProductSpace.SingularValues
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -147,17 +147,71 @@ def register(repo, key, record):
         print(dest.relative_to(repo))
 
 
+def refresh_imports(repo):
+    """Lean aggregate files only; Metadata v4 is never written in Qatlib."""
+    for dest,contents in (aggregate(repo,"Qatlib","."),aggregate(repo,"QatlibTests","verification")):
+        if dest.read_text(encoding="utf-8")!=contents:
+            with tempfile.NamedTemporaryFile("w",dir=dest.parent,encoding="utf-8",delete=False) as tmp:
+                tmp.write(contents)
+                tmp.flush()
+                os.chmod(tmp.name,dest.stat().st_mode & 0o777)
+            os.replace(tmp.name,dest)
+            print(dest.relative_to(repo))
+
+
+def register_v4(repo, key, paper, metadata_root, registry_path, proposal_out):
+    from qatlib_metadata.store import MetadataStore
+    from qatlib_metadata.declarations import load_verified_registry
+    from qatlib_metadata.proposal import make_intake_proposal
+    from qatlib_metadata.common import atomic_write
+    if not key or paper.get("id")!=key:
+        raise ValueError("Paper ID differs from the requested stable key")
+    current=subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True).strip()
+    if subprocess.check_output(["git","-C",str(repo),"diff","--name-only","HEAD","--","Qatlib","verification"],text=True).strip():
+        raise ValueError("Commit and test the actual Lean code before preparing Metadata")
+    registry=load_verified_registry(registry_path,repo)
+    if registry["manifest"]["commit"]!=current:
+        raise ValueError("Actual compiled registry must pin tested candidate HEAD")
+    expected={path for path in subprocess.check_output(["git","-C",str(repo),"ls-tree","-r","--name-only",current,"Qatlib/Papers/"+key],text=True).splitlines() if path.endswith(".lean")}
+    actual={m["file"] for m in registry["manifest"]["modules"] if m["file"].startswith("Qatlib/Papers/"+key+"/")}
+    if expected!=actual:
+        raise ValueError("Compiled registry omits one or more Paper module files")
+    if Path(proposal_out).resolve().is_relative_to(repo):
+        raise ValueError("Metadata proposals belong outside the Lean checkout")
+    store=MetadataStore.open(metadata_root)
+    base=next(x["commit"] for x in store.manifest()["libraries"] if x["namespace"]=="Qatlib")
+    if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",base,current],check=False).returncode:
+        raise ValueError("Paired Metadata base is not an ancestor of the tested code")
+    if Path(proposal_out).exists():raise ValueError("Choose a fresh proposal output path")
+    proposal=make_intake_proposal(store,paper,registry,candidate_commit=current)
+    atomic_write(Path(proposal_out),proposal)
+    print(proposal_out)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
-    parser.add_argument("--key", required=True, help="Existing or new public paper catalog key")
-    parser.add_argument("--record", required=True, type=Path, help="UTF-8 JSON fields and module paths")
+    parser.add_argument("--key", help="Existing or new public paper catalog key")
+    parser.add_argument("--record", type=Path, help="Complete v4 Paper JSON record (legacy fields on old releases)")
+    parser.add_argument("--metadata-root",type=Path)
+    parser.add_argument("--registry",type=Path,help="Actual compiled declaration registry pinned to tested HEAD")
+    parser.add_argument("--proposal-out",type=Path,help="Review-only v4 proposal outside Lean checkout")
+    parser.add_argument("--refresh-imports-only",action="store_true")
     args = parser.parse_args()
     try:
         repo = args.repo.resolve()
-        record = json.loads(args.record.read_text(encoding="utf-8"))
-        with registration_lock(repo):
-            register(repo, args.key, record)
+        if args.refresh_imports_only:
+            with registration_lock(repo):
+                refresh_imports(repo)
+        elif (repo/"metadata/README.md").is_file():
+            if not all((args.key,args.record,args.metadata_root,args.registry,args.proposal_out)):
+                raise ValueError("Metadata v4 needs --key --record --metadata-root --registry --proposal-out; use --refresh-imports-only before testing Lean")
+            record=json.loads(args.record.read_text(encoding="utf-8"))
+            register_v4(repo,args.key,record,args.metadata_root,args.registry,args.proposal_out)
+        else:
+            if not args.key or not args.record:raise ValueError("--key and --record are required for legacy releases")
+            record = json.loads(args.record.read_text(encoding="utf-8"))
+            with registration_lock(repo):
+                register(repo, args.key, record)
     except (TypeError, ValueError, OSError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Registration failed: {exc}\n")
 

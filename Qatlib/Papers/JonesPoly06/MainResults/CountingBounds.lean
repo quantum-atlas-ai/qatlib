@@ -9,7 +9,10 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Fintype.Basic
 
 @[expose] public section
 

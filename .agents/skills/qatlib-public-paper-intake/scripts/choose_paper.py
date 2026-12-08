@@ -150,7 +150,17 @@ def select(args):
             raise ValueError("For a custom draw, pass the original --pool file on replay.")
     revision = replay["base"] if replay else args.revision or "HEAD"
     base = git(args.repo, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}")
-    catalog = json.loads(git(args.repo, "show", base + ":metadata/papers.json"))
+    v4 = subprocess.run(["git","-C",str(args.repo),"cat-file","-e",base+":metadata/README.md"],
+                        check=False,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+    if v4:
+        root=getattr(args,"metadata_root",None)
+        if root is None:
+            raise ValueError("This release requires --metadata-root at the exact published Metadata tag qatlib-"+base)
+        from qatlib_metadata.store import MetadataStore
+        from qatlib_metadata.reader_view import make_reader_view,bibliography_view
+        catalog=bibliography_view(make_reader_view(MetadataStore.open(root,base)))
+    else:
+        catalog = json.loads(git(args.repo, "show", base + ":metadata/papers.json"))
     if args.paper is not None:
         if args.seed is not None or args.pool or args.exclude:
             raise ValueError("Selection by paper takes no random-draw options.")
@@ -194,6 +204,7 @@ def main():
     mode.add_argument("--paper", help="arXiv ID/URL, DOI, catalog key or title")
     mode.add_argument("--replay", type=Path, help="Saved random draw JSON")
     parser.add_argument("--revision", help="Public commit or ref; default HEAD")
+    parser.add_argument("--metadata-root", type=Path, help="Exact external Metadata v4 checkout for selected Public revision")
     parser.add_argument("--pool", type=Path, help="Custom UTF-8 file of arXiv IDs, one per line")
     parser.add_argument("--exclude", type=Path, help="arXiv IDs to omit from this draw")
     parser.add_argument("--seed", help="Reproducible draw seed; generated when omitted")

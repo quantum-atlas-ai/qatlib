@@ -17,7 +17,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 
 @[expose] public section

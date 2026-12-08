@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.EigenFilter19.MainResults.SourceProductInequality
 public import Qatlib.Papers.EigenFilter19.MainResults.SourceQSVT
 public import Qatlib.Papers.EigenFilter19.MainResults.SourceOverlap

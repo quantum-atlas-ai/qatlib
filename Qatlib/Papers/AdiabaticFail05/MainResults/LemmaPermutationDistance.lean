@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

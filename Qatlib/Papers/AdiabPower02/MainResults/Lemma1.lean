@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.TimeEvolution.TimeOrderedEvolution
 public import Qatlib.Foundations.OperatorErrors.OperatorError
 

@@ -9,7 +9,7 @@ module
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

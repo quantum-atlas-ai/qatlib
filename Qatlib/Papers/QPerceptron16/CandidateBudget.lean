@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

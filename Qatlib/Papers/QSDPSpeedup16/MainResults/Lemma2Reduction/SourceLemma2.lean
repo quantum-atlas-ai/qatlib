@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSDPSpeedup16.MainResults.SdpModel
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

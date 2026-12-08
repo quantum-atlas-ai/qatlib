@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.TrotterFormula.FiniteStrang.FiniteStrangCommutator
 public import Qatlib.Concepts.TrotterFormula.FiniteStrang.FiniteStrangCommutatorConsumers
 public import Qatlib.Concepts.TrotterFormula.GeneralOrder.NestedCommutatorScalingCorrected

@@ -13,7 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Powerset
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

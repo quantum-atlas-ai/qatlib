@@ -9,7 +9,7 @@ module
 public import Qatlib.Foundations.CostRecurrences.FiniteWeights
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

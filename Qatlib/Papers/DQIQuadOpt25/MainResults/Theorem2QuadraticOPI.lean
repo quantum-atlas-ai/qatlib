@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.DQIQuadOpt25.MainResults.Theorem1StatePrep
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

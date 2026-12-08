@@ -3,15 +3,19 @@
 # Released under Apache 2.0 license as described in the file LICENSE.
 """Regression tests for release provenance, bibliographic identity and evidence."""
 import gzip
+import os
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
 
 import build_site
+import paper_index
 from paper_index import arxiv_reference, load_graph, package_intake, project_catalog, public_registry, release_revision
 
 
@@ -127,10 +131,144 @@ class PaperExplorerTests(unittest.TestCase):
         self.assertEqual(build_site.rewrite_repo_href("./"+skill, "CONTRIBUTING.en.md", "en", "../"),
                          "../assets/skills/qatlib-public-paper-intake/SKILL.md")
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/docs.yml").read_text()
-        for trigger in ["metadata/papers.json", "metadata/source.json", ".agents/skills/qatlib-public-paper-intake/**",
-                        "CONTRIBUTING*", "scripts/paper_index.py", "scripts/test_public_paper_intake.py"]:
+        for trigger in [".agents/skills/qatlib-public-paper-intake/**",
+                        "CONTRIBUTING*", "scripts/build_live_portal.py", "scripts/site/**"]:
             self.assertIn(f"- '{trigger}'", workflow)
-        self.assertIn('--revision "$TARGET_SHA"', workflow)
+        self.assertIn("metadata-pair-finalized", workflow)
+        self.assertIn("git ls-remote", workflow)
+        self.assertNotIn("- 'metadata/papers.json'", workflow)
+        self.assertNotIn("- 'metadata/source.json'", workflow)
+
+
+class MetadataV4ReaderTests(unittest.TestCase):
+    """Site-side contract tests using the design fixture and shared receipt verifier."""
+
+    DESIGN = Path(__file__).parent / "testdata/metadata-v4/metadata"
+    PACKAGE = Path(os.environ["QATLIB_METADATA_PACKAGE"]) if "QATLIB_METADATA_PACKAGE" in os.environ else None
+
+    def paired_fixture(self, root: Path):
+        package = self.PACKAGE
+        if package is not None:
+            sys.path.insert(0, str(package))
+        from qatlib_metadata.export import canonical_bytes, verify_export_receipt
+
+        output = root / "public"
+        for relative in ("metadata/papers", "metadata/units/Concepts", "metadata/units/Foundations"):
+            (output / relative).mkdir(parents=True)
+        for name in ("manifest.json", "domains.json", "papers.json", "units.json", "theorems.json"):
+            shutil.copy2(self.DESIGN / name, output / "metadata" / name)
+        for path in self.DESIGN.glob("papers/*.json"):
+            shutil.copy2(path, output / "metadata/papers" / path.name)
+        for path in self.DESIGN.glob("units/*/*.json"):
+            shutil.copy2(path, output / "metadata/units" / path.parent.name / path.name)
+        manifest = json.loads((output / "metadata/manifest.json").read_text())
+        manifest["libraries"][0]["commit"] = "b" * 40
+        (output / "metadata/manifest.json").write_text(json.dumps(manifest) + "\n")
+        view = {
+            "schema_version": 4,
+            "manifest": json.loads((output / "metadata/manifest.json").read_text()),
+            "domains": json.loads((output / "metadata/domains.json").read_text()),
+            "papers": {path.stem: json.loads(path.read_text())
+                       for path in (output / "metadata/papers").glob("*.json")},
+            "papers_index": json.loads((output / "metadata/papers.json").read_text()),
+            "units_index": json.loads((output / "metadata/units.json").read_text()),
+        }
+        (output / "reader-view.json").write_bytes(canonical_bytes(view))
+        files = {path.relative_to(output).as_posix(): path.read_bytes()
+                 for path in output.rglob("*") if path.is_file()}
+        listing = "".join(f"{hashlib.sha256(files[name]).hexdigest()}  {name}\n"
+                          for name in sorted(files)).encode("ascii")
+        (output / "SHA256SUMS").write_bytes(listing)
+        files["SHA256SUMS"] = listing
+        import qatlib_metadata.export as shared_export
+        pairing = {
+            "format": "qatlib-metadata-release-pairing", "format_version": 1, "schema_version": 4,
+            "output": output.name, "metadata_commit": "a" * 40, "public_commit": "b" * 40,
+            "declarations_sha256": "c" * 64,
+            "tree_sha256": shared_export._tree_digest(files),
+            "files": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())},
+        }
+        receipt = root / "public.receipt.json"
+        receipt.write_bytes(canonical_bytes(pairing))
+        verify_export_receipt(receipt)
+        return receipt, output
+
+    def test_receipt_and_inventory_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            receipt, output = self.paired_fixture(Path(temporary))
+            loaded = paper_index.metadata_v4_view(receipt, self.PACKAGE)
+            self.assertEqual(sorted(loaded["view"]["papers"]), ["QuantumSearch05"])
+            paper = loaded["view"]["papers"]["QuantumSearch05"]
+            self.assertEqual(paper["theorem_bindings"][2]["supplemental"], "s001")
+            self.assertEqual(paper["claims"][4]["id"], "c005")
+            self.assertEqual(paper["theorem_bindings"][-1]["claims"], [])
+            (output / "metadata/papers/QuantumSearch05.json").unlink()
+            with self.assertRaisesRegex(ValueError, "paired file is missing"):
+                paper_index.metadata_v4_view(receipt, self.PACKAGE)
+
+    def test_receipt_digest_failure_uses_shared_verifier(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            receipt, output = self.paired_fixture(Path(temporary))
+            (output / "metadata/papers.json").write_text("{}\n")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                paper_index.metadata_v4_view(receipt, self.PACKAGE)
+
+    def test_pages_reconcile_and_resolve_real_links(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            receipt, _ = self.paired_fixture(root)
+            loaded = paper_index.metadata_v4_view(receipt, self.PACKAGE)
+            out = root / "site"
+            result = build_site.write_metadata_v4_pages(
+                out, loaded, lang="zh", repository="quantum-atlas-ai/qatlib", revision="b" * 40)
+            self.assertEqual((result["papers"], result["units"], result["theorems"]), (1, 2, 6))
+            paper_page = (out / "papers/QuantumSearch05/index.html").read_text()
+            self.assertIn('data-grade="B"', paper_page)
+            self.assertIn('id="c005"', paper_page)
+            self.assertIn("No linked declaration.", paper_page)
+            self.assertIn('id="s001"', paper_page)
+            self.assertIn('id="e001"', paper_page)
+            self.assertIn('data-theorem-fqn="Qatlib.Papers.QuantumSearch05.MainResults.iterate_failure"', paper_page)
+            self.assertIn("data-theorem-detail", paper_page)
+            self.assertIn('class="mr-theorem-note"', paper_page)
+            self.assertIn('data-theorem-relation="claim" href="#c001"', paper_page)
+            self.assertIn('data-theorem-relation="supp" href="#s001"', paper_page)
+            self.assertIn('Supplemental Result s001', paper_page)
+            self.assertIn('data-theorem-note-source=', paper_page)
+
+            self.assertTrue((out / "metadata-v4/theorems.json").is_file())
+            self.assertIn("../../docs/Qatlib/Papers/QuantumSearch05/MainResults/Basic.html#", paper_page)
+            self.assertEqual(
+                {path.parent.name for path in (out / "papers").glob("*/index.html")},
+                set(loaded["view"]["papers_index"]))
+            self.assertEqual(
+                {path.parent.name for path in (out / "units").glob("*/*/index.html")},
+                set(loaded["view"]["units_index"]))
+
+    def test_compact_long_note_remains_disclosable(self):
+        fqn="Qatlib.Papers.QuantumSearch05.MainResults.iterate_failure"
+        note="A long source docstring. " * 20
+        theorem={"file":"Qatlib/Papers/QuantumSearch05/MainResults/Basic.lean","module":"Qatlib.Papers.QuantumSearch05.MainResults.Basic","statement":"theorem iterate_failure : True","note":note,"note_source":"docstring","paper_links":[]}
+        card=build_site._metadata_theorem_card(fqn,theorem,api_prefix="../../docs/",repository=None,revision=None,paper_prefix="../",paper_id="QuantumSearch05")
+        self.assertIn('data-note-truncated="true"',card)
+        self.assertIn('…',card)
+        self.assertNotIn(note,card)
+        self.assertIn('No linked Paper Claim or Supplemental Result',card)
+    def test_na_and_localized_navigation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            receipt, _ = self.paired_fixture(root)
+            loaded = paper_index.metadata_v4_view(receipt, self.PACKAGE)
+            paper = loaded["view"]["papers"]["QuantumSearch05"]
+            paper["coverage_claims"]["resource"] = {"rank": "not_applicable", "reason": "No applicable claim"}
+            for row in paper["errata"]: row.pop("repair", None)
+            out = root / "site"
+            for lang in ("zh", "en"):
+                build_site.write_metadata_v4_pages(out, loaded, lang=lang, repository="quantum-atlas-ai/qatlib", revision="b" * 40)
+            self.assertIn('data-grade="N/A"', (out / "papers/QuantumSearch05/index.html").read_text())
+            self.assertIn('href="papers/QuantumSearch05/"', (out / "en/papers.html").read_text())
+            self.assertIn('href="../../../assets/metadata-reader.css"', (out / "en/papers/QuantumSearch05/index.html").read_text())
+            self.assertIn('href="../../../units.html"', (out / "units/Concepts/HhlErrorBridge/index.html").read_text())
 
 
 if __name__ == "__main__":

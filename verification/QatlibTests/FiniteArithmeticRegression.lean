@@ -10,7 +10,7 @@ public import Qatlib.Concepts.GramQueryCore.GramRealization.MatrixFactors.Ration
 public import Qatlib.Concepts.FinitePrecision.ComputableInput.NativeArithmetic.RationalDataSize
 public import Qatlib.Concepts.FinitePrecision.ComputableInput.NativeArithmetic.RationalSqrtSeries
 public import Qatlib.Concepts.FinitePrecision.ComputableInput.NativeArithmetic.RationalPiEnclosure
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

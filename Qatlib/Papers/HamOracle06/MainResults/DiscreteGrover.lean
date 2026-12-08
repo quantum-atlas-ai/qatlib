@@ -49,7 +49,7 @@ public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Defs.PartialOrder
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.Lattice
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.Linarith.Preprocessing

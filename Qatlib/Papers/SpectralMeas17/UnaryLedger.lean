@@ -26,7 +26,7 @@ public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic

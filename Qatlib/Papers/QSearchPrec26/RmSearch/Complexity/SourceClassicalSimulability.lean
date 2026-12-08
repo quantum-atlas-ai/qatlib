@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Logic.Function.Iterate
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.Ring
 
 @[expose] public section

@@ -72,7 +72,7 @@ public import Mathlib.Order.Filter.Tendsto
 public import Mathlib.Order.Lattice
 public import Mathlib.Order.Max
 public import Mathlib.Order.Nat
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.FieldSimp.Lemmas
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.NormNum.Basic

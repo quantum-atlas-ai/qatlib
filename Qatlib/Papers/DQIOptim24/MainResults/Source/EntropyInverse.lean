@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.DQIOptim24.MainResults.Source.Definitions
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

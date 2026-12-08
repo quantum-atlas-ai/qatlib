@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.Trainability23.VarianceScaling.Faithfulness.SourceFaithfulness
 
 @[expose] public section

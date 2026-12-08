@@ -10,7 +10,7 @@ public import Qatlib.Concepts.HspRecovery.CfOrder.CompositeOrderDlogSampling
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 public import Mathlib.RingTheory.ZMod.UnitsCyclic
 public import Mathlib.Data.Nat.Totient
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

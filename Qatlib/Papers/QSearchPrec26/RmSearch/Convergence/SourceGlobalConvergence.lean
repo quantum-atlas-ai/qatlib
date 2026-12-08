@@ -10,7 +10,7 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

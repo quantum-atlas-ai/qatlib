@@ -7,6 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ShorFactoring97.OrderRecovery.ModExpReversibleArray
+public import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section
 

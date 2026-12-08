@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.AlgGeomCode25.MainResults.DivisorLemmas
 public import Qatlib.Papers.AlgGeomCode25.MainResults.HopiFraction
+public import Mathlib.Algebra.Module.Submodule.Defs
 
 @[expose] public section
 

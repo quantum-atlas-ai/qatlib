@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Papers.Trainability23.VarianceScaling.Elementary.SourceElementary
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

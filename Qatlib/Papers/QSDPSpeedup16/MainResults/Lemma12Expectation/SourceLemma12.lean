@@ -9,7 +9,7 @@ module
 public import Qatlib.Foundations.QueryWordCore.Circuit
 public import Qatlib.Concepts.RationalScan.Step2Scan.MatrixOptimizationAlgorithms
 public import Qatlib.Foundations.PureStateMath.MixedState
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

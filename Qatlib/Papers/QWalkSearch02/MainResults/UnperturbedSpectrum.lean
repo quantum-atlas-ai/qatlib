@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.QWalkSearch02.MainResults.WalkDefs
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

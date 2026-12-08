@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

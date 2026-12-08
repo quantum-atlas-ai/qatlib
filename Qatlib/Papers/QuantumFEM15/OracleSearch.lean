@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceSearchConsumers
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.FermLinOpt04.MainResults.Model.GaussianMap
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -20,7 +20,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -9,6 +9,7 @@ module
 public import Qatlib.Papers.GridWalk16.MainResults.Localization
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

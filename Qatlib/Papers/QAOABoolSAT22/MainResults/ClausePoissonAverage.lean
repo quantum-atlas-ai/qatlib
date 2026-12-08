@@ -8,6 +8,7 @@ module
 
 public import Qatlib.Papers.QAOABoolSAT22.MainResults.Definitions.SourceDefinitions
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 

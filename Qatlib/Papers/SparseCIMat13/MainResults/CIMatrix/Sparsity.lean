@@ -17,7 +17,8 @@ public import Mathlib.Data.Nat.Choose.Cast
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Rat.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Powerset
 
 @[expose] public section
 

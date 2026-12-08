@@ -20,7 +20,7 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.BitVec
 public import Mathlib.Data.FinEnum
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

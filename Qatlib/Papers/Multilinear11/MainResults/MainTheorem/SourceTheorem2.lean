@@ -12,7 +12,7 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

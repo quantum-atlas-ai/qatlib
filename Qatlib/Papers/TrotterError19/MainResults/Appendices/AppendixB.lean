@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.TimeEvolution.TimeOrderedEvolution
 public import Qatlib.Papers.TrotterError19.MainResults.SourceModel
 

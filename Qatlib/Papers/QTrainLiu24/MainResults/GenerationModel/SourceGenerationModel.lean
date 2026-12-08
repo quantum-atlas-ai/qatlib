@@ -11,7 +11,7 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

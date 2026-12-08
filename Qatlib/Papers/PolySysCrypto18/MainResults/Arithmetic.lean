@@ -10,7 +10,7 @@ public import Qatlib.Papers.PolySysCrypto18.MainResults.Sec2Reductions.SourceMQ
 public import Qatlib.Papers.PolySysCrypto18.MainResults.Sec2Reductions.SourceTheta
 public import Qatlib.Papers.PolySysCrypto18.MainResults.Sec3FiniteField.SourceFiniteField
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

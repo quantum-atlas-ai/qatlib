@@ -7,6 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ChemDynamics08.MainResults.Resources
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Ineq
+import Mathlib.Tactic.Positivity.Basic
+import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section
 

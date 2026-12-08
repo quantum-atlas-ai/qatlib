@@ -10,7 +10,7 @@ public import Qatlib.Concepts.BitWordCompiler.WordComposition.PaidMachineSupport
 public import Qatlib.Concepts.BitWordCompiler.WordComposition.PaidMachineSupport.PaidCanonicalIteration
 public import Qatlib.Concepts.BitWordCompiler.WordComposition.PaidMachineSupport.PaidIncumbentBankRefresh
 public import Qatlib.Concepts.BitWordCompiler.WordComposition.PaidMachineSupport.FeedbackMachine
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

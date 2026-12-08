@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.LocAdiabSrch01.MainResults.GapSchedule.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

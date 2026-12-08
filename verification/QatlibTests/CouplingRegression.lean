@@ -12,7 +12,7 @@ public import Qatlib.Concepts.FinitePrecision.ComputableInput.FiniteLaws
 public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelHelpers
 public import Qatlib.Concepts.MixedInstrument.Contraction.ChannelHelpers
 public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.PureTargetEntrywiseBound
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

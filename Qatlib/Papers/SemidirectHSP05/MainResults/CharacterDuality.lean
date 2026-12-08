@@ -24,7 +24,7 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Range
 public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Logic.Equiv.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QLSAScatter15.ResourceReport.QlsaResourceDefs
+import Mathlib.Tactic.NormNum
 
 @[expose] public section
 

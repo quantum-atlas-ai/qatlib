@@ -6,9 +6,11 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 import subprocess
+import sys
 import zipfile
 
 
@@ -138,6 +140,21 @@ def project_catalog(records: dict, graph: dict | None, asset: Path | None, revis
     return {"version": 1, "revision": revision, "repository": repository,
             "graphSha256": hashlib.sha256(asset.read_bytes()).hexdigest() if asset is not None else None,
             "papers": papers, "concepts": concepts}
+
+
+
+def metadata_v4_view(receipt_path: Path, package_root: Path | None = None,
+                     expected_public: str | None = None) -> dict:
+    """Load the verified reader projection through the pinned shared package."""
+    if package_root is None and os.environ.get("QATLIB_METADATA_PACKAGE"):
+        package_root = Path(os.environ["QATLIB_METADATA_PACKAGE"])
+    if package_root is not None:
+        sys.path.insert(0, os.fspath(package_root.resolve()))
+    try:
+        from qatlib_metadata.export import load_reader_view
+    except ImportError as error:
+        raise ValueError("Install the pinned qatlib_metadata package before rendering v4") from error
+    return load_reader_view(receipt_path, expected_public)
 
 
 def package_intake(repo: Path, out: Path, revision: str | None) -> str | None:

@@ -11,7 +11,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Foundations.PureStateMath.Qubit
 public import Qatlib.Concepts.TrotterFormula.LieStrang.CommutatorProductFormula
 

@@ -144,7 +144,7 @@ Lean 内核可直接核验二元高斯消元算出的 `GF(2)` 精确秩，以及
 - **[快速上手与缓存指南 (`docs/getting-started.md`)](./docs/getting-started.md)**：环境准备（`elan` 与 VS Code 配置）、三层缓存拉取机制（`lake-cache.toml`）、按需导入与增量构建说明。
 - **[库架构与模块设计 (`docs/architecture.md`)](./docs/architecture.md)**：`Foundations / Concepts / Papers` 目录划分与模块命名约定。
 - **[开发脚本与检查工具说明 (`scripts/README.md`)](./scripts/README.md)**：缓存拉取工具 `lake exe get_cache`、静态风格与导入检查器 `lake lint` 以及内核级零 `sorryAx` / 标准公理集验证器 `lake test` 详细说明。
-- **API 参考文档（`doc-gen4`）**：与 `mathlib4` 及 `Physlib` 一致，使用 Lean 4 官方 [`doc-gen4`](https://github.com/leanprover/doc-gen4) 生成全库 API 索引（构建工作流见 [`.github/workflows/docs.yml`](./.github/workflows/docs.yml)）。
+- **研究索引**：GitHub Pages 按需读取 [Qatlib Metadata](https://github.com/quantum-atlas-ai/qatlib-metadata) 的固定发行 tag，展示 Paper、Unit、Claim、Supplemental Result 与实际 Lean 定理；源码链接指向发版对应的精确代码。
 
 ## <a id="contributing"></a>参与贡献
 

@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Data.Bool.Basic
 public import Mathlib.Order.Lattice
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.GroupWithZero.Nat
 
 @[expose] public section
 

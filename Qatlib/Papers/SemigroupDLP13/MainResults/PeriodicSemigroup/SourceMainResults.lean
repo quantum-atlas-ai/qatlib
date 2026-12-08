@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Data.Nat.ModEq
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

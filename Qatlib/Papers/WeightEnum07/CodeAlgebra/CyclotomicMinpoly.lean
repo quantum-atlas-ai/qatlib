@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
+import Mathlib.Tactic
 public import Qatlib.Papers.WeightEnum07.OrbitSieve.CosetSieve
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import Mathlib.FieldTheory.Finite.Extension
 public import Mathlib.FieldTheory.Minpoly.ConjRootClass
 public import Mathlib.FieldTheory.Galois.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

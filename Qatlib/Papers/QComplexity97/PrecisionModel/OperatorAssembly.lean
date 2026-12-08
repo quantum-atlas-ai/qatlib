@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.QueryComplexity.DegreeMethod.NativeQuantumMachineDefs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

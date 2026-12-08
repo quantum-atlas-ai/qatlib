@@ -10,7 +10,7 @@ public import Qatlib.Papers.DQIQuadOpt25.MainResults.Source.AlgorithmModel
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

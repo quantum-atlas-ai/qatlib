@@ -144,7 +144,7 @@ Surface-code coverage in Qatlib is scoped to resource estimates under specified 
 - **[Getting Started & Cache Guide (`docs/getting-started.en.md`)](./docs/getting-started.en.md)**: Toolchain setup (`elan` and VS Code), three-tier cache architecture (`lake-cache.toml`), targeted imports, and incremental builds.
 - **[Library Architecture & Module Overview (`docs/architecture.en.md`)](./docs/architecture.en.md)**: The `Foundations / Concepts / Papers` directory layout and module naming conventions.
 - **[Scripts, Linter & Test Reference (`scripts/README.en.md`)](./scripts/README.en.md)**: Details on `lake exe get_cache`, the static style/import linter `lake lint`, and the kernel-level zero-`sorryAx` / standard-axiom verifier `lake test`.
-- **API Reference (`doc-gen4`)**: Following `mathlib4` and `Physlib`, API documentation is built using Lean 4's official [`doc-gen4`](https://github.com/leanprover/doc-gen4) (configured in [`.github/workflows/docs.yml`](./.github/workflows/docs.yml)).
+- **Research index**: GitHub Pages reads the pinned release of [Qatlib Metadata](https://github.com/quantum-atlas-ai/qatlib-metadata) on demand, showing Papers, Units, Claims, Supplemental Results and exact Lean declarations with revision-pinned source links.
 
 ## <a id="contributing"></a>Contributing
 

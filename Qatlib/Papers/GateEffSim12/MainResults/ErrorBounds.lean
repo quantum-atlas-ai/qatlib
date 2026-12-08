@@ -11,7 +11,7 @@ public import Qatlib.Papers.GateEffSim12.MainResults.SourceModel
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

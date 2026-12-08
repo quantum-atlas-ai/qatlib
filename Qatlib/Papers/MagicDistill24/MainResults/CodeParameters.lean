@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MagicDistill24.Triorthogonal.QuditF1024
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

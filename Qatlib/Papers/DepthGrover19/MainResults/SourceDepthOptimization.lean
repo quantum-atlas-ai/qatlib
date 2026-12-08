@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

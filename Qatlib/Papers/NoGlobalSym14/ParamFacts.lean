@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Foundations.GraphModelMath.SrgQuotient.Defs
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

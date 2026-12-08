@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

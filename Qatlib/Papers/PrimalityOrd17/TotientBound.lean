@@ -55,7 +55,7 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Order.LiminfLimsup
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.CancelDenoms.Core
 public import Mathlib.Tactic.Linarith.Lemmas
 public import Mathlib.Tactic.Linarith.Preprocessing

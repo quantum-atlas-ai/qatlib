@@ -6,7 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Matrix.Mul
 
 @[expose] public section
 

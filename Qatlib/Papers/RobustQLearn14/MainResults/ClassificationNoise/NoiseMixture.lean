@@ -12,7 +12,7 @@ public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

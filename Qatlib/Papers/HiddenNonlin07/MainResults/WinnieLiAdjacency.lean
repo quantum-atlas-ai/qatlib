@@ -9,7 +9,9 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

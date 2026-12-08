@@ -7,7 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Nat.Log
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Prod
 
 @[expose] public section
 

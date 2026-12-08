@@ -10,7 +10,7 @@ public import Mathlib.Dynamics.PeriodicPts.Lemmas
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.GroupTheory.GroupAction.Period
 public import Mathlib.Algebra.Group.Action.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

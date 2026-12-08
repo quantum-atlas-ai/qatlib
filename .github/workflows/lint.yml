@@ -76,27 +76,5 @@ jobs:
       - name: Check source and kernel axiom audit regressions
         run: python3 scripts/test_axiom_audit.py
 
-      - name: Prepare documentation test environment
-        run: |
-          python3 -m venv "$RUNNER_TEMP/docs-tests-venv"
-          "$RUNNER_TEMP/docs-tests-venv/bin/pip" install --quiet trash-cli==0.24.5.26
-          echo "$RUNNER_TEMP/docs-tests-venv/bin" >> "$GITHUB_PATH"
-
-      - name: Set up Node.js for the dependency explorer tests
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Check documentation snapshot and dependency explorer regressions
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          python3 scripts/test_docs_pipeline.py
-          python3 scripts/test_site_typography.py
-          python3 scripts/test_site_source.py
-          python3 scripts/paper_index.py
-          python3 scripts/test_paper_explorer.py
-          if [ -f scripts/test_public_paper_intake.py ]; then
-            python3 scripts/test_public_paper_intake.py
-          fi
-          env -u ELAN_TOOLCHAIN python3 scripts/test_dependency_graph.py
+      - name: Check Lean build and compiled-cache contracts
+        run: python3 scripts/test_build_contracts.py

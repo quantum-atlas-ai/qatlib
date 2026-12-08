@@ -13,7 +13,7 @@ public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Algebra.Field.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

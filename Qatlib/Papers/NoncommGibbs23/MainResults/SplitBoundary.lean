@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NoncommGibbs23.MainResults.Model
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

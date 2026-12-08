@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.SdpMmwSolver.OracleError.SdpStep2SampledOracle
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

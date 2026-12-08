@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.TrotterError19.MainResults.SourceModel
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.LatGaugeSim05.MainResults.U1RegisterHamiltonian
 public import Qatlib.Papers.LatGaugeSim05.MainResults.SU2Hamiltonian
 public import Qatlib.Papers.LatGaugeSim05.MainResults.SU3Hamiltonian

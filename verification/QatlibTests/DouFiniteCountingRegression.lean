@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.CenteredBinomialFibers
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteLikelihood
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

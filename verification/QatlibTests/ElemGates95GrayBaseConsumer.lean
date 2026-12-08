@@ -1,7 +1,7 @@
 module
 
 public import Qatlib.Papers.ElemGates95.MultiControl.GrayBase
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

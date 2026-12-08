@@ -7,7 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Rat.Defs
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.Group.Nat.Defs
 
 @[expose] public section
 

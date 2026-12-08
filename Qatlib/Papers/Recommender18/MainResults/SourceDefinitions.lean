@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDistTV
 
 @[expose] public section

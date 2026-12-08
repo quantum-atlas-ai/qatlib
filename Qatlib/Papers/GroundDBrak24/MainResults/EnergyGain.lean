@@ -10,7 +10,7 @@ public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

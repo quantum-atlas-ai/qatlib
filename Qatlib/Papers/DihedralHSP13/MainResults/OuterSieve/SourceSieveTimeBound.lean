@@ -6,9 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Algebra.Group.Nat.Defs
 
 @[expose] public section
 

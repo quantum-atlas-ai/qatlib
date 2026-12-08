@@ -13,7 +13,7 @@ public import Qatlib.Concepts.MatrixAccess.MatrixBackend.BlockHelpers.Triangular
 public import Qatlib.Concepts.MatrixAccess.MatrixBackend.BlockHelpers.PaddedShiftCompression
 public import Qatlib.Concepts.CodingDecoding.CssRecovery.LinearHelpers
 public import Qatlib.Concepts.TrotterFormula.LieStrang.AnticommutingPropagator.SharpGram
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

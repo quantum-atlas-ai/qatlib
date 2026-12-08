@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.InductLearn16.MainResults.QuantumChannelApproximation
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

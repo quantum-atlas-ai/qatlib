@@ -7,7 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Prod
 
 @[expose] public section
 

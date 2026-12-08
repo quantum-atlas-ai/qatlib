@@ -14,7 +14,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Disjoint
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

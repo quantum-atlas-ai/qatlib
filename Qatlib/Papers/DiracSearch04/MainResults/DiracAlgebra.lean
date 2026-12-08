@@ -10,7 +10,7 @@ public import Mathlib.Data.Matrix.Basis
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

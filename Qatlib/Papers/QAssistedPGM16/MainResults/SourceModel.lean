@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

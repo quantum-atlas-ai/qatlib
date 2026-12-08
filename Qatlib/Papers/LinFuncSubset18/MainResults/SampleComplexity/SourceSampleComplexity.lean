@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LinFuncSubset18.MainResults.Core.SourceCore
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

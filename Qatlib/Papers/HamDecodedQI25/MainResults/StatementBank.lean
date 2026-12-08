@@ -6,9 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.HamDecodedQI25.MainResults.TannerSyndrome
 public import Qatlib.Papers.HamDecodedQI25.MainResults.BellBasis
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section
 

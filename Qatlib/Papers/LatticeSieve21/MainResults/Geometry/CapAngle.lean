@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.MeasureTheory.Measure.Real
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.LatticeSieve21.MainResults.Definitions
 
 @[expose] public section

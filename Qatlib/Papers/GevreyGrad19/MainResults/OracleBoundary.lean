@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.GevreyGrad19.MainResults.Model.GevreyGradDefinitions
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

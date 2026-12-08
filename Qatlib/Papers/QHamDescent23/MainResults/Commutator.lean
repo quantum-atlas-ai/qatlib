@@ -13,8 +13,9 @@ public import Mathlib.Analysis.Calculus.Deriv.Linear
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Papers.QHamDescent23.MainResults.Commutators
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

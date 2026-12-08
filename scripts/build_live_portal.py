@@ -1,0 +1,292 @@
+"""Build a light, bilingual portal; all research data is loaded from pinned GitHub Metadata."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from collections import Counter, defaultdict
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import posixpath
+import shutil
+import subprocess
+import time
+from urllib.parse import unquote, quote
+from urllib.request import urlopen
+
+import build_site as site
+
+
+def read_pinned_indexes(receipt: dict, metadata_base: str, local: Path | None = None):
+    if not all(re.fullmatch(r"[0-9a-f]{40}", receipt.get(key,"")) for key in ("metadata_commit","public_commit")):
+        raise ValueError("Invalid exact release pairing")
+    names = ("manifest.json", "papers.json", "units.json", "theorems.json")
+    def read(name):
+        if local:
+            raw = (local / name).read_bytes()
+        else:
+            # Independent small index requests; no full dataset or Lean source parse.
+            for attempt in range(3):
+                try:
+                    with urlopen(metadata_base + name, timeout=30) as response:
+                        raw = response.read()
+                    break
+                except OSError:
+                    if attempt == 2:
+                        raise
+                    time.sleep(1 + attempt)
+        if hashlib.sha256(raw).hexdigest() != receipt["files"]["metadata/"+name]:
+            raise ValueError(f"Paired Metadata index hash mismatch: {name}")
+        return name, json.loads(raw)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        result = dict(pool.map(read, names))
+    manifest = result["manifest.json"]
+    if manifest["schema_version"] != 4 or not any(x["namespace"]=="Qatlib" and x["commit"]==receipt["public_commit"] for x in manifest["libraries"]):
+        raise ValueError("Metadata is paired with another Qatlib release")
+    return result
+
+
+def source_inventory(repo: Path, revision: str) -> dict:
+    """Read only the Git tree path inventory, never parse Lean source or run Lake."""
+    paths = subprocess.check_output(["git","-C",str(repo),"ls-tree","-rz","--name-only",revision,"--","Qatlib"])
+    sizes = Counter()
+    directories = defaultdict(set)
+    for path in paths.decode().split("\0"):
+        parts = path.split("/")
+        if len(parts) < 3 or not path.endswith(".lean") or parts[1] not in site.PANEL_LAYERS:
+            continue
+        layer = parts[1]
+        sizes[layer] += 1
+        if len(parts) > 3:
+            directories[layer].add(parts[2])
+    layers = {layer: {"module_count": sizes[layer], "dir_count": len(directories[layer])}
+              for layer in site.PANEL_LAYERS}
+    return {"layers": layers, "total_modules": sum(sizes.values()),
+            "total_dirs": sum(len(directories[layer]) for layer in site.PANEL_LAYERS)}
+
+
+def live_kpi_panel(tree: dict, papers: dict, units: dict, theorem_count: int, lang: str) -> str:
+    """Retain the homepage table styling with exact path/Metadata counts."""
+    zh = lang == "zh"
+    headers = ("层级", "Lean 模块", "物理目录", "Metadata 记录") if zh else ("Layer", "Lean modules", "Physical directories", "Metadata records")
+    rows = []
+    unit_counts = Counter(row["level"] for row in units.values())
+    for layer in site.PANEL_LAYERS:
+        row = tree["layers"][layer]
+        count = len(papers) if layer == "Papers" else unit_counts[layer]
+        rows.append(f"<tr><th>{layer}</th><td>{row['module_count']:,}</td><td>{row['dir_count']:,}</td><td>{count:,}</td></tr>")
+    title = "可复用研究成果" if zh else "Reusable research results"
+    detail = (f"已索引 {theorem_count:,} 条真实定理。论文和 Unit 记录从固定 Metadata 版本读取。"
+              if zh else f"{theorem_count:,} indexed public theorems. Paper and Unit records use the pinned Metadata release.")
+    return ('<section class="section panel-kpi-section"><div class="section-header"><h2>'+title+'</h2><p>'+detail+'</p></div>'
+            '<div class="panel-table-wrap"><table class="panel-table"><thead><tr>'+''.join(f'<th>{x}</th>' for x in headers)
+            +'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div></section>')
+
+
+def verify_portal_routes(output: Path) -> list[str]:
+    """Check every generated internal link against the complete in-memory path set."""
+    files = set()
+    for p in output.rglob("*"):
+        if p.is_symlink():
+            raise ValueError(f"Unexpected symlink in generated portal: {p}")
+        if p.is_file():
+            files.add(p.relative_to(output).as_posix())
+    errors = []
+    for name in sorted(f for f in files if f.endswith(".html")):
+        parent = posixpath.dirname(name)
+        parser = site._LinkCollector()
+        parser.feed((output/name).read_text(encoding="utf-8"))
+        for raw in parser.links:
+            if raw.startswith(("http://","https://","mailto:","javascript:","data:","#","//")):
+                continue
+            clean = unquote(raw.split("#",1)[0].split("?",1)[0])
+            if not clean:
+                continue
+            target = posixpath.normpath(posixpath.join(parent,clean))
+            if target.startswith(("../","/")) or (target not in files and posixpath.join(target,"index.html") not in files):
+                if target == "." and "index.html" in files:
+                    continue
+                errors.append(f"{name} -> broken link: {raw}")
+    return errors
+
+
+def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str, revision: str) -> str:
+    """Keep legacy portal styling but replace generated API destinations with source links."""
+    source=f"https://github.com/{repository}"
+    site_prefix=prefix+locale
+    def rewrite(match):
+        attr, value=match.groups()
+        route=html.unescape(value)
+        m=re.fullmatch(r"(?:\./|\.\./)*docs/(.*)", route)
+        if m:
+            target=m.group(1).split("#",1)[0].split("?",1)[0]
+            if target=="search.html":
+                dest=site_prefix+"papers.html"
+            elif target=="Qatlib.html":
+                dest=f"{source}/blob/{revision}/Qatlib.lean"
+            elif target=="references.html":
+                dest=f"{source}/blob/{revision}/docs/references.bib"
+            elif target.startswith("Qatlib/") and target.endswith(".html") and not target.endswith("/index.html"):
+                dest=f"{source}/blob/{revision}/{target[:-5]}.lean"
+            elif target.startswith("Qatlib/"):
+                dest=f"{source}/tree/{revision}/{target.removesuffix('index.html').rstrip('/')}"
+            else:
+                dest=f"{source}/tree/{revision}/Qatlib"
+            return f'{attr}="{html.escape(dest,quote=True)}"'
+        if re.fullmatch(r"(?:\./|\.\./)*(?:en/)?dependencies\.html(?:#.*)?",route):
+            return f'{attr}="{site_prefix}units.html"'
+        layer = re.fullmatch(r"(?:\./|\.\./)*(?:en/)?modules\.html#layer=(Foundations|Concepts|Papers)",route)
+        if layer:
+            target = "papers.html" if layer[1] == "Papers" else "units.html?level="+layer[1]
+            return f'{attr}="{site_prefix+target}"'
+        directory = re.fullmatch(r"(?:\./|\.\./)*(?:en/)?modules\.html#Qatlib/(Foundations|Concepts|Papers)/([^/]+)",route)
+        if directory:
+            target = ("papers.html" if directory[1]=="Papers" else "units.html")+"?q="+quote(directory[2],safe="")
+            return f'{attr}="{site_prefix+target}"'
+        return match.group(0)
+    text=re.sub(r'(href|action)="([^"]+)"',rewrite,text)
+    zh = not locale
+    source_label = "Lean 源码" if zh else "Lean source"
+    text=re.sub(r'(<a [^>]*class="nav-api-btn"[^>]*>).*?(</a>)',lambda m:m[1]+source_label+m[2],text,flags=re.S)
+    text=text.replace("API ↗",source_label+" ↗")
+    labels=site.strings_for("zh" if zh else "en")
+    replace_labels={
+        labels["home"]["cta_api"]:source_label,
+        labels["ui"]["nav_api"]:source_label,
+        labels["ui"]["footer_api"]:source_label,
+        labels["ui"]["api_group_heading"]:"源码与书目" if zh else "Source & bibliography",
+        labels["ui"]["nav_graph"]:"Unit" if zh else "Units",
+        labels["ui"]["search_placeholder"]:"搜索论文…" if zh else "Search papers…",
+    }
+    new_api_links=("源码目录 ↗","Qatlib 总入口 ↗","参考书目 ↗","源码仓库 ↗") if zh else ("Source tree ↗","Qatlib umbrella ↗","Bibliography ↗","Source repository ↗")
+    replace_labels.update(zip(labels["ui"]["api_links"],new_api_links))
+    for old,new in replace_labels.items():
+        text=text.replace(html.escape(old),html.escape(new))
+    return text
+
+
+def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
+          metadata_dir: Path | None=None, metadata_base: str | None=None, check=True):
+    revision=pairing["public_commit"]
+    metadata_tag=pairing.get("metadata_tag","qatlib-"+revision)
+    source_repository="quantum-atlas-ai/qatlib"
+    base=metadata_base or f"https://raw.githubusercontent.com/{metadata_repository}/{pairing['metadata_commit']}/metadata/"
+    if not base.endswith("/"):raise ValueError("Metadata base must end in /")
+    index=read_pinned_indexes(pairing,base,metadata_dir)
+    papers,units=index["papers.json"],index["units.json"]
+    theorem_count=index["theorems.json"].get("count",len(index["theorems.json"]))
+    if output.exists():raise FileExistsError(f"Expected new output directory: {output}")
+    assets=output/"assets";assets.mkdir(parents=True)
+    (output/".nojekyll").write_text("")
+    for name,data in (("style.css",site.SITE_CSS),("theme-init.js",site.THEME_INIT_JS),("site.js",site.SITE_JS)):
+        (assets/name).write_text(data,encoding="utf-8")
+    for name in ("i18n.js","metadata-reader.css","metadata-live-reader.js"):
+        shutil.copy2(site.SITE_ASSETS/name, assets/name)
+    for name in ("qatlib-wordmark.svg","qatlib-wordmark.png","qatlib-wordmark-dark.svg",site.SOCIAL_IMAGE):
+        path=repo/site.BRAND_ASSETS/name
+        shutil.copy2(path if path.is_file() else site.FAVICON_ASSETS.parent/name,assets/name)
+    for p in site.FAVICON_ASSETS.iterdir():
+        if p.suffix in (".png",".ico") or p.name==site.ADAPTIVE_FAVICON:shutil.copy2(p,output/p.name)
+
+    site.package_intake(repo,output,revision)
+    toolchain=site.read_lean_toolchain(repo)
+    tag=toolchain.split(":")[-1]
+    _,bib=site.parse_references_bib(repo/"docs/references.bib")
+    tree=source_inventory(repo,revision)
+    # The source-only landing page has the same overview, typography and navigation.
+    # Do not build an API, dependency graph, embedded reader data or huge detail views.
+    old_nav=dict(site.NAV_PAGES)
+    site.NAV_PAGES.pop(site.DEPENDENCY_GRAPH_PAGE,None)
+    site.NAV_PAGES["units.html"]="nav_modules"
+    site.NAV_PAGES.pop("modules.html",None)
+
+    def page(lang,relative,title,body,live_kind=None,ident=""):
+        locale=site.LOCALES[lang]["prefix"]
+        target=output/locale/relative;target.parent.mkdir(parents=True,exist_ok=True)
+        pref=site.root_relative(locale+relative)
+        if live_kind:
+            attrs={"class":"metadata-reader","data-live-reader":live_kind,"data-reader-id":ident,
+                   "data-metadata-base":base,"data-locale-root":pref+locale or "./",
+                   "data-public-commit":revision,"data-source-base":f"https://github.com/{source_repository}/blob/{revision}/"}
+            body="<main "+ " ".join(f'{k}="{html.escape(v,quote=True)}"' for k,v in attrs.items())+'><p role="status">Loading pinned Metadata…</p><noscript>This reader requires JavaScript. <a href="'+html.escape(f"https://github.com/{metadata_repository}/tree/{pairing['metadata_commit']}/metadata")+'">View Metadata</a>.</noscript></main>'
+        doc=site.render_page_shell(title=title,lang=lang,page_slug=relative,root_prefix=pref,toolchain_tag=tag,wordmark_nav=site.render_wordmark(pref,"nav-wordmark"),body_html=body)
+        doc=rewrite_docgen_links(doc,prefix=pref,locale=locale,repository=source_repository,revision=revision)
+        if live_kind:
+            doc=doc.replace("</head>",f'<link rel="stylesheet" href="{pref}assets/metadata-reader.css"></head>').replace("</body>",f'<script src="{pref}assets/metadata-live-reader.js" defer></script></body>')
+        target.write_text(doc,encoding="utf-8")
+
+    def redirect(target: Path, destination: str):
+        target.parent.mkdir(parents=True,exist_ok=True)
+        uri=html.escape(destination,quote=True)
+        target.write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={uri}"><a href="{uri}">Open page</a>\n')
+
+    try:
+        for lang,info in site.LOCALES.items():
+            loc=info["prefix"];suffix=info["md_suffix"];readme=repo/f"README{suffix}.md"
+            areas,bibtex=site.parse_readme_areas_and_bibtex(readme)
+            pref=site.root_relative(loc+"index.html")
+            _,qec,_=site.process_markdown_guide(readme,repo,lang,pref,section_id="quantum-error-correction")
+            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=len(bib),areas=areas,bibtex_str=bibtex,qec_html=qec,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang))
+            page(lang,"index.html","Qatlib",home)
+            for slug,source_file in (("getting-started.html",f"docs/getting-started{suffix}.md"),("architecture.html",f"docs/architecture{suffix}.md"),("contributing.html",f"CONTRIBUTING{suffix}.md"),("changelog.html","CHANGELOG.md")):
+                title,prose,toc=site.process_markdown_guide(repo/source_file,repo,lang,pref)
+                if slug=="architecture.html":
+                    scripts=repo/f"scripts/README{suffix}.md"
+                    if scripts.is_file():
+                        _,extra,_=site.process_markdown_guide(scripts,repo,lang,pref)
+                        prose+='<h2 id="tooling">Tooling</h2>'+extra
+                body=site.build_docs_layout(page_title=title,source_rel=source_file,lang=lang,page_slug=slug,root_prefix=pref,prose_html=prose,toc=toc)
+                page(lang,slug,title,body)
+            page(lang,"papers.html","Papers","",live_kind="papers")
+            page(lang,"units.html","Units","",live_kind="units")
+            redirect(output/loc/"modules.html","units.html")
+            redirect(output/loc/"dependencies.html","units.html")
+            for key,row in sorted(papers.items()):
+                page(lang,f"papers/{key}/index.html","Paper · "+row["title"],"",live_kind="paper",ident=key)
+                redirect(output/loc/f"papers/{key}.html",key+"/")
+            for key,row in sorted(units.items()):
+                level=row["level"]
+                page(lang,f"units/{level}/{key}/index.html","Unit · "+row["title"],"",live_kind="unit",ident=key)
+                redirect(output/loc/f"units/{key}.html",level+"/"+key+"/")
+    finally:
+        site.NAV_PAGES.clear();site.NAV_PAGES.update(old_nav)
+
+    # Old locale aliases and API root preserve useful routes without publishing DocGen.
+    for p in (output/"en").rglob("*.html"):
+        rel=p.relative_to(output/"en");alias=output/"zh"/rel
+        redirect(alias, "../"*len(rel.parts)+rel.as_posix())
+    redirect(output/"docs/index.html",f"https://github.com/{source_repository}/tree/{revision}/Qatlib")
+    # A legacy deep API URL falls back to the corresponding source file, not a missing DocGen page.
+    (output/"404.html").write_text(r'''<!doctype html><meta charset="utf-8"><title>Qatlib</title><p>Page moved. <a href="./">Open Qatlib</a>.</p><script>const m=location.pathname.match(/\/docs\/(Qatlib\/.*?)\.html$/);if(m)location.replace('''+json.dumps(f"https://github.com/{source_repository}/blob/{revision}/")+'''+m[1]+'.lean');</script>''')
+    pages=sorted(output.rglob("*.html"))
+    digest=hashlib.sha256()
+    for p in pages:digest.update(p.relative_to(output).as_posix().encode()+b"\0"+hashlib.sha256(p.read_bytes()).digest())
+    release={"revision":revision,"toolchain":toolchain,"metadata":{"tag":metadata_tag,"revision":pairing["metadata_commit"],"sha256":pairing["tree_sha256"],"base":base},"metadataV4":{"papers":len(papers),"units":len(units),"theorems":theorem_count},"readerHtml":{"pages":len(pages),"sha256":digest.hexdigest()},"mode":"live-metadata","api":None}
+    (output/"site-release.json").write_text(json.dumps(release,indent=2)+"\n")
+    if check:
+        for lang,info in site.LOCALES.items():
+            root=output/info["prefix"]
+            assert {p.parent.name for p in (root/"papers").glob("*/index.html")}==set(papers)
+            assert {p.parent.name for p in (root/"units").glob("*/*/index.html")}==set(units)
+        assert not (output/"metadata-v4").exists()
+        assert len(list((output/"docs").rglob("*.html")))==1
+        errors=verify_portal_routes(output)
+        if errors:raise ValueError("Portal link verification failed: "+"; ".join(errors[:20]))
+    return release
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--repo-root",type=Path,default=Path("."))
+    p.add_argument("--out-dir",type=Path,required=True)
+    p.add_argument("--pairing",type=Path,required=True)
+    p.add_argument("--metadata-repository",default="quantum-atlas-ai/qatlib-metadata")
+    p.add_argument("--metadata-dir",type=Path,help="Local verified indexes for rehearsal")
+    p.add_argument("--metadata-base",help="Browser test/rehearsal override; production uses the pinned raw GitHub URL")
+    args=p.parse_args()
+    started=time.perf_counter()
+    print(json.dumps(build(args.repo_root.resolve(),args.out_dir.resolve(),json.loads(args.pairing.read_text()),args.metadata_repository,args.metadata_dir,args.metadata_base)))
+    print(f"Lightweight portal built and verified in {time.perf_counter()-started:.2f} seconds.",file=__import__("sys").stderr)
+if __name__=="__main__":main()

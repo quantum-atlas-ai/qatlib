@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Tactic.Ring
 
 @[expose] public section

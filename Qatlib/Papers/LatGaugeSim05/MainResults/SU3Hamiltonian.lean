@@ -10,7 +10,7 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegistersDefs
 public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegisters
 

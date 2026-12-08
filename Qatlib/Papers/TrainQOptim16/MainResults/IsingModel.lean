@@ -9,7 +9,7 @@ module
 public import Qatlib.Foundations.PureStateMath.Qubit
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

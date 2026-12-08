@@ -9,6 +9,9 @@ module
 public import Qatlib.Papers.KForrelation20.MainResults.InputDistribution
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Tactic.Linarith.Frontend
 
 /-!
 # The uniform-input half of Theorem 3.1

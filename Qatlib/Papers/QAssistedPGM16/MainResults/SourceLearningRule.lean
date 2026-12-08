@@ -10,6 +10,7 @@ public import Qatlib.Papers.QAssistedPGM16.MainResults.SourceModel
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

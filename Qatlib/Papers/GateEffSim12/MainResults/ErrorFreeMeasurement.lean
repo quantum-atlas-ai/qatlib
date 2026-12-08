@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.GateEffSim12.MainResults.CompressedEncoding
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

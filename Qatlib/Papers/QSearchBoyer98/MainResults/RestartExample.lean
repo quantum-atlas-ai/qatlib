@@ -11,7 +11,7 @@ public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3OptimalAngleSubg
 public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3OptimalConstantsSubgoal
 public import Qatlib.Concepts.SearchStopping.PaidRestart.Section3StrictImprovementSubgoal
 public import Qatlib.Concepts.SearchStopping.PaidRestart.ActualRestartExpectedReceipt
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

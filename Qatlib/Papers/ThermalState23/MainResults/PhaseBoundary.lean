@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

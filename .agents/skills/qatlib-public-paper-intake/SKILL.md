@@ -5,7 +5,7 @@ description: Contribute a source-scoped quantum-paper result to public Qatlib. U
 
 # Contribute a paper to Qatlib
 
-Use a public checkout of `quantum-atlas-ai/qatlib`. The helpers use Python 3.9+ and Git. Submission also uses an authenticated GitHub CLI and Git HTTPS credentials. Read `CONTRIBUTING.en.md` or `CONTRIBUTING.md` in the selected checkout. [Public contribution guide](https://github.com/quantum-atlas-ai/qatlib/blob/main/CONTRIBUTING.en.md) In the commands below, run from the checkout root and set `skill=.agents/skills/qatlib-public-paper-intake`. An extracted copy can set `skill` to its own absolute directory.
+Use a public checkout of `quantum-atlas-ai/qatlib`. The helpers use Python 3.11+ and Git; install the shared Metadata package from the exact paired checkout. Submission also uses an authenticated GitHub CLI and Git HTTPS credentials. Read `CONTRIBUTING.en.md` or `CONTRIBUTING.md` in the selected checkout. [Public contribution guide](https://github.com/quantum-atlas-ai/qatlib/blob/main/CONTRIBUTING.en.md) In the commands below, run from the checkout root and set `skill=.agents/skills/qatlib-public-paper-intake`. An extracted copy can set `skill` to its own absolute directory.
 
 ## Select and check the paper
 
@@ -13,11 +13,11 @@ For a supplied PDF, read its title page and use the arXiv work, DOI or title to 
 
 ```sh
 # A supplied arXiv work or edition, DOI, public catalog key or title
-python3 "$skill/scripts/choose_paper.py" --paper 'quant-ph/0005055v1'
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired --paper 'quant-ph/0005055v1'
 
 # A new draw, then replay using its public commit, seed and exclusions
-python3 "$skill/scripts/choose_paper.py" > ../paper-draw.json
-python3 "$skill/scripts/choose_paper.py" --replay ../paper-draw.json
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired > ../paper-draw.json
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired --replay ../paper-draw.json
 ```
 
 A draw uses a read-only pool of 10,000 public arXiv work identifiers. It omits works already in the committed public paper catalog and any IDs supplied with `--exclude FILE`. `--seed TEXT` selects a specific draw. `--pool FILE` accepts an alternative UTF-8 list with one ID per line. Keep that file for replay. The receipt includes the pool and eligible-set digests. Replay requires the recorded commit in the checkout. A drawn work URL still needs an edition.
@@ -33,7 +33,7 @@ For a partial formalization, identify the precise new obligation and coordinate 
 
 ## Work on an assigned statement
 
-When a planner has opened a draft PR, use its pinned Qatlib version, source locator and Lean statements. Fill the assigned proofs on that branch. For a multi-file submission, include every file in the scoped build and axiom audit, including independent appendices. The collector checks the original types and records the accepted names and source locations in the batch metadata at integration. Public contributors can read the bibliography shipped in `metadata/papers.json`; when present, `metadata/source.json` identifies its reviewed revision and checksum.
+When a planner has opened a draft PR, use its pinned Qatlib version, source locator and Lean statements. Fill the assigned proofs on that branch. For a multi-file submission, include every file in the scoped build and axiom audit, including independent appendices. The collector checks the original types and records the accepted names and source locations in the batch metadata at integration. Public contributors use the external Metadata v4 checkout pinned to their exact Qatlib release. The shared reader is authoritative; the legacy bundled catalog is read-only.
 
 ## From the source to a Lean consumer
 
@@ -41,14 +41,14 @@ When a planner has opened a draft PR, use its pinned Qatlib version, source loca
 2. Write down the quantifiers, hypotheses, conclusion, and the model in which they hold. For an algorithm, identify its oracle, error metric and normalization. For a cost claim, identify the counted operations. Use the public library's existing types and interfaces where their mathematical meaning agrees. Mark uncovered assumptions, corrections and additional proved consequences distinctly in the PR.
 3. Create the paper module under `Qatlib/Papers/<PaperKey>/...`. Place genuinely reusable definitions in `Qatlib/Concepts` or `Qatlib/Foundations`. Copy the Apache copyright and authors header from a neighboring paper module, then follow its `module`, `public import` and visibility conventions. Give the public declarations English mathematical docstrings and cite the fixed source using the public `docs/references.bib` key and locator. Add a bibliography entry if required.
 4. Create a separate ordinary `module` in `verification/QatlibTests`. Import the public leaf by name and apply its theorem at meaningful inputs, for instance a boundary case or a nontrivial consumer with the source hypotheses. An existing example is [the one-item amplitude-estimation consumer](https://github.com/quantum-atlas-ai/qatlib/blob/main/verification/QatlibTests/AmpEstBrass00OneItemConsumer.lean). Check that the proof needs no access to local helpers from its defining file.
-5. Register the public paper key and refresh both sorted aggregate import lists. Pass an external JSON file with `title`, `authors` (a list), `year` (a four-digit string), `modules` (paper `.lean` paths), and known `arxiv_id`, `arxiv_version_used` or `doi`. For an existing key, an object containing only `modules` extends its current record. Preserve previously verified editions and module links when reviewing the diff.
+5. Refresh both sorted Lean aggregate import lists. Do not write Metadata into the Lean repository.
 
 ```sh
-python3 "$skill/scripts/register_paper.py" --key PaperKey --record ../paper-record.json
+python3 "$skill/scripts/register_paper.py" --refresh-imports-only
 git diff --check
 ```
 
-Review the catalog, both import lists and all intended source changes, then stage and commit that diff on your topic branch. From the committed tree run the following checks.
+Review both import lists and all intended source changes, then stage and commit that diff on your topic branch. From the committed tree run the following checks.
 
 ```sh
 git rev-parse HEAD
@@ -59,6 +59,25 @@ lake test
 ```
 
 Substitute the two real module names. Report the exact commands, their outcomes, the commit tested, the exported declaration names and the importing consumer. Record a failed or unavailable gate explicitly.
+
+After testing the committed candidate, prepare the complete Metadata v4
+Paper JSON using the shared schemas. It must contain the fixed source
+digest, natural-language claims and source locators, actual FQN bindings
+(or supplemental results), and four paper-level coverage assessments.
+Export the actual compiled declaration registry for every module of the
+Paper using the Metadata tool. Submit a digest-bound **proposal** outside
+the Lean checkout, not a modification of bundled legacy JSON:
+
+```sh
+python3 "$skill/scripts/register_paper.py" --key PaperKey \
+  --record ../paper-v4.json --metadata-root ../qatlib-metadata-paired \
+  --registry ../declarations.jsonl --proposal-out ../paper-proposal.json
+```
+
+Install the shared package from the paired Metadata checkout first.
+The maintainer integrates the proposal into the next exact library/data
+pair. For paper selection pass `--metadata-root ../qatlib-metadata-paired`
+to the selection helper, using the tag `qatlib-<base Public commit>`.
 
 ## Submit the requested public PR
 

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.Probability.Distributions.Gamma
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

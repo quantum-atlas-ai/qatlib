@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LinkInvQFT12.MainResults.SourceModel
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 
 @[expose] public section

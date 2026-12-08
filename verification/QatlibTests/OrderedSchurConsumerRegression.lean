@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.GramQueryCore.GramRealization.MatrixFactors.OrderedSchurConsumer
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

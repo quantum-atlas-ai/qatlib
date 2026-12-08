@@ -18,7 +18,7 @@ to the transpose-antisymmetric component of an operator.
 
 public section
 
-namespace QatlibDevTests.RealRandMeas25Consumer
+namespace QatlibTests.RealRandMeas25Consumer
 
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds
@@ -51,4 +51,4 @@ theorem use_moment_gap (τ : Fin 5 → ℝ) (hn : ∀ i, 0 ≤ τ i)
   exact (by norm_num : (3 : ℝ) < 27 / 4).trans_le
     (rank_one_moment_lower τ hn hbudget hsecond)
 
-end QatlibDevTests.RealRandMeas25Consumer
+end QatlibTests.RealRandMeas25Consumer

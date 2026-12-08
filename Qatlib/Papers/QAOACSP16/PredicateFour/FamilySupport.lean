@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOACSP16.PredicateFour.Typicality.SourceTypicality
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

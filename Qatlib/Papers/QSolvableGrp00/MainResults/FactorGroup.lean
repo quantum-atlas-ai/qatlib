@@ -18,7 +18,7 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Qatlib.Foundations.PureStateMath.Qubit
 public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
 

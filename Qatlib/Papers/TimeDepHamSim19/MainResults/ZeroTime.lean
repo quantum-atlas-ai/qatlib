@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TimeDepHamSim19.MainResults.Model.TimeDepHamSimModel
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

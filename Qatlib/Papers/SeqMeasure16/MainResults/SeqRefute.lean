@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SeqMeasure16.MainResults.Testers.SourceTesterModel
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

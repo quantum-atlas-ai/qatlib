@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
 public import Qatlib.Papers.QPowerSimon97.Recovery.NativeRetryConstructionDefs
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

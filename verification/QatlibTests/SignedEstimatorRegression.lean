@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.ShadowModels.UStatBackend.ReceivedStatistics.SignedCollisionEstimator
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 

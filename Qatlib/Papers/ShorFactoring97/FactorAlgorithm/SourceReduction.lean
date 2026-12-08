@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.PeriodSampling.OrderRecovery.RandomBaseFactor
 public import Mathlib.Data.Fintype.Card
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 @[expose] public section
 
