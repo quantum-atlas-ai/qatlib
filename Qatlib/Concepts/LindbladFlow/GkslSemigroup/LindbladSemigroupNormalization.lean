@@ -17,6 +17,20 @@ import Mathlib.Tactic.NoncommRing
 At a reference whose square root is a nonzero scalar matrix, a Hermitian jump
 gives twice its standard GKSL dissipator. This compares the definitions used by
 the two generator interfaces directly.
+
+For a positive-definite reference, the auxiliary KMS form is the sum of the squared KMS
+norms of the jump commutators, by
+`Qatlib.Foundations.DirichletForm.KmsDirichlet.kmsGeneratorFam_dirichlet_self`.
+For a stationary Hermitian reference, the Heisenberg GKSL formula uses half the sum of
+the squared commutators weighted by the trace pairing `tr(ρ Xᴴ Y)`. See
+`Qatlib.Concepts.LindbladFlow.GkslSemigroup.gkslHeisenberg_dirichlet_trace`.
+The KMS pairing is `tr(Xᴴ √ρ Y √ρ)`. The two pairings agree at a scalar reference.
+
+Under the hypotheses of `kmsGeneratorFam_dirichlet_eq_two`, an auxiliary KMS gap lower bound
+`r` gives the GKSL gap lower bound `r / 2` by applying
+`Qatlib.Foundations.DirichletForm.KmsDirichlet.kmsGap_transfer` with comparison factor `2`.
+Conversely, a GKSL gap lower bound `r` gives the auxiliary bound `2 * r` by the same form
+identity, with the variance kept fixed.
 -/
 
 set_option autoImplicit false

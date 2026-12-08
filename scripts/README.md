@@ -13,8 +13,9 @@
   只读静态源码、风格、导入、语义忠实度与文献引用检查器：
   1. **源码与风格检查**：校验标准 Apache-2.0 版权头、`Qatlib/` 允许的顶层目录（`Foundations`、`Concepts`、`Papers`）、严格的 `UpperCamelCase` 目录与文件名、全仓大小写不敏感路径零碰撞（`ERR_CASE`）、Unix `\n` 换行符、无行尾多余空白、分号前无空格，以及不含调试型 `set_option` 指令。
   2. **模块树与单向分层检查**：校验 `Qatlib.lean` 按字典序完整导入 `Qatlib/` 下所有模块、库内不使用顶层全量入口 `import Mathlib`（按需导入具体 `Mathlib.*` 子模块完全允许）、所有 `import Qatlib.*` 均指向真实源码文件，并静态强制单向分层依赖 `Foundations ← Concepts ← Papers`（反向依赖报告 `ERR_LAY`）。
-- **`test.lean`**（`lake test` 或 `lake exe test`，在 `lakefile.toml` 中配置为 `testDriver = "test"`）：
-  Lean 4 内核级 `.olean` 环境健全性与公理审计器。将编译后的 `Qatlib` 环境加载至 Lean 4 内核，并通过 `Lean.collectAxioms`（传递公理闭包）逐条验证全库所有声明均为零 `sorry`（`0 sorryAx`）、未使用未经内核验证的计算规约（`Lean.ofReduceBool` / `native_decide`），且仅依赖 Lean 的三条标准公理（`propext`、`Classical.choice`、`Quot.sound`）。
+- **`audit.lean`**（`lake exe audit`）：
+  Lean 4 内核级 `.olean` 环境健全性与公理审计器。构建 `Qatlib` 后，将完整模块清单加载至 Lean 4 内核，并通过 `Lean.collectAxioms`（传递公理闭包）逐条验证全库所有 public/private 声明均为零 `sorry`（`0 sorryAx`）、未使用未经内核验证的计算规约（`Lean.ofReduceBool` / `native_decide`），且仅依赖 Lean 的三条标准公理（`propext`、`Classical.choice`、`Quot.sound`）。CI 始终执行全量审计，不信任增量身份。
+  历史 `verification/` 源码不是 Lake library 目标，公开论文入库也不再要求逐篇 consumer。
 - **build_live_portal.py**：正式 GitHub Pages 入口。只核对固定 Metadata 发行配对及四个小索引，在 Git 路径清单上统计源码模块，生成双语轻量页面和稳定路由；每个 Paper/Unit 的数据由浏览器按需从公开 Metadata 读取。完整检查全部生成页面链接，不运行 Lean 或 DocGen。
 
   本地使用已验证发行回执：

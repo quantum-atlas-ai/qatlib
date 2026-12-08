@@ -197,8 +197,9 @@ class PortalNavigationTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 home = build_site.build_home_body(
                     lang=lang, root_prefix=prefix, toolchain_tag="test", wordmark_hero="",
-                    tree_stats=stats, bib_count=47, areas=[], bibtex_str="", qec_html="",
+                    tree_stats=stats, bib_count=47, areas=[], bibtex_str="",
                 )
+                self.assertNotIn("quantum-error-correction", home)
                 actions = home.split('<nav class="hero-ctas"', 1)[1].split('</nav>', 1)[0]
                 resources = home.split('<nav class="hero-resources"', 1)[1].split('</nav>', 1)[0]
                 base = f"https://example.test/qatlib/{mount}"

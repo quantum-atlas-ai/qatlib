@@ -227,8 +227,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
             loc=info["prefix"];suffix=info["md_suffix"];readme=repo/f"README{suffix}.md"
             areas,bibtex=site.parse_readme_areas_and_bibtex(readme)
             pref=site.root_relative(loc+"index.html")
-            _,qec,_=site.process_markdown_guide(readme,repo,lang,pref,section_id="quantum-error-correction")
-            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=len(bib),areas=areas,bibtex_str=bibtex,qec_html=qec,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang))
+            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=len(bib),areas=areas,bibtex_str=bibtex,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang))
             page(lang,"index.html","Qatlib",home)
             for slug,source_file in (("getting-started.html",f"docs/getting-started{suffix}.md"),("architecture.html",f"docs/architecture{suffix}.md"),("contributing.html",f"CONTRIBUTING{suffix}.md"),("changelog.html","CHANGELOG.md")):
                 title,prose,toc=site.process_markdown_guide(repo/source_file,repo,lang,pref)

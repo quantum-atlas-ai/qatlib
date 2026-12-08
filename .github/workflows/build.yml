@@ -7,7 +7,6 @@ on:
     paths: &build-paths
       - 'Qatlib/**'
       - 'Qatlib.lean'
-      - 'verification/**'
       - 'lakefile.toml'
       - 'lakefile.lean'
       - 'lean-toolchain'
@@ -15,6 +14,7 @@ on:
       - 'lake-cache.toml'
       - 'scripts/*.lean'
       - 'scripts/complete_outputs.py'
+      - 'scripts/test_kernel_audit_runtime.py'
       - 'docs/references.bib'
       - '.github/workflows/build.yml'
       - '.github/workflows/publish-cache.yml'
@@ -23,6 +23,15 @@ on:
       - main
     # Required checks must also report a result for documentation-only PRs.
   workflow_dispatch:
+    inputs:
+      candidate_ref:
+        description: Same-repository next/* branch to verify
+        required: false
+        type: string
+      candidate_sha:
+        description: Exact 40-character commit SHA on candidate_ref
+        required: false
+        type: string
 
 concurrency:
   group: qatlib-build-${{ github.ref }}
@@ -54,10 +63,10 @@ jobs:
           if os.path.lexists('lakefile.lean'):
               raise SystemExit('::error file=lakefile.lean::Root lakefile.lean is unsupported. Use lakefile.toml instead.')
           # Keep aligned with push paths (covered by tests).
-          patterns = ('Qatlib/**', 'Qatlib.lean', 'verification/**',
+          patterns = ('Qatlib/**', 'Qatlib.lean',
                       'lakefile.toml', 'lakefile.lean', 'lean-toolchain',
                       'lake-manifest.json', 'lake-cache.toml', 'scripts/*.lean',
-                      'scripts/complete_outputs.py', 'docs/references.bib',
+                      'scripts/complete_outputs.py', 'scripts/test_kernel_audit_runtime.py', 'docs/references.bib',
                       '.github/workflows/build.yml', '.github/workflows/publish-cache.yml')
           build = True
           if os.environ['EVENT_NAME'] == 'pull_request':
@@ -84,6 +93,8 @@ jobs:
       LAKE_ARTIFACT_CACHE: "true"
       LEAN_ABORT_ON_PANIC: "1"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      CANDIDATE_REF: ${{ github.event.inputs.candidate_ref }}
+      CANDIDATE_SHA: ${{ github.event.inputs.candidate_sha }}
     steps:
       - name: Configure cache directory and build threads
         env:
@@ -106,6 +117,45 @@ jobs:
           clean: false
           fetch-depth: 0
           ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
+
+      - name: Verify and pin the optional cache candidate
+        id: pin_target
+        run: |
+          set -euo pipefail
+          if [ -z "$CANDIDATE_REF" ] && [ -z "$CANDIDATE_SHA" ]; then
+            TARGET_SHA="$(git rev-parse HEAD)"
+          else
+            if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "::error::Candidate cache inputs require workflow_dispatch on refs/heads/main."
+              exit 1
+            fi
+            if [ -z "$CANDIDATE_REF" ] || [ -z "$CANDIDATE_SHA" ]; then
+              echo "::error::Both candidate_ref and candidate_sha are required."
+              exit 1
+            fi
+            if [[ ! "$CANDIDATE_REF" =~ ^next/[A-Za-z0-9._/-]+$ ]] || [[ "$CANDIDATE_REF" == *..* ]]; then
+              echo "::error::candidate_ref must be a same-repository next/* branch."
+              exit 1
+            fi
+            if [[ ! "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::candidate_sha must be an exact 40-character lowercase SHA."
+              exit 1
+            fi
+            REMOTE_REF="refs/remotes/origin/$CANDIDATE_REF"
+            RESOLVED_SHA="$(git rev-parse --verify "$REMOTE_REF^{commit}")"
+            if [ "$RESOLVED_SHA" != "$CANDIDATE_SHA" ]; then
+              echo "::error::candidate_ref does not point to candidate_sha."
+              exit 1
+            fi
+            git checkout --detach "$CANDIDATE_SHA"
+            TARGET_SHA="$CANDIDATE_SHA"
+          fi
+          echo "target_sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
+          echo "TARGET_SHA=$TARGET_SHA" >> "$GITHUB_ENV"
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+
       - name: Clean worktree while preserving Lake state
         run: git clean -ffdx -e .lake
 
@@ -116,8 +166,9 @@ jobs:
         id: check_r2
         run: |
           set -euo pipefail
+          TARGET_SHA="${{ steps.pin_target.outputs.target_sha }}"
           TC_DIR="$(sed -e 's|/|--|g' -e 's|:|---|g' < lean-toolchain | tr -d '[:space:]')"
-          REPO_SLUG="quantum-atlas-ai/qatlib"
+          REPO_SLUG="quantum-atlas-ai/qatlib" # shared published artifact namespace
           INPUT_TREE="$(git rev-parse HEAD:Qatlib HEAD:Qatlib.lean HEAD:lakefile.toml HEAD:lean-toolchain HEAD:lake-manifest.json | sha256sum | cut -d' ' -f1)"
           echo "CACHE_REPO=$REPO_SLUG" >> "$GITHUB_ENV"
           echo "CACHE_SCOPE=$REPO_SLUG/tc/$TC_DIR" >> "$GITHUB_ENV"
@@ -143,7 +194,7 @@ jobs:
           raise SystemExit(0 if rows else 1)
           PY
           }
-          for KEY in "${{ github.sha }}.jsonl" "inputs/$INPUT_TREE.jsonl" $(git rev-list --max-count=25 HEAD~1 2>/dev/null || true); do
+          for KEY in "$TARGET_SHA.jsonl" "inputs/$INPUT_TREE.jsonl" $(git rev-list --max-count=25 HEAD~1 2>/dev/null || true); do
             REQUEST_KEY="$KEY"
             case "$KEY" in
               inputs/*|*.jsonl) ;;
@@ -151,7 +202,7 @@ jobs:
             esac
             if curl --connect-timeout 10 --max-time 30 -fsSL -H "User-Agent: LakeCache/4.35.0" "$CDN_BASE/$REQUEST_KEY" -o "$CANDIDATE" 2>/dev/null && manifest_has_entries "$CANDIDATE"; then
               FOUND="true"
-              case "$KEY" in inputs/*|"${{ github.sha }}.jsonl") HIT_KIND="exact";; *) HIT_KIND="ancestor";; esac
+              case "$KEY" in inputs/*|"$TARGET_SHA.jsonl") HIT_KIND="exact";; *) HIT_KIND="ancestor";; esac
               break
             fi
           done
@@ -223,7 +274,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .lake
-          if [ "${{ steps.check_r2.outputs.hit_kind }}" = "exact" ] && lake --fail-fast --no-build build Qatlib > "$RUNNER_TEMP/nobuild.log" 2>&1; then
+          if [ "${{ steps.check_r2.outputs.hit_kind }}" = "exact" ] && lake --fail-fast --no-build build Qatlib 2>&1 | tee "$RUNNER_TEMP/nobuild.log"; then
             echo "All Qatlib artifacts materialized from R2 cache; reusing verified mapping without leantar repacking."
             cp "${{ steps.check_r2.outputs.mapping }}" .lake/outputs.jsonl
           else
@@ -244,7 +295,7 @@ jobs:
                   except OSError: shutil.copy2(src, dst)
           PY
             fi
-            if ! lake build --wfail Qatlib -o .lake/outputs.jsonl > "$RUNNER_TEMP/build.log" 2>&1; then
+            if ! lake build --wfail Qatlib -o .lake/outputs.jsonl 2>&1 | tee "$RUNNER_TEMP/build.log"; then
               # A failed shared dependency can fill the end of the log with skipped modules.
               grep -nEm 40 '(^|[[:space:]])(error:|fatal:|warning:)|No space left|✖' "$RUNNER_TEMP/build.log" || true
               tail -n 100 "$RUNNER_TEMP/build.log"
@@ -259,13 +310,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lean-build-diagnostics-${{ github.sha }}
-          path: ${{ runner.temp }}/build.log
+          path: |
+            ${{ runner.temp }}/nobuild.log
+            ${{ runner.temp }}/build.log
           if-no-files-found: warn
           retention-days: 3
 
       - name: Run kernel soundness and transitive axiom audit
         id: audit
-        run: lake exe test
+        # A cache identity may skip compilation, but never narrows this audit.
+        run: lake exe audit
+
+      - name: Exercise actual audit on disposable negative fixtures
+        run: python3 scripts/test_kernel_audit_runtime.py
 
       - name: Stage delta cache bundle for Cache workflow
         id: stage_delta
@@ -289,12 +346,13 @@ jobs:
           else
             HAS_DELTA="false"
           fi
-          python3 - "${{ github.sha }}" "$CACHE_SCOPE" "$INPUT_TREE" "$HAS_DELTA" cache-staging/metadata.json <<'PY'
+          python3 - "$TARGET_SHA" "${{ github.sha }}" "$CACHE_SCOPE" "$INPUT_TREE" "$HAS_DELTA" cache-staging/metadata.json <<'PY'
           import hashlib, json, subprocess, sys
           from pathlib import Path
-          sha, scope, input_tree, has_delta, out = sys.argv[1:]
+          target_sha, producer_sha, scope, input_tree, has_delta, out = sys.argv[1:]
           Path(out).write_text(json.dumps({
-              "sha": sha,
+              "target_sha": target_sha,
+              "producer_sha": producer_sha,
               "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
               "outputs_sha256": hashlib.sha256(Path("cache-staging/full-outputs.jsonl").read_bytes()).hexdigest(),
               "scope": scope,

@@ -14,6 +14,36 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-12-09] — Single-Library Verification and Randomized Measurement Results
+
+### Added
+
+* **Papers — Randomized measurement and classical shadows.** Extend 28 paper
+  developments, including fermionic and gauge-invariant shadows, projected and
+  Bayesian reconstruction, time averaging, entanglement witnesses, and
+  randomized-measurement applications. These results have their precise model
+  assumptions and limits; they do not assert unconditional paper-level bounds.
+* **Concepts — Dissipative evolution.** Add the Pauli normalization and positive
+  gap examples as reusable public mathematics, and show that the additional
+  same-jump KMS normal-form hypotheses force a vanishing generator. These
+  clarifications extend the normalization contribution in the preceding release.
+* **Research portal.** Add compact section navigation, four-dimensional
+  coverage cards, and clearer Claim, Supp Result, theorem statement and Note
+  presentation while preserving the existing Qatlib design.
+
+### Changed
+
+* Use one mathematical Lake library, `Qatlib`. Keep strict build and lint,
+  an independent transitive axiom audit, and a separate fresh-kernel replay
+  workflow. Standalone reusable mathematics belongs in the library rather than
+  a permanent consumer-test library.
+* Read paper, Unit and theorem data from the exact paired Metadata release.
+  Contributor proposals require a fixed complete original and its supplements,
+  and exact compiled statement evidence; the Metadata repository is the
+  authority for the catalogue and bibliography.
+
+---
+
 ## [2026-12-08.2] — KMS/GKSL Normalization for Tracial Models
 
 ### Added

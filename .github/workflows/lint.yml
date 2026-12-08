@@ -78,3 +78,26 @@ jobs:
 
       - name: Check Lean build and compiled-cache contracts
         run: python3 scripts/test_build_contracts.py
+
+
+      - name: Check out a fixed Metadata API and fixtures
+        uses: actions/checkout@v4
+        with:
+          repository: quantum-atlas-ai/qatlib-metadata
+          ref: v4.0.0
+          path: .metadata-test-checkout
+          sparse-checkout: |
+            python
+            metadata/schemas/v4
+            tests/v4/fixtures
+            pyproject.toml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Test the public intake contract with real Git fixtures
+        env:
+          QATLIB_METADATA_CHECKOUT: ${{ github.workspace }}/.metadata-test-checkout
+        run: |
+          python3 -m venv "$RUNNER_TEMP/paper-intake-venv"
+          "$RUNNER_TEMP/paper-intake-venv/bin/python" -m pip install "$QATLIB_METADATA_CHECKOUT"
+          "$RUNNER_TEMP/paper-intake-venv/bin/python" -B scripts/test_public_paper_intake.py

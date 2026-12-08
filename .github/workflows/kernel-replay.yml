@@ -1,66 +1,73 @@
 name: Kernel Replay
 
+# Periodic deep verification only. This check is intentionally independent
+# of PRs, releases, cache publication and the self-hosted Build queue.
 on:
   schedule:
     - cron: '17 3 * * 0'
   workflow_dispatch:
     inputs:
       module:
-        description: "Optional Qatlib or QatlibTests module. Leave empty for the full release audit."
+        description: "Optional Qatlib module. Empty means the complete published library."
         required: false
         type: string
+      source_build:
+        description: "Optional cold source build first (may exceed the hosted job time limit)."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
+concurrency:
+  group: periodic-public-kernel-replay
+  cancel-in-progress: false
+
 jobs:
   replay:
-    name: Fresh build and kernel replay
-    runs-on: ${{ fromJSON(vars.QATLIB_BUILD_RUNNERS || '["ubuntu-latest"]') }}
-    defaults:
-      run:
-        working-directory: kernel-replay
+    name: Independent fresh kernel replay
+    # This file is mirrored in Staging, but only the published repository runs it.
+    if: github.repository == 'quantum-atlas-ai/qatlib' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
       REPLAY_MODULE: ${{ inputs.module }}
-      LAKE_ARTIFACT_CACHE: "false"
+      SOURCE_BUILD: ${{ inputs.source_build || false }}
+      LAKE_ARTIFACT_CACHE: "true"
+      LAKE_RESTORE_ARTIFACTS: "true"
+      LEAN_NUM_THREADS: "4"
       LEAN_ABORT_ON_PANIC: "1"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
       - uses: actions/checkout@v4
         with:
-          path: kernel-replay
-          clean: false
+          ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
-          ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
 
-      - name: Clear project outputs and retain dependency checkouts
-        run: git clean -ffdx -e .lake/packages/
-
-      - name: Reuse complete local Lake package mirrors
-        run: python3 scripts/ci_package_mirrors.py
-
-      - name: Identify the selected source and revision
+      - name: Identify exact published source and selected target
         run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 - <<'PYTHON'
           import os, subprocess
           from pathlib import Path
-          name = os.environ.get("REPLAY_MODULE", "")
-          if name:
-              parts = name.split(".")
-              roots = {"Qatlib": Path("."), "QatlibTests": Path("verification")}
-              if parts[0] not in roots or not all(p.isidentifier() for p in parts):
-                  raise SystemExit("Expected a Qatlib or QatlibTests module name")
-              path = (roots[parts[0]] / Path(*parts)).with_suffix(".lean")
-              subprocess.run(["git", "ls-files", "--error-unmatch", "--", str(path)], check=True)
-          print("Kernel replay:", name or "full release", subprocess.check_output(
-              ["git", "rev-parse", "HEAD"], text=True).strip())
+          target = os.environ.get("REPLAY_MODULE") or "Qatlib"
+          parts = target.split(".")
+          if parts[0] != "Qatlib" or not all(p.isidentifier() for p in parts):
+              raise SystemExit("Expected a Qatlib module name")
+          path = Path(*parts).with_suffix(".lean")
+          subprocess.run(["git", "ls-files", "--error-unmatch", "--", str(path)], check=True)
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          summary.write_text(f"Published source: `{os.environ['GITHUB_SHA']}`\n\n"
+                             f"Scope: `{target}` ({'full library' if target == 'Qatlib' else 'targeted only'})\n\n"
+                             f"Cold source build requested: {os.environ['SOURCE_BUILD']}\n")
           PYTHON
 
       - name: Install elan
         run: |
-          set -o pipefail
+          set -euo pipefail
           if command -v lean >/dev/null && command -v lake >/dev/null; then
             lean --version && lake --version
             exit 0
@@ -75,40 +82,81 @@ jobs:
           sh "$ELAN_SCRIPT" --default-toolchain none -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Fetch upstream caches only
+      - name: Free space on the ephemeral GitHub-hosted VM
+        if: runner.environment == 'github-hosted'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h
+          free -h
+          nproc
+
+      - name: Fetch locked upstream caches
         run: lake exe get_cache --no-qatlib
 
-      - name: Build Qatlib from source with warnings as errors
-        run: lake --fail-fast build --wfail "${REPLAY_MODULE:-Qatlib}"
-
-      - name: Run kernel soundness and transitive axiom audit
-        run: |
-          if [[ -n "$REPLAY_MODULE" ]]; then
-            lake exe test "$REPLAY_MODULE"
-          else
-            lake exe test
-          fi
-
-      - name: Replay Qatlib in a fresh kernel environment
+      - name: Fetch exact published artifact mapping and verify both aliases
+        if: env.SOURCE_BUILD != 'true'
         run: |
           set -euo pipefail
-          if [[ -n "$REPLAY_MODULE" ]]; then
-            lake env leanchecker --fresh "$REPLAY_MODULE"
-            exit 0
-          fi
-          TC_TAG="$(sed 's/.*://' lean-toolchain | tr -d '[:space:]')"
-          CHECKER_DIR="$RUNNER_TEMP/lean4checker"
-          CHECKER_BIN=""
-          if git ls-remote --exit-code \
-              https://github.com/leanprover/lean4checker.git "refs/heads/$TC_TAG" "refs/tags/$TC_TAG" \
-              >/dev/null 2>&1; then
-            git clone --depth 1 --branch "$TC_TAG" \
-              https://github.com/leanprover/lean4checker.git "$CHECKER_DIR"
-            (cd "$CHECKER_DIR" && lake --fail-fast build)
-            CHECKER_BIN="$CHECKER_DIR/.lake/build/bin/lean4checker"
-          fi
-          if [ -n "$CHECKER_BIN" ] && [ -x "$CHECKER_BIN" ]; then
-            lake env "$CHECKER_BIN" --fresh "${REPLAY_MODULE:-Qatlib}"
-          else
-            lake env leanchecker --fresh "${REPLAY_MODULE:-Qatlib}"
-          fi
+          TC="$(sed -e 's|/|--|g' -e 's|:|---|g' < lean-toolchain | tr -d '[:space:]')"
+          INPUT_TREE="$(git rev-parse HEAD:Qatlib HEAD:Qatlib.lean HEAD:lakefile.toml HEAD:lean-toolchain HEAD:lake-manifest.json | sha256sum | cut -d' ' -f1)"
+          BASE="https://lake-cache.quantum-atlas.ai/revisions/quantum-atlas-ai/qatlib/tc/$TC"
+          for path in "$GITHUB_SHA" "inputs/$INPUT_TREE"; do
+            name="revision"
+            if [[ "$path" == inputs/* ]]; then name="inputs"; fi
+            curl --fail --silent --show-error --location --retry 3 \
+              -H "User-Agent: Qatlib-Kernel-Replay/4" "$BASE/$path.jsonl" \
+              -o "$RUNNER_TEMP/$name.jsonl"
+          done
+          cmp "$RUNNER_TEMP/revision.jsonl" "$RUNNER_TEMP/inputs.jsonl"
+          python3 - "$RUNNER_TEMP/revision.jsonl" <<'PYTHON'
+          import json, re, subprocess, sys
+          from pathlib import Path
+          rows = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines() if line.strip()]
+          files = subprocess.check_output(["git", "ls-files", "-z", "Qatlib/**/*.lean", "Qatlib.lean"]).split(b"\0")
+          assert len(rows) - 1 == len([f for f in files if f])
+          assert len({row[0] for row in rows[1:]}) == len(rows) - 1
+          assert all(isinstance(row, list) and len(row) == 2 and
+                     re.fullmatch(r"[0-9a-f]{16}", row[0]) and
+                     re.fullmatch(r"[0-9a-f]{16}\.ltar", row[1]) for row in rows[1:])
+          PYTHON
+          sha256sum "$RUNNER_TEMP/revision.jsonl" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restore published artifacts without source recompilation
+        if: env.SOURCE_BUILD != 'true'
+        env:
+          LAKE_CONFIG: ${{ github.workspace }}/lake-cache.toml
+        run: |
+          set -euo pipefail
+          lake cache get "$RUNNER_TEMP/revision.jsonl" --package=Qatlib --repo=quantum-atlas-ai/qatlib
+          lake --fail-fast --no-build build Qatlib
+
+      - name: Optional cold source build with warnings as errors
+        if: env.SOURCE_BUILD == 'true'
+        run: LAKE_ARTIFACT_CACHE=false lake --fail-fast build --wfail "${REPLAY_MODULE:-Qatlib}"
+
+      - name: Verify checker input is materialized
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import os, subprocess
+          from pathlib import Path
+          module = os.environ.get("REPLAY_MODULE") or "Qatlib"
+          if os.environ["SOURCE_BUILD"] == "true" and module != "Qatlib":
+              sources = [str(Path(*module.split(".")).with_suffix(".lean"))]
+          else:
+              sources = subprocess.check_output(
+                  ["git", "ls-files", "-z", "Qatlib/**/*.lean", "Qatlib.lean"]
+              ).decode().strip("\0").split("\0")
+          root = Path(".lake/build/lib/lean")
+          missing = [p for p in sources if not (root / Path(p).with_suffix(".olean")).is_file()]
+          if missing:
+              raise SystemExit(f"Missing materialized checker inputs: {len(missing)}; {missing[:10]}")
+          print(f"Verified {len(sources)} materialized source-module artifacts")
+          PYTHON
+
+      - name: Replay in a fresh kernel environment
+        run: |
+          set -euo pipefail
+          # Fresh checks compiled declarations, not tactics or build traces.
+          lake env leanchecker --fresh "${REPLAY_MODULE:-Qatlib}"
+          printf '\nFresh kernel replay completed for `%s`.\n' "${REPLAY_MODULE:-Qatlib}" >> "$GITHUB_STEP_SUMMARY"

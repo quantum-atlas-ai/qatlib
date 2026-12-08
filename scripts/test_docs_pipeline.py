@@ -764,15 +764,15 @@ exit "$RETRY_EXIT"
             for changes, required in (
                     (b"M\0README.md\0M\0CHANGELOG.md\0A\0docs/design.md\0", False),
                     (b"M\0README.md\0D\0Qatlib/Example.lean\0", True),
-                    (b"M\0verification/QatlibTests/PublicModuleInterface.lean\0", True),
-                    (b"A\0verification/QatlibTests/NewConsumer.lean\0", True),
-                    (b"M\0verification/QatlibTests.lean\0", True),
+                    (b"M\0verification/QatlibTests/PublicModuleInterface.lean\0", False),
+                    (b"A\0verification/QatlibTests/NewConsumer.lean\0", False),
+                    (b"M\0verification/QatlibTests.lean\0", False),
                     (b"M\0docbuild/lakefile.toml\0", False),
                     (b"M\0scripts/docs_cache.py\0", False),
                     (b"R100\0Qatlib/Example.lean\0docs/Example.lean\0", True),
                     (b"R095\0docs/Example.lean\0Qatlib/Example.lean\0", True),
                     (b"R100\0README.md\0docs/new\nname.md\0", False),
-                    (b"C100\0docs/Example.lean\0verification/Example.lean\0", True),
+                    (b"C100\0docs/Example.lean\0verification/Example.lean\0", False),
             ):
                 with self.subTest(changes=changes), patch.dict(os.environ, {
                         "EVENT_NAME": "pull_request", "BASE_SHA": "base", "GITHUB_OUTPUT": str(output)}), \
@@ -815,7 +815,7 @@ exit "$RETRY_EXIT"
                     self.assertIn("Root lakefile.lean is unsupported. Use lakefile.toml instead.", process.stderr)
                     self.assertFalse(output.exists())
 
-    def test_git_rename_out_of_verification_routes_through_build(self):
+    def test_git_rename_out_of_verification_does_not_route_through_build(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for source in ("before/verification/Consumer.lean", "after/docs/Consumer.lean"):
@@ -824,7 +824,7 @@ exit "$RETRY_EXIT"
                 path.write_text("def exampleValue : Nat := 0\n")
             output = root / "output"
             for workflow, event, expected in (
-                    ("build", "pull_request", "build=true\n"),
+                    ("build", "pull_request", "build=false\n"),
             ):
                 with self.subTest(workflow=workflow):
                     text = (SOURCE / f".github/workflows/{workflow}.yml").read_text()

@@ -7,6 +7,8 @@
   const locale = new URL(root.dataset.localeRoot, document.baseURI);
   const sourceBase = root.dataset.sourceBase;
   const kind = root.dataset.liveReader, id = root.dataset.readerId;
+  const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+  const t = (en,cn) => zh ? cn : en;
   const cache = new Map();
   function get(path) {
     if (!cache.has(path)) cache.set(path, fetch(new URL(path, base)).then(r => {
@@ -42,7 +44,103 @@
   const stat = (count,label) => {const d=node('div',null,'mr-stat');d.append(node('strong',count),document.createTextNode(label));return d;};
   const stats = (rows) => {const d=node('div',null,'mr-stats');d.append(...rows.map(([count,label])=>stat(count,label)));return d;};
   const titled = (label,value) => {const p=node('p');p.append(node('strong',label+' '),document.createTextNode(value||''));return p;};
-  const anchors = (rows) => lines(rows.map(r=>link(r.fqn,'#'+encodeURIComponent(r.fqn))));
+  const anchors = (rows) => lines(rows.map(r=>link(r.fqn,'#'+encodeURIComponent(r.fqn),'mr-fqn-link')));
+  // Preserve anchor URLs and all records while providing a persistent, accessible section index.
+  function sectionLayout(labels) {
+    const children=Array.from(root.children);
+    const content=node('div',null,'mr-section-content');
+    const side=node('aside',null,'mr-section-sidebar');
+    const nav=node('nav',null,'mr-section-nav');nav.setAttribute('aria-label',t('On this page','本页导航'));
+    side.append(node('div',t('On this page','本页导航'),'mr-section-caption'),nav);
+    const sections=[], tabs=[];
+    let current;
+    function start(key,label,heading=null) {
+      const section=node('section',null,'mr-section');
+      section.dataset.readerSection=key;
+      if(!heading)section.id=key;
+      else section.append(heading);
+      const tab=link(label,'#'+key,'mr-section-tab');
+      tab.dataset.sectionTarget=key;
+      nav.append(tab);tabs.push(tab);sections.push({key,section,anchor:heading||section});
+      content.append(section);current=section;
+    }
+    start('overview',labels.overview||t('Overview','概览'));
+    for(const child of children) {
+      if(child.tagName==='H2'&&child.id&&Object.hasOwn(labels,child.id)) {
+        start(child.id,labels[child.id],child);
+      } else current.append(child);
+    }
+    root.replaceChildren(side,content);root.classList.add('mr-section-layout');
+    const header=document.querySelector('.site-header');
+    const measure=()=>{
+      if(header)root.style.setProperty('--mr-header-offset',header.offsetHeight+'px');
+      root.style.setProperty('--mr-tab-height',side.offsetHeight+'px');
+    };
+    measure();
+    if(typeof ResizeObserver!=='undefined'){
+      const observer=new ResizeObserver(measure);
+      if(header)observer.observe(header);
+      observer.observe(side);
+    }
+
+    function active(key) {
+      for(const tab of tabs) {
+        if(tab.dataset.sectionTarget===key)tab.setAttribute('aria-current','location');
+        else tab.removeAttribute('aria-current');
+      }
+    }
+    let scheduled=false;
+    function update() {
+      scheduled=false;
+      const sticky=document.querySelector('.site-header')?.getBoundingClientRect().bottom||0;
+      const navBottom=matchMedia('(max-width: 850px)').matches?side.getBoundingClientRect().bottom:sticky;
+      const threshold=Math.max(sticky,navBottom)+40;
+      let current=sections[0];
+      for(const item of sections)if(item.anchor.getBoundingClientRect().top<=threshold)current=item;else break;
+      if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) {
+        const hash=decodeURIComponent(location.hash.slice(1));
+        const linked=sections.find(item=>item.key===hash&&item.anchor.getBoundingClientRect().top>=sticky&&item.anchor.getBoundingClientRect().top<innerHeight);
+        current=linked||sections.at(-1);
+      }
+      active(current.key);
+    }
+    const requestUpdate=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
+    window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate,{passive:true});
+    window.addEventListener('hashchange',requestUpdate);
+    for(const tab of tabs)tab.addEventListener('click',event=>{
+      if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      const key=tab.dataset.sectionTarget;
+      if(location.hash!=='#'+key)history.pushState(null,'','#'+key);
+      document.getElementById(key).scrollIntoView({behavior:'instant',block:'start'});
+      active(key);requestUpdate();
+    });
+    active('overview');requestUpdate();
+  }
+  function coverageCards(coverage) {
+    const grades=node('div',null,'mr-grades');
+    const dims=[['math',t('Mathematical content','数学内容')],['asymptotic',t('Asymptotic bounds','渐近复杂度')],['circuit',t('Circuit realization','电路实现')],['resource',t('Resource estimates','资源开销')]];
+    for(const [dim,title] of dims) {
+      const g=coverage[dim],card=node('article',null,'mr-card');
+      card.dataset.dimension=dim;
+      const head=node('div',null,'mr-grade-header');
+      const rank=node('span',g.rank==='not_applicable'?'N/A':g.rank,'mr-grade');
+      rank.dataset.grade=rank.textContent;
+      rank.setAttribute('aria-label',t('Grade ','评级 ')+rank.textContent);
+      head.append(node('h3',title),rank);card.append(head);
+      if(g.rank==='not_applicable'){card.append(node('p',g.reason));}
+      else {
+        card.append(titled(t('Target','目标'),g.target),titled(t('Boundary','边界'),g.boundary));
+        const evidence=node('details',null,'mr-grade-evidence');
+        const rows=g.covered_by||[];
+        evidence.append(node('summary',t('Linked evidence','关联证据')+' ('+rows.length+')'));
+        evidence.append(rows.length?anchors(rows):empty(t('No linked evidence.','无关联证据。')));
+        card.append(evidence);
+      }
+      grades.append(card);
+    }
+    return grades;
+  }
   function theoremCard(row, owner) {
     const details=node('details',null,'mr-item mr-theorem');
     details.id=row.fqn;details.dataset.theoremFqn=row.fqn;
@@ -127,14 +225,14 @@
     root.append(refs,node('p',[p.source.kind,p.source.version,p.source.edition,p.source.commit,p.source.sha256].filter(Boolean).join(' · '),'mr-muted mr-source'));
     const map=new Map();for(const b of p.theorem_bindings){for(const k of [...b.claims,...(b.supplemental?[b.supplemental]:[])]){if(!map.has(k))map.set(k,[]);map.get(k).push({fqn:b.fqn});}}
     root.append(stats([[p.claims.length,'Claims'],[p.claims.filter(c=>map.has(c.id)).length,'Linked claims'],[rows.length,'Theorems'],[p.supplemental_results.length,'Supplemental']]));
-    const nav=node('nav',null,'mr-actions');for(const [a,k] of [['Coverage','coverage'],['Claims','claims'],['Supplemental results','supplemental'],['Errata','errata'],['Theorems','theorems'],['Relations','relations']])nav.append(link(a,'#'+k));root.append(nav,h('Coverage','coverage'));
-    const grades=node('div',null,'mr-grades');for(const dim of ['math','asymptotic','circuit','resource']){const g=p.coverage_claims[dim];const card=node('article',null,'mr-card');card.dataset.dimension=dim;const meta=node('div',null,'mr-meta'), rank=node('span',g.rank==='not_applicable'?'N/A':g.rank,'mr-grade');rank.dataset.grade=rank.textContent;meta.append(node('h3',dim),rank);card.append(meta);if(g.rank==='not_applicable')card.append(node('p',g.reason));else card.append(titled('Target',g.target),titled('Boundary',g.boundary),node('strong','Evidence'),anchors(g.covered_by||[]));grades.append(card);}root.append(grades);
+    root.append(h(t('Coverage','四维评分'),'coverage'),coverageCards(p.coverage_claims));
     const keys=new Set();
     function resultSection(title,anchor,items,cls) {root.append(h(title,anchor));if(!items.length)root.append(empty('No '+title.toLowerCase()+'.'));for(const item of items){keys.add(item.id);const card=node('article',null,'mr-item');card.id=item.id;card.dataset.key=item.id;const meta=node('div',null,'mr-meta');meta.append(node('span',item.id,'mr-pill '+cls),node('span',item.locator||item.scope||'','mr-muted'));card.append(meta,node('p',item.statement),node('p',(item.aspects||[]).join(' · '),'mr-muted'));if(item.basis)card.append(node('p',typeof item.basis==='string'?item.basis:JSON.stringify(item.basis)));if(map.has(item.id))card.append(anchors(map.get(item.id)));root.append(card);}}
     resultSection('Claims','claims',p.claims,'claim');resultSection('Supplemental Results','supplemental',p.supplemental_results,'supp');
     root.append(h('Errata','errata'));if(!p.errata.length)root.append(empty('No errata.'));
     for(const e of p.errata){keys.add(e.id);const card=node('article',null,'mr-item');card.id=e.id;card.append(node('span',e.id+' · '+e.classification,'mr-pill err'),node('p',e.summary),node('p',[e.source.locator,e.assessment.status,e.assessment.basis].filter(Boolean).join(' · '),'mr-muted'));for(const k of e.claims||[])card.append(link(k,'#'+k));for(const url of e.source.evidence_urls||[])card.append(link(url,url));card.append(anchors(e.lean_evidence||[]));root.append(card);}
     root.append(h('Theorems','theorems'),theoremList(rows,id),h('Relations','relations'),relations(p.relations,papers,units,keys));
+    sectionLayout({overview:t('Overview','概览'),coverage:t('Coverage','四维评分'),claims:t('Claims','Claims · 原文声明'),supplemental:t('Supplemental results','Supp Results · 补充结果'),errata:t('Errata','勘误'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
   }
   async function unitPage(papers,units,domainData) {
     const idx=units[id];if(!idx)throw Error('Unknown Unit '+id);
@@ -142,9 +240,10 @@
     if(u.id!==id||view.id!==id)throw Error('Unit identity mismatch');
     const rows=view.theorems, related=Array.from(new Set(rows.flatMap(r=>(r.paper_links||[]).map(x=>x.paper_id)))).sort();
     root.replaceChildren(link('Units',route('units.html')),node('h1',u.title),node('p',u.summary||''),node('p',u.domains.map(d=>(domainData.domains||[]).find(x=>x.id===d)?.title||d).join(' · '),'mr-muted'));
-    root.append(stats([[u.modules.length,'Modules'],[rows.length,'Theorems'],[u.domains.length,'Domains'],[related.length,'Related papers']]),h('Related papers'),lines(related.filter(k=>papers[k]).map(k=>link(papers[k].title,paperRoute(k)))),h('Modules'));
+    root.append(stats([[u.modules.length,'Modules'],[rows.length,'Theorems'],[u.domains.length,'Domains'],[related.length,'Related papers']]),h('Related papers','related-papers'),lines(related.filter(k=>papers[k]).map(k=>link(papers[k].title,paperRoute(k)))),h('Modules','modules'));
     for(const m of u.modules){const card=node('article',null,'mr-item');card.append(node('h3',m.module),node('p',m.file,'mr-muted'),node('p',m.summary||''),copyButton('Copy import','import '+m.module),link('Lean source',source(m.file)));root.append(card);}
-    root.append(h('Theorems','theorems'),theoremList(rows,null),h('Relations'),relations(u.relations,papers,units,new Set()));
+    root.append(h('Theorems','theorems'),theoremList(rows,null),h('Relations','relations'),relations(u.relations,papers,units,new Set()));
+    sectionLayout({overview:t('Overview','概览'),'related-papers':t('Related papers','关联论文'),modules:t('Modules','模块'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
   }
   try {
     const [manifest,papers,units,domainData]=await Promise.all([get('manifest.json'),get('papers.json'),get('units.json'),get('domains.json')]);

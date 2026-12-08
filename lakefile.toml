@@ -13,7 +13,6 @@ defaultTargets = ["Qatlib"]
 platformIndependent = true
 allowNonModules = true
 lintDriver = "lint"
-testDriver = "test"
 
 [leanOptions]
 autoImplicit = false
@@ -33,13 +32,6 @@ rev = "v4.35.0"
 name = "Qatlib"
 requiresModuleSystem = true
 
-[[lean_lib]]
-name = "QatlibTests"
-srcDir = "verification"
-requiresModuleSystem = true
-globs = ["QatlibTests", "QatlibTests.+"]
-leanOptions = { warningAsError = true }
-
 [[lean_exe]]
 name = "get_cache"
 srcDir = "scripts"
@@ -49,6 +41,6 @@ name = "lint"
 srcDir = "scripts"
 
 [[lean_exe]]
-name = "test"
+name = "audit"
 srcDir = "scripts"
 supportInterpreter = true

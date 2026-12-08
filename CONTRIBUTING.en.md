@@ -23,20 +23,26 @@ lake exe get_cache
 lake build Qatlib.Foundations.ChannelTheory.ChoiKraus
 ```
 
+## Maintainer candidate cache verification
+
+To generate an exact cache for a `next/*` branch that has not yet reached `main`, manually run the `Build` workflow on `main` with both `candidate_ref` and a 40-character hexadecimal `candidate_sha`. Build uses the workflow code from `main`, verifies that the same-repository branch resolves to that SHA, checks out the exact commit, and runs the existing compilation and `lake exe test` audit.
+
+The Cache workflow accepts only successful Build runs from same-repository `main`. Before publication it validates the producer workflow SHA, actual target SHA/tree, input-tree digest, and outputs digest; a missing `LAKE_CACHE_KEY` fails strictly. All three mapping objects are PUT, GET, and byte-compared.
+
 <a id="paper-intake"></a>
 
 ## Contribute a paper
 
-Choose a paper by arXiv ID, DOI or title, or draw one from the bundled pool. The [paper contribution skill](.agents/skills/qatlib-public-paper-intake/SKILL.md) covers public duplicate checks, fixing the source edition, writing a Lean theorem and an importing consumer, updating the public catalog, and opening a PR from your fork to `quantum-atlas-ai/qatlib` on `main`.
+Choose a paper by arXiv ID, DOI or title, or draw one from the bundled pool. The [paper contribution skill](.agents/skills/qatlib-public-paper-intake/SKILL.md) covers public duplicate checks, fixing the source edition, writing a Lean theorem in the public `Qatlib` module tree, preparing an external Metadata proposal, and opening a PR from your fork to `quantum-atlas-ai/qatlib` on `main`.
 
 ```sh
 skill=.agents/skills/qatlib-public-paper-intake
-python3 "$skill/scripts/choose_paper.py" --paper 'quant-ph/0005055v1'
-python3 "$skill/scripts/choose_paper.py" --seed my-draw > ../paper-draw.json
-python3 "$skill/scripts/choose_paper.py" --replay ../paper-draw.json
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired --paper 'quant-ph/0005055v1'
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired --seed my-draw > ../paper-draw.json
+python3 "$skill/scripts/choose_paper.py" --metadata-root ../qatlib-metadata-paired --replay ../paper-draw.json
 ```
 
-The draw records the public commit, seed and candidate-pool digest. Inspect the linked modules, bibliography and open PRs for the same result. Include the fixed source URL, SHA-256, theorem or page, Lean declarations, tested commit and validation results in your PR.
+The draw records the public commit, seed and candidate-pool digest. Inspect the linked modules, bibliography and open PRs for the same result. Include the fixed source URL, SHA-256, theorem or page, exact Lean declaration FQNs, tested commit and validation results in your PR; Metadata is prepared separately from the Lean change.
 
 ## Coding & Formalization Conventions
 
@@ -58,7 +64,7 @@ lake --wfail build <YourModule>
 
 # 2. Run static style/import checks, semantic fidelity checks, and kernel axiom verification
 lake lint
-lake test
+lake exe audit
 ```
 
 ## License

@@ -185,7 +185,7 @@
     ],
     "sec_arch_eye": "Three-Layer Architecture",
     "sec_arch_h2": "Strict One-Way Dependency: Foundations ← Concepts ← Papers",
-    "sec_arch_p": "Enforced statically in ~1 second by lake lint and audited in the Lean 4 kernel by lake test.",
+    "sec_arch_p": "Enforced statically in ~1 second by lake lint and audited in the Lean 4 kernel by lake exe audit.",
     "layer_cards": {
       "foundations": {
         "count": "{dirs} dirs · {modules} modules",
