@@ -59,7 +59,8 @@ class LivePortalTests(unittest.TestCase):
 
     def test_portal_paths_fail_closed(self):
         for path in ("README.md", "docs/architecture.md", "scripts/site/metadata-reader.css",
-                     "scripts/build_live_portal.py", ".github/workflows/docs.yml"):
+                     "scripts/build_live_portal.py", ".github/workflows/docs.yml",
+                     "Qatlib/README.md", "Qatlib/Papers/Foo/README.md"):
             self.assertTrue(is_portal_path(path), path)
         for path in ("Qatlib/Foo.lean", "Qatlib.lean", "lean-toolchain", "lake-manifest.json",
                      "lakefile.toml", "scripts/Audit.lean", "docs/example.lean",
@@ -79,7 +80,11 @@ class LivePortalTests(unittest.TestCase):
                 git("add", name)
                 git("commit", "-qm", name)
                 return git("rev-parse", "HEAD")
+            (root/"Qatlib").mkdir()
+            (root/"Qatlib/README.md").write_text("generated directory index")
+            git("add", "Qatlib/README.md")
             math=commit("Qatlib.lean", "math")
+            git("rm", "Qatlib/README.md")
             docs1=commit("README.md", "docs")
             docs2=commit("README.md", "docs 2")
             self.assertEqual(list(eligible_revisions(root)), [docs2, docs1, math])

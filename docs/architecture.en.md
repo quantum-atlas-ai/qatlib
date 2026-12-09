@@ -34,3 +34,5 @@ To keep namespaces predictable and minimize compilation fan-out across thousands
 ### Independent portal updates
 
 Changes restricted to the explicit allowlist of README, page templates, readers and documentation assets may deploy GitHub Pages independently, without a mathematical library release, a new Lean cache, Metadata pairing, or tag. The deployed `site-release.json` records the mathematical revision as `revision` and the page revision as `portal_revision`. The portal uses the most recent paired mathematical revision separated only by portal commits. Changes to Lean files, toolchain, Lake configuration/locks, audit workflows or unclassified paths still require the formal release process.
+
+Generated per-directory READMEs are retired from the Lean source tree. The pinned Metadata repository and GitHub Pages provide paper, unit, theorem and relation browsing. Project documentation, mathematical source and license files remain.
