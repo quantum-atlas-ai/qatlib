@@ -6,7 +6,7 @@ import tempfile
 import subprocess
 import unittest
 
-from portal_revisions import eligible_revisions, is_portal_path
+from portal_revisions import eligible_revisions, is_portal_path, is_pair_compatible_path
 from build_live_portal import read_pinned_indexes, rewrite_docgen_links, source_inventory, verify_portal_routes
 
 
@@ -35,6 +35,14 @@ class LivePortalTests(unittest.TestCase):
         self.assertNotIn('docs/search.html',result)
         self.assertIn('href="../en/papers.html"',result)
         self.assertIn('href="../en/units.html?level=Concepts"',result)
+
+    def test_reviewed_engineering_paths_preserve_pair_but_not_portal_only_status(self):
+        self.assertTrue(is_pair_compatible_path(".github/workflows/build.yml"))
+        self.assertTrue(is_pair_compatible_path("scripts/public_receipt.py"))
+        self.assertFalse(is_portal_path(".github/workflows/build.yml"))
+        for path in ("Qatlib/Papers/X/Main.lean","scripts/audit.lean","lean-toolchain",
+                     "lake-manifest.json","lakefile.toml","unknown.py"):
+            self.assertFalse(is_pair_compatible_path(path))
 
     def test_source_inventory_does_not_parse_lean(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -88,6 +96,11 @@ class LivePortalTests(unittest.TestCase):
             docs1=commit("README.md", "docs")
             docs2=commit("README.md", "docs 2")
             self.assertEqual(list(eligible_revisions(root)), [docs2, docs1, math])
+            (root/"scripts").mkdir()
+            engineering=commit("scripts/public_receipt.py", "verification only")
+            self.assertEqual(list(eligible_revisions(root)), [engineering, docs2, docs1, math])
+            unknown=commit("unknown.py","not reviewed")
+            self.assertEqual(list(eligible_revisions(root)), [unknown])
             commit("Qatlib.lean", "changed")
             reverted=commit("Qatlib.lean", "math")
             docs3=commit("README.md", "docs 3")

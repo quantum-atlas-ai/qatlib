@@ -1,0 +1,81 @@
+name: Publish verified Staging receipt
+
+on:
+  workflow_dispatch:
+    inputs:
+      staging_run_id:
+        description: Successful actual Staging main registry export run ID
+        required: true
+        type: string
+      staging_revision:
+        description: Exact Staging Git revision producing the signed receipt
+        required: true
+        type: string
+      public_revision:
+        description: Exact already-public Qatlib Git revision with the same tree
+        required: true
+        type: string
+      public_ref:
+        description: Optional canonical Public next/* branch (before PR creation)
+        required: false
+        type: string
+      public_pr:
+        description: Optional open same-repository Public PR number; omit both to require current Public main
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: qatlib-signed-receipt-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'quantum-atlas-ai/qatlib-staging' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STAGE_RUN: ${{ inputs.staging_run_id }}
+      STAGE_REV: ${{ inputs.staging_revision }}
+      PUBLIC_REV: ${{ inputs.public_revision }}
+      PUBLIC_REF: ${{ inputs.public_ref }}
+      PUBLIC_PR: ${{ inputs.public_pr }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Admit actual successful producer and already-public exact tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/receipt_publication.py admit --run-id "$STAGE_RUN" \
+            --staging-revision "$STAGE_REV" --public-revision "$PUBLIC_REV" \
+            --public-ref "$PUBLIC_REF" --public-pr "$PUBLIC_PR" --out "$RUNNER_TEMP/admission.json"
+          git merge-base --is-ancestor "$STAGE_REV" HEAD
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.staging_run_id }}
+          name: qatlib-verified-registry-${{ inputs.staging_revision }}
+          path: ${{ runner.temp }}/verified-receipt
+      - name: Verify immutable signed receipt and publish only its already-public tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGING_PUBLIC_KEY: ${{ vars.QATLIB_STAGE_RECEIPT_PUBLIC_KEY }}
+          STAGING_PLATFORM: ${{ vars.QATLIB_STAGE_RECEIPT_PLATFORM }}
+          LAKE_CACHE_KEY: ${{ secrets.LAKE_CACHE_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$STAGING_PUBLIC_KEY"
+          test -n "$STAGING_PLATFORM"
+          test -n "$LAKE_CACHE_KEY"
+          printf '%s\n' "$STAGING_PUBLIC_KEY" > "$RUNNER_TEMP/approved-key.pem"
+          printf '%s\n' "$STAGING_PLATFORM" > "$RUNNER_TEMP/approved-platform.json"
+          python3 scripts/receipt_publication.py publish --repo . --admission "$RUNNER_TEMP/admission.json" \
+            --evidence "$RUNNER_TEMP/verified-receipt" --key "$RUNNER_TEMP/approved-key.pem" \
+            --platform "$RUNNER_TEMP/approved-platform.json" --temp "$RUNNER_TEMP"
