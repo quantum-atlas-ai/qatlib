@@ -14,6 +14,30 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-12-09.2] — Purity Estimation and Quantum Algorithm Circuits
+
+### Added
+
+* **Papers — Purification-assisted estimation.** Formalize the single-copy
+  adaptive purity lower bound for rank-at-most-two inputs with dimension at
+  least four, together with the finite Haar likelihood comparison. Add
+  measured small-register purity and cooling, flag-conditioned observable
+  readout, and an environment-only Choi purity estimator.
+* **Papers — Time-dependent simulation.** Formalize discrete-clock Fourier
+  evolution, a finite Gaussian cutoff estimate, joint block encodings, and
+  a counted simulation word under the stated oracle and scaling hypotheses.
+* **Papers — Quantum algorithm readouts.** Add the measured dynamic-programming
+  instruction and partial-reflection words, finite-field phase tests and
+  basis readout, and measured projector-rank and persistent Betti estimates
+  under the stated gap and resource promises.
+
+### Changed
+
+* Verification receipt publication uses a shallow checkout at the required
+  revision before verifying the signed evidence and cache mapping.
+
+---
+
 ## [2026-12-09] — Single-Library Verification and Randomized Measurement Results
 
 ### Added
