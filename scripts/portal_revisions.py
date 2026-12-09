@@ -24,6 +24,9 @@ def is_portal_path(path: str) -> bool:
     if path in PORTAL_FILES:
         return True
     p = PurePosixPath(path)
+    # Retiring derived per-directory indexes does not change Lean sources.
+    if path.startswith("Qatlib/") and p.name == "README.md":
+        return True
     if path.startswith(".agents/skills/qatlib-public-paper-intake/"):
         return p.suffix.lower() in {".md", ".txt", ".py"}
     return (
