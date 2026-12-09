@@ -109,7 +109,22 @@ name = "test"
     def test_release_audit_and_periodic_public_replay_are_separate(self):
         build = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
         replay = (ROOT / ".github/workflows/kernel-replay.yml").read_text(encoding="utf-8")
-        self.assertIn("run: lake exe audit", build)
+        audit_step = build.split("      - name: Run kernel soundness and transitive axiom audit", 1)[1].split("      - name:", 1)[0]
+        self.assertIn("lake exe audit", audit_step)
+        self.assertIn("set -o pipefail", audit_step)
+        self.assertNotIn("continue-on-error", audit_step)
+        # Only a successfully verified exact signed Staging receipt may
+        # replace the local audit; ordinary/native cache hits never do.
+        self.assertEqual(
+            [line.strip() for line in audit_step.splitlines() if line.strip().startswith("if:")],
+            ["if: steps.receipt.outputs.reuse != 'true'"],
+        )
+        preflight = build.split("      - name: Try an independently trusted exact Staging receipt",1)[1].split("      - name:",1)[0]
+        self.assertIn("github.repository == 'quantum-atlas-ai/qatlib'", preflight)
+        self.assertIn("steps.check_r2.outputs.hit_kind == 'exact'", preflight)
+        self.assertIn("scripts/public_receipt.py", preflight)
+        self.assertIn("echo 'reuse=true'", preflight)
+        self.assertNotIn("|| true", audit_step)
         self.assertNotIn("lake exe test", build + replay)
         self.assertNotIn("QatlibTests", build + replay)
         self.assertNotIn("kernel-replay", build)
