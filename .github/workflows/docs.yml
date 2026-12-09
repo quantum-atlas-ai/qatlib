@@ -9,8 +9,10 @@ on:
       - '.agents/skills/qatlib-public-paper-intake/**'
       - 'CHANGELOG.md'
       - 'docs/**'
+      - 'scripts/portal_revisions.py'
       - 'scripts/build_live_portal.py'
       - 'scripts/build_site.py'
+      - 'scripts/README*'
       - 'scripts/site/**'
       - '.github/assets/**'
       - '.github/workflows/docs.yml'
@@ -19,9 +21,11 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'scripts/portal_revisions.py'
       - 'scripts/build_live_portal.py'
       - 'scripts/test_live_portal.py'
       - 'scripts/build_site.py'
+      - 'scripts/README*'
       - 'scripts/site/**'
       - '.github/workflows/docs.yml'
 
@@ -56,8 +60,7 @@ jobs:
     if: >-
       github.repository == 'quantum-atlas-ai/qatlib' &&
       github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
-      vars.QATLIB_SKIP_PAGES != 'true' &&
-      (github.event_name != 'repository_dispatch' || github.event.client_payload.public_commit == github.sha)
+      vars.QATLIB_SKIP_PAGES != 'true'
     needs: check
     runs-on: ubuntu-latest
     outputs:
@@ -65,15 +68,31 @@ jobs:
       manifest: ${{ steps.portal.outputs.manifest }}
     steps:
       - uses: actions/checkout@v4
-      - name: Locate the exact companion Metadata release
+        with:
+          fetch-depth: 0
+      - name: Locate the companion Metadata release for the mathematical revision
         id: pair
         env:
           GH_TOKEN: ${{ github.token }}
-          TARGET: ${{ github.sha }}
+          HEAD_REV: ${{ github.sha }}
+          DISPATCH_REV: ${{ github.event.client_payload.public_commit }}
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          if ! gh release view "qatlib-$TARGET" --repo "$METADATA_REPOSITORY" >/dev/null 2>&1; then
+          candidates=$(python3 scripts/portal_revisions.py --head "$HEAD_REV")
+          TARGET=
+          while IFS= read -r candidate; do
+            if gh release view "qatlib-$candidate" --repo "$METADATA_REPOSITORY" >/dev/null 2>&1; then
+              TARGET=$candidate
+              break
+            fi
+          done <<< "$candidates"
+          if [[ "$EVENT" == repository_dispatch && "$TARGET" != "$DISPATCH_REV" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Ignoring stale or mismatched pairing dispatch." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ -z "$TARGET" ]]; then
             if [[ "$EVENT" == push ]]; then
               echo "ready=false" >> "$GITHUB_OUTPUT"
               echo "Waiting for the exact companion Metadata release." >> "$GITHUB_STEP_SUMMARY"
@@ -90,6 +109,7 @@ jobs:
           PY
           meta=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["metadata_commit"])' "$RUNNER_TEMP/metadata-pairing.json")
           git ls-remote "https://github.com/$METADATA_REPOSITORY.git" "refs/tags/qatlib-$TARGET" "refs/tags/qatlib-$TARGET^{}" | cut -f1 | grep -Fx "$meta"
+          echo "Portal revision: $HEAD_REV; mathematical revision: $TARGET" >> "$GITHUB_STEP_SUMMARY"
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: Generate only page shells and verify routes
         id: portal
