@@ -35,7 +35,7 @@ concurrency:
 jobs:
   publish:
     if: github.repository == 'quantum-atlas-ai/qatlib-staging' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.QATLIB_LIGHT_RUNNERS || '["ubuntu-latest"]') }}
     timeout-minutes: 15
     env:
       STAGE_RUN: ${{ inputs.staging_run_id }}
@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
           persist-credentials: false
       - name: Admit actual successful producer and already-public exact tree
         env:
@@ -56,7 +56,23 @@ jobs:
           python3 scripts/receipt_publication.py admit --run-id "$STAGE_RUN" \
             --staging-revision "$STAGE_REV" --public-revision "$PUBLIC_REV" \
             --public-ref "$PUBLIC_REF" --public-pr "$PUBLIC_PR" --out "$RUNNER_TEMP/admission.json"
-          git merge-base --is-ancestor "$STAGE_REV" HEAD
+      - name: Check whether the admitted producer is in the shallow history
+        id: ancestry
+        run: |
+          set -euo pipefail
+          if git cat-file -e "$STAGE_REV^{commit}" 2>/dev/null && git merge-base --is-ancestor "$STAGE_REV" HEAD; then
+            echo "proven=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "proven=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Fetch complete history for a producer outside the shallow history
+        if: steps.ancestry.outputs.proven != 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the admitted producer to be an ancestor
+        run: git merge-base --is-ancestor "$STAGE_REV" HEAD
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
