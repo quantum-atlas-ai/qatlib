@@ -2184,7 +2184,7 @@ a:hover { color: var(--brand-hover); }
   padding-top: 24px;
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 16px;
 }
 .metric-item {
@@ -3554,6 +3554,7 @@ def build_home_body(
     areas: list[dict[str, Any]],
     bibtex_str: str,
     kpi_html: str | None = None,
+    theorem_count: int | None = None,
 ) -> str:
     page_prefix = root_prefix + url_for(lang)
     docs_prefix = f"{root_prefix}docs/"
@@ -3577,7 +3578,9 @@ def build_home_body(
     t = strings_for(lang)["home"]
     cta_papers = t["cta_papers"].format(count=bib_count)
     cap1 = t["cap1"].format(toolchain=toolchain_tag)
-    metrics = zip((total_mods, p_dirs, f"{bib_count:,}", "0", toolchain_tag), t["metrics"], strict=True)
+    metrics = list(zip((total_mods, p_dirs, f"{bib_count:,}", "0", toolchain_tag), t["metrics"], strict=True))
+    if theorem_count is not None:
+        metrics.insert(1, (f"{theorem_count:,}", "公开定理（含引理）" if lang == "zh" else "Public theorems &amp; lemmas"))
     layer_cards = []
     for layer in PANEL_LAYERS:
         card = t["layer_cards"][layer.lower()]

@@ -30,3 +30,7 @@ To keep namespaces predictable and minimize compilation fan-out across thousands
 - **Strict `UpperCamelCase` module paths**: Every directory and `.lean` file stem uses `UpperCamelCase` (e.g., `Qatlib/Concepts/QsvtCore/`, `Qatlib/Papers/GroverSearch96/`).
 - **Topic-focused splitting of definitions and proofs**: In multi-file directories, core data structures and model definitions live in `Defs.lean`, `*Defs.lean`, or `Basic.lean`, technical lemmas are split into focused topic files, and paper endpoint theorems are grouped under `MainResults/`.
 - **Targeted leaf imports**: `Qatlib.Foundations`, `Qatlib.Concepts`, and `Qatlib.Papers` serve as directory/namespace prefixes; modules should import the specific leaf modules they need (e.g., `import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence`) rather than the top-level `Qatlib` umbrella module.
+
+### Independent portal updates
+
+Changes restricted to the explicit allowlist of README, page templates, readers and documentation assets may deploy GitHub Pages independently, without a mathematical library release, a new Lean cache, Metadata pairing, or tag. The deployed `site-release.json` records the mathematical revision as `revision` and the page revision as `portal_revision`. The portal uses the most recent paired mathematical revision separated only by portal commits. Changes to Lean files, toolchain, Lake configuration/locks, audit workflows or unclassified paths still require the formal release process.

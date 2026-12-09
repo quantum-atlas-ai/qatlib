@@ -6,6 +6,7 @@ import tempfile
 import subprocess
 import unittest
 
+from portal_revisions import eligible_revisions, is_portal_path
 from build_live_portal import read_pinned_indexes, rewrite_docgen_links, source_inventory, verify_portal_routes
 
 
@@ -55,6 +56,40 @@ class LivePortalTests(unittest.TestCase):
             self.assertEqual(verify_portal_routes(root),[])
             (root/"papers/P/index.html").write_text('<a href="../missing/">Bad</a>')
             self.assertEqual(len(verify_portal_routes(root)),1)
+
+    def test_portal_paths_fail_closed(self):
+        for path in ("README.md", "docs/architecture.md", "scripts/site/metadata-reader.css",
+                     "scripts/build_live_portal.py", ".github/workflows/docs.yml"):
+            self.assertTrue(is_portal_path(path), path)
+        for path in ("Qatlib/Foo.lean", "Qatlib.lean", "lean-toolchain", "lake-manifest.json",
+                     "lakefile.toml", "scripts/Audit.lean", "docs/example.lean",
+                     "docs/references.bib", ".github/workflows/build.yml", "unknown.py"):
+            self.assertFalse(is_portal_path(path), path)
+
+    def test_eligible_history_stops_at_math_even_if_reverted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+            git("init", "-q")
+            git("config", "user.name", "Test")
+            git("config", "user.email", "test@example.org")
+            def commit(name, content):
+                (root/name).write_text(content)
+                git("add", name)
+                git("commit", "-qm", name)
+                return git("rev-parse", "HEAD")
+            math=commit("Qatlib.lean", "math")
+            docs1=commit("README.md", "docs")
+            docs2=commit("README.md", "docs 2")
+            self.assertEqual(list(eligible_revisions(root)), [docs2, docs1, math])
+            commit("Qatlib.lean", "changed")
+            reverted=commit("Qatlib.lean", "math")
+            docs3=commit("README.md", "docs 3")
+            self.assertEqual(list(eligible_revisions(root)), [docs3, reverted])
+            git("mv", "Qatlib.lean", "README.en.md")
+            git("commit", "-qm", "rename math to docs")
+            self.assertEqual(list(eligible_revisions(root)), [git("rev-parse", "HEAD")])
 
     def test_deployment_is_not_a_docgen_build(self):
         workflow=(Path(__file__).resolve().parents[1]/".github/workflows/docs.yml").read_text()

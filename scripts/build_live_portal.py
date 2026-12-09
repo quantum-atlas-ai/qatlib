@@ -17,6 +17,7 @@ from urllib.parse import unquote, quote
 from urllib.request import urlopen
 
 import build_site as site
+from portal_revisions import eligible_revisions
 
 
 def read_pinned_indexes(receipt: dict, metadata_base: str, local: Path | None = None):
@@ -170,6 +171,9 @@ def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str
 def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
           metadata_dir: Path | None=None, metadata_base: str | None=None, check=True):
     revision=pairing["public_commit"]
+    portal_revision = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+    if revision not in eligible_revisions(repo, portal_revision):
+        raise ValueError("Metadata pairing is not for the portal revision or a portal-only ancestor")
     metadata_tag=pairing.get("metadata_tag","qatlib-"+revision)
     source_repository="quantum-atlas-ai/qatlib"
     base=metadata_base or f"https://raw.githubusercontent.com/{metadata_repository}/{pairing['metadata_commit']}/metadata/"
@@ -190,7 +194,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     for p in site.FAVICON_ASSETS.iterdir():
         if p.suffix in (".png",".ico") or p.name==site.ADAPTIVE_FAVICON:shutil.copy2(p,output/p.name)
 
-    site.package_intake(repo,output,revision)
+    site.package_intake(repo,output,portal_revision)
     toolchain=site.read_lean_toolchain(repo)
     tag=toolchain.split(":")[-1]
     _,bib=site.parse_references_bib(repo/"docs/references.bib")
@@ -227,7 +231,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
             loc=info["prefix"];suffix=info["md_suffix"];readme=repo/f"README{suffix}.md"
             areas,bibtex=site.parse_readme_areas_and_bibtex(readme)
             pref=site.root_relative(loc+"index.html")
-            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=len(bib),areas=areas,bibtex_str=bibtex,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang))
+            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=len(bib),areas=areas,bibtex_str=bibtex,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang), theorem_count=theorem_count)
             page(lang,"index.html","Qatlib",home)
             for slug,source_file in (("getting-started.html",f"docs/getting-started{suffix}.md"),("architecture.html",f"docs/architecture{suffix}.md"),("contributing.html",f"CONTRIBUTING{suffix}.md"),("changelog.html","CHANGELOG.md")):
                 title,prose,toc=site.process_markdown_guide(repo/source_file,repo,lang,pref)
@@ -262,7 +266,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     pages=sorted(output.rglob("*.html"))
     digest=hashlib.sha256()
     for p in pages:digest.update(p.relative_to(output).as_posix().encode()+b"\0"+hashlib.sha256(p.read_bytes()).digest())
-    release={"revision":revision,"toolchain":toolchain,"metadata":{"tag":metadata_tag,"revision":pairing["metadata_commit"],"sha256":pairing["tree_sha256"],"base":base},"metadataV4":{"papers":len(papers),"units":len(units),"theorems":theorem_count},"readerHtml":{"pages":len(pages),"sha256":digest.hexdigest()},"mode":"live-metadata","api":None}
+    release={"revision":revision,"portal_revision":portal_revision,"toolchain":toolchain,"metadata":{"tag":metadata_tag,"revision":pairing["metadata_commit"],"sha256":pairing["tree_sha256"],"base":base},"metadataV4":{"papers":len(papers),"units":len(units),"theorems":theorem_count},"readerHtml":{"pages":len(pages),"sha256":digest.hexdigest()},"mode":"live-metadata","api":None}
     (output/"site-release.json").write_text(json.dumps(release,indent=2)+"\n")
     if check:
         for lang,info in site.LOCALES.items():

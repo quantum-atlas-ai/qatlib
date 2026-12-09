@@ -30,3 +30,7 @@
 - **严格 `UpperCamelCase` 模块路径**：所有目录与 `.lean` 文件名均采用大驼峰命名（如 `Qatlib/Concepts/QsvtCore/`、`Qatlib/Papers/GroverSearch96/`），不包含下划线或编号前缀。
 - **定义与证明按主题拆分**：在多文件子目录中，核心数据结构与模型定义通常置于 `Defs.lean`、`*Defs.lean` 或 `Basic.lean` 中，专题引理按数学子主题拆分为独立模块，论文的核心结论定理汇总于 `MainResults/` 子目录下，避免单文件过大。
 - **按需导入叶模块**：`Qatlib.Foundations`、`Qatlib.Concepts`、`Qatlib.Papers` 为目录层级前缀；库内与下游模块推荐按需精确导入具体叶模块（如 `import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence`），仅在需要全库符号时导入顶层聚合入口 `import Qatlib`。
+
+### 独立页面更新
+
+仅修改 README、页面模板、阅读器或其他明确列入允许清单的文档资源时，可以单独部署 GitHub Pages，不进行数学库发版，也不产生新的 Lean 缓存、Metadata 配对或标签。线上 `site-release.json` 分别记录数学库提交 `revision` 和页面提交 `portal_revision`。页面从最近可用且仅隔着页面提交的数学库版本读取固定 Metadata；Lean 文件、工具链、Lake 配置/锁、审计流程和未分类的文件修改仍需按正式发版流程处理。
