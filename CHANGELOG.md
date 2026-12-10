@@ -14,6 +14,27 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-12-10] — Graph Queries, Decoding, and Randomized Simulation
+
+### Added
+
+* **Papers — Graph queries.** Add coherent cut-product and degree queries,
+  finite center-sampling bounds, minimum-cut survival under uniform star
+  contraction, and query accounting for the two degree regimes.
+* **Papers — Surface-code decoding.** Formalize half-edge syndrome
+  validation, leaf elimination, logical correction for pure erasures,
+  and the mixed-distance minimum-weight benchmark. Count support writes
+  and weighted parent-pointer operations.
+* **Papers — Quantum LDPC decoding.** Formalize dense binary elimination,
+  ordered-statistics trial search, BP postprocessing, and the encoded
+  dimension of generalized bicycle codes.
+* **Papers — Randomized simulation and kicked dynamics.** Add finite
+  qDRIFT conjugation, conditioned integer interpolation, geometric bias
+  and a counted measurement budget. Verify the finite cutoff pulse word
+  for the kicked Kerr oscillator.
+
+---
+
 ## [2026-12-09.2] — Purity Estimation and Quantum Algorithm Circuits
 
 ### Added
