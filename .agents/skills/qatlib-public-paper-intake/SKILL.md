@@ -9,7 +9,9 @@ Use a public checkout of `quantum-atlas-ai/qatlib`. The helpers use Python 3.11+
 
 ## Select and check the paper
 
-For a supplied PDF, read its title page and use the arXiv work, DOI or title to look it up. Start a new contribution from a released public commit on `main`. Record its commit, `lean-toolchain` and `lake-manifest.json`. Use a clean official Metadata Git checkout at `qatlib-<that-public-commit>`; the reader verifies both the tag and the manifest pin and never falls back to a bundled catalog. Keep draw receipts and source files outside the checkout.
+For a supplied PDF, read its title page and use the arXiv work, DOI or title to look it up. Start from a released Qatlib commit on `main`. Record its full SHA, `lean-toolchain` and `lake-manifest.json`. Find the [Metadata release](https://github.com/quantum-atlas-ai/qatlib-metadata/releases) tagged `qatlib-<that-public-commit>` and check both commits against its `metadata-pairing.json`. Use a clean Metadata checkout at this tag. The reader verifies the tag and manifest pin. Keep draw receipts and source files outside the checkout.
+
+The selector defaults to `HEAD`. If your checkout includes later portal changes, pass `--revision <paired Qatlib SHA>` for a lookup or a new draw. Use the `revision` field in [the portal manifest](https://quantum-atlas-ai.github.io/qatlib/site-release.json). Draw replay uses the revision in the saved receipt.
 
 ```sh
 # A supplied arXiv work or edition, DOI, public catalog key or title
@@ -33,7 +35,7 @@ For a partial formalization, identify the precise new obligation and coordinate 
 
 ## Work on an assigned statement
 
-When a planner has opened a draft PR, use its pinned Qatlib version, source locator and Lean statements. Fill the assigned proofs on that branch. For a multi-file submission, include every file in the scoped build and axiom audit, including independent appendices. The collector checks the original types and records the accepted names and source locations in the batch metadata at integration. Public contributors use the external Metadata v4 checkout pinned to their exact Qatlib release. The external Metadata reader is authoritative; historical bundled data is not a fallback.
+When a planner has opened a draft PR, use its pinned Qatlib version, source locator and Lean statements. Fill the assigned proofs on that branch. For a multi-file submission, include every file in the scoped build and axiom audit, including independent appendices. The collector checks the original types and records the accepted names and source locations in the batch metadata at integration.
 
 ## From the source to a Lean consumer
 
@@ -60,14 +62,35 @@ lake exe audit Qatlib.Papers.PaperKey.Block.Result
 lake --no-build lean ../PaperConsumer.lean
 ```
 
-Report the exact commands, their outcomes, the commit tested, the exported declaration names and any importing consumer. Record failed or unavailable gates explicitly. The full integration audit and periodic kernel replay remain maintainer acceptance gates.
+Report the exact commands, their outcomes, the commit tested, the exported declaration names and any importing consumer. Record failed or unavailable checks explicitly. Maintainers run the full integration axiom audit. The public repository runs kernel replay separately on a schedule. Contribution and release checks do not wait for it.
+
+## Prepare a Metadata proposal
 
 After testing the committed candidate, prepare the complete Metadata v4
 Paper JSON using the shared schemas. It must contain the fixed source
 digest, natural-language claims and source locators, actual FQN bindings
-(or supplemental results), and four paper-level coverage assessments.
+(or supplemental results), and four independent paper-level assessments in
+`coverage_claims`. Compare the proved declarations with the fixed source.
+
+| Dimension | What to check |
+| --- | --- |
+| `math` | Hypotheses, quantifiers, model, correctness and error bounds. |
+| `asymptotic` | Complexity bounds as size or precision changes, including direction and computational model. |
+| `circuit` | Gate sequences, oracles, register operations and compilation semantics. |
+| `resource` | Costs in the source's units, including expected or worst-case assumptions. |
+
+For each applicable dimension, record the original `target` and explain the
+proved scope and remaining gaps in `boundary`. Grade the whole dimension
+independently of theorem counts. A means full coverage, B a proved core
+with specific gaps, C partial results or prerequisites, and D an applicable
+target with no direct proof yet. Explain any `+` or `-` qualifier. A, B and C
+including their variants require at least one actual `covered_by[].fqn`.
+Use `not_applicable` only when the source has no target in that dimension,
+give a `reason` and leave its evidence empty.
+
 Export the actual compiled declaration registry for every module of the
-Paper using the shared Metadata tool and actual compiled artifacts (include any other modules that supply cited binding evidence). For example:
+Paper using the shared Metadata tool and actual compiled artifacts. Include
+any other modules that supply cited binding evidence in the module list.
 
 ```sh
 git ls-files -- Qatlib/Papers/PaperKey | grep '\.lean$' > ../paper-modules.txt
@@ -75,8 +98,8 @@ qatlib-metadata declarations --repo-root . --commit "$(git rev-parse HEAD)" \
   --namespace Qatlib --modules ../paper-modules.txt --out ../declarations.jsonl
 ```
 
-Submit a digest-bound **proposal** outside
-the Lean checkout, not a modification of bundled legacy JSON:
+Create a digest-bound **proposal** outside the Lean checkout using the paired
+Metadata checkout and the registry from the tested commit.
 
 ```sh
 python3 "$skill/scripts/register_paper.py" --key PaperKey \

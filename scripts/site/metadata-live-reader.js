@@ -44,7 +44,8 @@
   const stat = (count,label) => {const d=node('div',null,'mr-stat');d.append(node('strong',count),document.createTextNode(label));return d;};
   const stats = (rows) => {const d=node('div',null,'mr-stats');d.append(...rows.map(([count,label])=>stat(count,label)));return d;};
   const titled = (label,value) => {const p=node('p');p.append(node('strong',label+' '),document.createTextNode(value||''));return p;};
-  const anchors = (rows) => lines(rows.map(r=>link(r.fqn,'#'+encodeURIComponent(r.fqn),'mr-fqn-link')));
+  const declarationLink = row => link(row.fqn,'#'+encodeURIComponent(row.fqn),'mr-fqn-link');
+  const anchors = rows => lines(rows.map(declarationLink));
   // Preserve anchor URLs and all records while providing a persistent, accessible section index.
   function sectionLayout(labels) {
     const children=Array.from(root.children);
@@ -117,25 +118,60 @@
     });
     active('overview');requestUpdate();
   }
-  function coverageCards(coverage) {
+  const dimensions = [
+    ['math', t('Mathematical content','数学内容')],
+    ['asymptotic', t('Asymptotic bounds','渐近复杂度')],
+    ['circuit', t('Circuit realization','电路实现')],
+    ['resource', t('Resource estimates','资源开销')],
+  ];
+  const gradeLabel = rank => rank === 'not_applicable' ? 'N/A' : rank;
+  const evidenceLabels = {
+    full: t('Full','完整覆盖'),
+    equivalent: t('Equivalent','等价表述'),
+    restricted: t('Restricted','受限情形'),
+    partial_support: t('Partial support','部分支持'),
+    generalization: t('Generalization','推广'),
+  };
+  function gradeBadge(rank) {
+    const badge=node('span',gradeLabel(rank),'mr-grade');
+    badge.dataset.grade=badge.textContent;
+    badge.setAttribute('aria-label',t('Grade ','等级 ')+badge.textContent);
+    return badge;
+  }
+  function evidenceItem(row) {
+    const item=node('div');
+    item.append(declarationLink(row));
+    if(row.coverage)item.append(node('span',' · '+(evidenceLabels[row.coverage]||row.coverage),'mr-muted'));
+    if(row.note)item.append(node('p',row.note));
+    if(row.file)item.append(link(row.file,source(row.file),'mr-source'));
+    return item;
+  }
+  function coverageCards(coverage,theorems) {
     const grades=node('div',null,'mr-grades');
-    const dims=[['math',t('Mathematical content','数学内容')],['asymptotic',t('Asymptotic bounds','渐近复杂度')],['circuit',t('Circuit realization','电路实现')],['resource',t('Resource estimates','资源开销')]];
-    for(const [dim,title] of dims) {
+    const notes=new Map(theorems.map(row=>[row.fqn,row.note]));
+    for(const [dim,title] of dimensions) {
       const g=coverage[dim],card=node('article',null,'mr-card');
       card.dataset.dimension=dim;
       const head=node('div',null,'mr-grade-header');
-      const rank=node('span',g.rank==='not_applicable'?'N/A':g.rank,'mr-grade');
-      rank.dataset.grade=rank.textContent;
-      rank.setAttribute('aria-label',t('Grade ','评级 ')+rank.textContent);
-      head.append(node('h3',title),rank);card.append(head);
+      head.append(node('h3',title),gradeBadge(g.rank));card.append(head);
       if(g.rank==='not_applicable'){card.append(node('p',g.reason));}
       else {
-        card.append(titled(t('Target','目标'),g.target),titled(t('Boundary','边界'),g.boundary));
-        const evidence=node('details',null,'mr-grade-evidence');
+        // Keep the reviewer's combined scope and gap assessment intact.
         const rows=g.covered_by||[];
-        evidence.append(node('summary',t('Linked evidence','关联证据')+' ('+rows.length+')'));
-        evidence.append(rows.length?anchors(rows):empty(t('No linked evidence.','无关联证据。')));
-        card.append(evidence);
+        const example=rows[0];
+        if(example) {
+          const note=example.note||notes.get(example.fqn);
+          if(note)card.append(titled(t('Proved scope (example)','已证范围示例'),note));
+          const declaration=titled(t('Representative declaration','代表声明'));
+          declaration.append(declarationLink(example));
+          card.append(declaration);
+        } else card.append(empty(t('No declaration linked for this dimension.','此维度没有关联声明。')));
+        card.append(titled(t('Target','原文目标'),g.target),titled(t('Scope and gaps','已证范围与缺口'),g.boundary));
+        if(rows.length) {
+          const evidence=node('details',null,'mr-grade-evidence');
+          evidence.append(node('summary',t('All evidence','完整证据')+' ('+rows.length+')'),lines(rows.map(evidenceItem)));
+          card.append(evidence);
+        }
       }
       grades.append(card);
     }
@@ -191,32 +227,93 @@
     search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let n=0;for(let i=0;i<rows.length;i++){cards[i].hidden=!(rows[i].fqn+' '+rows[i].note).toLowerCase().includes(q);if(!cards[i].hidden)n++;}result.textContent=n+' / '+rows.length;});
     d.append(search,result,content);return d;
   }
+  function catalogCoverage(grades) {
+    const list=node('dl',null,'mr-catalog-grades');
+    for(const [dim,title] of dimensions) {
+      const row=node('div'), value=node('dd');
+      row.dataset.dimension=dim;
+      value.append(gradeBadge(grades[dim]));
+      row.append(node('dt',title),value);
+      list.append(row);
+    }
+    return list;
+  }
+  function gradeOptions() {
+    const bands=['A','B','C','D'];
+    return [
+      ['',t('All grades','全部等级')],
+      ...bands.map(b=>['band:'+b,t(b+' band',b+' 主档')+' ('+b+'+, '+b+', '+b+'-)']),
+      ...bands.flatMap(b=>[b+'+',b,b+'-'].map(g=>[g,t('Exactly ','精确等级 ')+g])),
+      ['not_applicable',gradeLabel('not_applicable')],
+    ];
+  }
+  function matchesGrade(grades,dimension,grade) {
+    if(!grade)return true;
+    return dimensions.some(([key])=>{
+      if(dimension&&key!==dimension)return false;
+      const rank=grades[key];
+      return grade.startsWith('band:') ? rank[0]===grade.slice(5) : rank===grade;
+    });
+  }
   function catalog(papers,units,domainData,grades) {
     const isPaper=kind==='papers', rows=isPaper?papers:units;
     const filters=node('div',null,'mr-filter'), cards=node('div',null,'mr-catalog'), status=node('p',null,'mr-muted');
-    function input(label,options) {const holder=node('label',label);const c=node(options?'select':'input');if(options)for(const [v,t] of options){const o=node('option',t);o.value=v;c.append(o);}else c.type='search';holder.append(c);filters.append(holder);return c;}
-    const search=input('Search'), level=input('Level', [['','All'],['Concepts','Concepts'],['Foundations','Foundations']]);
-    const grade=input('Grade',[['','All grades'],...Array.from(new Set(Object.values(grades).flatMap(Object.values))).sort().map(v=>[v,v])]);
-    const domain=input('Domain',[['','All domains'],...(domainData.domains||[]).map(d=>[d.id,d.title])]);
-    level.parentElement.hidden=isPaper;grade.parentElement.hidden=!isPaper;domain.parentElement.hidden=isPaper;
-    const all=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>{
-      const a=link('',isPaper?paperRoute(key):unitRoute(row.level,key));a.dataset.readerItem='';
-      a.append(node('span',key,'mr-pill'),node('h3',row.title),node('p',isPaper?row.year+' · '+row.claims+' claims · '+row.theorems+' theorems · '+row.supplemental_results+' supplemental':row.level+' · '+row.domains.length+' domains','mr-muted'));
-      if(isPaper)a.append(node('p',Object.values(grades[key]||{}).join(' · ')));
-      cards.append(a);return {a,row,key};
-    });
+    function input(name,label,options) {
+      const holder=node('label',label), control=node(options?'select':'input');
+      control.dataset.readerFilter=name;
+      if(options)for(const [value,text] of options) {
+        const option=node('option',text);option.value=value;control.append(option);
+      } else control.type='search';
+      holder.append(control);filters.append(holder);return control;
+    }
+    const search=input('search',t('Search','搜索'));
     const query=new URL(location.href).searchParams;
     search.value=query.get('q')||'';
-    if(!isPaper&&['Concepts','Foundations'].includes(query.get('level')))level.value=query.get('level');
-    const apply=()=>{let n=0;const q=search.value.toLowerCase();for(const {a,row,key} of all){const g=Object.values(grades[key]||{});a.hidden=!(key+' '+row.title+' '+(row.authors||[]).join(' ')+' '+(row.year||'')+' '+g.join(' ')).toLowerCase().includes(q)||(!isPaper&&level.value&&row.level!==level.value)||(!isPaper&&domain.value&&!row.domains.includes(domain.value))||(isPaper&&grade.value&&!g.includes(grade.value));if(!a.hidden)n++;}status.textContent=n+' / '+all.length;};
-    for(const c of [search,level,grade,domain])c.addEventListener(c===search?'input':'change',apply);
-    root.replaceChildren(node('h1',isPaper?'Papers':'Units'),filters,status,cards);apply();
+    let matches;
+    if(isPaper) {
+      const dimension=input('dimension',t('Coverage dimension','覆盖维度'),[['',t('Any dimension','任一维度')],...dimensions]);
+      const grade=input('grade',t('Coverage grade','覆盖等级'),gradeOptions());
+      matches=key=>matchesGrade(grades[key],dimension.value,grade.value);
+    } else {
+      const level=input('level',t('Level','层级'),[['',t('All levels','全部层级')],['Concepts','Concepts'],['Foundations','Foundations']]);
+      const domain=input('domain',t('Domain','领域'),[['',t('All domains','全部领域')],...(domainData.domains||[]).map(d=>[d.id,d.title])]);
+      if(['Concepts','Foundations'].includes(query.get('level')))level.value=query.get('level');
+      matches=key=>(!level.value||rows[key].level===level.value)&&(!domain.value||rows[key].domains.includes(domain.value));
+    }
+    const all=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>{
+      const a=link('',isPaper?paperRoute(key):unitRoute(row.level,key));a.dataset.readerItem='';
+      const info=isPaper
+        ? [row.year,row.claims+t(' claims',' 条原文声明'),row.theorems+t(' theorems',' 条定理'),row.supplemental_results+t(' supplemental',' 项补充结果')]
+        : [row.level,row.domains.length+t(' domains',' 个领域')];
+      const summary=node('p',null,'mr-muted mr-catalog-summary');
+      for(const part of info)summary.append(node('span',part));
+      a.append(node('span',key,'mr-pill'),node('h3',row.title),summary);
+      const terms=[key,row.title,...(row.authors||[]),row.year];
+      if(isPaper) {
+        a.append(catalogCoverage(grades[key]));
+        terms.push(...dimensions.map(([dim])=>gradeLabel(grades[key][dim])));
+      }
+      cards.append(a);return {a,key,text:terms.join(' ').toLowerCase()};
+    });
+    const apply=()=>{
+      let n=0;
+      const q=search.value.trim().toLowerCase();
+      for(const {a,key,text} of all) {
+        a.hidden=!text.includes(q)||!matches(key);
+        if(!a.hidden)n++;
+      }
+      status.textContent=n+' / '+all.length;
+    };
+    status.setAttribute('role','status');
+    search.addEventListener('input',apply);
+    filters.addEventListener('change',apply);
+    root.replaceChildren(node('h1',isPaper?t('Papers','论文'):t('Units','单元')),filters,status,cards);apply();
   }
   async function paperPage(papers,units) {
     const [p,view]=await Promise.all([get('papers/'+encodeURIComponent(id)+'.json'),get('reader/papers/'+encodeURIComponent(id)+'.json')]);
     if(p.id!==id||view.id!==id)throw Error('Paper identity mismatch');
     const rows=view.theorems;
-    root.replaceChildren(link('Papers',route('papers.html')),node('h1',p.title),node('p',p.authors.join(', ')+' · '+p.year+(p.venue?' · '+p.venue:'')),node('p',p.summary||''));
+    root.replaceChildren(link(t('Papers','论文'),route('papers.html')),node('h1',p.title),node('p',p.authors.join(', ')+' · '+p.year+(p.venue?' · '+p.venue:'')),node('p',p.summary||''));
     const refs=node('div',null,'mr-links');
     if(p.doi)refs.append(link('DOI','https://doi.org/'+p.doi));
     if(p.arxiv_id)refs.append(link('arXiv','https://arxiv.org/abs/'+p.arxiv_id));
@@ -224,8 +321,8 @@
     for(const s of p.source.supplements||[])refs.append(link(s.title||'Supplement',s.url));
     root.append(refs,node('p',[p.source.kind,p.source.version,p.source.edition,p.source.commit,p.source.sha256].filter(Boolean).join(' · '),'mr-muted mr-source'));
     const map=new Map();for(const b of p.theorem_bindings){for(const k of [...b.claims,...(b.supplemental?[b.supplemental]:[])]){if(!map.has(k))map.set(k,[]);map.get(k).push({fqn:b.fqn});}}
-    root.append(stats([[p.claims.length,'Claims'],[p.claims.filter(c=>map.has(c.id)).length,'Linked claims'],[rows.length,'Theorems'],[p.supplemental_results.length,'Supplemental']]));
-    root.append(h(t('Coverage','四维评分'),'coverage'),coverageCards(p.coverage_claims));
+    root.append(stats([[p.claims.length,t('Claims','原文声明')],[p.claims.filter(c=>map.has(c.id)).length,t('Linked claims','已关联声明')],[rows.length,t('Theorems','定理')],[p.supplemental_results.length,t('Supplemental','补充结果')]]));
+    root.append(h(t('Coverage','四维评分'),'coverage'),coverageCards(p.coverage_claims,rows));
     const keys=new Set();
     function resultSection(title,anchor,items,cls) {root.append(h(title,anchor));if(!items.length)root.append(empty('No '+title.toLowerCase()+'.'));for(const item of items){keys.add(item.id);const card=node('article',null,'mr-item');card.id=item.id;card.dataset.key=item.id;const meta=node('div',null,'mr-meta');meta.append(node('span',item.id,'mr-pill '+cls),node('span',item.locator||item.scope||'','mr-muted'));card.append(meta,node('p',item.statement),node('p',(item.aspects||[]).join(' · '),'mr-muted'));if(item.basis)card.append(node('p',typeof item.basis==='string'?item.basis:JSON.stringify(item.basis)));if(map.has(item.id))card.append(anchors(map.get(item.id)));root.append(card);}}
     resultSection('Claims','claims',p.claims,'claim');resultSection('Supplemental Results','supplemental',p.supplemental_results,'supp');

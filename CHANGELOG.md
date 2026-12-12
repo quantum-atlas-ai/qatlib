@@ -14,6 +14,49 @@ All notable changes to **Qatlib** are documented in this file.
 
 ---
 
+## [2026-12-12] — Quantum Query Protocols, Circuit Semantics, and Resource Bounds
+
+### Added
+
+* **Concepts — Phase sensitivity at width zero.** Show that the only legal
+  empty-register program in two gate languages is the empty word. Its
+  squared basis-vector error against the unitary scalar −1 is four. This
+  rules out uniform synthesis over all widths for the specified vector
+  error, leaving positive widths and phase-insensitive metrics open.
+* **Papers — Query algorithms.** Verify the coherent forward and reverse
+  branches of folded Forrelation, with ⌈k/2⌉ addressed phase queries and
+  a controlled-gate bound for positive sizes. Derive the output law of
+  one-query Fourier Sampling. Formalize phase kickback for additive cut
+  queries, exact hidden shifts with a bent dual oracle, and an ideal
+  order-finding primality test with independent trials.
+* **Papers — Simulation and optimization.** Prove product identities for
+  symmetric evolution and THRIFT words, on-grid phase readout, and a
+  randomized selector trace for independently sampled unitary branches.
+  Account for parity mixer layers, graph-coloring supports and phase
+  gates under the specified edge schedules.
+* **Papers — Measurement and estimation.** Construct Pauli measurement
+  effects, normalize Choi-state records for given fragment channels, and
+  verify inverse-flag readouts with exact spectral labels. Derive copy,
+  setting, storage and evaluation counts in the respective source models.
+* **Papers — Optical normalization.** Evaluate the empty-sector spectral
+  tail and integrated density error with a free prefactor. The discrepancy
+  is its absolute deviation from one. The example illustrates why the
+  normalized Haar density assumption matters.
+
+### Changed
+
+* The bilingual paper directory shows mathematics, asymptotic complexity,
+  circuits and resources in the same order as each paper page. Readers can
+  filter by both dimension and grade and inspect the scope of the evidence.
+
+### Fixed
+
+* State the row-sum and marked-sum hypotheses directly in the documentation
+  for the flat-unitary amplification ratio.
+
+* Align the paper intake guidance and static summaries with the four
+  paper-level assessments and the linked theorem evidence.
+
 ## [2026-12-10] — Graph Queries, Decoding, and Randomized Simulation
 
 ### Added

@@ -295,11 +295,10 @@ theorem general_unitary_probability_ratio (n M : ℕ) (hM : 0 < M) (hMN : M < 2 
     _ = (1 / 4) * (R ^ 2 / (M : ℝ) ^ 2) * (Real.tan θ) ^ 2 *
           (Real.sin (2 * (k : ℝ) * θ)) ^ 2 * ‖markedAmplitude U A y‖ ^ 2 := by ring
 
-/-- In the flat-unitary specialization of [Cornwell2014], Section 2.13, the same amplification
-probability ratio as for the Fourier transform holds, with the uniform constant `1/4` outside
-all universal quantifiers.  The statement includes the operator-norm unitarity bound, so the
-matrix really is an actual unitary, and it is non-vacuous at the two-point Fourier matrix; see
-`QatlibTests.AmpTransform14EventAmplification.qft_two_operator_norm`. -/
+/-- For a flat unitary with a zero-sum output row and a nonzero marked sum in that row,
+the amplification probability ratio of [Cornwell2014], Section 2.13, has the same form as
+for the Fourier transform. The constant `1/4` is uniform in the dimension, marked subset
+and output index. The conclusion also bounds the operator norm by one. -/
 theorem general_unitary_event_amplification :
     ∃ C > 0, C = 1 / 4 ∧ ∀ (n M : ℕ), 0 < M → M < 2 ^ n →
       ∀ (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),
