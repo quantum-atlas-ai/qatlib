@@ -163,6 +163,7 @@ class MetadataV4ReaderTests(unittest.TestCase):
             shutil.copy2(path, output / "metadata/units" / path.parent.name / path.name)
         manifest = json.loads((output / "metadata/manifest.json").read_text())
         manifest["libraries"][0]["commit"] = "b" * 40
+        manifest["transition_sha256"] = hashlib.sha256(b"reader fixture transition").hexdigest()
         (output / "metadata/manifest.json").write_text(json.dumps(manifest) + "\n")
         view = {
             "schema_version": 4,
@@ -185,6 +186,7 @@ class MetadataV4ReaderTests(unittest.TestCase):
             "format": "qatlib-metadata-release-pairing", "format_version": 1, "schema_version": 4,
             "output": output.name, "metadata_commit": "a" * 40, "public_commit": "b" * 40,
             "declarations_sha256": "c" * 64,
+            "transition_sha256": manifest["transition_sha256"],
             "tree_sha256": shared_export._tree_digest(files),
             "files": {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())},
         }

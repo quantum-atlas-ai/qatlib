@@ -155,7 +155,7 @@ class SiteTypographyTests(unittest.TestCase):
     def test_optional_paper_metadata_renders_registered_coverage_in_both_languages(self):
         paper = {
             "id": "Example",
-            "claims": [{"id": "c001", "label": "Theorem 4", "claim-rank": "A"}],
+            "claims": [{"id": "c001", "label": "Theorem 4"}],
             "coverage_claims": {
                 "math": {"rank": "B+", "target": "Show c001 for x < 1.",
                          "source_claims": ["Example.c001", "c001", "c002", "c003", None],
@@ -175,16 +175,16 @@ class SiteTypographyTests(unittest.TestCase):
             path.write_text(json.dumps(paper), encoding="utf-8")
             metadata = build_site.load_panel_metadata(root)
         [record] = build_site.build_panel_papers([], catalog, metadata)
-        for lang, heading, dimensions, unknown in (
-            ("en", "Paper coverage", ("Mathematics", "Asymptotics", "Circuit", "Resources"), "Unassessed"),
-            ("zh", "论文四维覆盖", ("数学", "渐近", "线路", "资源"), "待评估"),
+        for lang, heading, dimensions in (
+            ("en", "Paper coverage", ("Mathematics", "Asymptotics", "Circuit", "Resources")),
+            ("zh", "论文四维覆盖", ("数学", "渐近", "线路", "资源")),
         ):
             with self.subTest(lang=lang):
                 page = build_site.build_paper_detail_body(
                     paper=record, lang=lang, root_prefix="./", catalog=catalog)
                 table = page.split(f"<h2>{heading}</h2>", 1)[1].split("</article>", 1)[0]
                 self.assertIn('<table class="panel-decl-table panel-coverage-table">', table)
-                for dimension, grade in zip(dimensions, ("B+", unknown, "D", "N/A"), strict=True):
+                for dimension, grade in zip(dimensions, ("B+", "—", "D", "N/A"), strict=True):
                     self.assertIn(f'<th scope="row">{dimension}</th><td>{grade}</td>', table)
                 self.assertIn("Show Theorem 4 for x &lt; 1.", table)
                 self.assertIn("No resource target.", table)
@@ -202,6 +202,23 @@ class SiteTypographyTests(unittest.TestCase):
             paper=record, lang="en", root_prefix="./", catalog=catalog)
         self.assertNotIn("Paper coverage", page)
         self.assertIn("No structured claims are available", page)
+
+    def test_only_paper_dimensions_display_grades(self):
+        paper = {
+            "key": "Example",
+            "claims": [{"label": "Theorem 1", "claim-rank": "A", "status": "complete",
+                        "covered_by": [{"fqn": "Example.result", "coverage": "full", "note": "Exact."}]}],
+            "metadata": {"coverage_claims": {"math": {"rank": "unknown"}}},
+        }
+        unit = {"id": "Example", "blocks": [{"id": "Result", "goal-rank": "B"}]}
+        for lang in ("en", "zh"):
+            page = build_site.build_paper_detail_body(paper=paper, lang=lang, root_prefix="./", catalog={})
+            block = build_site.build_unit_detail_body(unit=unit, lang=lang, root_prefix="./", all_unit_ids=set())
+            self.assertIn("Example.result", page)
+            self.assertIn("Exact.", page)
+            self.assertNotIn("panel-badge", page + block)
+            self.assertNotIn("unknown", page)
+            self.assertNotIn("N/A", page)
 
     def test_paper_coverage_tolerates_missing_claim_ids_and_invalid_payloads(self):
         for coverage in (None, {}, ["math"], "math"):

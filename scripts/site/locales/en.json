@@ -93,22 +93,20 @@
       "Lean evidence",
       "Scope and notes"
     ],
-    "unknown": "Unassessed",
     "unnamed": "Unnumbered source statement"
   },
   "paper": {
     "back_label": "Back to Papers & Bibliography",
-    "claim_heading": "Claims and fidelity",
+    "claim_heading": "Source claims",
     "source_heading": "Formalized source",
     "no_claims": "No structured claims are available in the source-only view.",
     "title": "Paper · {id}",
     "explorer": "Paper / Declaration Explorer",
     "columns": [
-      "Covered by",
-      "Fidelity",
+      "Linked declaration",
       "Evidence note"
     ],
-    "no_evidence": "No covered_by evidence recorded.",
+    "no_evidence": "No linked declaration.",
     "no_binds": "No binds",
     "references_heading": "References and citations",
     "references": "References",

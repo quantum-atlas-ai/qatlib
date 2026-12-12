@@ -93,22 +93,20 @@
       "Lean 证据",
       "边界与说明"
     ],
-    "unknown": "待评估",
     "unnamed": "原文未编号主张"
   },
   "paper": {
     "back_label": "返回文献索引",
-    "claim_heading": "Claim 与保真度",
+    "claim_heading": "原文主张",
     "source_heading": "形式化源码",
     "no_claims": "公共源码视图没有结构化 Claim 元数据。",
     "title": "文献 · {id}",
     "explorer": "文献 / 声明导览",
     "columns": [
-      "覆盖声明",
-      "保真度",
+      "关联声明",
       "证据说明"
     ],
-    "no_evidence": "尚无覆盖证据。",
+    "no_evidence": "尚无关联声明。",
     "no_binds": "尚未关联 Unit",
     "references_heading": "参考与引用",
     "references": "参考文献",

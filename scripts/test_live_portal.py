@@ -1,10 +1,13 @@
 """Publication contracts for a remote-Metadata, source-only portal."""
 import hashlib
+import importlib.util
 import json
+import os
 from pathlib import Path
 import tempfile
 import subprocess
 import unittest
+from urllib.parse import urlsplit
 
 from portal_revisions import eligible_revisions, is_portal_path, is_pair_compatible_path
 from build_live_portal import read_pinned_indexes, rewrite_docgen_links, source_inventory, verify_portal_routes
@@ -120,6 +123,75 @@ class LivePortalTests(unittest.TestCase):
         self.assertIn("test_build_contracts.py",lint)
         for old in ("test_docs_pipeline.py","test_dependency_graph.py","doc-gen4"):
             self.assertNotIn(old,lint)
+
+
+@unittest.skipUnless(importlib.util.find_spec("playwright"), "Requires Playwright and Chromium")
+class CoverageBrowserTests(unittest.TestCase):
+    """Run the live reader offline with different key orders in the two projections."""
+
+    def test_bilingual_catalog_filters_and_evidence(self):
+        from playwright.sync_api import sync_playwright
+
+        script = Path(__file__).parent / "site/metadata-live-reader.js"
+        grades = {"circuit": "D", "resource": "not_applicable", "asymptotic": "C-", "math": "B+"}
+        paper = {
+            "id": "P", "title": "Example", "authors": [], "year": "2026", "source": {},
+            "claims": [], "supplemental_results": [], "errata": [], "theorem_bindings": [],
+            "coverage_claims": {
+                "resource": {"rank": "not_applicable", "reason": "No resource target."},
+                "math": {"rank": "B+", "target": "Full theorem", "boundary": "Remaining gap",
+                         "covered_by": [{"fqn": "P.first", "note": "Finite case"}, {"fqn": "P.second"}]},
+                "circuit": {"rank": "D", "target": "Circuit", "boundary": "Open"},
+                "asymptotic": {"rank": "C-", "target": "Bound", "boundary": "Restricted",
+                               "covered_by": [{"fqn": "P.second"}]},
+            },
+        }
+        data = {
+            "manifest.json": {"schema_version": 4, "libraries": [{"namespace": "Qatlib", "commit": "rev"}]},
+            "units.json": {}, "domains.json": {},
+            "papers.json": {"P": dict(title="Example", year="2026", claims=0, theorems=2, supplemental_results=0)},
+            "reader/catalog.json": {"papers": [{"id": "P", "grades": grades}]},
+            "papers/P.json": paper,
+            "reader/papers/P.json": {"id": "P", "theorems": [
+                {"fqn": "P.first", "note": "First result"}, {"fqn": "P.second", "note": "Second result"}]},
+        }
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE"))
+            for lang, labels in (
+                ("en", ["Mathematical content", "Asymptotic bounds", "Circuit realization", "Resource estimates"]),
+                ("zh", ["数学内容", "渐近复杂度", "电路实现", "资源开销"]),
+            ):
+                page = browser.new_page()
+                page.route("https://example.test/**", lambda r: r.fulfill(json=data[urlsplit(r.request.url).path[1:]]))
+                for kind in ("papers", "paper"):
+                    page.set_content(f'<html lang="{lang}"><base href="https://example.test/">'
+                                     f'<main data-live-reader="{kind}" data-reader-id="P" data-locale-root="./" '
+                                     'data-metadata-base="./" data-public-commit="rev"></main></html>')
+                    page.add_script_tag(path=script)
+                    page.locator("[data-reader-ready]").wait_for()
+                    self.assertEqual(page.locator("[data-dimension] :is(dt,h3)").all_text_contents(), labels)
+                    self.assertEqual(page.locator(".mr-grade").all_text_contents(), ["B+", "C-", "D", "N/A"])
+                    self.assertNotIn("not_applicable", page.locator("main").text_content())
+                    if kind == "papers":
+                        self.assertEqual(page.locator('[data-reader-filter="dimension"] option').all_text_contents()[1:], labels)
+                        self.assertEqual(page.locator('option[value="not_applicable"]').text_content(), "N/A")
+                        for dim, grade, visible in (
+                            ("math", "band:B", True), ("math", "B", False), ("math", "B+", True),
+                            ("asymptotic", "B+", False), ("asymptotic", "band:C", True),
+                            ("circuit", "D", True), ("circuit", "not_applicable", False),
+                            ("resource", "not_applicable", True), ("", "C-", True),
+                        ):
+                            page.locator('[data-reader-filter="dimension"]').select_option(dim)
+                            page.locator('[data-reader-filter="grade"]').select_option(grade)
+                            self.assertEqual(page.locator("[data-reader-item]").is_visible(), visible, (lang, dim, grade))
+                card = page.locator('[data-dimension="math"]')
+                text = card.text_content()
+                order = [text.index(s) for s in ("Finite case", "P.first", "Full theorem", "Remaining gap", "P.second")]
+                self.assertEqual(order, sorted(order))
+                self.assertEqual(card.locator("details .mr-fqn-link").all_text_contents(), ["P.first", "P.second"])
+                self.assertIn("No resource target.", page.locator('[data-dimension="resource"]').inner_text())
+                page.close()
+            browser.close()
 
 
 if __name__=="__main__":unittest.main()

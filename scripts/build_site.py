@@ -925,7 +925,6 @@ def scan_catalog_sources(repo_root: Path) -> dict[str, Any]:
                 "title": module["block"],
                 "content": "",
                 "boundary": "",
-                "goal-rank": "",
                 "modules": [],
                 "loc": 0,
                 "kind_counts": {kind: 0 for kind in DECLARATION_KINDS},
@@ -1036,7 +1035,7 @@ def apply_panel_metadata(catalog: dict[str, Any], metadata: dict[str, Any]) -> d
         for block in unit["blocks"]:
             overlay = meta_blocks.get(block["id"])
             if overlay:
-                for key in ("title", "content", "boundary", "goal-rank"):
+                for key in ("title", "content", "boundary"):
                     if key in overlay:
                         block[key] = overlay[key]
         for block_id, overlay in meta_blocks.items():
@@ -1047,7 +1046,6 @@ def apply_panel_metadata(catalog: dict[str, Any], metadata: dict[str, Any]) -> d
                         "title": overlay.get("title", block_id),
                         "content": overlay.get("content", ""),
                         "boundary": overlay.get("boundary", ""),
-                        "goal-rank": overlay.get("goal-rank", ""),
                         "modules": [],
                         "loc": 0,
                         "kind_counts": {kind: 0 for kind in DECLARATION_KINDS},
@@ -1084,7 +1082,6 @@ def apply_panel_metadata(catalog: dict[str, Any], metadata: dict[str, Any]) -> d
                     "title": block.get("title", block.get("id", "Block")),
                     "content": block.get("content", ""),
                     "boundary": block.get("boundary", ""),
-                    "goal-rank": block.get("goal-rank", ""),
                     "modules": [],
                     "loc": 0,
                     "kind_counts": {kind: 0 for kind in DECLARATION_KINDS},
@@ -1185,35 +1182,6 @@ def _badge(label: str, tone: str = "neutral") -> str:
     return f'<span class="panel-badge panel-badge-{html.escape(tone)}">{html.escape(label)}</span>'
 
 
-def _coverage_badges(claim: dict[str, Any]) -> str:
-    badges: list[str] = []
-    claim_text = " ".join(
-        str(claim.get(key) or "")
-        for key in ("label", "statement", "content")
-    ).lower()
-    for marker in ("theorem", "lemma", "proposition", "corollary", "counterexample", "erratum", "refutation"):
-        if marker in claim_text:
-            badges.append(_badge(marker, "partial" if marker in {"counterexample", "erratum", "refutation"} else "neutral"))
-    rank = claim.get("claim-rank")
-    if rank:
-        badges.append(_badge(f"claim-rank {rank}", "rank"))
-    if claim.get("status"):
-        badges.append(_badge(str(claim["status"]), "status"))
-    coverages = sorted(
-        set(item.get("coverage", "") for item in claim.get("covered_by", []) if item.get("coverage"))
-    )
-    for coverage in coverages:
-        tone = (
-            "full"
-            if coverage in {"full", "equivalent"}
-            else "partial"
-            if coverage in {"partial_support", "restricted"}
-            else "neutral"
-        )
-        badges.append(_badge(coverage.replace("_", " "), tone))
-    return " ".join(badges)
-
-
 def _unit_href(unit_id: str, lang: str, root_prefix: str) -> str:
     return root_prefix + url_for(lang, f"units/{unit_id}.html")
 
@@ -1284,7 +1252,6 @@ def build_unit_detail_body(
     columns = "".join(f"<th>{html.escape(label)}</th>" for label in t["columns"])
     block_cards: list[str] = []
     for block in unit.get("blocks", []):
-        rank_badge = _badge(f"goal-rank {block.get('goal-rank')}", "rank") if block.get("goal-rank") else ""
         highlight_badges = " ".join(_badge(item, "partial") for item in block.get("highlights", []))
         declarations = block.get("declarations", [])
         rows: list[str] = []
@@ -1317,7 +1284,7 @@ def build_unit_detail_body(
         summary = t["block_summary"].format(label=t["block_label"], id=block["id"], declarations=len(declarations))
         block_cards.append(
             f'<article class="panel-card" id="block-{html.escape(block["id"])}">'
-            f'<div class="panel-meta"><h2>{html.escape(block.get("title", block["id"]))}</h2>{rank_badge}{highlight_badges}</div>'
+            f'<div class="panel-meta"><h2>{html.escape(block.get("title", block["id"]))}</h2>{highlight_badges}</div>'
             f'<p>{html.escape(block.get("content") or "")}</p>'
             f'<p class="panel-muted"><strong>{t["boundary"]}:</strong> {html.escape(block.get("boundary") or "—")}</p>'
             f'<details open><summary>{html.escape(summary)}</summary>'
@@ -1344,10 +1311,9 @@ def build_paper_coverage_body(paper: dict[str, Any], lang: str) -> str:
     if not isinstance(coverage, dict) or not coverage:
         return ""
 
-    aspects = ("math", "asymptotic", "circuit", "resource")
     t = strings_for(lang)["coverage"]
     heading, dimensions, columns = t["heading"], t["dimensions"], t["columns"]
-    unknown, unnamed = t["unknown"], t["unnamed"]
+    unnamed = t["unnamed"]
 
     def entries(value: Any) -> list:
         return value if isinstance(value, list) else []
@@ -1357,7 +1323,6 @@ def build_paper_coverage_body(paper: dict[str, Any], lang: str) -> str:
         for claim in entries(paper.get("claims"))
         if isinstance(claim, dict) and isinstance(claim.get("id"), str) and claim["id"]
     }
-    rank_labels = {"unknown": unknown, "not_applicable": "N/A"}
 
     def reader_text(value: str) -> str:
         text = re.sub(r"(?<![A-Za-z0-9_])(?:[A-Za-z][A-Za-z0-9_]*\.)?(c[0-9]{3,5})(?![A-Za-z0-9_])",
@@ -1365,11 +1330,13 @@ def build_paper_coverage_body(paper: dict[str, Any], lang: str) -> str:
         return html.escape(text)
 
     rows: list[str] = []
-    for aspect, dimension in zip(aspects, dimensions, strict=True):
+    for aspect, dimension in zip(METADATA_V4_DIMENSIONS, dimensions, strict=True):
         claim = coverage.get(aspect)
         if not isinstance(claim, dict):
             claim = {}
-        rank = claim.get("rank") or "unknown"
+        rank = claim.get("rank")
+        if not isinstance(rank, str) or rank not in METADATA_V4_GRADES:
+            rank = ""
         sources = dict.fromkeys(
             reader_text(locators.get(key.rsplit(".", 1)[-1], unnamed))
             for key in entries(claim.get("source_claims")) if isinstance(key, str) and key
@@ -1388,7 +1355,7 @@ def build_paper_coverage_body(paper: dict[str, Any], lang: str) -> str:
                 location = f"<code>{html.escape(fqn)}</code> ({location})" if path else f"<code>{html.escape(fqn)}</code>"
             evidence_lines.append(" · ".join(part for part in (location, html.escape(method.replace("_", " ")), note) if part))
         details = [reader_text(claim[key]) for key in ("reason", "boundary") if claim.get(key)]
-        cells = (html.escape(rank_labels.get(rank, rank)), reader_text(claim.get("target") or ""),
+        cells = ("N/A" if rank == "not_applicable" else rank, reader_text(claim.get("target") or ""),
                  ", ".join(sources), "<br>".join(evidence_lines), "<br>".join(details))
         rows.append(
             f'<tr><th scope="row">{dimension}</th>'
@@ -1447,11 +1414,11 @@ def build_paper_detail_body(
                 "Qatlib/",
                 raw_file,
             )
-            file_href = f"{GITHUB_REPO_URL}/blob/main/{norm_file}" if norm_file else ""
+            file_href = f"{GITHUB_REPO_URL}/blob/main/{quote(norm_file)}" if norm_file else ""
             fqn = html.escape(str(item.get("fqn") or ""))
             fqn_html = f'<a href="{file_href}" target="_blank" rel="noopener"><code>{fqn}</code></a>' if file_href else f"<code>{fqn}</code>"
             coverage_rows.append(
-                f'<tr><td>{fqn_html}</td><td>{_badge(str(item.get("coverage") or "unrecorded"), "full" if item.get("coverage") in {"full", "equivalent"} else "partial")}</td><td>{html.escape(str(item.get("note") or ""))}</td></tr>'
+                f'<tr><td>{fqn_html}</td><td>{html.escape(str(item.get("note") or ""))}</td></tr>'
             )
         coverage_html = (
             f'<table class="panel-decl-table"><thead><tr>{columns}</tr></thead><tbody>'
@@ -1462,7 +1429,7 @@ def build_paper_detail_body(
         )
         bind_links = "".join(binds) or f'<span class="panel-empty">{t["no_binds"]}</span>'
         claim_cards.append(
-            f'<article class="panel-claim"><h3>{html.escape(claim.get("label") or claim.get("id", "Claim"))} {_coverage_badges(claim)}</h3>'
+            f'<article class="panel-claim"><h3>{html.escape(claim.get("label") or claim.get("id", "Claim"))}</h3>'
             f'<p><strong>{html.escape(claim.get("id", ""))}</strong> · {html.escape(claim.get("content") or claim.get("statement") or "")}</p>'
             f'<div class="panel-links">{bind_links}</div>{coverage_html}</article>'
         )
@@ -2851,11 +2818,7 @@ a:hover { color: var(--brand-hover); }
   line-height: 1.35;
   white-space: nowrap;
 }
-.panel-badge-rank { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); }
-.panel-badge-status { color: var(--teal); border-color: var(--teal); background: var(--teal-soft); }
-.panel-badge-full { color: #2f7a56; border-color: #65b48b; background: #e3f5eb; }
 .panel-badge-partial { color: var(--plum); border-color: #c49bcf; background: var(--plum-soft); }
-[data-theme="dark"] .panel-badge-full { color: #91ddb1; background: rgba(71, 170, 111, .18); }
 .panel-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
 .panel-links a {
   font-family: var(--font-mono);
@@ -3907,11 +3870,7 @@ def build_papers_explorer_body(
                 f'<span style="font-size:12px;color:var(--fg-faint);">{t["form_prefix"]}</span>{chips}</div>'
             )
         detail_link = f'<a class="bib-ext-badge" href="{_paper_href(ent.get("key", ""), lang, root_prefix)}">{t["detail"]}</a>'
-        claim_badges = " ".join(
-            _badge(f"{len(ent.get('claims', []))} claims", "rank")
-            for _ in [0]
-            if ent.get("claims")
-        )
+        claim_count = _badge(f"{len(ent['claims'])} claims") if ent.get("claims") else ""
 
         bibtex = (
             f'<details class="bib-raw-details"><summary>{t["raw_lbl"]}</summary>'
@@ -3933,7 +3892,7 @@ def build_papers_explorer_body(
             f'<h2 class="bib-title">{html.escape(ent.get("title", ""))}</h2>'
             f'<p class="bib-authors">{html.escape(ent.get("authors", ""))}</p>'
             f'<p class="bib-venue">{html.escape(venue_line)}</p>'
-            f'<div class="bib-links">{"".join(ext_links)}{detail_link}{claim_badges}'
+            f'<div class="bib-links">{"".join(ext_links)}{detail_link}{claim_count}'
             f'{bibtex}</div>'
             f"{dir_chips}</article>"
         )

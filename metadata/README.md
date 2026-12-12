@@ -1,12 +1,20 @@
-# Metadata is external
+# Reading Qatlib Metadata
 
-This release uses the separately versioned Qatlib Metadata v4 repository and
-its immutable tag `qatlib-<Public Git commit>`. The exact pairing receipt
-published with that tag is authoritative. Install its shared package to read
-Paper, Unit, Claim, Supplemental Result and theorem records or create a
-digest-bound proposal.
+For a released Qatlib commit, open the matching
+[Qatlib Metadata release](https://github.com/quantum-atlas-ai/qatlib-metadata/releases)
+tagged `qatlib-<full Qatlib commit SHA>`. Its `metadata-pairing.json` identifies
+the exact Qatlib and Metadata commits and the digests of the published files.
+On the portal, `site-release.json` records the paired Qatlib commit in
+`revision`. A separate `portal_revision` identifies the page source.
 
-`papers.json` and `source.json` here are preserved legacy bibliography
-snapshots for historical documentation rehearsal. They are read-only and
-must not be edited or used by current paper selection, intake or public
-release rendering. Public Pages publication requires the exact v4 pair.
+Install the shared package from that Metadata checkout to read the v4 Paper,
+Unit and theorem records. Each Paper links source claims and supplemental
+results to Lean declarations. Its coverage assessments describe mathematical
+content, asymptotic bounds, circuit realization and resource estimates
+independently. Each applicable dimension records the source target, proved
+scope and remaining gaps. N/A requires a reason why the source has no
+applicable target.
+
+Follow the [paper contribution guide](../.agents/skills/qatlib-public-paper-intake/SKILL.md)
+to prepare a digest-bound proposal outside the Lean checkout. Maintainers
+review the evidence and publish accepted records in Qatlib Metadata.
