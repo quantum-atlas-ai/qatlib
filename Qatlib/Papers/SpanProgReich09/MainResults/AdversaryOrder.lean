@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdversaryBounds.AdversarySets.Coarsening
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdversarySets.Coarsening
 public import Qatlib.Papers.SpanProgReich09.MainResults.Definitions.SpanProgramModel
 
 @[expose] public section

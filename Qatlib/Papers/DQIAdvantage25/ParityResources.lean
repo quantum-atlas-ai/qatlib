@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DQIAdvantage25.MainResults.Model.CutGirthModel
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
 
 /-!
 # Edge and vertex registers of MaxCut DQI

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GroverArbAmp98.MainResults.TwoMeasurements
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3RestartExpectedSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3RestartExpectedSubgoal
 
 @[expose] public section
 

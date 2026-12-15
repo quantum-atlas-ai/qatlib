@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.MbqcFlowCoreDefs
-public import Qatlib.Concepts.ClusterPatterns.ResourceCompile.ClusterStabilizerResourceQuan
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.MbqcFlowCoreDefs
+public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ResourceCompile.ClusterStabilizerResourceQuan
 public import Qatlib.Papers.MeasFlowDet07.MainResults.PlaneAnachronical
 
 @[expose] public section

@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SolovayKitaev05.MainResults.FixedGateSynthesisDefs
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.FixedGateSynthesis
-public import Qatlib.Concepts.NumericalWord.MixedWordError.FixedGateSynthesis
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.FixedGateCompiler
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.FixedGateSynthesis
+public import Qatlib.Concepts.Execution.Encoding.NumericalWord.MixedWordError.FixedGateSynthesis
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.FixedGateCompiler
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.Composition
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.Composition
 public import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions

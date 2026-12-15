@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HHLManyBody22.HhlCore
-public import Qatlib.Concepts.HhlAlgorithms.UniformHHL.OffGridSignedHHL
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.UniformHHL.OffGridSignedHHL
 
 /-!
 # Off-grid HHL correlation-energy readout

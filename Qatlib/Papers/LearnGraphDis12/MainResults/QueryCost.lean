@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversaryCoreDefs
-public import Qatlib.Concepts.GraphQuery.EdgeQuery.GraphCollision
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversaryCoreDefs
+public import Qatlib.Concepts.Discrete.Access.GraphQuery.EdgeQuery.GraphCollision
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 
 @[expose] public section

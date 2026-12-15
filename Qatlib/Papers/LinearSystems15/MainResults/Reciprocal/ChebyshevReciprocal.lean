@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QsvtCore.LinearSystems.NearOptimalReciprocal
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.LinearSystems.NearOptimalReciprocal
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real

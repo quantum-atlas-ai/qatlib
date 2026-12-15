@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterSourceBounds
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterSourceBounds
 
 @[expose] public section
 

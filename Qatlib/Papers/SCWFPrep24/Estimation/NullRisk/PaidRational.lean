@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Model.BornCurrentRecords
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Model.BornCurrentRecords
 
 @[expose] public section
 

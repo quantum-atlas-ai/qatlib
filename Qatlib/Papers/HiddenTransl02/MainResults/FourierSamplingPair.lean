@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.UniformThree.FiniteAbelianState
+public import Qatlib.Concepts.Search.Finding.WalkFind.UniformThree.FiniteAbelianState
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Basic.Complex.BigOperators
 public import Mathlib.Analysis.Normed.Ring.Finite

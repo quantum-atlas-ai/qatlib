@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.SearchAlgorithm.Algorithm3IsolationQuan
+public import Qatlib.Concepts.Search.Finding.WalkFind.SearchAlgorithm.Algorithm3IsolationQuan
 public import Mathlib.Data.Rat.Cast.Order
 
 /-!

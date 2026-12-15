@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Qatlib Contributors
 -/
 module
-public import Qatlib.Concepts.QueryComplexity.DecisionTrees.SensitivityCertificateTree
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DecisionTrees.SensitivityCertificateTree
 public import Qatlib.Papers.Influence26.Sharpness.ExceptionalCertificate
 import Mathlib.Tactic
 

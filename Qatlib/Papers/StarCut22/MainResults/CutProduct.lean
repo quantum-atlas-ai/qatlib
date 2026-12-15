@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GraphQuery.CoherentCutOracle
+public import Qatlib.Concepts.Discrete.Access.GraphQuery.CoherentCutOracle
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Tactic.Ring
 

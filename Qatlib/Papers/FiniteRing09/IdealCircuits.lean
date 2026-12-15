@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.FiniteRing09.MainResults.SourceIdealProblems
-public import Qatlib.Concepts.SimplicialOps.SimplexState.FaceLayer
-public import Qatlib.Foundations.TensorRegisters.SwapReadout
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.AlgebraicOracle
+public import Qatlib.Concepts.Linear.Spectrum.SimplicialOps.SimplexState.FaceLayer
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.AlgebraicOracle
 
 /-!
 # Reversible ideal operations

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ArthurMerlin05.StaticGames.Model.PaperGamesModel
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelityDefs
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityDefs
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
 
 @[expose] public section
 

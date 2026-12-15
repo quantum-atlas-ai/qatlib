@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.Fermion
-public import Qatlib.Concepts.TrotterFormula.SuzukiFourth.SuzukiFourthOrder
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.Fermion
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.SuzukiFourth.SuzukiFourthOrder
 
 @[expose] public section
 

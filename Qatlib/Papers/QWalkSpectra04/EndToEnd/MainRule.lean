@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.Detection.CorrectedSzegedyDetector
-public import Qatlib.Concepts.WalkSearch.ClassicalStop.SzegedyClassicalStopComparisonQuan
-public import Qatlib.Concepts.WalkSearch.FrameSpectral.SpectralDefs
-public import Qatlib.Concepts.WalkSearch.ProjectorCS
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Detection.CorrectedSzegedyDetector
+public import Qatlib.Concepts.Search.Walks.WalkSearch.ClassicalStop.SzegedyClassicalStopComparisonQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.FrameSpectral.SpectralDefs
+public import Qatlib.Concepts.Search.Walks.WalkSearch.ProjectorCS
 
 @[expose] public section
 

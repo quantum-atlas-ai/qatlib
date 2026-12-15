@@ -13,8 +13,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizerCoreDefs
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizerCoreDefs
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

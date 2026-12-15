@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ShadowTomog26.MainResults.Core
-public import Qatlib.Foundations.GraphFraction.CoverLP.MinimaxDual
-public import Qatlib.Foundations.ProbabilityCore.SimplexWeights
+public import Qatlib.Foundations.Discrete.Graphs.GraphFraction.CoverLP.MinimaxDual
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.SimplexWeights
 
 @[expose] public section
 

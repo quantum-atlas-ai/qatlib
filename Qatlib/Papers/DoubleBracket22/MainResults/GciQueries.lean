@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DoubleBracket22.MainResults.Model.DoubleBracketModel
-public import Qatlib.Foundations.QueryWordCore.HamiltonianQuery
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.HamiltonianQuery
 
 @[expose] public section
 

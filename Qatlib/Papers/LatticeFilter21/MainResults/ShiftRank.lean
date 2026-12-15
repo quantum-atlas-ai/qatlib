@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Rank
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
 public import Qatlib.Papers.LatticeFilter21.MainResults.Model.SourceModel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum

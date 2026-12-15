@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowEnergyProd24.ImaginaryLeak.NestedLeakage
-public import Qatlib.Foundations.MatrixGeometry.SpectralCutoff.NestedCutoffs
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SpectralCutoff.NestedCutoffs
 
 @[expose] public section
 

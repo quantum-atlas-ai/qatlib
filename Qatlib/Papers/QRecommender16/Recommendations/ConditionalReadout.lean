@@ -9,9 +9,9 @@ module
 public import Qatlib.Papers.QRecommender16.Recommendations.RightSingularReadout
 public import Qatlib.Papers.QRecommender16.Recommendations.WalkSpectrum
 public import Qatlib.Papers.QRecommender16.QramMatrix.WalkEmbedding
-public import Qatlib.Concepts.GradientOracle.ReadoutTools.PureStateEventLipschitzOpti
-public import Qatlib.Concepts.SketchArith.GramAction.PostMeasurePerturbation
-public import Qatlib.Foundations.InstrumentCore.Measurement.MeasurementLaws
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.ReadoutTools.PureStateEventLipschitzOpti
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.GramAction.PostMeasurePerturbation
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.MeasurementLaws
 
 @[expose] public section
 

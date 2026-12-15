@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedBayes.BayesRatioCore.GeneralizedMarkovQuan
-public import Qatlib.Concepts.OrderedBayes.BayesRatioCore.Lemma23Quan
+public import Qatlib.Concepts.Search.Ordered.OrderedBayes.BayesRatioCore.GeneralizedMarkovQuan
+public import Qatlib.Concepts.Search.Ordered.OrderedBayes.BayesRatioCore.Lemma23Quan
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring

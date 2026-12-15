@@ -6,27 +6,27 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.Corollary8ComplexPhaseExistenceGily
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.Corollary10RealQSPGily
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.Theorem3CharacterizationGily
-public import Qatlib.Concepts.QsvtCore.QsVtStability.Lemma23PolynomialLevel
-public import Qatlib.Concepts.QsvtCore.LinearSystems.NearOptimalPseudoinverseGily
-public import Qatlib.Concepts.QsvtCore.LinearSystems.Theorem41OriginalPseudoinverseGily
-public import Qatlib.Concepts.QsvtCore.LinearSystems.Theorem41WindowedPolynomialGily
-public import Qatlib.Concepts.QsvtCore.HamiltonianSim.SimulationCostBoundsGily
-public import Qatlib.Concepts.QsvtCore.HamiltonianSim.SimulationCostEquationGily
-public import Qatlib.Concepts.QsvtCore.PolyApprox.Lemma25SignApproximationGily
-public import Qatlib.Concepts.QsvtCore.PolyApprox.Lemma29RectangleApproximationGily
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.Lemma9ChebyshevWordGily
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.SignalWordTransportGily
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.SingleQubitWordTransportGily
-public import Qatlib.Concepts.QsvtCore.QsVtMain.ConventionQSVTGeneralGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.Corollary8ComplexPhaseExistenceGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.Corollary10RealQSPGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.Theorem3CharacterizationGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QsVtStability.Lemma23PolynomialLevel
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.LinearSystems.NearOptimalPseudoinverseGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.LinearSystems.Theorem41OriginalPseudoinverseGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.LinearSystems.Theorem41WindowedPolynomialGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.HamiltonianSim.SimulationCostBoundsGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.HamiltonianSim.SimulationCostEquationGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PolyApprox.Lemma25SignApproximationGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PolyApprox.Lemma29RectangleApproximationGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.Lemma9ChebyshevWordGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.SignalWordTransportGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.SingleQubitWordTransportGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QsVtMain.ConventionQSVTGeneralGily
 public import Qatlib.Papers.QSingValue19.AlgorithmApps.LcuQsvt
-public import Qatlib.Concepts.QspSimulation.Achievability.SimQsp
-public import Qatlib.Concepts.QspSimulation.Achievability.SimQspDefs
-public import Qatlib.Concepts.SignalPrimitive.SparseSim.Lc17AuxWalkBranch
-public import Qatlib.Concepts.QspSimulation.WordModel.Lc17AuxWord
-public import Qatlib.Concepts.QsvtCore.LinearSystems.Theorem41ClosedGapConsumer
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.SimQsp
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.SimQspDefs
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.SparseSim.Lc17AuxWalkBranch
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.WordModel.Lc17AuxWord
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.LinearSystems.Theorem41ClosedGapConsumer
 
 @[expose] public section
 

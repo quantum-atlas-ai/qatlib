@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Qatlib.Papers.DihedralHSP13.MainResults.MachineModel.SourceMachineEquivalence
 
 @[expose] public section

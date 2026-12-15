@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Foundations.MatrixGeometry.BranchUnitary.Defs
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.BranchUnitary.Defs
 public import Mathlib.Logic.Equiv.Fin.Basic
 
 @[expose] public section

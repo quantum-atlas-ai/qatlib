@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.ShadowHam24.MainResults.Lemma5PureShadow
 public import Qatlib.Papers.ShadowHam24.MainResults.CopyBoundary
-public import Qatlib.Concepts.FreshCopyExec.QpeConsumers.LocalCopyWordSemantics
-public import Qatlib.Foundations.TensorRegisters.SwapReadout.BranchWeights
+public import Qatlib.Concepts.Information.Statistics.FreshCopyExec.QpeConsumers.LocalCopyWordSemantics
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout.BranchWeights
 
 /-!
 # Pauli shadow rotation and conjugate-pair readout

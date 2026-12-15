@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.Reduction.ModularReversibleWord
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.ModularReversibleWord
 
 @[expose] public section
 

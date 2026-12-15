@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.CoherentFreshWordBridge
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.RobustCoherentImplementation
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.RobustCoherentImplementation
 
 @[expose] public section
 

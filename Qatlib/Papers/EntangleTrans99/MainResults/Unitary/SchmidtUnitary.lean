@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.Entanglement.Separability.EntanglementLOCC
+public import Qatlib.Concepts.Information.Entropy.Entanglement.Separability.EntanglementLOCC
 public import QuantumInfo.ForMathlib.HermitianMat.Unitary
 
 @[expose] public section

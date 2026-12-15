@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ParityLimit98.MainResults.LowerBound.ParityBalance
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
 
 @[expose] public section
 

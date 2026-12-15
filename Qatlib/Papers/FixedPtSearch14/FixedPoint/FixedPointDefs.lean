@@ -6,17 +6,17 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.SinEnvelopeHHL
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.PureToMixedConditional
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.RegisterMeasurement
-public import Qatlib.Concepts.BlockEncoding.Postselection
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.NativeAeReadout
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.NativeAeReadoutConsumers
-public import Qatlib.Concepts.SdpDuality.ConeSeparation.MeasurementStatistics
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.MonteCarloMean.LayeredMean.LayeredQuantumMean
-public import Qatlib.Concepts.MonteCarloMean.PilotVariance.PilotQuantumMeanConsumers
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.SinEnvelopeHHL
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.PureToMixedConditional
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.RegisterMeasurement
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.NativeAeReadout
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.NativeAeReadoutConsumers
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.ConeSeparation.MeasurementStatistics
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.LayeredMean.LayeredQuantumMean
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.PilotVariance.PilotQuantumMeanConsumers
 
 @[expose] public section
 

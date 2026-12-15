@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdversarySrch07.MainResults.CircleEncoding
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 
 @[expose] public section
 

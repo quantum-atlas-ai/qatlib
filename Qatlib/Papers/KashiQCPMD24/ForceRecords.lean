@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
 
 /-!
 # A shared Pauli readout tape for force components at one state

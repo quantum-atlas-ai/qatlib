@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PPTCompose26.Composition.Solution
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.TensorMaps
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.TensorMaps
 
 @[expose] public section
 

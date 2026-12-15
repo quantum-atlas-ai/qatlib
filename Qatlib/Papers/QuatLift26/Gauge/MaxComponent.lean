@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.EffectiveGauge.HopfAtlas.LinearGaugeClassification
-public import Qatlib.Concepts.EffectiveGauge.HopfAtlas.SeedChartTransfer
+public import Qatlib.Concepts.ManyBody.Fields.EffectiveGauge.HopfAtlas.LinearGaugeClassification
+public import Qatlib.Concepts.ManyBody.Fields.EffectiveGauge.HopfAtlas.SeedChartTransfer
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!

@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.NativeModelFixedGate
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.NativeModelFixedGateDefs
-public import Qatlib.Foundations.StandardDefs.WindowSim.QtmSimulationDefs
-public import Qatlib.Foundations.ClockedOracle.StackProgram.ClockedOracleStack
-public import Qatlib.Foundations.ClockedOracle.StackProgram.ClockedOracleStackDefs
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.StandardModelDefs
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.NativeModelFixedGate
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.NativeModelFixedGateDefs
+public import Qatlib.Foundations.Execution.Machines.StandardDefs.WindowSim.QtmSimulationDefs
+public import Qatlib.Foundations.Query.Oracles.ClockedOracle.StackProgram.ClockedOracleStack
+public import Qatlib.Foundations.Query.Oracles.ClockedOracle.StackProgram.ClockedOracleStackDefs
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.StandardModelDefs
 
 @[expose] public section
 

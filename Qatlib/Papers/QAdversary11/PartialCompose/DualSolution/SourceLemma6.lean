@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAdversary11.PartialCompose.AdversaryIteration.SourceLemma1
-public import Qatlib.Concepts.GramQueryCore.GammaDuality.FunctionCompositionBoundsQuan
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.FunctionEvaluationNormSandwichQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GammaDuality.FunctionCompositionBoundsQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.FunctionEvaluationNormSandwichQuan
 
 @[expose] public section
 

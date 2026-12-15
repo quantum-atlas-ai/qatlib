@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowEnergyProd24.CenterTransport.PhysicalWord
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.GeneralTrotterOrderConsumers
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterDefectAlgebra
-public import Qatlib.Foundations.MatrixAlgebra.CommutatorExp.Centering
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.GeneralTrotterOrderConsumers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterDefectAlgebra
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CommutatorExp.Centering
 
 @[expose] public section
 

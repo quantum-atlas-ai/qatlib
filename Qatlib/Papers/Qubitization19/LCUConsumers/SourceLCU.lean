@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
-public import Qatlib.Concepts.SignalPrimitive.LCUConsumers.Corollary16LCUSimulationLowc
-public import Qatlib.Concepts.SignalPrimitive.LCUConsumers.Corollary17DensitySimulationLowc
-public import Qatlib.Concepts.OperatorAccess.EncodedAccess
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.LCUConsumers.Corollary16LCUSimulationLowc
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.LCUConsumers.Corollary17DensitySimulationLowc
+public import Qatlib.Concepts.Linear.Access.OperatorAccess.EncodedAccess
 import Mathlib.Tactic
 
 @[expose] public section

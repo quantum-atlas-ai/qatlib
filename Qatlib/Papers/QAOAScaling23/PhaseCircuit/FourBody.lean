@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOAScaling23.QuantumPrep.LABSPhase
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
-public import Qatlib.Concepts.MatrixAccess.KnownFrameSynth.KnownQubitControl
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.KnownFrameSynth.KnownQubitControl
 
 @[expose] public section
 

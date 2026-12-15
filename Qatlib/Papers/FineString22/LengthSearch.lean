@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.StringAccess.Substrings
+public import Qatlib.Foundations.Discrete.Strings.StringAccess.Substrings
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Nat.Log
 import Mathlib.Data.Finset.Card

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NoGlobalSym14.NativeReduction
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 

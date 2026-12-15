@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateVocabulary.GateVocab.GateVocabulary
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.GateVocabulary
 public import Qatlib.Papers.AdiabEquiv04.MainResults.GeometryDownwardTransfer
 
 @[expose] public section

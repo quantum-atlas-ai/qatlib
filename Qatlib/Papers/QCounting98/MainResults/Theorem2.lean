@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Theorem2QuadraticSpeedupRestrictedQuan
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.Theorem2QuadraticSpeedupRestrictedQuan
 public import Mathlib.Analysis.SpecificLimits.Normed
 
 @[expose] public section

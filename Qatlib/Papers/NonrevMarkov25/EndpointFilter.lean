@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PolynomialCalc.EndpointFilter
+public import Qatlib.Concepts.Linear.Transforms.PolynomialCalc.EndpointFilter
 
 @[expose] public section
 

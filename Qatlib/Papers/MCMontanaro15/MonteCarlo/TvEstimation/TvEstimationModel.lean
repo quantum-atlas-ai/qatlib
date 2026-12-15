@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MCMontanaro15.MonteCarlo.MonteCarloDefs
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDistTV
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FinDistTV
 
 @[expose] public section
 

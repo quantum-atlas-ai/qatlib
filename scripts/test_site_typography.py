@@ -14,7 +14,6 @@ from pathlib import Path
 import re
 import shutil
 from string import Formatter
-import subprocess
 import tempfile
 import unittest
 from urllib.parse import urljoin
@@ -54,11 +53,8 @@ class Elements(HTMLParser):
 
 @contextmanager
 def workspace():
-    root = Path(tempfile.mkdtemp())
-    try:
-        yield root
-    finally:
-        subprocess.run(["trash-put", "--", str(root)], check=True)
+    with tempfile.TemporaryDirectory(prefix="qatlib-typography-") as root:
+        yield Path(root)
 
 
 class SiteTypographyTests(unittest.TestCase):

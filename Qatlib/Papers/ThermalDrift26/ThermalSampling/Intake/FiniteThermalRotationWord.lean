@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ThermalDrift26.ThermalSampling.Intake.DirectThermalPreparationError
-public import Qatlib.Concepts.GateVocabulary.FiniteGateDescription
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.PureStateOverlap
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.FiniteGateDescription
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.PureStateOverlap
 
 @[expose] public section
 

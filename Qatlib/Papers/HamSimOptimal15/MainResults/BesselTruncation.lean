@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.Lc17AuxBessel
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.Lc17AuxBessel
 
 @[expose] public section
 

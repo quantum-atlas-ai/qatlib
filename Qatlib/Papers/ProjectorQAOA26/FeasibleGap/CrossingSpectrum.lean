@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ProjectorQAOA26.FeasibleGap.UniformResidual
-public import Qatlib.Foundations.MatrixAlgebra.RankOneSecular.UniquePole
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.RankOneSecular.UniquePole
 
 @[expose] public section
 

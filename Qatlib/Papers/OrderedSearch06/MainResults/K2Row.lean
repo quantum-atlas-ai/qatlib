@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.OrderedSearch06.SdpForm.Basic
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.LaurentGram
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.LaurentGram
 
 @[expose] public section
 

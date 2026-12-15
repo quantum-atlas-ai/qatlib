@@ -1,4 +1,10 @@
 import copy
+import hashlib
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import textwrap
 import json
 import shutil
 import unittest
@@ -97,6 +103,60 @@ class PreviousRegistryAdmissionTest(unittest.TestCase):
                        (self.run_id, self.revision, "0123"), ("123/../x", self.revision, self.digest)]:
             with self.assertRaises(ValueError):
                 p.input_identity(*values)
+
+
+
+class ExactReuseWorkflowTest(unittest.TestCase):
+    @staticmethod
+    def step(title):
+        data = (Path(__file__).resolve().parents[1] / ".github/workflows/build.yml").read_text()
+        s = data.split("      - name: " + title + "\n", 1)[1].split("\n      - name:", 1)[0]
+        return textwrap.dedent(s.split("        run: |\n", 1)[1])
+
+    def test_grouped_previous_inputs_require_an_independent_binding(self):
+        script = self.step("Verify previous registry against its exact source and audited artifacts")
+        verify = script.split("<<'PY'\n", 1)[1].split("\nPY\n", 1)[0]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            binding = b'{"declarations_sha256":"fixture"}\n'
+            (path / "registry-binding.json").write_bytes(binding)
+            pin = hashlib.sha256(binding).hexdigest()
+            for planned, supplied, accept in [
+                (True, pin, True), (True, "", False), (True, "0" * 64, False),
+                (False, pin, False), (False, "", True),
+            ]:
+                manifest = {"render_batches_sha256": "2"*64} if planned else {}
+                (path / "declarations.manifest.json").write_text(json.dumps(manifest))
+                result = subprocess.run([sys.executable, "-c", verify, folder],
+                                        env={"PREVIOUS_BINDING_SHA256": supplied},
+                                        capture_output=True, timeout=15)
+                self.assertEqual(result.returncode == 0, accept, (planned, supplied, result.stderr))
+
+    def test_exact_failure_cannot_fall_back_to_fresh_export(self):
+        script = self.step("Export actual complete compiled declaration registry")
+        first = script.index('if [[ -n "$PREVIOUS_BINDING_SHA256" ]]', script.index("pip install"))
+        script = script[first:].replace("$" + "{{ steps.previous_registry.outputs.reuse }}", "true")
+        script = script.replace("$" + "{{ inputs.preserve_notation }}", "false")
+        self.assertNotIn("$" + "{{", script)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "bin").mkdir()
+            client = root / "bin/python"
+            client.write_text("#!/bin/bash\necho \"$*\"\n[[ $2 == qatlib_metadata.exact_reuse ]] || exit 61\nexit \"$RESULT\"\n")
+            client.chmod(0o755)
+            env = dict(RUNNER_TEMP=folder, GITHUB_RUN_ID="91", GITHUB_RUN_ATTEMPT="2",
+                       TARGET_SHA="b"*40, PREVIOUS_REGISTRY_SOURCE="old-source",
+                       PREVIOUS_REGISTRY_COMMIT="a"*40, PREVIOUS_REGISTRY_RUN_ID="14",
+                       PREVIOUS_MANIFEST_SHA256="c"*64, PREVIOUS_BINDING_SHA256="d"*64,
+                       STAGING_PUBLIC_KEY="test", venv=folder, evidence=folder)
+            for rc in (0, 43):
+                proc = subprocess.run(["bash", "-ec", "set -uo pipefail\npython3() { echo \"$*\"; }\n" + script],
+                                      cwd=root, env={**env, "RESULT":str(rc)}, text=True, capture_output=True, timeout=15)
+                self.assertEqual(proc.returncode, rc, proc.stderr)
+                self.assertIn("--previous-binding-sha256 " + "d"*64, proc.stdout)
+                self.assertIn("--previous-manifest-sha256 " + "c"*64, proc.stdout)
+                self.assertEqual("bind-registry" in proc.stdout, rc==0)
+                self.assertNotIn("qatlib_metadata.declarations", proc.stdout)
 
 
 if __name__ == "__main__":

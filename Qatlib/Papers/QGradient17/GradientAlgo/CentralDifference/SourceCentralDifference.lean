@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GradientOracle.CentralDiff.CentralDifferenceExactnessOpti
-public import Qatlib.Concepts.GradientOracle.CentralDiff.CentralDifferenceCoeffLOneBoundOpti
-public import Qatlib.Concepts.GradientOracle.CentralDiff.CentralDifferencePowerSumBoundOpti
-public import Qatlib.Concepts.GradientOracle.DifferenceError.CentralDifferenceOneDimErrorOpti
-public import Qatlib.Concepts.GradientOracle.DifferenceError.CentralDifferenceDirectionalErrorOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.CentralDiff.CentralDifferenceExactnessOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.CentralDiff.CentralDifferenceCoeffLOneBoundOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.CentralDiff.CentralDifferencePowerSumBoundOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.DifferenceError.CentralDifferenceOneDimErrorOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.DifferenceError.CentralDifferenceDirectionalErrorOpti
 
 @[expose] public section
 

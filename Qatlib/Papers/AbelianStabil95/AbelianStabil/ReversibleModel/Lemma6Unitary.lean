@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.ReversibleModel.Lemma6Matrix
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 
 @[expose] public section
 

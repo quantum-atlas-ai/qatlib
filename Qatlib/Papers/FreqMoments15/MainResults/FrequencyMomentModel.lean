@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Finset.Powerset

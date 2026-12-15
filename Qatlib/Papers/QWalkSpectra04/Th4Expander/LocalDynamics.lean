@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.Th4Expander.Basic
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Th4Expander.Basic
 
 /-!
 # Graph-local steps for the regular-graph detector

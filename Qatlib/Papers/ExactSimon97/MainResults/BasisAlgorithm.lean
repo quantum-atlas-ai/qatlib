@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ExactSimon97.MainResults.Defs
-public import Qatlib.Concepts.HspRecovery.Reduction.BooleanGaussianDecoder
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.BooleanGaussianDecoder
 
 @[expose] public section
 

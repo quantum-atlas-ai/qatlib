@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MarkovChains.ReverseKernel.Discriminant
+public import Qatlib.Foundations.Probability.Chains.MarkovChains.ReverseKernel.Discriminant
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic
 

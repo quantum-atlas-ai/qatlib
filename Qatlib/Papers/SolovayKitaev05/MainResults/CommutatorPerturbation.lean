@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.SolovayKitaevStep
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.SolovayKitaevStep
 
 @[expose] public section
 

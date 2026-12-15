@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.CbmdAnalysis.Core.KernelSeriesIdentity
-public import Qatlib.Foundations.CbmdAnalysis.Core.StaticDyson
-public import Qatlib.Foundations.CbmdAnalysis.Core.KernelWeightPositive
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.KernelSeriesIdentity
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.StaticDyson
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.KernelWeightPositive
 public import Qatlib.Papers.Cbmd26.Algorithms.InputBridge
 
 @[expose] public section

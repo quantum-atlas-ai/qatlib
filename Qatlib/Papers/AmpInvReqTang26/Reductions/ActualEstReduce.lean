@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.ActualMarking
 public import Qatlib.Papers.AmpInvReqTang26.TraceConcent.ActualMixture
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.GoodEvent
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.GoodEvent
 
 @[expose] public section
 

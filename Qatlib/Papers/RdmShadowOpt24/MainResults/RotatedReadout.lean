@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.OrbitalPairDensity
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.OrbitalPairDensity
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.NormNum
 

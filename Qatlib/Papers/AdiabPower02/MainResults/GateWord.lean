@@ -6,15 +6,15 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TimeEvolution.TimeOrderedEvolution
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.TimeOrderedEvolution
 
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NoncommRing
-import Qatlib.Concepts.LchsSimulation.TimeOrdered.TimeOrderedConsumers
-import Qatlib.Foundations.PureStateMath.BornBridge.RelabelOperatorNorm
+import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeOrdered.TimeOrderedConsumers
+import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RelabelOperatorNorm
 
 @[expose] public section
 

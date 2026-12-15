@@ -8,11 +8,11 @@ module
 
 public import Qatlib.Papers.ManyBodySim96.MainResults.FirstOrderSelection
 public import Qatlib.Papers.ManyBodySim96.MainResults.LocalEvolution
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Qatlib.Foundations.PureStateMath.BornBridge.RelabelOperatorNorm
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegistersDefs
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RelabelOperatorNorm
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegistersDefs
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.Reflections.SpanProgram
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Reflections.SpanProgram
 
 @[expose] public section
 

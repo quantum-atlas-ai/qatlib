@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.DirichletForm.KmsDirichlet.Basic
+public import Qatlib.Foundations.Discrete.Spectra.DirichletForm.KmsDirichlet.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 
 /-!

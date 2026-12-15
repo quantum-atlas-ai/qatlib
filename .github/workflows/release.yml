@@ -7,9 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag matching lean-toolchain (e.g. v4.35.0)"
+        description: "Existing library snapshot or Lean baseline tag"
         required: true
-        default: "v4.35.0"
 
 permissions:
   contents: read
@@ -31,10 +30,17 @@ jobs:
           TAG_NAME: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
-          [[ "$TAG_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid toolchain tag" >&2; exit 1; }
+          [[ "$TAG_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid release tag" >&2; exit 1; }
           tag_commit=$(git rev-parse --verify "refs/tags/$TAG_NAME^{commit}")
-          expected=$(git show "$tag_commit:lean-toolchain")
-          [[ "leanprover/lean4:$TAG_NAME" == "$expected" ]] || { echo "Tag does not match its recorded lean-toolchain" >&2; exit 1; }
+          git merge-base --is-ancestor "$tag_commit" refs/remotes/origin/main
+          toolchain=$(git show "$tag_commit:lean-toolchain")
+          if [[ "$TAG_NAME" =~ ^v4\.[0-9]+\.0$ ]]; then
+            [[ "leanprover/lean4:$TAG_NAME" == "$toolchain" ]] || { echo "Wrong Lean baseline" >&2; exit 1; }
+          else
+            [[ "$TAG_NAME" =~ ^v[0-9]{4}\.([1-9]|1[0-2])\.[1-9][0-9]*$ ]] || { echo "Invalid snapshot" >&2; exit 1; }
+            version=$(git show "$tag_commit:lakefile.toml" | python3 -c 'import sys,tomllib; print(tomllib.load(sys.stdin.buffer)["version"])')
+            [[ "v$version" == "$TAG_NAME" ]] || { echo "Wrong package version" >&2; exit 1; }
+          fi
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             echo "::error::Release $TAG_NAME already exists; releases are append-only." >&2
             exit 1

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.OriginalLower
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.CopyBudgetPadding
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.CopyBudgetPadding
 
 @[expose] public section
 

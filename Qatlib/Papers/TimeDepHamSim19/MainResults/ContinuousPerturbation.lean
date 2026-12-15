@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.DysonPerturb.GeneratorError
+public import Qatlib.Concepts.Dynamics.Products.DysonPerturb.GeneratorError
 
 @[expose] public section
 

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
-public import Qatlib.Concepts.SketchArith.TransposeAccess.SketchTransposeAccess
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.TransposeAccess.SketchTransposeAccess
 
 @[expose] public section
 

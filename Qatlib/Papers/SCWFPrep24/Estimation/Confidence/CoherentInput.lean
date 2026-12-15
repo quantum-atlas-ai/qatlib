@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.SharedInput
-public import Qatlib.Concepts.SpinorSampling.NativeRecords.CoherentCountLift
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.NativeRecords.CoherentCountLift
 
 @[expose] public section
 

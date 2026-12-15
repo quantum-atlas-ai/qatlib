@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FourierRecovery.ModularFourier.FourierGradientDefs
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.ModularFourier.FourierGradientDefs
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ParityLimit98.MainResults.LowerBound.ActualBalance
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurementLaws
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurementLaws
 
 @[expose] public section
 

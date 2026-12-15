@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.ProjectiveMoment
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.RotatedBornRecords
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.ProjectiveMoment
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.RotatedBornRecords
 
 /-!
 # Global purity and overlap from two measurements with one setting

@@ -8,10 +8,10 @@ module
 
 public import QuantumInfo.Channels.CPTP
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
-public import Qatlib.Foundations.OperatorErrors.OperatorError
-public import Qatlib.Foundations.PureStateMath.Qubit
-import Qatlib.Concepts.RawChannelWord.CptpWordBound.RawChannelWord
-import Qatlib.Concepts.TrotterFormula.LieStrang.HermitianEvolutionStability
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+import Qatlib.Concepts.Information.Channels.RawChannelWord.CptpWordBound.RawChannelWord
+import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.HermitianEvolutionStability
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 

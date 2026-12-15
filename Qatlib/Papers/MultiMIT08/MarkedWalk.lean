@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SubsetSumQuery.Exchange
-public import Qatlib.Concepts.SubsetSumQuery.WalkLedger
+public import Qatlib.Concepts.Query.Testing.SubsetSumQuery.Exchange
+public import Qatlib.Concepts.Query.Testing.SubsetSumQuery.WalkLedger
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fin.Tuple.Basic

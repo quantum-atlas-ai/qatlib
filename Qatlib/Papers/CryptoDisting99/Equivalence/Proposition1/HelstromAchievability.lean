@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CryptoDisting99.Equivalence.Defs
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
-public import Qatlib.Concepts.CopyEvolution.Discriminate.FiniteCopyHelstromDiscriminationQuan
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.FiniteCopyHelstromDiscriminationQuan
 public import Mathlib.Analysis.Matrix.Spectrum
 
 @[expose] public section

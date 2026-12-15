@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Trainability23.PairwiseLoss.Basic
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Tactic
 

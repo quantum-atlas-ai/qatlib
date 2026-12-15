@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.TwirlChannel
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.TwirlChannel
 public import Mathlib.Algebra.BigOperators.Fin
 
 @[expose] public section

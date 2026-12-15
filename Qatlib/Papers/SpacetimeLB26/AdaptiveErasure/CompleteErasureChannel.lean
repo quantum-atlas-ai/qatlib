@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.QuantumChannel
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.Entanglement
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.Entanglement
 public import Qatlib.Papers.SpacetimeLB26.BellWitness
 import Mathlib.Analysis.Matrix.Order
 

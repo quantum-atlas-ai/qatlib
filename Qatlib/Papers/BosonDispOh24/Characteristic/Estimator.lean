@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Concentration.ComplexHoeffding
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.ComplexHoeffding
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 

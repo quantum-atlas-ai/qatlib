@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpectralEntropy.Spectrum
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Concepts.Information.Entropy.SpectralEntropy.Spectrum
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

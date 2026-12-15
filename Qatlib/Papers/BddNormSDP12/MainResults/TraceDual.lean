@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.DiamondStabilization
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.DiamondStabilization
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 
 @[expose] public section

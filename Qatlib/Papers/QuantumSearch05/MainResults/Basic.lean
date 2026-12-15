@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
+public import Qatlib.Concepts.Linear.Transforms.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
 
 @[expose] public section
 

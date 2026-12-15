@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.OpenSieve.NonabelianSieve
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.OpenSieve.NonabelianSieve
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!

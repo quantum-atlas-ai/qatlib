@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.CostRecurrences.UniformCosts
+public import Qatlib.Foundations.Execution.Cost.CostRecurrences.UniformCosts
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 

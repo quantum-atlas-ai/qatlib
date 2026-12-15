@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ResourceBounds.AsymBounds.ResourceBoundsRefinedDefs
+public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.ResourceBoundsRefinedDefs
 
 @[expose] public section
 

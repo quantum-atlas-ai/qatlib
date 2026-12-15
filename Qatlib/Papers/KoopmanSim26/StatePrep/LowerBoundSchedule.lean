@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.KoopmanSim26.StatePrep.ObservablePreparation
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.BitSampledPreparedSearch
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.BitSampledPreparedSearch
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
 import Mathlib.Tactic
 
 @[expose] public section

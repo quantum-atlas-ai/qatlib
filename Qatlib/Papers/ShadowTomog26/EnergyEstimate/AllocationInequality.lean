@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Qatlib.Foundations.GraphFraction.CoverLP.PowerAllocation
+public import Qatlib.Foundations.Discrete.Graphs.GraphFraction.CoverLP.PowerAllocation
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum

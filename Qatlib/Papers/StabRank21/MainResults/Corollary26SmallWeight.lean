@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.ExactRank.CubeCombinatorics
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.CubeCombinatorics
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.CbmdAnalysis.Residue.MatrixResidue
-public import Qatlib.Foundations.CbmdAnalysis.Core.PiecewiseRepresentation
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Residue.MatrixResidue
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.PiecewiseRepresentation
 
 @[expose] public section
 

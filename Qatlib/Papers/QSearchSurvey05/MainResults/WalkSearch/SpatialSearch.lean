@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSearchSurvey05.MainResults.Defs
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.Complexity
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3QueryBoundSubgoal
-public import Qatlib.Concepts.SearchStopping.UnknownCount.SearchTimeout
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.Complexity
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3QueryBoundSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.SearchTimeout
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Complex.ExponentialBounds

@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.TuraevViro10.MainResults.HadamardTest
 public import Qatlib.Papers.TuraevViro10.MainResults.ApproximationGuarantee
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.AmplitudeCore.InvFreeSampling.BernoulliTail
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreeSampling.BernoulliTail
 import Mathlib.Tactic
 
 @[expose] public section

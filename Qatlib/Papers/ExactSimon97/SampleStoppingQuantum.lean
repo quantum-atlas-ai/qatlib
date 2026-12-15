@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ExactSimon97.SampleStoppingInf
-public import Qatlib.Concepts.HspRecovery.Distinguisher.HiddenSubgroupRepetition
-public import Qatlib.Concepts.HspRecovery.BackendAudit.FiniteAbelianDuality
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Distinguisher.HiddenSubgroupRepetition
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.BackendAudit.FiniteAbelianDuality
 
 @[expose] public section
 

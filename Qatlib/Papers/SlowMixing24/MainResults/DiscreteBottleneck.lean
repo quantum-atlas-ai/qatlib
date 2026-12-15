@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.SlowMixing24.MainResults.SourceModel
 public import Qatlib.Papers.QMatching02.MainResults.OptimalityCriterion
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section

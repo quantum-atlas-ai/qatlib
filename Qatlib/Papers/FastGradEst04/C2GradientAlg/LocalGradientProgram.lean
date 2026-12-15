@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GradientOracle.C2GradientAlg.NumericalGradientAlgorithmStat
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.C2GradientAlg.NumericalGradientAlgorithmStat
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.MeanValue
 

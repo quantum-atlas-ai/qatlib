@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ArxivCs0506068.MainResults
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.SignedQuantumMeanConsumers
-public import Qatlib.Concepts.QmaCompleteness.HistoryHam.QmaCompletenessRefined
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ThreeState
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.SignedQuantumMeanConsumers
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.HistoryHam.QmaCompletenessRefined
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ThreeState
 
 /-!
 # The one-coin verification branches

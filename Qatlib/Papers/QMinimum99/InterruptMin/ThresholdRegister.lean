@@ -5,10 +5,10 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.AmplitudeSearch.InterruptMin.ClockMinimumExecutor
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.LocalCapability
-public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
-public import Qatlib.Concepts.AmplitudeSearch.InterruptMin.InterruptedCallLawsAqua
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.InterruptMin.ClockMinimumExecutor
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.LocalCapability
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.PhaseReadout.PhaseEstimation
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.InterruptMin.InterruptedCallLawsAqua
 import Mathlib.Tactic
 
 /-!

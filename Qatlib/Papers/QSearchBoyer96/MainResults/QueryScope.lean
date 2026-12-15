@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeSearch.InterruptMin.ExpectedQueryCounterexample
-public import Qatlib.Concepts.SearchStopping.QueryLowerBound.Theorem7Corrected
-public import Qatlib.Concepts.SearchStopping.QueryLowerBound.Theorem8Corrected
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.InterruptMin.ExpectedQueryCounterexample
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.QueryLowerBound.Theorem7Corrected
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.QueryLowerBound.Theorem8Corrected
 
 @[expose] public section
 

@@ -6,15 +6,15 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.Theorem1ActualProgramCorrectedHarr
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.SectionIIAmplifiedRuntimeCorrectedHarr
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.SignedQuantizationAuxiliary
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.SinEnvelopeProgramDefinitions
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.SinEnvelopeAmplifiedDefinitions
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.HamiltonianInputModels
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.LinearSystemCostDefs
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.QlsHhl
-public import Qatlib.Concepts.LocalMachine.LocalTransport.LeastSquaresOutputSpec
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.Theorem1ActualProgramCorrectedHarr
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.SectionIIAmplifiedRuntimeCorrectedHarr
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.SignedQuantizationAuxiliary
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.SinEnvelopeProgramDefinitions
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.SinEnvelopeAmplifiedDefinitions
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.HamiltonianInputModels
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.LinearSystemCostDefs
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.QlsHhl
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.LeastSquaresOutputSpec
 
 @[expose] public section
 

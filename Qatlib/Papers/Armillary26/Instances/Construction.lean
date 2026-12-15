@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.Armillary26.Instances.Rate
 public import Qatlib.Papers.Armillary26.RoutingModel.Routing
-public import Qatlib.Concepts.CodeCert.PermBlocks.Algebra
+public import Qatlib.Concepts.Coding.Codes.CodeCert.PermBlocks.Algebra
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.NormNum.Basic
 

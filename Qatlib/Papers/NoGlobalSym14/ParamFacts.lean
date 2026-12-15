@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.GraphModelMath.SrgQuotient.Defs
+public import Qatlib.Foundations.Discrete.Graphs.GraphModelMath.SrgQuotient.Defs
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 

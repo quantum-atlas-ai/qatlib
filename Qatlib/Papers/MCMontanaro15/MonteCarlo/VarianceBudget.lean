@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
 public import Mathlib.Data.Nat.Log
 
 @[expose] public section

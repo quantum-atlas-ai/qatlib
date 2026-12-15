@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.Th4Expander.SzegedyTheorem4ExpanderGroverQuan
-public import Qatlib.Concepts.WalkSearch.ProjectorCS
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.WalkSearchDefs
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Th4Expander.SzegedyTheorem4ExpanderGroverQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.ProjectorCS
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.WalkSearchDefs
 public import Qatlib.Papers.QuantWalkSpec04.MainResults.Detection
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.Finset.Powerset

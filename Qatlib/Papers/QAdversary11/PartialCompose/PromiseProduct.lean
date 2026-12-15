@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAdversary11.PartialCompose.DualSolution.SourceLemma6
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversaryIteration
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.FunctionEvaluationAdversaryAlgQuan
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversaryIteration
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.FunctionEvaluationAdversaryAlgQuan
 
 @[expose] public section
 

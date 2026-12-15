@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.InteractionEvo.ComputedGrid.ComputedDysonGridProgram
-public import Qatlib.Concepts.InteractionEvo.EffCosts.EffectiveDysonDefinitions
-public import Qatlib.Concepts.InteractionEvo.MeanDerivGrid.EffectiveDysonParameters
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.ComputedGrid.ComputedDysonGridProgram
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.EffCosts.EffectiveDysonDefinitions
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.MeanDerivGrid.EffectiveDysonParameters
 
 @[expose] public section
 

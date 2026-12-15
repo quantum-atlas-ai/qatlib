@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Nat.Cast.Order.Field
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.QueryBudgetSuccess
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.QueryBudgetSuccess
 
 @[expose] public section
 

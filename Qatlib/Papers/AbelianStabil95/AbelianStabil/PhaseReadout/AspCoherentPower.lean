@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.AspActionQuery
-public import Qatlib.Concepts.CircuitLang.QueryWords
-public import Qatlib.Concepts.QueryComplexity.Amplification.SubroutineCleaning
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Amplification.SubroutineCleaning
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ module
 
 
 public import Qatlib.Papers.DistinctLB26.MainResults.Execution.LinearRun
-public import Qatlib.Concepts.WalkFind.UniformThree.FiniteAbelianState
+public import Qatlib.Concepts.Search.Finding.WalkFind.UniformThree.FiniteAbelianState
 
 @[expose] public section
 

@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Qatlib.Concepts.Execution.WorkspaceCP.ProjectedUnitaryEncoding
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.ProjectedUnitaryEncoding
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 
 @[expose] public section
 

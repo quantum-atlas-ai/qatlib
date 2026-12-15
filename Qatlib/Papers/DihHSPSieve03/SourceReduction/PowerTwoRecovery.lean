@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.Reduction.MainTheorem
-public import Qatlib.Concepts.HspRecovery.SieveAlgorithm.Algorithm1
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.MainTheorem
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.SieveAlgorithm.Algorithm1
 import Mathlib.Tactic.Finiteness
 
 @[expose] public section

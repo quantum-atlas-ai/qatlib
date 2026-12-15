@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversaryIteration
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.ResidualModels
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.AdaptiveModels
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversaryIteration
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.ResidualModels
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.AdaptiveModels
 
 @[expose] public section
 

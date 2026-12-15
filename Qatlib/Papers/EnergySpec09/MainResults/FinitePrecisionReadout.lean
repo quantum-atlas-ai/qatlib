@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-import Qatlib.Concepts.WalkSearch.RankOneSpectralSearch
+import Qatlib.Concepts.Search.Walks.WalkSearch.RankOneSpectralSearch
 public import Qatlib.Papers.EnergySpec09.MainResults.SuccessProbability
 public import Qatlib.Papers.QAlgorithms97.MainResults.PhaseEstimation.PoweredProgram
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.Reduction.CountedSimonDecoder
-public import Qatlib.Concepts.StoppingCore.BranchCostCore.GeneralUnboundedExecution
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.CountedSimonDecoder
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.BranchCostCore.GeneralUnboundedExecution
 
 @[expose] public section
 

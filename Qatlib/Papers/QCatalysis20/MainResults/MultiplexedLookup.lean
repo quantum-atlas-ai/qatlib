@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCatalysis20.MainResults.Definitions
-public import Qatlib.Foundations.TableAccess.ReversibleTable
+public import Qatlib.Foundations.Execution.Memory.TableAccess.ReversibleTable
 
 @[expose] public section
 

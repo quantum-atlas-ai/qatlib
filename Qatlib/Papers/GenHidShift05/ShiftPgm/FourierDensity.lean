@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GenHidShift05.ShiftPgm.OraclePreparation
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
-public import Qatlib.Concepts.InstrumentCore.PovmBridge.MeasurementNetwork
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Information.Instruments.InstrumentCore.PovmBridge.MeasurementNetwork
 public import Qatlib.Papers.GenHidShift05.MainResults.MatrixSumMoments
 
 @[expose] public section

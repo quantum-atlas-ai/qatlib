@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.Execution.WorkspaceCP.WorkspaceWord
+public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.WorkspaceWord
 public import Qatlib.Papers.QCounting98.MainResults.ActualCounting.GridCapacity
 public import Mathlib.Logic.Equiv.Fin.Basic
 

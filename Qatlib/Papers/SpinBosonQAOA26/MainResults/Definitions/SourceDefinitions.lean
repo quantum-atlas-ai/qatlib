@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
-public import Qatlib.Concepts.BosonFock.BosonOperators.Basic
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Basic
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.StaticLCHSConsumers
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.StaticLCHSConsumers
 
 @[expose] public section
 

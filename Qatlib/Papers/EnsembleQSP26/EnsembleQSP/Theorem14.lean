@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.EnsembleQSP26.EnsembleQSP.Definitions
-public import Qatlib.Concepts.SketchArith.SketchBuild.FiniteBoundedDifferences
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.FiniteBoundedDifferences
 public import Mathlib.Algebra.Order.Floor.Semiring
 
 @[expose] public section

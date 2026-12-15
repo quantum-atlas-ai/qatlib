@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.FermLinOpt04.MainResults.Model.GaussianMap
 import Mathlib.Tactic
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.FermionExt
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.FermionExt
 
 @[expose] public section
 

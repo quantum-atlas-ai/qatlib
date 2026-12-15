@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3QueryBoundSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3QueryBoundSubgoal
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 @[expose] public section

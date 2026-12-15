@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdiabNoLocMin14.MainResults.WalkSigns
-public import Qatlib.Concepts.GraphSpectral.SpectralCheeger.ReversibleConductance
+public import Qatlib.Concepts.Discrete.Spectra.GraphSpectral.SpectralCheeger.ReversibleConductance
 
 /-!
 # Conductance of the ground-state walk

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AdiabBounds06.MainResults.Twiddle
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.HistoryConstruction
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.LinearAlgebra.Matrix.Rank

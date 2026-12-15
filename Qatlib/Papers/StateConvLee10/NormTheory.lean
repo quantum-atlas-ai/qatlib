@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.FilteredNormBasicLawsQuan
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.FilteredNormClosureLawsQuan
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.FilteredNormCompositionAndProductsQuan
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.RectangularBudgetRealizationQuan
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.RectangularSchurDualityQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.FilteredNormBasicLawsQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.FilteredNormClosureLawsQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.FilteredNormCompositionAndProductsQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.RectangularBudgetRealizationQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.RectangularSchurDualityQuan
 
 @[expose] public section
 

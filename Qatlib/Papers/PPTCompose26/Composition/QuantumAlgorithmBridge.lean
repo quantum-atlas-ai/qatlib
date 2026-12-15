@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.QuantumChannel
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureDefs
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureKraus
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.EntanglementDefs
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.Entanglement
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ChannelStructureDefs
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ChannelStructureKraus
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.EntanglementDefs
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.Entanglement
 public import Qatlib.Papers.PPTCompose26.Composition.Solution
 public import Qatlib.Papers.PPTCompose26.Composition.SpecialFamilies
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.HypergraphCuts.Hyperedges
+public import Qatlib.Foundations.Discrete.Flows.HypergraphCuts.Hyperedges
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset

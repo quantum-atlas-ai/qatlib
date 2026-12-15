@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.SphereNets.FiniteNet
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SphereNets.FiniteNet
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 

@@ -7,7 +7,7 @@ module
 
 public import Qatlib.Papers.RiemCircuit26.Retraction
 public import Qatlib.Papers.RiemCircuit26.ShiftRules.HessianCoefficient
-public import Qatlib.Concepts.PauliClifford.PauliBasis
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliBasis
 
 /-! # Pauli directions and expectation-evaluation budgets
 

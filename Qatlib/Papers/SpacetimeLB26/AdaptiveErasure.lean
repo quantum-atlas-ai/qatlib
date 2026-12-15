@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.ErasureAdaptive.RecordedRun
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.ErasureAdaptive.RecordedRun
 
 @[expose] public section
 

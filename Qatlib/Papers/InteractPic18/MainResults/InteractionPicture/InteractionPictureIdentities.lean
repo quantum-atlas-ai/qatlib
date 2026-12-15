@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.InteractionEvo.SegmentProduct.SegmentProductPerturbation
-public import Qatlib.Concepts.LchsSimulation.TimeOrdered.TimeOrderedConsumers
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.SegmentProduct.SegmentProductPerturbation
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeOrdered.TimeOrderedConsumers
 
 @[expose] public section
 

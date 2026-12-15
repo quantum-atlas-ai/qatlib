@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PoolSignatures.Decoding
+public import Qatlib.Concepts.Query.Testing.PoolSignatures.Decoding
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset

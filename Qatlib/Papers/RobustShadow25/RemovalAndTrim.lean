@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Data.List.Sort
 import Mathlib.Tactic.FieldSimp

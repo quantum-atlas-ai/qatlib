@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.SearchAlgorithm.Algorithm3IsolationQuan
-public import Qatlib.Concepts.WalkFind.SearchAlgorithm.Algorithm3IsolationAsymptotics
+public import Qatlib.Concepts.Search.Finding.WalkFind.SearchAlgorithm.Algorithm3IsolationQuan
+public import Qatlib.Concepts.Search.Finding.WalkFind.SearchAlgorithm.Algorithm3IsolationAsymptotics
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.Complex.ExponentialBounds

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MultiShotShad22.MainResults.MedianPrediction
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.MixedRecordMoments
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.MixedRecordMoments
 import Mathlib.Tactic
 
 /-!

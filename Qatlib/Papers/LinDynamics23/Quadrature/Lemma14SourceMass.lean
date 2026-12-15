@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.Quadrature.GaussLegendreRule
-public import Qatlib.Concepts.LchsSimulation.Quadrature.CompositeGaussAlgebra
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.Quadrature.GaussLegendreRule
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.Quadrature.CompositeGaussAlgebra
 
 @[expose] public section
 

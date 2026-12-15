@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Qatlib.Papers.QDecoding23.MainResults.Definitions
 public import QuantumInfo.Measurements.POVM
 public import Mathlib.LinearAlgebra.UnitaryGroup

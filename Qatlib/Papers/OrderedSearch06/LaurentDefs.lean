@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.LaurentCircleFactorization
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.LaurentCircleGramCharacterizationTransport
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.LaurentCircleSpectralFactorTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.LaurentCircleFactorization
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.LaurentCircleGramCharacterizationTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.LaurentCircleSpectralFactorTransport
 
 @[expose] public section
 

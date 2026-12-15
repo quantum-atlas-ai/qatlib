@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.EntangleTrans99.MainResults.Majorization.Basic
-public import Qatlib.Concepts.Entanglement.Separability.EntanglementLOCC
+public import Qatlib.Concepts.Information.Entropy.Entanglement.Separability.EntanglementLOCC
 
 @[expose] public section
 

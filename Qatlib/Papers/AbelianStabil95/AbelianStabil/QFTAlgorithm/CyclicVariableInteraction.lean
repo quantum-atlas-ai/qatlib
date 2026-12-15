@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Qatlib.Concepts.CircuitLang.QueryWords
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.CyclicVariablePhase
 
 @[expose] public section

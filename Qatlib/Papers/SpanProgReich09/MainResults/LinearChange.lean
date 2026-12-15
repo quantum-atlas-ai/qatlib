@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.LinearChange.Pairing
+public import Qatlib.Foundations.Information.States.PureStateMath.LinearChange.Pairing
 public import Qatlib.Papers.SpanProgReich09.MainResults.Definitions.SpanProgramModel
 
 @[expose] public section

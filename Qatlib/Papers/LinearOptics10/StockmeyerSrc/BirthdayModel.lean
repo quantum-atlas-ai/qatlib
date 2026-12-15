@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.Pigeonhole
-public import Qatlib.Concepts.BosonFock.BosonOperators.BosonPermanent
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Pigeonhole
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.BosonPermanent
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 

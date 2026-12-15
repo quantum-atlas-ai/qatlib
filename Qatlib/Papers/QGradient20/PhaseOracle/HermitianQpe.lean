@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.KoopmanSim26.SpectralRep.ActualDiagonalization
-public import Qatlib.Concepts.SpectralReadout.OffGridPhaseReadout
+public import Qatlib.Concepts.Linear.Spectrum.SpectralReadout.OffGridPhaseReadout
 
 @[expose] public section
 

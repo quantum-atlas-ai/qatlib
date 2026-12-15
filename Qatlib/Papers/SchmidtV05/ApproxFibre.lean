@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.RelaxedPeriods.PhaseWindow
+public import Qatlib.Concepts.Algebraic.Fourier.RelaxedPeriods.PhaseWindow
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

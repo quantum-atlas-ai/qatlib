@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MarkovChains.FlatSpectrum
+public import Qatlib.Foundations.Probability.Chains.MarkovChains.FlatSpectrum
 public import Qatlib.Papers.NonrevMarkov25.SzegedyFrame
 
 @[expose] public section

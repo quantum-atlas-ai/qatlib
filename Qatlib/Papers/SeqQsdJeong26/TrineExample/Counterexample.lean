@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CopyDecision.FreshPolicies.Data.AsymptoticRatio
-public import Qatlib.Concepts.CopyDecision.CollectiveRisk.Data.GeneralCollectiveOptimum
-public import Qatlib.Concepts.CopyDecision.FreshPolicies.Data.SequentialOptimum
+public import Qatlib.Concepts.Information.Statistics.CopyDecision.FreshPolicies.Data.AsymptoticRatio
+public import Qatlib.Concepts.Information.Statistics.CopyDecision.CollectiveRisk.Data.GeneralCollectiveOptimum
+public import Qatlib.Concepts.Information.Statistics.CopyDecision.FreshPolicies.Data.SequentialOptimum
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.BooleanDAGSplice
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.BooleanDAGSplice
 
 @[expose] public section
 

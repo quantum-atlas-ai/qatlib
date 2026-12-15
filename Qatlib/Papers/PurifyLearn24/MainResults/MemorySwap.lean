@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PurifyLearn24.MainResults.MemoryEffect
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.ForMathlib.PseudoInverse
-public import Qatlib.Foundations.MatrixGeometry.StochasticFrame.SwapCompression
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.ForMathlib.PseudoInverse
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.StochasticFrame.SwapCompression
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Ring
 

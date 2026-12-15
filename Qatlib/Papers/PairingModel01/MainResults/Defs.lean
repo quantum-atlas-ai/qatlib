@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.LieStrang.CommutatorProductFormula
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.CommutatorProductFormula
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 public import Mathlib.Data.Nat.Bitwise
 
 @[expose] public section

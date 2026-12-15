@@ -10,7 +10,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Qatlib.Concepts.LchsSimulation.TimeLchs
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeLchs
 
 @[expose] public section
 

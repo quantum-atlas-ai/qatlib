@@ -6,13 +6,13 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.Fermion
-public import Qatlib.Concepts.GateVocabulary.GateVocab.GateVocabulary
-public import Qatlib.Concepts.LocalMachine.LocalTransport.ControlledQueryCircuit
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.Fermion
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.GateVocabulary
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.ControlledQueryCircuit
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Tactic
-public import Qatlib.Concepts.PauliClifford.PauliBasis
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliBasis
 
 @[expose] public section
 

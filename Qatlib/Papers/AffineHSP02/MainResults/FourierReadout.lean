@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.AffineHSP02.MainResults.TwoQuadrature
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.Data.ZMod.Coprime
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteInformationDivergence
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteInformationDivergence
 
 @[expose] public section
 

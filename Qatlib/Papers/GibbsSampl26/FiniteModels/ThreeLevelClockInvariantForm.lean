@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GibbsSource.SourceForms.PhaseAlgebra
-public import Qatlib.Concepts.GibbsSource.SourceForms.FullUnitaryTransport
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.PhaseAlgebra
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.FullUnitaryTransport
 public import Qatlib.Papers.GibbsSampl26.FiniteModels.ThreeLevelClusterColumns
 public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.MeasureTheory.Measure.CompleteLattice

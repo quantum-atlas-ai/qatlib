@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.CoherentSolver
 public import Qatlib.Papers.QFVMChen22.TimeStep.PhysicalBasisReadout
-public import Qatlib.Concepts.QRAM.SignedReadout.AdaptiveCalibration
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.AdaptiveCalibration
 
 @[expose] public section
 

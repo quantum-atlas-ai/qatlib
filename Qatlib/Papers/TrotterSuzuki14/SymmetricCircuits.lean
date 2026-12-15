@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
-public import Qatlib.Concepts.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.PhaseReadout.PhaseEstimation
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
 
 /-!
 # Symmetric product simulation and two-level preparation circuits

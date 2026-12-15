@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CommutLCHS26.MainResults.TimeOrderedPicard
-public import Qatlib.Concepts.LchsSimulation.TimeOrdered.TimeOrderedConsumers
-public import Qatlib.Concepts.CoherentSim.FactorialTaylor.FactorialTaylorSimulation
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeOrdered.TimeOrderedConsumers
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.FactorialTaylor.FactorialTaylorSimulation
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 

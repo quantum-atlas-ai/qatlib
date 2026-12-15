@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
 
 /-!
 # Fourier interference for a shifted difference set

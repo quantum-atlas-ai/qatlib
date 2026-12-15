@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Real.Sqrt
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 
 @[expose] public section

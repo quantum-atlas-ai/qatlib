@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
-public import Qatlib.Concepts.HspRecovery.KitaevReadout.EigenphaseHadamardTest
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.KitaevReadout.EigenphaseHadamardTest
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.HadamardWord
 
 @[expose] public section

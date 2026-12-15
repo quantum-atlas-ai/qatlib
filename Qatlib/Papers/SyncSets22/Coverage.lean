@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.SyncWords.Model
+public import Qatlib.Foundations.Discrete.Strings.SyncWords.Model
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum

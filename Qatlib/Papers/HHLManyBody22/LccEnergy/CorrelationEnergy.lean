@@ -8,8 +8,8 @@ module
 
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Qatlib.Concepts.QlsReadoutSpec.PseudoInverse
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.PseudoInverse
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 
 @[expose] public section
 

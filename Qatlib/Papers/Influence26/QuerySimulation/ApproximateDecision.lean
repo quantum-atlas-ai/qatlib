@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 public import Qatlib.Papers.Influence26.QuerySimulation.Acceptance
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
 
 /-! # Approximate uniform-input Boolean decision complexity
 

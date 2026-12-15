@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.PhaseSynthesis
-public import Qatlib.Concepts.QspSimulation.Achievability.RealPolynomial
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.PhaseSynthesis
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.RealPolynomial
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.SpecificLimits.Basic

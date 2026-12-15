@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
 
 @[expose] public section
 

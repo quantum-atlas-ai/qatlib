@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DissipVarFw26.FrameworkCost.PL
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.PauliRealMoments
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.PauliRealMoments
 
 @[expose] public section
 

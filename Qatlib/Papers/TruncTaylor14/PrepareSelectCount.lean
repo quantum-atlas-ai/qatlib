@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitLang.QueryWords
-public import Qatlib.Concepts.CircuitLang.LocGates
-public import Qatlib.Concepts.GateKit.GateContract
-public import Qatlib.Concepts.CostModels.UnitAlgebra
-public import Qatlib.Concepts.CostModels.CountBridge
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.LocGates
+public import Qatlib.Concepts.Circuit.Gates.GateKit.GateContract
+public import Qatlib.Concepts.Execution.Cost.CostModels.UnitAlgebra
+public import Qatlib.Concepts.Execution.Cost.CostModels.CountBridge
 public import Qatlib.Papers.TruncTaylor14.ResourceCount.ResourceCount
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.Matrix.Block

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CountingClasses.ClassTransport.CountingComplexityDefs
+public import Qatlib.Concepts.Query.Classes.CountingClasses.ClassTransport.CountingComplexityDefs
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Data.Rat.Encodable

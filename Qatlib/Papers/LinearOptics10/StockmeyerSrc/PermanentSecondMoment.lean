@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.EmptyBoundary
-public import Qatlib.Foundations.ProbabilityCore.Concentration.ComplexMixed
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.ComplexMixed
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.ColoredCycleCount
 import Qatlib.Papers.LinearOptics10.StockmeyerSrc.MomentModel
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral

@@ -23,7 +23,7 @@ jobs:
       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ${{ fromJSON(vars.QATLIB_LIGHT_RUNNERS || '["ubuntu-latest"]') }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Require LAKE_CACHE_KEY for cache publication
         env:
@@ -37,13 +37,203 @@ jobs:
           fi
           echo "::add-mask::$KEY"
 
+      # Use the protected workflow's own reader. No code from the target
+      # checkout runs while the Actions download token is present.
       - name: Download delta cache bundle from Build workflow
-        uses: actions/download-artifact@v4
-        with:
-          name: qatlib-cache-delta-${{ github.event.workflow_run.head_sha }}
-          path: ${{ runner.temp }}/cache-staging
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id }}
+        timeout-minutes: 22
+        env:
+          ARTIFACT_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ github.event.workflow_run.id }}
+          BUILD_REVISION: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          python3 -B - <<'PY'
+          """Read a single GitHub Actions bundle over verified byte ranges. No upload authority."""
+          import concurrent.futures
+          import hashlib
+          import http.client
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import stat
+          import tempfile
+          import threading
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import zipfile
+
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+
+          def require(value, reason):
+              if not value:
+                  raise ValueError(reason)
+
+
+          def request(url, headers):
+              return urllib.request.build_opener(NoRedirect()).open(
+                  urllib.request.Request(url, headers=headers), timeout=25)
+
+
+          def archive_info(root, token, run, revision):
+              name = "qatlib-cache-delta-" + revision
+              url = f"{root}/actions/runs/{run}/artifacts?name={name}"
+              with request(url, {"Authorization": "Bearer " + token}) as response:
+                  data = json.load(response)
+              item, = data["artifacts"]
+              require(data["total_count"] == 1 and item["name"] == name and not item["expired"], "missing exact artifact")
+              require(item["workflow_run"]["id"] == run and item["workflow_run"]["head_sha"] == revision,
+                      "unexpected artifact producer")
+              require(re.fullmatch("sha256:[0-9a-f]{64}", item["digest"]), "missing artifact digest")
+              require(0 < item["size_in_bytes"] < 8 * 1024**3, "invalid archive size")
+              return item
+
+
+          class Location:
+              def __init__(self, root, token, artifact_id):
+                  self.url = f"{root}/actions/artifacts/{int(artifact_id)}/zip"
+                  self.token = token
+                  self.lock = threading.Lock()
+                  self.current = ""
+                  self.expires = 0
+
+              def get(self, rejected=None):
+                  with self.lock:
+                      if time.monotonic() < self.expires and rejected != self.current:
+                          return self.current
+                      try:
+                          with request(self.url, {"Authorization": "Bearer " + self.token}):
+                              raise ValueError("expected an archive redirect")
+                      except urllib.error.HTTPError as exc:
+                          if exc.code != 302:
+                              raise
+                          url = exc.headers["Location"]
+                          exc.close()
+                      parts = urllib.parse.urlsplit(url)
+                      require(parts.scheme == "https" and parts.hostname and not parts.username and
+                              parts.hostname.endswith((".blob.core.windows.net", ".actions.githubusercontent.com",
+                                                       ".githubusercontent.com")), "unexpected artifact service")
+                      self.current = url
+                      self.expires = time.monotonic() + 40
+                      return url
+
+
+          def fetch(location, size, digest, output, *, block=1024**2, workers=8):
+              started = time.monotonic()
+              def piece(start):
+                  end = min(size, start + block) - 1
+                  rejected = None
+                  for attempt in range(6):
+                      url = None
+                      try:
+                          url = location.get(rejected)
+                          with request(url, {"Range": f"bytes={start}-{end}", "Accept-Encoding": "identity"}) as response:
+                              require(response.status == 206 and
+                                      response.headers.get("Content-Range") == f"bytes {start}-{end}/{size}",
+                                      "server did not return the requested range")
+                              payload = response.read(end-start+2)
+                              if len(payload) != end-start+1:
+                                  raise OSError("short read")
+                              return start, payload, attempt
+                      except urllib.error.HTTPError as error:
+                          if error.code in (401, 403):
+                              rejected = url
+                          error.close()
+                      except (OSError, EOFError, http.client.HTTPException):
+                          pass
+                      if attempt < 5:
+                          time.sleep(min(2**attempt, 8))
+                  raise RuntimeError(f"byte range {start}-{end} unavailable after retries")
+
+              complete = retried = 0
+              total = (size+block-1)//block
+              offsets = iter(range(0, size, block))
+              with output.open("xb") as fp, concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                  pending = set()
+                  while True:
+                      while len(pending) < workers:
+                          start = next(offsets, None)
+                          if start is None:
+                              break
+                          pending.add(pool.submit(piece, start))
+                      if not pending:
+                          break
+                      ready, pending = concurrent.futures.wait(pending, return_when=concurrent.futures.FIRST_COMPLETED)
+                      for future in ready:
+                          pos, chunk, extra = future.result()
+                          fp.seek(pos)
+                          fp.write(chunk)
+                          complete += 1
+                          retried += extra
+                          if complete % 16 == 0 or complete == total:
+                              print(f"Ranges {complete}/{total}, retries {retried}, seconds {time.monotonic()-started:.1f}",
+                                    flush=True)
+              require(complete == total and output.stat().st_size == size, "incomplete archive")
+              check = hashlib.sha256()
+              with output.open("rb") as fp:
+                  for chunk in iter(lambda: fp.read(1024**2), b""):
+                      check.update(chunk)
+              require("sha256:"+check.hexdigest() == digest, "archive digest mismatch")
+
+
+          def unpack(bundle, path):
+              with zipfile.ZipFile(bundle) as archive:
+                  seen = set()
+                  for row in archive.infolist():
+                      name = row.filename
+                      require(name not in seen and not stat.S_ISLNK(row.external_attr >> 16) and
+                              re.fullmatch(r"metadata\.json|(?:full-)?outputs\.jsonl|[0-9a-f]{16}\.ltar", name),
+                              "unexpected member in cache bundle")
+                      seen.add(name)
+                  require({"metadata.json", "full-outputs.jsonl"} <= seen, "missing publication metadata")
+                  require(sum(i.file_size for i in archive.infolist()) <= 12*1024**3, "excessive expanded size")
+                  path.mkdir()
+                  for row in archive.infolist():
+                      with archive.open(row) as src, (path / row.filename).open("xb") as dst:
+                          shutil.copyfileobj(src, dst)
+              return len(seen)
+
+
+          def main():
+              repo = os.environ["GITHUB_REPOSITORY"]
+              token = os.environ["ARTIFACT_TOKEN"]
+              revision = os.environ["BUILD_REVISION"]
+              run = int(os.environ["BUILD_RUN"])
+              require(re.fullmatch(r"[\w.-]+/[\w.-]+", repo) and re.fullmatch("[a-f0-9]{40}", revision), "invalid build")
+              root = "https://api.github.com/repos/" + repo
+              for attempt in range(3):
+                  try:
+                      item = archive_info(root, token, run, revision)
+                      break
+                  except OSError:
+                      if attempt == 2:
+                          raise
+                      time.sleep(2)
+              location = Location(root, token, item["id"])
+              path = Path(os.environ["RUNNER_TEMP"]) / "cache-staging"
+              require(not path.exists(), "expected an empty runner job directory")
+              with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+                  bundle = Path(tmp)/"bundle.zip"
+                  fetch(location, item["size_in_bytes"], item["digest"], bundle)
+                  count = unpack(bundle, Path(tmp)/"verified")
+                  (Path(tmp)/"verified").rename(path)
+              print(f"Verified {item['size_in_bytes']} bytes and {count} files against {item['digest']}")
+
+
+          if __name__ == "__main__":
+              try:
+                  main()
+              except Exception as exc:
+                  # HTTP exceptions can contain signed URLs. Never echo the exception or request headers.
+                  reason = str(exc) if type(exc) is RuntimeError else type(exc).__name__
+                  raise SystemExit(f"Artifact verification failed ({reason})") from None
+          PY
 
       - name: Read and validate delta cache metadata
         id: metadata
@@ -98,7 +288,10 @@ jobs:
           persist-credentials: false
           ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
 
+      # Main builds normally publish their own tree. Keep a separate checkout
+      # for a workflow dispatch that verified a different target revision.
       - uses: actions/checkout@v4
+        if: steps.metadata.outputs.target_sha != github.event.workflow_run.head_sha
         with:
           ref: ${{ env.PRODUCER_SHA }}
           fetch-depth: 1
@@ -117,8 +310,13 @@ jobs:
           git = lambda *args: subprocess.check_output(["git", *args], text=True).strip()
           assert git("rev-parse", "HEAD") == os.environ["TARGET_SHA"], "Target checkout SHA mismatch"
           assert git("rev-parse", "HEAD^{tree}") == os.environ["TARGET_TREE"], "Target tree mismatch"
-          assert git("-C", "producer-workflow", "rev-parse", "HEAD") == os.environ["PRODUCER_SHA"], "Producer checkout SHA mismatch"
-          assert Path("producer-workflow/.github/workflows/build.yml").is_file(), "Missing producer Build workflow"
+          producer = Path(".")
+          if os.environ["PRODUCER_SHA"] != os.environ["TARGET_SHA"]:
+              producer = Path("producer-workflow")
+              assert git("-C", str(producer), "rev-parse", "HEAD") == os.environ["PRODUCER_SHA"], "Producer checkout SHA mismatch"
+          assert (producer / ".github/workflows/build.yml").is_file(), "Missing producer Build workflow"
+          config = producer / "lake-cache.toml"
+          assert config.is_file() and not config.is_symlink(), "Missing producer cache configuration"
           toolchain = Path("lean-toolchain").read_text(encoding="utf-8").strip()
           tc_dir = toolchain.replace("/", "--").replace(":", "---")
           expected_scope = f"quantum-atlas-ai/qatlib/tc/{tc_dir}"
@@ -128,6 +326,7 @@ jobs:
           assert input_tree == os.environ["INPUT_TREE"], "Target input tree mismatch"
           assert hashlib.sha256((Path(os.environ["RUNNER_TEMP"]) / "cache-staging/full-outputs.jsonl").read_bytes()).hexdigest() == os.environ["OUTPUTS_SHA256"], "Outputs digest mismatch"
           with open(gh_out, "a") as output:
+              output.write(f"producer_dir={producer}\n")
               output.write("target_sha=" + os.environ["TARGET_SHA"] + "\n")
               output.write("input_tree=" + os.environ["INPUT_TREE"] + "\n")
               output.write("outputs_sha256=" + os.environ["OUTPUTS_SHA256"] + "\n")
@@ -153,10 +352,10 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Publish delta artifacts and full revision manifest to Cloudflare R2
-        working-directory: producer-workflow
+        working-directory: ${{ steps.target.outputs.producer_dir }}
         env:
           LAKE_CACHE_KEY_RAW: ${{ secrets.LAKE_CACHE_KEY }}
-          LAKE_CONFIG: ${{ github.workspace }}/producer-workflow/lake-cache.toml
+          LAKE_CONFIG: ${{ github.workspace }}/${{ steps.target.outputs.producer_dir }}/lake-cache.toml
         run: |
           set -euo pipefail
           KEY="$(printf %s "$LAKE_CACHE_KEY_RAW" | sed -e 's/[[:space:]]*$//')"

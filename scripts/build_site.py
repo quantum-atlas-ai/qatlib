@@ -696,6 +696,23 @@ def _module_components(name: str) -> list[str]:
     return [part.removeprefix("«").removesuffix("»") for part in NAME_PART_RE.findall(name)]
 
 
+@cache
+def _source_owners() -> dict[str, str]:
+    """Keep historical Unit keys for objects with a different mathematical name."""
+    moves = Path(__file__).resolve().parents[1] / "docs/module-moves.tsv"
+    result = {}
+    for line in moves.read_text(encoding="utf-8").splitlines()[1:]:
+        old, new = line.split("\t")
+        result[new] = old.split(".")[2]
+    return result
+
+
+def _object_depth(parts) -> int:
+    # Shared modules are grouped by area, topic and object. Paper keys and
+    # shorter historical paths retain their original directory depth.
+    return 5 if len(parts) >= 5 and parts[1] in {"Concepts", "Foundations"} else 3
+
+
 def _parse_source_file(job: tuple[Path, Path], text: str | None = None) -> dict[str, Any]:
     """Worker-process parser for one public Lean source file."""
     path, repo_root = job
@@ -704,11 +721,12 @@ def _parse_source_file(job: tuple[Path, Path], text: str | None = None) -> dict[
     rel = path.relative_to(repo_root).as_posix()
     parts = Path(rel).parts
     layer = parts[1] if len(parts) > 1 else "Other"
-    unit = parts[2] if len(parts) > 2 else path.stem
-    unit_dir = Path(*parts[:3]) if len(parts) >= 3 else Path(rel).parent
-    after_unit = parts[3:]
-    block = after_unit[0] if len(after_unit) > 1 else "(root)"
+    depth = _object_depth(parts)
     module_name = Path(rel).with_suffix("").as_posix().replace("/", ".")
+    unit = _source_owners().get(module_name, Path(parts[depth-1]).stem if len(parts) >= depth else path.stem)
+    unit_dir = Path(*parts[:depth]) if len(parts) > depth else Path(rel).parent
+    after_unit = parts[depth:]
+    block = after_unit[0] if len(after_unit) > 1 else "(root)"
     title, summary, module_highlights = _module_doc(text)
     code, docstrings = _source_code(text)
     imports = _header_imports(code)
@@ -1238,7 +1256,8 @@ def build_unit_detail_body(
         for imported in imports[:30]:
             components = _module_components(imported)
             if len(components) >= 3:
-                fragment = quote("/".join(components[:3]))
+                depth = min(_object_depth(components), max(3, len(components) - 1))
+                fragment = quote("/".join(components[:depth]))
                 links.append(f'<a class="dir-chip" href="{page_prefix}modules.html#{fragment}">{html.escape(imported)}</a>')
         chips = "".join(links)
         if chips:

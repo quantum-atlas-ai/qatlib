@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.AspCoordinateLabels
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PhaseSourceResource
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.OneShotChebyshev
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.OneShotChebyshev
 
 @[expose] public section
 

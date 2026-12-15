@@ -8,7 +8,7 @@ labels: ["bug"]
 ## Affected Module or Script
 
 - **Layer**: (`Foundations` | `Concepts` | `Papers` | `Scripts/CI`)
-- **Module**: e.g. `Qatlib.Concepts.QsvtCore` or `Qatlib/...`
+- **Module**: e.g. `Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.DolphWindow` or `Qatlib/...`
 - **Lean Toolchain**: `leanprover/lean4:v4.35.0`
 
 ## Description

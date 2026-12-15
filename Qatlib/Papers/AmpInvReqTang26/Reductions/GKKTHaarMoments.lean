@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.GKKTHaarRotation
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.GKKTGaussianPi
-public import Qatlib.Concepts.CompressedQuery.CyclicRecord.Action
+public import Qatlib.Concepts.Query.Oracles.CompressedQuery.CyclicRecord.Action
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.StoppingCore.BranchCostCore.GeneralUnboundedExecution
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.BranchCostCore.GeneralUnboundedExecution
 
 @[expose] public section
 

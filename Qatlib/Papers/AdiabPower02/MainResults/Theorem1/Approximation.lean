@@ -12,8 +12,8 @@ public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.TrotterFormula.LieStrang.CommutatorProductFormula
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.CommutatorProductFormula
 
 @[expose] public section
 

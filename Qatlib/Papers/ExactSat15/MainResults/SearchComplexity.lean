@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3Corrected
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.Theorem3Corrected
 public import Qatlib.Papers.ExactSat15.MainResults.XorReductionSubspace
 public import Qatlib.Papers.ExactSat15.MainResults.OracleGateCount
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real

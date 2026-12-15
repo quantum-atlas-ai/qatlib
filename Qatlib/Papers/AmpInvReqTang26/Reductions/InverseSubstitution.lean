@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QspSimulation.Achievability.CircuitWellFormed
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.CircuitWellFormed
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Analysis.Real.Pi.Bounds
 

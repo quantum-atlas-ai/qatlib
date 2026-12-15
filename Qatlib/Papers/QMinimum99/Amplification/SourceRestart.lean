@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMinimum99.Amplification.SourceIndependentRuns
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3KnownCountSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3KnownCountSubgoal
 
 @[expose] public section
 

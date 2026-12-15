@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MUBCompletion26.Completion.MUB6GraphGramGap
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.MutuallyUnbiasedGauge
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

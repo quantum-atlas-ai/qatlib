@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.HspRecovery.KitaevReadout.HadamardTestBitLawSubgoalQuan
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.KitaevReadout.HadamardTestBitLawSubgoalQuan
 
 @[expose] public section
 

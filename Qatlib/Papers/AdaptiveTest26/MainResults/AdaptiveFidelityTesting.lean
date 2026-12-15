@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdaptiveTest26.MainResults.AdaptiveFidelityTestingDefs
-public import Qatlib.Foundations.PureStateMath.BornBridge.PhyslibStates
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.InstrumentLoopBudget
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PhyslibStates
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.InstrumentLoopBudget
 public import QuantumInfo.Channels.Dual
 
 @[expose] public section

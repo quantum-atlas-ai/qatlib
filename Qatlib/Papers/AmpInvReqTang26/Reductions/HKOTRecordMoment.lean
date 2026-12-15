@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.HKOTRecordUpdate
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.HKOTFailureMoment
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfaces
 
 @[expose] public section
 

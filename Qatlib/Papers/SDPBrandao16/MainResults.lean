@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixWeights.ApproxGibbs
-public import Qatlib.Concepts.SdpMmwSolver.OracleError.SdpStep2SampledOracle
-public import Qatlib.Concepts.SdpMmwSolver.SdpContract.SdpWidthSlackPayoffRangeQuan
-public import Qatlib.Concepts.SdpMmwSolver.SdpContract.SdpConvexCombinationSamplingQuan
-public import Qatlib.Concepts.SdpMmwSolver.OracleError.SdpAlphaRescaleLemma2Quan
-public import Qatlib.Concepts.SdpDuality.ConeSeparation.SharedMatrixOptimization
+public import Qatlib.Concepts.Optimization.Semidefinite.MatrixWeights.ApproxGibbs
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.OracleError.SdpStep2SampledOracle
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.SdpContract.SdpWidthSlackPayoffRangeQuan
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.SdpContract.SdpConvexCombinationSamplingQuan
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.OracleError.SdpAlphaRescaleLemma2Quan
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.ConeSeparation.SharedMatrixOptimization
 
 @[expose] public section
 set_option linter.unusedVariables false

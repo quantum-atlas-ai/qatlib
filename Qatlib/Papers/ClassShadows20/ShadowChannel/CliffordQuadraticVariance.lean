@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.CliffordBasisShadowNormSubgoalHuan
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.CliffordBasisShadowChannelSubgoalHuan
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.CliffordBasisShadowNormSubgoalHuan
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.CliffordBasisShadowChannelSubgoalHuan
 public import QuantumInfo.ForMathlib.Matrix
 
 @[expose] public section

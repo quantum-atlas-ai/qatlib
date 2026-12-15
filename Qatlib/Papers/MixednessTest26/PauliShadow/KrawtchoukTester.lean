@@ -6,9 +6,9 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.BooleanCubeFourier
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.BooleanCubeFourier
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Papers.Trainability23.VarianceScaling.CorrelationMass
 
 @[expose] public section

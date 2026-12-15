@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.FrameSpectral.SzegedyLemma5NormBoundQuan
-public import Qatlib.Concepts.WalkSearch.FrameSpectral.SpectralMapSubgoalQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.FrameSpectral.SzegedyLemma5NormBoundQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.FrameSpectral.SpectralMapSubgoalQuan
 
 @[expose] public section
 

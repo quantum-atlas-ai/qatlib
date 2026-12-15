@@ -7,19 +7,19 @@ Authors: Qatlib Contributors
 module
 
 import Mathlib.Tactic
-public import Qatlib.Concepts.TrotterFormula.FiniteStrang.FiniteStrangCommutator
-public import Qatlib.Concepts.TrotterFormula.FiniteStrang.FiniteStrangCommutatorConsumers
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.NestedCommutatorScalingCorrected
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterCommutatorScalingCorrected
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterGeneralOperatorScalingCorrected
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterOrderedCommutator
-public import Qatlib.Concepts.TrotterFormula.ImaginaryTime.FiniteImaginaryProductConsumers
-public import Qatlib.Concepts.TrotterFormula.LieStrang.CommutatorProductFormula
-public import Qatlib.Concepts.TrotterFormula.LieStrang.ProductFormulaConsumers
-public import Qatlib.Concepts.TrotterFormula.LieStrang.TrotterFirstOrderTailSum
-public import Qatlib.Concepts.TrotterFormula.RecursiveSuzuki.RecursiveSuzukiConsumers
-public import Qatlib.Concepts.TrotterFormula.SuzukiFourth.SuzukiFourthOrderConsumers
-public import Qatlib.Concepts.TrotterFormula.TimeOrdered.TypesOfTrotterError
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.FiniteStrang.FiniteStrangCommutator
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.FiniteStrang.FiniteStrangCommutatorConsumers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.NestedCommutatorScalingCorrected
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterCommutatorScalingCorrected
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterGeneralOperatorScalingCorrected
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterOrderedCommutator
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.ImaginaryTime.FiniteImaginaryProductConsumers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.CommutatorProductFormula
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.ProductFormulaConsumers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.TrotterFirstOrderTailSum
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.RecursiveSuzuki.RecursiveSuzukiConsumers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.SuzukiFourth.SuzukiFourthOrderConsumers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.TimeOrdered.TypesOfTrotterError
 public import Qatlib.Papers.TrotterError19.MainResults.SourceModel
 public import Qatlib.Papers.TrotterError19.GroupedError.TrotterCommutatorScalingStepsAthe
 

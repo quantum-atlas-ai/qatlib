@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3KnownCountSubgoal
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3KnownCountDefs
-public import Qatlib.Concepts.SearchStopping.PaidRestart.Section31ExactSuccess
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3KnownCountSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3KnownCountDefs
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.PaidRestart.Section31ExactSuccess
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Real.Pi.Bounds
 

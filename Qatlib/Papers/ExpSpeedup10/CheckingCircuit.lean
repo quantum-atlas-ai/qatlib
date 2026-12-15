@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 /-!
 # Checking a unitary with two phase queries

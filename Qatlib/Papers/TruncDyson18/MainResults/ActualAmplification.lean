@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
-public import Qatlib.Concepts.QsvtCore.QueryLowerBound.SubroutineExpansion
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.AncillaErrorLaws
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QueryLowerBound.SubroutineExpansion
 public import Qatlib.Papers.TruncDyson18.MainResults.TruncationBudget
 
 /-! # The one-step oblivious amplification of the truncated Dyson word

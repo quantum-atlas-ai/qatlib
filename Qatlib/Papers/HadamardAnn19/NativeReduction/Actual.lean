@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.BooleanEnergy.QuboForms.Hadamard
-public import Qatlib.Foundations.BooleanEnergy.QuboForms.Hamiltonian
+public import Qatlib.Foundations.Math.Boolean.BooleanEnergy.QuboForms.Hadamard
+public import Qatlib.Foundations.Math.Boolean.BooleanEnergy.QuboForms.Hamiltonian
 public import Qatlib.Papers.HadamardAnn19.MainResults.EnergyChain
 
 @[expose] public section

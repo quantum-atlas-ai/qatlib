@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.OrderedSearch25.MainResults.SourceLemma29Initial
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.BSSSdp
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.BSSSdp
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
 
 @[expose] public section

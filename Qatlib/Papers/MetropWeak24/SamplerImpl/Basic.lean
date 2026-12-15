@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.QuantumChannel
-public import Qatlib.Concepts.MatrixExpTrace.ExpPerturbation
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel
+public import Qatlib.Concepts.Operator.Functions.MatrixExpTrace.ExpPerturbation
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 @[expose] public section

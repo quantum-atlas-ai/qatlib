@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.UnionFind17.MainResults.ValidationCorrection
-public import Qatlib.Concepts.CodingDecoding.CssTesters.CssCode
+public import Qatlib.Concepts.Coding.Decoding.CodingDecoding.CssTesters.CssCode
 
 @[expose] public section
 

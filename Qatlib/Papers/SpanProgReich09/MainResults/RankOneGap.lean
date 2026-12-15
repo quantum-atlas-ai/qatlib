@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.PureStateMath.KernelGap.RankOneGap
+public import Qatlib.Foundations.Information.States.PureStateMath.KernelGap.RankOneGap
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 public import Mathlib.Algebra.BigOperators.Fin
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FourierRecovery.ModularFourier.ShorOrder
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.ModularFourier.ShorOrder
 
 @[expose] public section
 

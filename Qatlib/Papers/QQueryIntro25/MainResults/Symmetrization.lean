@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Qatlib.Papers.QQueryIntro25.MainResults.SourceModel
-public import Qatlib.Foundations.BornMetrics.EventProbability
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.AcceptancePolynomial
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.AcceptancePolynomial
 
 @[expose] public section
 

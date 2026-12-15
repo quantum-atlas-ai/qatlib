@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCounting98.MainResults.BooleanCompiler
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AmplitudeReadout
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AePaddingOutputTransport
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.AmplitudeReadout
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.AePaddingOutputTransport
 
 @[expose] public section
 

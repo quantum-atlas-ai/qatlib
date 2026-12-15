@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QGaussProc15.MainResults.SourceReadoutModel
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring

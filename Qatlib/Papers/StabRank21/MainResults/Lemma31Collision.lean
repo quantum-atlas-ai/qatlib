@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.ExactRank.ExactRankCollision
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.ExactRankCollision
 
 @[expose] public section
 

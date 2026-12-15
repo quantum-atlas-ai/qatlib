@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.RankOneSpectralSearch
+public import Qatlib.Concepts.Search.Walks.WalkSearch.RankOneSpectralSearch
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic.FinCases

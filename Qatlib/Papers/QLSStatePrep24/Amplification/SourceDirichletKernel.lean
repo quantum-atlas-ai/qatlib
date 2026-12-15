@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.TightDirichletBoundsLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.TightDirichletBoundsLows
 
 @[expose] public section
 

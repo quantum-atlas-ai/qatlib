@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.FiniteStats.BornEstimator.FiniteLaw
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.FiniteLaw
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.StabilizerAlg.NearUniformGen.MeasurementOperator.CompositeMeasure
+public import Qatlib.Concepts.Coding.Stabilizers.StabilizerAlg.NearUniformGen.MeasurementOperator.CompositeMeasure
 
 @[expose] public section
 

@@ -6,13 +6,13 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegistersDefs
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegisters
-public import Qatlib.Foundations.CircuitReversal.ReversalAlgebra.CircuitReversalAlgebra
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.FermionDefs
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.Fermion
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.FermionHubbard
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.GeneralTrotterOrder
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegistersDefs
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegisters
+public import Qatlib.Foundations.Circuit.Words.CircuitReversal.ReversalAlgebra.CircuitReversalAlgebra
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.FermionDefs
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.Fermion
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.FermionHubbard
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.GeneralTrotterOrder
 public import Mathlib.Data.Nat.Log
 
 @[expose] public section

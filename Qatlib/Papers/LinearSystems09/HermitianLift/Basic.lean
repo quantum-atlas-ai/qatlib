@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QlsReadoutSpec.RectDilation
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.RectDilation
 
 @[expose] public section
 

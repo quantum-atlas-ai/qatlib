@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessSize
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessNativeNorm
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessNativeNorm
 
 @[expose] public section
 

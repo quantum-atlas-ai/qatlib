@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
-public import Qatlib.Concepts.CurveGroups.AffineAdd.CyclicBitRun
-public import Qatlib.Concepts.FiniteCounts.OffsetWord.MixtureLaw
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Math.Arithmetic.CurveGroups.AffineAdd.CyclicBitRun
+public import Qatlib.Concepts.Math.Combinatorics.FiniteCounts.OffsetWord.MixtureLaw
 
 @[expose] public section
 

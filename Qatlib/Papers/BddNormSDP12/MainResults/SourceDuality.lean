@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.SdpDuality.StrongDuality.SdpDuality
-public import Qatlib.Concepts.SdpDuality.StrongDuality.SdpDualityDefs
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.DiamondStabilization
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.StrongDuality.SdpDuality
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.StrongDuality.SdpDualityDefs
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.DiamondStabilization
 
 @[expose] public section
 

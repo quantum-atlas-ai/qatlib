@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.NestedComm
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.NestedComm
 
 /-!
 # Exact two-by-two witness for the two double-bracket displays

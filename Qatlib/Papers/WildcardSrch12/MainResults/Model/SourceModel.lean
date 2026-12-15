@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.PureEnsemblePGM
-public import Qatlib.Concepts.ShadowModels.BooleanCubeFourier
-public import Qatlib.Concepts.AdaptiveQuery.RawProcess.ObservedCircuitLaws
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.PureEnsemblePGM
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.BooleanCubeFourier
+public import Qatlib.Concepts.Query.Oracles.AdaptiveQuery.RawProcess.ObservedCircuitLaws
 
 @[expose] public section
 

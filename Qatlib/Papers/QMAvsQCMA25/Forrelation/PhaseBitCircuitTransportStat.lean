@@ -6,7 +6,7 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.QmaCompleteness.WitnessSampler.TwoOracleDefs
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.WitnessSampler.TwoOracleDefs
 public import Qatlib.Papers.QMAvsQCMA25.Forrelation.PhaseBitCircuitTransportDefs
 
 @[expose] public section

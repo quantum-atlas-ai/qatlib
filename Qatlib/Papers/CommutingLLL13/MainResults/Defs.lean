@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuantumEntropy.EntropyCalculus
+public import Qatlib.Concepts.Information.Entropy.QuantumEntropy.EntropyCalculus
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Rank

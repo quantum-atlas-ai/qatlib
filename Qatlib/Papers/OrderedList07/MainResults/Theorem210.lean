@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedBayes.BayesRatioCore.ContractModels
-public import Qatlib.Concepts.OrderedBayes.BayesRatioCore.OrderedSearchRefined
+public import Qatlib.Concepts.Search.Ordered.OrderedBayes.BayesRatioCore.ContractModels
+public import Qatlib.Concepts.Search.Ordered.OrderedBayes.BayesRatioCore.OrderedSearchRefined
 public import Qatlib.Papers.OrderedList07.MainResults.Theorem11
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic.Linarith

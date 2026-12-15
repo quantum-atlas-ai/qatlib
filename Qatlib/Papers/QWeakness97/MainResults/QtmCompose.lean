@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LocalMachine.LocalTransport.LocalMachineDefs
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.LocalMachineDefs
 
 @[expose] public section
 

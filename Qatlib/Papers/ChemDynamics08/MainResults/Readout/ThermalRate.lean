@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.QuadraticTraceDistance
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuadraticTraceDistance
 public import Qatlib.Papers.ChemDynamics08.MainResults.Readout.ReactionReadout
 
 @[expose] public section

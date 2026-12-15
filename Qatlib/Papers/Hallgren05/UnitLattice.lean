@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FiniteLatticeIO.DetPrecision
-public import Qatlib.Concepts.FiniteLatticeIO.GridBounds
+public import Qatlib.Concepts.Algebraic.Arithmetic.FiniteLatticeIO.DetPrecision
+public import Qatlib.Concepts.Algebraic.Arithmetic.FiniteLatticeIO.GridBounds
 public import Mathlib.NumberTheory.NumberField.Units.Regulator
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import Mathlib.Tactic.Ring

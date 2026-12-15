@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCNN20.PatchMemory.Im2col
-public import Qatlib.Concepts.QRAM.SignedReadout.Tomography
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.Tomography
 public import Mathlib.Data.Matrix.Mul
 
 @[expose] public section

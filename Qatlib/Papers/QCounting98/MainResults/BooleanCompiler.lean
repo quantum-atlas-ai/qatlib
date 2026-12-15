@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateVocabulary.GateVocab.QueryFrame
-public import Qatlib.Concepts.StoppingCore.InterruptBridge.BitToPhaseSameInput
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.QueryFrame
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.InterruptBridge.BitToPhaseSameInput
 
 @[expose] public section
 

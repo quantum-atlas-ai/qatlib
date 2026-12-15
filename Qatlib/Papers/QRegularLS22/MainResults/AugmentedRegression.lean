@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRegularLS22.MainResults.BlockEncodingCore
-public import Qatlib.Concepts.LocalMachine.LocalTransport.LeastSquaresOutputSpec
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.LeastSquaresOutputSpec
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
 
 /-!
 # Spectral bounds and solution targets for regularized least squares

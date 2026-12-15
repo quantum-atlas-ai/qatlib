@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.BitVec
 

@@ -5,9 +5,9 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.ChannelTheory.ChoiKraus
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliRecords
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.RegisterMeasurement
+public import Qatlib.Foundations.Information.Channels.ChannelTheory.ChoiKraus
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.RegisterMeasurement
 public import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!

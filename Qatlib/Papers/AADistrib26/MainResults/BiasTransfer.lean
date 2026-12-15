@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.Proposition47ProductBiasTransferDist
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.Proposition47ProductBiasTransferDist
 
 @[expose] public section
 

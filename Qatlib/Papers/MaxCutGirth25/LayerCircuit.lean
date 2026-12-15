@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
 
 /-!
 # QAOA cost and mixer circuits

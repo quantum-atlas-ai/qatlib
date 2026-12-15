@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.AspColumnReduction
-public import Qatlib.Concepts.IntWordFraming.WordFraming.FourierRecovery
+public import Qatlib.Concepts.Execution.Encoding.IntWordFraming.WordFraming.FourierRecovery
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceMarkSetHybrid
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceMarkSetHybrid
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section

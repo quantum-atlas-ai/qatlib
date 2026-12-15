@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.SpectralForms.Inertia.SymmetricCongruence
-public import Qatlib.Foundations.SpectralForms.Inertia.TraceOfOnePositive
+public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.Inertia.SymmetricCongruence
+public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.Inertia.TraceOfOnePositive
 public import Qatlib.Papers.AdversarySrch07.MainResults.ComparisonFactor
 public import Qatlib.Papers.AdversarySrch07.MainResults.ComparisonNorm
 

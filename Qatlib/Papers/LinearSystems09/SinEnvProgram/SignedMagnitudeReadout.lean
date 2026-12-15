@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.Theorem1
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.Pipeline
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.Theorem1
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.Pipeline
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith

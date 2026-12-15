@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UnbiasedBases.T0Neighborhood.CanonicalUnextendibilityRestrictedOnth
+public import Qatlib.Concepts.Information.States.UnbiasedBases.T0Neighborhood.CanonicalUnextendibilityRestrictedOnth
 
 @[expose] public section
 

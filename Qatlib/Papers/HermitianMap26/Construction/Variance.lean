@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.HermitianMap26.Construction.Basic
 public import Qatlib.Papers.HermitianMap26.Construction.PostProcessing
-public import Qatlib.Concepts.KrausCompile.BornMoments.BornReadout
-public import Qatlib.Concepts.KrausCompile.BornMoments.IndependentShots
+public import Qatlib.Concepts.Dynamics.OpenSystems.KrausCompile.BornMoments.BornReadout
+public import Qatlib.Concepts.Dynamics.OpenSystems.KrausCompile.BornMoments.IndependentShots
 
 @[expose] public section
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ExactSimon97.MainResults.SimonSubroutine
-public import Qatlib.Concepts.HspRecovery.Reduction.CountedSimonDecoder
-public import Qatlib.Concepts.UniformBqp.FiniteGateWord.FiniteThermal.FiniteThermalUniformH
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.CountedSimonDecoder
+public import Qatlib.Concepts.Query.Classes.UniformBqp.FiniteGateWord.FiniteThermal.FiniteThermalUniformH
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ParityPolynomialBound
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ParityPolynomialBound
 
 @[expose] public section
 

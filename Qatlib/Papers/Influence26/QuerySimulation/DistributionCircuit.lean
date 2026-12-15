@@ -7,7 +7,7 @@ module
 public import Qatlib.Papers.Influence26.InfluenceBound.DistributionTransfer
 public import Qatlib.Papers.Influence26.QuerySimulation.ProductSimulation
 public import Qatlib.Papers.Influence26.QuerySimulation.SliceTree
-public import Qatlib.Concepts.ProbabilityCore.Concentration.CubeQueryInterfaces
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.CubeQueryInterfaces
 
 /-! # Distributional classical simulation of bit-query quantum circuits
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedBayes.BayesRatioCore.LearnerCutBridgeQuan
+public import Qatlib.Concepts.Search.Ordered.OrderedBayes.BayesRatioCore.LearnerCutBridgeQuan
 public import Mathlib.Tactic.FinCases
 
 @[expose] public section

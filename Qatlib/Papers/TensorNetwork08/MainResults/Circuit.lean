@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.TableAccess.ReversibleTable
+public import Qatlib.Foundations.Execution.Memory.TableAccess.ReversibleTable
 import Mathlib.Tactic.Positivity
 
 @[expose] public section

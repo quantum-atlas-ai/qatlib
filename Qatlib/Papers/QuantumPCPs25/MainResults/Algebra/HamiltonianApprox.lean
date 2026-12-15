@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 public import Qatlib.Papers.QuantumPCPs25.MainResults.Algebra.PauliBasisExpansion
 
 @[expose] public section

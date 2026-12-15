@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GenMeasShad22.OctahedronGram.MeasuredMoments
-public import Qatlib.Foundations.FiniteStats.BornEstimator.SecondMoment
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.SecondMoment
 import Mathlib.Tactic
 
 /-!

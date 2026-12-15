@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCryptanal15.MainResults.Complexity.Core
-public import Qatlib.Concepts.SearchStopping.GroverSuccess.Section2HalfIterationsSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.GroverSuccess.Section2HalfIterationsSubgoal
 
 @[expose] public section
 

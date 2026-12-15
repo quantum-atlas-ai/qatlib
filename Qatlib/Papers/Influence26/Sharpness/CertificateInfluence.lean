@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 public import Qatlib.Papers.Influence26.Sharpness.BooleanRows
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SensitivityDefinitions
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SensitivityDefinitions
 import Mathlib.Tactic
 
 /-!

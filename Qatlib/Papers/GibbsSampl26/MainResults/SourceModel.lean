@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.QuantumGibbs.FormAlgebra.ParentWeightedForm
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.FormAlgebra.ParentWeightedForm
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm

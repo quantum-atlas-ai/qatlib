@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ShadowChannel26.MainResults.SourceModel
-public import Qatlib.Concepts.AmplitudeCore.InvFreeSampling.InvFreeAESemantics
-public import Qatlib.Concepts.InstrumentCore.PovmBridge.MeasurementNetwork
-public import Qatlib.Concepts.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreeSampling.InvFreeAESemantics
+public import Qatlib.Concepts.Information.Instruments.InstrumentCore.PovmBridge.MeasurementNetwork
+public import Qatlib.Concepts.Linear.Transforms.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 
 @[expose] public section
 

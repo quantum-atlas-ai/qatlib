@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterCommutatorRefined
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterCommutatorRefined
 public import Mathlib.Data.List.OfFn
 
 @[expose] public section

@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Qatlib.Concepts.WalkSearch.Spectral.SzegedySpectral
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-public import Qatlib.Concepts.AmplitudeCore.InvFreePhase.Qubitization
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Spectral.SzegedySpectral
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreePhase.Qubitization
 
 @[expose] public section
 

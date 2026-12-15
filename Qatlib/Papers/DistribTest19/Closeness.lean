@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.DistribAccess.Access
+public import Qatlib.Concepts.Search.Sampling.DistribAccess.Access
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset

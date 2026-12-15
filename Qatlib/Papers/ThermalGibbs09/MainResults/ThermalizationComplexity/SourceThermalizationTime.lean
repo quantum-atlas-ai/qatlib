@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ThermalGibbs09.MainResults.Prelude
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelityDefs
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityDefs
 
 @[expose] public section
 

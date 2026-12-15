@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Qubitization19.MainResults.SourceQubitization
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 public import Qatlib.Papers.Qubitization19.MainResults.FiberPhase
 
 @[expose] public section

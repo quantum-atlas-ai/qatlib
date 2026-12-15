@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SketchArith.SketchBuild.SketchFrobeniusConcentration
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.SketchFrobeniusConcentration
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SharpMarkovHelpers
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SharpMarkovHelpers
 public import Qatlib.Papers.Influence26.InfluenceBound.Row.Sensitivity
 public import Qatlib.Papers.Influence26.InfluenceBound.Row.Block
 

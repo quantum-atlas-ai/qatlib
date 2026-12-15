@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LocalBellSh24.DimerHits
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliCliffordLawsProofs
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.PauliCliffordLawsProofs
 
 /-!
 # Clifford rotations for dimer readout

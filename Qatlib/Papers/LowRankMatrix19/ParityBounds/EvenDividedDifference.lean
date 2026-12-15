@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.Polynomial.Inductions
 import Mathlib.Analysis.Calculus.MeanValue
-import Qatlib.Concepts.PhaseErrorBound.PhaseErrorSum.MarkovBrothers
+import Qatlib.Concepts.Circuit.Synthesis.PhaseErrorBound.PhaseErrorSum.MarkovBrothers
 import Mathlib.Tactic.Linarith
 
 /-!

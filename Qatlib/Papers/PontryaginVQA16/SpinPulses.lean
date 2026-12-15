@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PontryaginVQA16.MainResults.SKPulseDuration
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
 

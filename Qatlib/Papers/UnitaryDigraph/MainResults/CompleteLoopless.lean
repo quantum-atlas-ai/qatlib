@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.CirculantMath.FourierDiag.CyclicSpectrum
+public import Qatlib.Foundations.Operator.Matrices.CirculantMath.FourierDiag.CyclicSpectrum
 public import Qatlib.Papers.UnitaryDigraph.MainResults.Quadrangular
 public import Qatlib.Papers.UnitaryDigraph.MainResults.Permutation
 public import Mathlib.Data.Matrix.Block

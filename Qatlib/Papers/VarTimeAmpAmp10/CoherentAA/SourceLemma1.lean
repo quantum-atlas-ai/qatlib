@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.InstrumentCore.Measurement.Basic
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic
 public import Qatlib.Papers.VarTimeAmpAmp10.CoherentAA.TightAASuccessBound
 
 @[expose] public section

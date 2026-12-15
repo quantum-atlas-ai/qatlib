@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
-public import Qatlib.Concepts.HspRecovery.Reduction.BooleanSimonSampling
-public import Qatlib.Concepts.HspRecovery.Reduction.CountedSimonDecoder
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.BooleanSimonSampling
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.CountedSimonDecoder
 public import Qatlib.Papers.SimonSymKey16.FeistelPeriod.Algebra
 public import Qatlib.Papers.SimonSymKey16.RandomAnalysis.RandomProjection
 

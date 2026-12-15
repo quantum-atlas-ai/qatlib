@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.SwapCompress.Swap
+public import Qatlib.Foundations.Information.States.PureStateMath.SwapCompress.Swap
 
 @[expose] public section
 

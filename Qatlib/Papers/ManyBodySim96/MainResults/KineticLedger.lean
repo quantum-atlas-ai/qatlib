@@ -8,12 +8,12 @@ module
 
 public import Qatlib.Papers.ManyBodySim96.MainResults.Basic
 public import Qatlib.Papers.ManyBodySim96.MainResults.LocalEvolution
-public import Qatlib.Concepts.QftPreparation.LocalQft
-public import Qatlib.Concepts.QftPreparation.LocalQFTImplementation
-public import Qatlib.Concepts.PhaseErrorBound.PhaseErrorSum.LocalDyadicGate
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegistersDefs
-public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
+public import Qatlib.Concepts.Algebraic.Fourier.QftPreparation.LocalQft
+public import Qatlib.Concepts.Algebraic.Fourier.QftPreparation.LocalQFTImplementation
+public import Qatlib.Concepts.Circuit.Synthesis.PhaseErrorBound.PhaseErrorSum.LocalDyadicGate
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegistersDefs
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.PhaseReadout.PhaseEstimation
 
 @[expose] public section
 

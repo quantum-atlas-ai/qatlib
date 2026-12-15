@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SubsetKikuchi.SubsetMatrix
+public import Qatlib.Concepts.Optimization.Inference.SubsetKikuchi.SubsetMatrix
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Probability.Distributions.Gaussian.Real

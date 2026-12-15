@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdversaryHam11.MainResults.HamiltonianOracleModel
-public import Qatlib.Concepts.GramQueryCore.ModelSemantics.VolterraAndOracleLogSemanticsQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.ModelSemantics.VolterraAndOracleLogSemanticsQuan
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.Deriv.Linear

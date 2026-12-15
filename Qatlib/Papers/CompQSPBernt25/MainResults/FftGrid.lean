@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Nat.Log
-public import Qatlib.Concepts.LaurentPolys.BoundaryCanon.Alg1CoefficientProgramCorrectedComp
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.BoundaryCanon.Alg1CoefficientProgramCorrectedComp
 
 @[expose] public section
 

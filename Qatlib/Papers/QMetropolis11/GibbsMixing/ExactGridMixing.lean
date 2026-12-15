@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.Group.Fin.Basic
-public import Qatlib.Concepts.GibbsMetropolis.RationalBath.ApproximateRationalGibbs
-public import Qatlib.Concepts.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsMetropolis.RationalBath.ApproximateRationalGibbs
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
 public import Qatlib.Papers.QMetropolis11.AcceptanceCoin.PhaseEstimationPOVM.SourcePhaseEstimationPOVM
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.TensorRegisters.SwapReadout
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity

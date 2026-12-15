@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.OptimalFixedPointCore
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.CliffordWalk.TwoAxis
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CliffordWalk.TwoAxis
 public import Qatlib.Papers.DiracEquation16.SpinGates.Spin
 public import Qatlib.Papers.DiracEquation16.Dispersion.ScalarPhase
 

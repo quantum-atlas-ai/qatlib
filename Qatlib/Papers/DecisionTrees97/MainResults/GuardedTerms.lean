@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorLocality
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorLocality
 public import Qatlib.Papers.DecisionTrees97.MainResults.RaisingHamiltonian
 public import Qatlib.Papers.DecisionTrees97.MainResults.ExactCoverGuards
 import Mathlib.Tactic

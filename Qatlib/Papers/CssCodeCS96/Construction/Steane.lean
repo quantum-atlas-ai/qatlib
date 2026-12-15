@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ErrorCorrection.CssBuild.Constructions
-public import Qatlib.Concepts.ErrorCorrection.Recovery.Certified
-public import Qatlib.Concepts.ErrorCorrection.ErrorClasses.Quotient
-public import Qatlib.Concepts.CodingDecoding.CssRecovery.CodingDecoding
+public import Qatlib.Concepts.Coding.Codes.ErrorCorrection.CssBuild.Constructions
+public import Qatlib.Concepts.Coding.Codes.ErrorCorrection.Recovery.Certified
+public import Qatlib.Concepts.Coding.Codes.ErrorCorrection.ErrorClasses.Quotient
+public import Qatlib.Concepts.Coding.Decoding.CodingDecoding.CssRecovery.CodingDecoding
 import Mathlib.Data.Fin.VecNotation
 
 @[expose] public section

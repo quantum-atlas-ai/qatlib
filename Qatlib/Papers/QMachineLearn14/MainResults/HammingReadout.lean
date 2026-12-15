@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.TensorRegisters.SwapReadout
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout
 public import Mathlib.InformationTheory.Hamming
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic

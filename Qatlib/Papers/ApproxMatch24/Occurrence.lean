@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Finset.Card
-public import Qatlib.Concepts.SubstringEq.Universal
+public import Qatlib.Concepts.Discrete.Strings.SubstringEq.Universal
 
 /-!
 # Approximate pattern occurrences and reporting

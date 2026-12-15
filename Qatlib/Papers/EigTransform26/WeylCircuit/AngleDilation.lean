@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.HermitianLift
-public import Qatlib.Concepts.PhaseGeometry.Phase
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.HermitianLift
+public import Qatlib.Concepts.Operator.Norms.PhaseGeometry.Phase
 public import Qatlib.Papers.PauliPrecond26.DirectEncoding.SourceDirectEncoding
 
 @[expose] public section

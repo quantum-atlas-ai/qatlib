@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ApproxDegree20.MainResults.Definitions.QueryCost
-public import Qatlib.Concepts.QueryComplexity.DegreeBounds.Theorem3DegreeLeQueryCountSqDegr
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeBounds.Theorem3DegreeLeQueryCountSqDegr
 
 @[expose] public section
 

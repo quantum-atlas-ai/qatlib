@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
-public import Qatlib.Concepts.FairRandomBits.GeometricRetry
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.GeometricRetry
 public import Mathlib.Probability.Distributions.Uniform
 import Mathlib.Tactic
 

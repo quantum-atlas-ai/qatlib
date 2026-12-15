@@ -9,8 +9,8 @@ module
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.EigenRayleigh
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.ComputationDefs
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
-public import Qatlib.Concepts.ReferenceError.DensityToRaw.ChannelTraceContraction
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
+public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
 
 @[expose] public section
 

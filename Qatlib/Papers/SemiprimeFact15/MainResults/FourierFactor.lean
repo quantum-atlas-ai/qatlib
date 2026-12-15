@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.SemiprimeFact15.MainResults.QofaOutput
 public import Qatlib.Papers.SemiprimeFact15.MainResults.OrderStructure
-public import Qatlib.Concepts.PeriodSampling.OrderRecovery.ContinuedFractionOrderConsumers
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.OrderRecovery.ContinuedFractionOrderConsumers
 
 @[expose] public section
 

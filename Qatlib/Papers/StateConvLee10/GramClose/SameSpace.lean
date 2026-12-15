@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.StateConvLee10.GramClose.SourceGramValueBridge
-public import Qatlib.Concepts.GramQueryCore.GramRealization.GramQueryRealization
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GramRealization.GramQueryRealization
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliCliffordLawsProofs
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.StabilizerDesign
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.PauliCliffordLawsProofs
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.StabilizerDesign
 
 @[expose] public section
 

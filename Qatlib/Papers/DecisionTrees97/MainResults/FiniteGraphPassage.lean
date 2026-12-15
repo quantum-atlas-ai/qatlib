@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.FinitePassage
-public import Qatlib.Concepts.GraphLaplacian.LaplacianPsd.ComplexLaplacian
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.FinitePassage
+public import Qatlib.Concepts.Discrete.Spectra.GraphLaplacian.LaplacianPsd.ComplexLaplacian
 
 @[expose] public section
 

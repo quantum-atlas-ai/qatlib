@@ -5,11 +5,11 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument
-public import Qatlib.Concepts.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
-public import Qatlib.Concepts.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceFixedPointQuan
-public import Qatlib.Foundations.PureStateMath.Tensor
-import Qatlib.Concepts.WalkSearch.Spectral.SzegedySpectral
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceFixedPointQuan
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+import Qatlib.Concepts.Search.Walks.WalkSearch.Spectral.SzegedySpectral
 import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

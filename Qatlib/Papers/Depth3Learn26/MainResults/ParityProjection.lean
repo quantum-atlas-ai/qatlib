@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Qatlib.Papers.Depth3Learn26.MainResults.Model
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 

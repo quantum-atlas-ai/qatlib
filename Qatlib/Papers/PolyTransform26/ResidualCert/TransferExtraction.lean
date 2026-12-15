@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.PolyTransform26.ResidualCert.TransferExtractionData
 public import Qatlib.Papers.PolyTransform26.ResidualCert.Basic
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.GramContraction
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.GramContraction
 
 @[expose] public section
 

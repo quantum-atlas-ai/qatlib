@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
 public import Qatlib.Papers.QPowerSimon97.StandardModel.JointSeparation
 public import Mathlib.Data.Nat.Pairing
 public import Mathlib.Order.Filter.AtTopBot.Basic

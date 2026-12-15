@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CodeCert.PermBlocks.Rank
-public import Qatlib.Concepts.ErrorCorrection.CssBuild.Constructions
-public import Qatlib.Concepts.CodingDecoding.CssTesters.CssCode
+public import Qatlib.Concepts.Coding.Codes.CodeCert.PermBlocks.Rank
+public import Qatlib.Concepts.Coding.Codes.ErrorCorrection.CssBuild.Constructions
+public import Qatlib.Concepts.Coding.Decoding.CodingDecoding.CssTesters.CssCode
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith

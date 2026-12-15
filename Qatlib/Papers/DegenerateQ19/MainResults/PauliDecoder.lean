@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DegenerateQ19.MainResults.OrderedSearch
-public import Qatlib.Concepts.ErrorCorrection.LogicalOps.BinarySymplectic
+public import Qatlib.Concepts.Coding.Codes.ErrorCorrection.LogicalOps.BinarySymplectic
 
 @[expose] public section
 

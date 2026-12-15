@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SdpDuality.ConeSeparation.MeasurementStatisticsDefs
-public import Qatlib.Concepts.ShadowModels.SampleBudget.QuadraticShadowSourceParametersHuan
-public import Qatlib.Concepts.RiskEstimation.VaRQuantile.ReadoutMedianFiniteSubgoalQuan
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.ConeSeparation.MeasurementStatisticsDefs
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.SampleBudget.QuadraticShadowSourceParametersHuan
+public import Qatlib.Concepts.Optimization.Learning.RiskEstimation.VaRQuantile.ReadoutMedianFiniteSubgoalQuan
 
 @[expose] public section
 

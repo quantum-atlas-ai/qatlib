@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DysonSeries22.ExactSource
-public import Qatlib.Foundations.TimeEvolution.DysonError.SeriesSteps
-public import Qatlib.Foundations.TimeEvolution.DysonError.FactorialTail
+public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.DysonError.SeriesSteps
+public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.DysonError.FactorialTail
 public import Qatlib.Papers.DysonSeries22.PureDistance
 
 @[expose] public section

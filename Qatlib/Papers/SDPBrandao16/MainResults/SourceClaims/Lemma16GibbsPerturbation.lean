@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixExpTrace.GibbsNorm
+public import Qatlib.Concepts.Operator.Functions.MatrixExpTrace.GibbsNorm
 
 @[expose] public section
 

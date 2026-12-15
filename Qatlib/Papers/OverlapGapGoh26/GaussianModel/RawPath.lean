@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.OverlapGapGoh26.GaussianBounds.RawMoments
 public import Qatlib.Papers.OverlapGapGoh26.GaussianModel.Stationarity
-public import Qatlib.Foundations.ProbabilityCore.GaussPoincare.UniformRotation
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.GaussPoincare.UniformRotation
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 @[expose] public section

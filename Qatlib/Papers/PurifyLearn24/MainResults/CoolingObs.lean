@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PurifyLearn24.MainResults.PurityReadout
-import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegisters
+import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegisters
 
 @[expose] public section
 

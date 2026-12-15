@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdaptiveInfo.NeedleSearch
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveInfo.NeedleSearch
 
 /-!
 # Classical entry probes on distinct tables

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOAScaling23.CausalSearch.NativeSampled
-public import Qatlib.Concepts.WalkSearch.QuantumAccess.CappedGeometricSearch
+public import Qatlib.Concepts.Search.Walks.WalkSearch.QuantumAccess.CappedGeometricSearch
 
 @[expose] public section
 

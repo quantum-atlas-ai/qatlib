@@ -17,8 +17,8 @@ Paper version read: arXiv:1806.11463 (PDF pages 4-6).
 -/
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Influence26.CubeAveraging
-public import Qatlib.Concepts.QueryComplexity.AdaptiveInfo.ClassicalDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveInfo.ClassicalDefs
 public import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.FieldSimp

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MonteCarloInt20.PrnJump.Recurrence
-public import Qatlib.Foundations.PureStateMath.BornBridge.BornDistribution
-public import Qatlib.Concepts.LinearLearning.ConcisePipeline.RandomizedCost
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.BornDistribution
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.ConcisePipeline.RandomizedCost
 
 @[expose] public section
 

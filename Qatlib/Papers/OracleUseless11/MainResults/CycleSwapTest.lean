@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.OracleUseless11.MainResults.Theorem01CyclesInvolutions
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.AlgebraicOracle
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.AlgebraicOracle
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Group.Fin.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real

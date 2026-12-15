@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.WeakPair
-public import Qatlib.Concepts.SpinorSampling.Matching.CopyMultiplicities
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Matching.CopyMultiplicities
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.Convex.Jensen
 

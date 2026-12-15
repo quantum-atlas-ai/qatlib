@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GraphConnect.AccessClock.ListOracle
+public import Qatlib.Concepts.Discrete.Flows.GraphConnect.AccessClock.ListOracle
 
 /-!
 # List-oracle access in layered breadth-first search

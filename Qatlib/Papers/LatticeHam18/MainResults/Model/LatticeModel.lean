@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.RingTheory.Polynomial.Chebyshev
-public import Qatlib.Concepts.TimeEvolution.TimeOrderedEvolution
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.TimeOrderedEvolution
 
 @[expose] public section
 

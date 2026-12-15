@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.TomographyReadout
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.OneShotChebyshev
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.RecordMixtures
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.OneShotChebyshev
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.RecordMixtures
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

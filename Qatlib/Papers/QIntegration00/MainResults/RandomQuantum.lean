@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QIntegration00.MainResults.Defs
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.AmplitudeCore.InvFreeSampling.BernoulliTail
-public import Qatlib.Concepts.HspRecovery.BackendAudit.CharacterTableRecoveryProbability
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreeSampling.BernoulliTail
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.BackendAudit.CharacterTableRecoveryProbability
 
 @[expose] public section
 

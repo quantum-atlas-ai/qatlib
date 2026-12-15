@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PlanarOutput.PlanarAccess
+public import Qatlib.Concepts.Discrete.Graphs.PlanarOutput.PlanarAccess
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp

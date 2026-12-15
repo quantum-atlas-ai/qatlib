@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.ExactRank.MatrixTensor
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliRecords
-public import Qatlib.Concepts.ShadowModels.BooleanCubeFourier
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.RandCompile.ReferenceModel.LocalPauliEvolution
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.MatrixTensor
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.BooleanCubeFourier
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ReferenceModel.LocalPauliEvolution
 
 @[expose] public section
 

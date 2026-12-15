@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Concentration.ComplexMixed
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.ComplexMixed
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.FieldSimp

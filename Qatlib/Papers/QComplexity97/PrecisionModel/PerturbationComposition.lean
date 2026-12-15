@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QComplexity97.MachineModel.QtmPrecision
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.NativeQuantumMachineDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.NativeQuantumMachineDefs
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 

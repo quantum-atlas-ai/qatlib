@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.HermitianLift
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.HermitianLift
 public import Qatlib.Papers.NonrevMarkov25.SzegedyFrame
 
 @[expose] public section

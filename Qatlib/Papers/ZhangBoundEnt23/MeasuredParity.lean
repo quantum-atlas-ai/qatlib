@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ZhangBoundEnt23.CountedParity
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument
 
 /-!
 # How basis records give the physical parity law

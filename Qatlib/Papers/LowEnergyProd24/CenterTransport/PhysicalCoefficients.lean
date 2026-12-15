@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowEnergyProd24.CenterTransport.PhysicalWeights
-public import Qatlib.Foundations.MatrixAlgebra.CommutatorExp.Centering
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CommutatorExp.Centering
 
 @[expose] public section
 

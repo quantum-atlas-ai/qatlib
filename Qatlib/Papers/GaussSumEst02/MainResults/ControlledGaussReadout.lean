@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.GaussSumEst02.MainResults.Claims.ChiStatePreparation
 public import Qatlib.Papers.GaussSumEst02.MainResults.Source.PhaseSampling
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 
 @[expose] public section
 

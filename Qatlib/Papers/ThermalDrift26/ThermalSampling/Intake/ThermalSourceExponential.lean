@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ThermalDrift26.ThermalSampling.Intake.IdealThermalInstrument
-public import Qatlib.Concepts.RandCompile.ReferenceModel.LocalPauliEvolution
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ReferenceModel.LocalPauliEvolution
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section

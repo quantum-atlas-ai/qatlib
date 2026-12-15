@@ -80,7 +80,7 @@ public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Tactic.Ring.Common
-public import Qatlib.Concepts.WalkSearch.MnrsAmplify.Theorem3
+public import Qatlib.Concepts.Search.Walks.WalkSearch.MnrsAmplify.Theorem3
 
 @[expose] public section
 

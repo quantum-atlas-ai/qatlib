@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixAccess.MatrixBackend.RationalQsp.NativeStandardPhaseStability
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RationalQsp.NativeStandardPhaseStability
 
 @[expose] public section
 

@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Concepts.GraphQuery.EdgeQuery.GraphSpectralDefs
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Concepts.Discrete.Access.GraphQuery.EdgeQuery.GraphSpectralDefs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

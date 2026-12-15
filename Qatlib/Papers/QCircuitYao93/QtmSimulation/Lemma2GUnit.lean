@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.StandardDefs.WindowSim.GUnitExistenceQuan
+public import Qatlib.Foundations.Execution.Machines.StandardDefs.WindowSim.GUnitExistenceQuan
 
 @[expose] public section
 

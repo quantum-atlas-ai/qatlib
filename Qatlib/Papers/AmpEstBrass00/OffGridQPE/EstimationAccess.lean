@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.ComparativeStrictBounds
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.ComparativeStrictBounds
 
 /-!
 # Accuracy and access costs of amplitude estimation

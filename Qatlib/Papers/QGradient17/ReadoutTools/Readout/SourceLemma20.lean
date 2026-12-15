@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GradientOracle.ReadoutTools.AlmostAffineCoordinateReadoutOpti
-public import Qatlib.Foundations.BornMetrics.EventProbability
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.ReadoutTools.AlmostAffineCoordinateReadoutOpti
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 
 @[expose] public section
 

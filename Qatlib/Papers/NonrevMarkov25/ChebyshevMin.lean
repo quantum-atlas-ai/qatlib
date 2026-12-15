@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PolynomialCalc.ExtremalFilter
+public import Qatlib.Concepts.Linear.Transforms.PolynomialCalc.ExtremalFilter
 
 @[expose] public section
 

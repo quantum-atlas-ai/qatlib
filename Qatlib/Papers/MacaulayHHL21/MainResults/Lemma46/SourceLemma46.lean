@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Basic
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.Pseudoinverse
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.Pseudoinverse
 public import Qatlib.Papers.MacaulayHHL21.MainResults.SourceModel
 
 @[expose] public section

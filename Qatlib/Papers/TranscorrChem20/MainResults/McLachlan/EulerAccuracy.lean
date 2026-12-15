@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TranscorrChem20.MainResults.McLachlan.Basic
-public import Qatlib.Concepts.ImaginaryFlow.LeastSquares.EulerError
+public import Qatlib.Concepts.Dynamics.StateDynamics.ImaginaryFlow.LeastSquares.EulerError
 
 @[expose] public section
 

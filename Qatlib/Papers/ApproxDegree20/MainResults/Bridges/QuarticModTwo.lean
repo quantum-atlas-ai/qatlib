@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeBounds.Theorem3DegreeLeQueryCountSqDegr
-public import Qatlib.Concepts.QueryComplexity.DegreeBounds.CorollaryF2DegreeLeQueryCountSqDegr
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeBounds.Theorem3DegreeLeQueryCountSqDegr
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeBounds.CorollaryF2DegreeLeQueryCountSqDegr
 
 @[expose] public section
 

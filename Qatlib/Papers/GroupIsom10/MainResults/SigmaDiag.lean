@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.FiniteGroups.CyclicActions.Center
+public import Qatlib.Foundations.Math.Algebra.FiniteGroups.CyclicActions.Center
 public import Qatlib.Papers.GroupIsom10.MainResults.StandardDecomposition.Lemma32
 
 @[expose] public section

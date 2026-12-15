@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.AmplificationParameterRange
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.NaiveObservedAmplification
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.ObservedRelabel
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.ObservedRelabel
 
 @[expose] public section
 

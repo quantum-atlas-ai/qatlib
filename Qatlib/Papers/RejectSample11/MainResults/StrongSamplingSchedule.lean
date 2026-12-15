@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.Waterfill.LevelFidelity.CoherentReweightingDefs
+public import Qatlib.Concepts.Search.Sampling.Waterfill.LevelFidelity.CoherentReweightingDefs
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowEnergyProd24.LocalModel.Hamiltonian
-public import Qatlib.Foundations.MatrixGeometry.SpectralCutoff.Commutators
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SpectralCutoff.Commutators
 
 @[expose] public section
 

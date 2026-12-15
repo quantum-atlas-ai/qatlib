@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CheatSheet15.BornBaseline.CheatSheetFramework
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryDegree
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.ResidualModels
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryDegree
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.ResidualModels
 
 @[expose] public section
 

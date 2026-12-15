@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.FiberBridge
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.FiberBridge
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Tactic
 

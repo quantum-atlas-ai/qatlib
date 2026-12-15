@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.ResidualModels
-public import Qatlib.Concepts.GramQueryCore.FilteredCert.FilteredGamma2
-public import Qatlib.Concepts.GramQueryCore.GammaDuality.FilteredGamma2Value
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.ResidualModels
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredCert.FilteredGamma2
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GammaDuality.FilteredGamma2Value
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Fin.Basic

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HittingTimes08.MainResults.Comparison
-public import Qatlib.Concepts.WalkSearch.TwoLevelLower
+public import Qatlib.Concepts.Search.Walks.WalkSearch.TwoLevelLower
 
 @[expose] public section
 

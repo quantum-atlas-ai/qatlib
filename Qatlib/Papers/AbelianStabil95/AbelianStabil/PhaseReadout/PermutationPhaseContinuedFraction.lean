@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.AbelianSampling.ContinuedFractionRecoveryCorrected
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.AbelianSampling.ContinuedFractionRecoveryCorrected
 public import Mathlib.Data.Rat.Lemmas
 
 @[expose] public section

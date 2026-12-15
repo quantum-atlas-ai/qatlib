@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.OrderedSearch25.MainResults.CyclicTrace
 public import Qatlib.Papers.OrderedSearch25.MainResults.SourceProp22BlockDiagonal
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.TiSectorHelpers
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.TiSectorHelpers
 
 @[expose] public section
 

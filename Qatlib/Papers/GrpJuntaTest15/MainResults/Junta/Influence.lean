@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GrpJuntaTest15.MainResults.SourceModel
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.DegreeVariableDependence
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.DegreeVariableDependence
 
 @[expose] public section
 

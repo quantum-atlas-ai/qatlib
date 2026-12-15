@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GibbsSampl26.MainResults.FullPauliPhysicalSource
-public import Qatlib.Concepts.GibbsSource.SpectralGeom.CompressedObservableTransport
-public import Qatlib.Concepts.GibbsSource.SpectralGeom.SchurBlockCertification
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SpectralGeom.CompressedObservableTransport
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SpectralGeom.SchurBlockCertification
 
 @[expose] public section
 

@@ -11,8 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
-public import Qatlib.Concepts.QuantumGibbs.FormAlgebra.ParentWeight
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.FormAlgebra.ParentWeight
 
 @[expose] public section
 

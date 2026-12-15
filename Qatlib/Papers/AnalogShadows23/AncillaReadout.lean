@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.ChannelTheory.Naimark.UnitaryReadout
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.UnitaryReadout
 
 /-!
 # Ancilla-assisted computational readout

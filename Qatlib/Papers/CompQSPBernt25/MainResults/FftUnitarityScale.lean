@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CompQSPBernt25.MainResults.FftGrid
-public import Qatlib.Concepts.LaurentPolys.BoundaryCanon.Corollary31MetricBoundsComp
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.BoundaryCanon.Corollary31MetricBoundsComp
 
 @[expose] public section
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAlgorithms97.MainResults.InterferencePattern
-public import Qatlib.Concepts.QftPreparation.LocalQft
-public import Qatlib.Concepts.SpectralReadout.OffGridPhaseReadout
+public import Qatlib.Concepts.Algebraic.Fourier.QftPreparation.LocalQft
+public import Qatlib.Concepts.Linear.Spectrum.SpectralReadout.OffGridPhaseReadout
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Papers.RamseyAdiab11.MainResults.Threshold.SourceThreshold
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 

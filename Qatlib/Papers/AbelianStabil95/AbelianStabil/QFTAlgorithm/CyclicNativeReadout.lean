@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
-public import Qatlib.Concepts.CircuitLang.QueryWords
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
 
 @[expose] public section
 

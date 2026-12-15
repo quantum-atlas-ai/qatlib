@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.SdpDuality.StrongDuality.SdpDuality
-public import Qatlib.Concepts.SdpDuality.StrongDuality.SdpDualityDefs
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.StrongDuality.SdpDuality
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.StrongDuality.SdpDualityDefs
 
 @[expose] public section
 

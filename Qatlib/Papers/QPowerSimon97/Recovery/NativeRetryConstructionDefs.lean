@@ -6,14 +6,14 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
-public import Qatlib.Concepts.HspRecovery.Distinguisher.BoundedErrorNearPeriodStat
-public import Qatlib.Concepts.AbelianDecoders.SimonDecoding.VerifiedSimonRetry
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.QtmPhi3WindowSimulationStat
-public import Qatlib.Concepts.QtmSimulation.Phi3Compilation.QtmPhi3WireTransport
-public import Qatlib.Concepts.QftPreparation.LocalQFTImplementation
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.FiniteStoppingTail
-public import Qatlib.Concepts.LinearLearning.ConcisePipeline.RandomizedCost
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Distinguisher.BoundedErrorNearPeriodStat
+public import Qatlib.Concepts.Algebraic.HiddenStructure.AbelianDecoders.SimonDecoding.VerifiedSimonRetry
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.QtmPhi3WindowSimulationStat
+public import Qatlib.Concepts.Execution.Machines.QtmSimulation.Phi3Compilation.QtmPhi3WireTransport
+public import Qatlib.Concepts.Algebraic.Fourier.QftPreparation.LocalQFTImplementation
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.FiniteStoppingTail
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.ConcisePipeline.RandomizedCost
 public import Mathlib.Probability.Distributions.Uniform
 
 @[expose] public section

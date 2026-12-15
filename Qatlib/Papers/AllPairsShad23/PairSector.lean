@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ShadowEstimator
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ShadowEstimator
 
 /-!
 # Occupation-one measurements in the All-Pairs protocol

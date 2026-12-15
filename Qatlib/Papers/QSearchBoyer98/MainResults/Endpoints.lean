@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QSearchBoyer96.MainResults.ActualSearch
 public import Qatlib.Papers.QSearchBoyer96.MainResults.CountingSampler
-public import Qatlib.Concepts.SearchStopping.PaidRestart.Section31ExactSuccess
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.PaidRestart.Section31ExactSuccess
 
 @[expose] public section
 

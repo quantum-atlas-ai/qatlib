@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.SortedMedianGeneralDelta
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.SortedMedianGeneralDelta
 
 @[expose] public section
 

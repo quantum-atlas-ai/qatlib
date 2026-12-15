@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.CountedWalk.CountedSzegedyAccess
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.AdjointWord
-public import Qatlib.Concepts.QueryWordCore.AdjointCircuits
+public import Qatlib.Concepts.Search.Walks.WalkSearch.CountedWalk.CountedSzegedyAccess
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.AdjointWord
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.AdjointCircuits
 public import Qatlib.Papers.ClawFinding07.MainResults.QueryBound.CostDefs
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QLinearODE17.Structure.Theorem9ExtAux
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.SparseOverlapEncoding
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.SparseOverlapEncoding
 
 @[expose] public section
 

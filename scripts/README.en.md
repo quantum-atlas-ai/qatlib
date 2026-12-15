@@ -7,8 +7,10 @@ Production Pages uses build_live_portal.py to generate only page shells and rout
 
 This directory contains the Lean maintenance and verification executables registered in [`lakefile.toml`](../lakefile.toml), along with the documentation portal builder:
 
+- **`QatlibCache.lean`** · At the Qatlib repository root, `lake exe cache get` runs the Mathlib cache client and then prepares Physlib and Qatlib artifacts for `lake build`. Use `lake exe mathlib/cache get` for Mathlib alone. Requests with arguments go directly to Mathlib. A subsequent build can still compile missing outputs from source.
 - **`get_cache.lean`** (`lake exe get_cache`):
   Fetches three-tier precompiled build caches for upstream `Mathlib`, `Physlib`, and `Qatlib` as configured in [`lake-cache.toml`](../lake-cache.toml).
+  See [targeted cache and source modes](../docs/getting-started.en.md#first-build) for `--plan`, `--only` and `--source`.
 - **`lint.lean`** (`lake lint` or `lake exe lint`, configured as `lintDriver = "lint"`):
   Read-only static source, style, import, fidelity, and bibliography linter:
   1. **Source & Style Check**: Verifies Apache-2.0 copyright headers, allowed top-level `Qatlib/` directories (`Foundations`, `Concepts`, `Papers`), strict `UpperCamelCase` directory and file names, zero case-insensitive path collisions (`ERR_CASE`), Unix `\n` line endings, no trailing whitespace, no space before semicolons, and no forbidden debug `set_option` commands.

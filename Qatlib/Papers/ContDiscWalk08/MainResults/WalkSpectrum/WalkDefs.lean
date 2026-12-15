@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.TwoLevelLower
-public import Qatlib.Concepts.AmplitudeCore.InvFreePhase.Qubitization
+public import Qatlib.Concepts.Search.Walks.WalkSearch.TwoLevelLower
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreePhase.Qubitization
 
 @[expose] public section
 

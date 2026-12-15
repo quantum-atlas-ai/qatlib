@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PeriodSampling.DlogGoodProb.DlogGoodOutputProbabilityShor
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.DlogGoodProb.DlogGoodOutputProbabilityShor
 import Mathlib.Tactic
 
 @[expose] public section

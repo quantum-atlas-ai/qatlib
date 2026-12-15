@@ -8,9 +8,9 @@ module
 
 public import Qatlib.Papers.MatProdVerify04.MainResults.MarkedCombine
 public import Qatlib.Papers.MatProdVerify04.MainResults.JohnsonUpper
-public import Qatlib.Concepts.WalkSearch.Detection.CorrectedSzegedyDetector
-import Qatlib.Concepts.WalkSearch.WalkDetector.SzegedyTheorem4WalkOracleQuan
-import Qatlib.Concepts.ProbabilityCore.Concentration.CubeQueryDefs
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Detection.CorrectedSzegedyDetector
+import Qatlib.Concepts.Search.Walks.WalkSearch.WalkDetector.SzegedyTheorem4WalkOracleQuan
+import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.CubeQueryDefs
 
 /-!
 # Product verification with a Johnson walk

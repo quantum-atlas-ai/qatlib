@@ -7,13 +7,13 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Field
-public import Qatlib.Concepts.SketchArith.SketchBuild.CompactImportanceSketch
-public import Qatlib.Concepts.SketchArith.SketchBuild.SketchFrobeniusConcentration
-public import Qatlib.Concepts.MonteCarloMean.PilotVariance.UnknownVariancePilot
-public import Qatlib.Concepts.SqEstimation.RejectionSample.SQRejectionAndNorm
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.SketchSpectral.EvenSVT.Numerics
-public import Qatlib.Concepts.SketchSpectral.SketchAnalysis.SketchArithmetic
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.CompactImportanceSketch
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.SketchFrobeniusConcentration
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.PilotVariance.UnknownVariancePilot
+public import Qatlib.Concepts.Linear.Sketches.SqEstimation.RejectionSample.SQRejectionAndNorm
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Linear.Sketches.SketchSpectral.EvenSVT.Numerics
+public import Qatlib.Concepts.Linear.Sketches.SketchSpectral.SketchAnalysis.SketchArithmetic
 
 @[expose] public section
 

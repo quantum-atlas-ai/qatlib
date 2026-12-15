@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TimeEvolution.DysonPropagator.ContractiveDuhamel
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.DysonPropagator.ContractiveDuhamel
 
 @[expose] public section
 

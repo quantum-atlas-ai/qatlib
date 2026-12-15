@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.Naimark.ContractionBorn
-public import Qatlib.Concepts.ChannelTheory.Naimark.ProjectionControl
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.ContractionBorn
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.ProjectionControl
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.BornMetrics.FiniteStats.MetricCore
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.FiniteStats.MetricCore
 public import Mathlib.Topology.Order.Compact
 
 @[expose] public section

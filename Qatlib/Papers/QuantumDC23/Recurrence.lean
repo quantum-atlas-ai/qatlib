@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.RevWorkspace.Clean
+public import Qatlib.Foundations.Circuit.Reversible.RevWorkspace.Clean
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp

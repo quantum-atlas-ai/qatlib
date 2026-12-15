@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.FrameSpectral.SzegedyLemma4FrameReflectionQuan
-public import Qatlib.Concepts.WalkSearch.FrameSpectral.SzegedyLemma5NormBoundQuan
-public import Qatlib.Concepts.WalkSearch.FrameSpectral.SzegedyLemma6BlockActionQuan
-public import Qatlib.Concepts.WalkSearch.FrameSpectral.SzegedyLemma7EigenSymmetryQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.FrameSpectral.SzegedyLemma4FrameReflectionQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.FrameSpectral.SzegedyLemma5NormBoundQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.FrameSpectral.SzegedyLemma6BlockActionQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.FrameSpectral.SzegedyLemma7EigenSymmetryQuan
 
 @[expose] public section
 

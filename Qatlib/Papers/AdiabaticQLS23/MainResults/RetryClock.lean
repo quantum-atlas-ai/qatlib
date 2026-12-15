@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.GeometricRetry
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.GeometricRetry
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Qatlib.Papers.AdiabaticQLS23.MainResults.FilterCost
 import Mathlib.Tactic
-public import Qatlib.Foundations.ProbabilityCore.CoinLaw
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.CoinLaw
 
 @[expose] public section
 

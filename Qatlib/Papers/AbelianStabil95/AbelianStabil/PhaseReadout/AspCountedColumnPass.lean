@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.AspTriangularElimination
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SmithIntermediateBitGrowth
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SmithIntermediateBitGrowth
 public import Mathlib.Data.Nat.Size
 
 @[expose] public section

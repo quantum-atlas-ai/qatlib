@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.TimeOrdered.TimeOrderedConsumers
-public import Qatlib.Concepts.BlockEncoding.Postselection
-public import Qatlib.Foundations.InstrumentCore.Measurement.Basic
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeOrdered.TimeOrderedConsumers
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

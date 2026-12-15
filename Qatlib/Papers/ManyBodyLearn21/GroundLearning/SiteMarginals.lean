@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
-public import Qatlib.Foundations.PureStateMath.BornBridge.PartialTraceCovariance
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PartialTraceCovariance
 
 /-!
 # Exact Born marginal of a prescribed set of qubit sites

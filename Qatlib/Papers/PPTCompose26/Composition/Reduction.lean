@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.SchmidtDecomposition
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.Lift
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.SeparablePure
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.PairLemma
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.SchmidtDecomposition
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.Lift
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.SeparablePure
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.PairLemma
 
 @[expose] public section
 

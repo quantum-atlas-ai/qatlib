@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.Ln2SegmentationCorrectedSimu
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Ln2SegmentationCorrectedSimu
 
 @[expose] public section
 

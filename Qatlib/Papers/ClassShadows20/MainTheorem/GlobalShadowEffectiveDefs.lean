@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ClassShadows20.LowerBound.ShadowsDefs
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.ExecutionDefs
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.QubitConjugationDesign
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.ExecutionDefs
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.QubitConjugationDesign
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 
 @[expose] public section
 

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ProductPOVM.PauliScoreEquality
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.PauliScoreEquality
 public import Mathlib.Analysis.Convex.StdSimplex
-public import Qatlib.Foundations.ProbabilityCore.SimplexWeights
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.SimplexWeights
 
 @[expose] public section
 

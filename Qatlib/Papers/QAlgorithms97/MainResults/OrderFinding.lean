@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PeriodSampling.OrderRecovery.PairLCMOrderRecovery
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.OrderRecovery.PairLCMOrderRecovery
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 

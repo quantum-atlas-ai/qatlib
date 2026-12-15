@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GraphConnect03.MainResults.UpperBounds.RandomizedDFS
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.SearchBudget
-import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AmplitudeCountingConsumers
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.SearchBudget
+import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.AmplitudeCountingConsumers
 
 /-!
 # Quantum neighbor search for depth-first traversal

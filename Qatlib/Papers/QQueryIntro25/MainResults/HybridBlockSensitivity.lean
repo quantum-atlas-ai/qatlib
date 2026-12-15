@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QQueryIntro25.MainResults.HybridMethod
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 
 @[expose] public section
 

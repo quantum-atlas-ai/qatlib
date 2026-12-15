@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedBayes.BayesRatioCore.AdaptiveCutUnionBound
+public import Qatlib.Concepts.Search.Ordered.OrderedBayes.BayesRatioCore.AdaptiveCutUnionBound
 public import Mathlib.Data.Fin.Rev
 
 /-!

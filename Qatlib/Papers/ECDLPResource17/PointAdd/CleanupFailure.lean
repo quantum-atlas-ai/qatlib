@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CurveGroups.AffineAdd.NativeXor
+public import Qatlib.Concepts.Math.Arithmetic.CurveGroups.AffineAdd.NativeXor
 
 @[expose] public section
 

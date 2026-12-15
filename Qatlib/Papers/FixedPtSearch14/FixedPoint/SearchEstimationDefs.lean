@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AmplitudeReadoutRefinedDefs
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.SearchEstimation
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.AmplitudeReadoutRefinedDefs
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.SearchEstimation
 
 @[expose] public section
 

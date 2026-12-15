@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MixedFidelity.TraceNormRankBound
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.ForMathlib.RankFactorization
+public import Qatlib.Foundations.Information.States.MixedFidelity.TraceNormRankBound
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.ForMathlib.RankFactorization
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

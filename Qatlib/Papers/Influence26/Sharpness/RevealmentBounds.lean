@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 public import Qatlib.Papers.Influence26.Sharpness.Revealment
-public import Qatlib.Concepts.QueryComplexity.DecisionTrees.SensitivityCertificateTree
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DecisionTrees.SensitivityCertificateTree
 import Mathlib.Tactic
 
 /-! # Expected reads, maximum influence and optimal depth

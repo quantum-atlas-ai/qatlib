@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.BiasedFourier.Fourier
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-public import Qatlib.Foundations.MatrixAlgebra.FrameProject.AnalysisBound
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.FrameProject.AnalysisBound
 public import Qatlib.Papers.AmpInvReqTang26.BiasedFourier.ActualOverlap
 
 @[expose] public section

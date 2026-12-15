@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PeriodSampling.OrderRecovery.RandomBaseFactor
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.OrderRecovery.RandomBaseFactor
 
 @[expose] public section
 

@@ -5,10 +5,10 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MatrixAccess.KnownFrameSynth.KnownQubitEuler
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
-public import Qatlib.Foundations.MatrixGeometry.BranchUnitary.Defs
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.KnownFrameSynth.KnownQubitEuler
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.BranchUnitary.Defs
 
 /-!
 # Batched Quantum-Train circuits

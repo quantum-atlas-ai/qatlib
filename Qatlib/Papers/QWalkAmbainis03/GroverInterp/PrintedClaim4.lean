@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.GroverInterp.GroverInterpolationQuan
+public import Qatlib.Concepts.Search.Finding.WalkFind.GroverInterp.GroverInterpolationQuan
 
 @[expose] public section
 

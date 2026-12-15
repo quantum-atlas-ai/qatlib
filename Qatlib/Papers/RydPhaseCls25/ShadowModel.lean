@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ShadowEstimator
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ShadowEstimator
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 import Mathlib.Tactic.Module
 
 /-!

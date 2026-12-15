@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.PauliBasis
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliBasis
 
 @[expose] public section
 

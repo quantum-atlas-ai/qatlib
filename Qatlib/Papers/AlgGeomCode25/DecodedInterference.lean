@@ -5,9 +5,9 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.AlgebraicOracle
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.CharacterQFT
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.AlgebraicOracle
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.CharacterQFT
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 
 /-!
 # Syndrome decoding in a Fourier preparation circuit

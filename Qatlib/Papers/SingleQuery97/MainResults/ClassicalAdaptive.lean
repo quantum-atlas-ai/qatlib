@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdaptiveInfo.ClassicalDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveInfo.ClassicalDefs
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Qatlib.Papers.SingleQuery97.MainResults.CoinProgram
 

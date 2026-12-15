@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.StateConversion.RealBudgetConversionAlgorithmQuan
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.StateConversion.RealBudgetConversionAlgorithmQuan
 
 @[expose] public section
 

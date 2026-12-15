@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.AdaptiveForwardPadding
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.ForwardSubstitution
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.ObservedPairedExecution
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.ObservedPairedExecution
 
 @[expose] public section
 

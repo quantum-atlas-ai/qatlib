@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ManyBodyFermi97.MainResults.ReversibleSorter
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.Data.Fintype.Perm
 
 @[expose] public section

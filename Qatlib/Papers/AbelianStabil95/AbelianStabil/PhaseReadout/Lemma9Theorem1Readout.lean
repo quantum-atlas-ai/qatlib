@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.KitaevReadout.EigenphaseEstimateSubgoalQuan
-public import Qatlib.Concepts.HspRecovery.KitaevReadout.PhaseEstimationExactSubgoalQuan
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.KitaevReadout.EigenphaseEstimateSubgoalQuan
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.KitaevReadout.PhaseEstimationExactSubgoalQuan
 
 @[expose] public section
 

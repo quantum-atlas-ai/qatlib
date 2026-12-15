@@ -33,8 +33,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.Complexity
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.Complexity
 
 @[expose] public section
 

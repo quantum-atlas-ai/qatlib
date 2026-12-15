@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.CosineOutputQueryBudget
-public import Qatlib.Concepts.BlockEncoding.Postselection
-public import Qatlib.Foundations.CbmdAnalysis.Core.AiryMatrixProjection
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.AiryMatrixProjection
 
 @[expose] public section
 

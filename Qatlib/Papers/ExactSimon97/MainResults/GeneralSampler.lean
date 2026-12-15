@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ExactSimon97.MainResults.Defs
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
 
 @[expose] public section
 

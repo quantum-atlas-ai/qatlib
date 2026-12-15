@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.StabilizerSim04.MainResults.StructuralLemmas
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizerConjugation
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizerConjugation
 
 @[expose] public section
 

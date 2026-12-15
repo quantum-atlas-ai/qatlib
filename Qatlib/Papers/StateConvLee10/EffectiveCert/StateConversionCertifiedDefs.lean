@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.StateConversionEffective
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.StateConversionDefs
-public import Qatlib.Concepts.BitWordCompiler.WordComposition.FiniteModels
-public import Qatlib.Concepts.NumericalWord.MixedWordError.FixedGateSynthesis
-public import Qatlib.Concepts.NumericalWord.MixedWordError.FixedGateSynthesisDefs
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.StateConversionEffective
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.StateConversionDefs
+public import Qatlib.Concepts.Execution.Encoding.BitWordCompiler.WordComposition.FiniteModels
+public import Qatlib.Concepts.Execution.Encoding.NumericalWord.MixedWordError.FixedGateSynthesis
+public import Qatlib.Concepts.Execution.Encoding.NumericalWord.MixedWordError.FixedGateSynthesisDefs
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.PaidCurrent
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.PaidBell
-public import Qatlib.Concepts.SpinorSampling.Retained.LowSpinLossBridge
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.LowSpinLossBridge
 
 @[expose] public section
 

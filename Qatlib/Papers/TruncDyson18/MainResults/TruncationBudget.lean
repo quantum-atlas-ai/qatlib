@@ -8,8 +8,8 @@ module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Qatlib.Papers.TruncDyson18.MainResults.SourceParameters
-public import Qatlib.Concepts.InteractionEvo.MeanDerivGrid.EffectiveDysonParameters
-public import Qatlib.Concepts.InteractionEvo.SegmentProduct.EffectiveProductPerturbationHami
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.MeanDerivGrid.EffectiveDysonParameters
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.SegmentProduct.EffectiveProductPerturbationHami
 
 @[expose] public section
 

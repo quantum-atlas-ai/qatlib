@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.BooleanCubeFourier
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.BooleanCubeFourier
 
 @[expose] public section
 

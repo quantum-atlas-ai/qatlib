@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CipherCircuits.ChainingTags
+public import Qatlib.Concepts.Algebraic.Cryptography.CipherCircuits.ChainingTags
 
 @[expose] public section
 

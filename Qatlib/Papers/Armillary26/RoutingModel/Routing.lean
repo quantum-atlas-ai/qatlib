@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CodeCert.PermBlocks.Rank
-public import Qatlib.Concepts.CodeCert.PermBlocks.Algebra
+public import Qatlib.Concepts.Coding.Codes.CodeCert.PermBlocks.Rank
+public import Qatlib.Concepts.Coding.Codes.CodeCert.PermBlocks.Algebra
 
 @[expose] public section
 

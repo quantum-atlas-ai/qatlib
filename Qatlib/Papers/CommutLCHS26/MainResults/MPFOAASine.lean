@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.Amplification
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.Amplification
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateVocabulary.GateVocab.GateVocabulary
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.GateVocabulary
 
 @[expose] public section
 

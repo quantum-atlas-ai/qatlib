@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.CliffordWalk.Euler
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CliffordWalk.Euler
 public import Qatlib.Papers.SepGyurik23.LearningModels.AngleSamples
 import Mathlib.Tactic
 

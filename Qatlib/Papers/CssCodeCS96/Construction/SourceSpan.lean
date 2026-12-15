@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CssCodeCS96.Correction.CharacterBasis
-public import Qatlib.Concepts.CodingDecoding.CssTesters.CodingDecodingDefs
+public import Qatlib.Concepts.Coding.Decoding.CodingDecoding.CssTesters.CodingDecodingDefs
 public import Qatlib.Papers.CssCodeCS96.Construction.SourceCoords
 public import Qatlib.Papers.CssCodeCS96.Construction.Steane
 import Mathlib.LinearAlgebra.Dimension.Constructions

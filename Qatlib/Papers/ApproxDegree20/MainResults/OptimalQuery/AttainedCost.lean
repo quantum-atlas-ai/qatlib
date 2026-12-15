@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ApproxDegree20.MainResults.OptimalQuery.QueryCostOptimalDegree
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryModelComparison
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryModelComparison
 
 @[expose] public section
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NonlinearDE20.ForcingModel.ClockPostselect
-public import Qatlib.Concepts.ChannelTheory.Naimark.ProjectionControl
-public import Qatlib.Concepts.ChannelTheory.Naimark.ContractionBorn
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.ProjectionControl
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.ContractionBorn
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QLogicSynth04.MainResults.QubitRotations
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.SimultaneousDiagonalization
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.SimultaneousDiagonalization
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle

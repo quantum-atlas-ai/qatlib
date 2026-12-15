@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.QSVT
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.PhaseSynthesis
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.QSVT
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.PhaseSynthesis
 
 @[expose] public section
 

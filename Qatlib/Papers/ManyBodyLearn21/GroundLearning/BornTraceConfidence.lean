@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteMatrixTail
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FiniteMatrixTail
 public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.ProductShadowMoments
 public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.EntangledShadowMoments
 public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.SiteMarginals

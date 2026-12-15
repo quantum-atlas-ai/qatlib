@@ -9,10 +9,10 @@ module
 public import Qatlib.Papers.VarTimeAmpAmp10.CoherentAA.VariableTimeAmplificationDefs
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.VariableTimeAmplification
 public import Qatlib.Papers.VarTimeAmpAmp10.CoherentAA.CoherentAmplificationVari
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurementLaws
-public import Qatlib.Concepts.QlsReadoutSpec.ProgramModel.PaidWordSemanticsLows
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.ProjectorOrderLows
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurementLaws
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.ProgramModel.PaidWordSemanticsLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.ProjectorOrderLows
 
 @[expose] public section
 set_option linter.unusedVariables false

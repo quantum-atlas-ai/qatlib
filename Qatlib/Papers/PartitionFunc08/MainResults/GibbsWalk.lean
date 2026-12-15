@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.StochasticFrame.Reflection
-public import Qatlib.Foundations.MatrixGeometry.StochasticFrame.SwapCompression
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.StochasticFrame.Reflection
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.StochasticFrame.SwapCompression
 public import Qatlib.Papers.PartitionFunc08.MainResults.MainTheorem
 public import Qatlib.Papers.PartitionFunc08.MainResults.StatePreparation
 import Mathlib.Algebra.BigOperators.Group.Finset.Interval

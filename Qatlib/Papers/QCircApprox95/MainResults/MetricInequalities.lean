@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.BornMetrics.FiniteStats.MetricCore
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.FiniteStats.MetricCore
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 import Mathlib.Tactic
 
 @[expose] public section

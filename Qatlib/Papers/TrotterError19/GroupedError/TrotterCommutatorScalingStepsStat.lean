@@ -6,7 +6,7 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterCommutatorScalingCorrectedStat
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterCommutatorScalingCorrectedStat
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false

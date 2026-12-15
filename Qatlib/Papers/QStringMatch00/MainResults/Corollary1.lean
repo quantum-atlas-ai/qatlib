@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3SourceFamily
-public import Qatlib.Concepts.QueryComplexity.Amplification.MajorityVote
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.FinalRemarksAmplificationAqua
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.ChargedClock
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.Theorem3SourceFamily
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Amplification.MajorityVote
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.FinalRemarksAmplificationAqua
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.ChargedClock
 
 @[expose] public section
 

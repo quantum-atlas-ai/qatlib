@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.RobustDysonSegmentBridge
-public import Qatlib.Foundations.CbmdAnalysis.Core.PiecewiseRepresentation
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.PiecewiseRepresentation
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CompressedQuery.CyclicRecord.Entries
+public import Qatlib.Concepts.Query.Oracles.CompressedQuery.CyclicRecord.Entries
 public import Mathlib.Analysis.Fourier.ZMod
 public import Mathlib.Analysis.Normed.Ring.Finite
 

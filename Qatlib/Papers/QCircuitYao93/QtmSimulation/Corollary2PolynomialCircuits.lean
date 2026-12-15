@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.StandardDefs.WindowSim.Theorem2QtmCircuitSimulationQuan
+public import Qatlib.Foundations.Execution.Machines.StandardDefs.WindowSim.Theorem2QtmCircuitSimulationQuan
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DigitDissip21.DigitalCycle
-public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
-public import Qatlib.Concepts.ReferenceError.DensityToRaw.ChannelTraceContraction
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
+public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

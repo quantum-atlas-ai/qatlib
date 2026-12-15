@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.HamEfficiency10.SuzukiWord.SourceRecursive
 public import Qatlib.Papers.HamEfficiency10.SuzukiWord.SourceDefinitions
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

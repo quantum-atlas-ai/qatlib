@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuantumEntropy.EntropyCalculus
+public import Qatlib.Concepts.Information.Entropy.QuantumEntropy.EntropyCalculus
 
 @[expose] public section
 

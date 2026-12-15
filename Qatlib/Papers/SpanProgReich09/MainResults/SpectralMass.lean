@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.PureStateMath.KernelGap.SpectralMass
+public import Qatlib.Foundations.Information.States.PureStateMath.KernelGap.SpectralMass
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QcaDynamics.PairWeights
+public import Qatlib.Concepts.ManyBody.Lattices.QcaDynamics.PairWeights
 
 @[expose] public section
 

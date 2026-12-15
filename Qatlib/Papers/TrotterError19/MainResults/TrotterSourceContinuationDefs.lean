@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterCommutator
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterCommutatorCoreDefs
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterCommutator
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterCommutatorCoreDefs
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GibbsSampl26.FiniteModels.ThreeLevelWordDual
-public import Qatlib.Concepts.GibbsSource.SourceForms.LocalPauliNormalization
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.LocalPauliNormalization
 
 @[expose] public section
 

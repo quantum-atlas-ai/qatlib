@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.QuantumAccess.GeometricSearchBudget
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.ClockedPrefix
+public import Qatlib.Concepts.Search.Walks.WalkSearch.QuantumAccess.GeometricSearchBudget
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.ClockedPrefix
 
 @[expose] public section
 

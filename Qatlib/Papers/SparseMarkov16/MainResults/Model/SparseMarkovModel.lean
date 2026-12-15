@@ -7,11 +7,11 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.QuantumChannel
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureDefs
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ChannelStructureDefs
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
 
 @[expose] public section
 

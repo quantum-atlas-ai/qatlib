@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ResourceBounds.AsymBounds.ResourceBoundsExt
+public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.ResourceBoundsExt
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 

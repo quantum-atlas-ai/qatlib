@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Concentration.CycleCount
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.CycleCount
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Basic.Real.Basic

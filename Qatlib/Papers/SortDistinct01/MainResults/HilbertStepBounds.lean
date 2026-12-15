@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.SpectralForms.HilbertBounds.Bilinear
+public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.HilbertBounds.Bilinear
 public import Qatlib.Papers.SortDistinct01.MainResults.OrderedSearch
 public import Qatlib.Papers.SortDistinct01.MainResults.Sorting
 public import Qatlib.Papers.SortDistinct01.MainResults.ElementDistinctness

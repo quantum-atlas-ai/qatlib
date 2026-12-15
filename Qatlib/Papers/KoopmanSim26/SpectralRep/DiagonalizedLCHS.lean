@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.StaticNoncommutingLCHS
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.StaticNoncommutingLCHS
 
 @[expose] public section
 

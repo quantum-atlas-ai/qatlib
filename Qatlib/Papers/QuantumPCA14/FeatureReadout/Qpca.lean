@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QuantumPCA14.FeatureReadout.QpcaDefs
-public import Qatlib.Concepts.RandCompile.ChannelBudget.CopyEvolution
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ChannelBudget.CopyEvolution
 
 @[expose] public section
 

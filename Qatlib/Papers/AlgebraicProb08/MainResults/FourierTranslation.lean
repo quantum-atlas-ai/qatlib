@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.CosetProjector.FourierSampling
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CosetProjector.FourierSampling
 
 /-!
 # Translation of non-Abelian Fourier coefficients

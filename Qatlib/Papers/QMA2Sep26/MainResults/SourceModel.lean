@@ -9,9 +9,9 @@ module
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 
 @[expose] public section
 

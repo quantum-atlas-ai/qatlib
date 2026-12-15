@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PhaseGeometry.AngleEncoding
+public import Qatlib.Foundations.Operator.Norms.PhaseGeometry.AngleEncoding
 
 @[expose] public section
 

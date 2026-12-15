@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 import Mathlib.Tactic
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

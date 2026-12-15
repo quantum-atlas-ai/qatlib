@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.GKKTHaarBorn
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.Theorem13CorrectedHami
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Theorem13CorrectedHami
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 @[expose] public section

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.BellReferenceProtocol
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.BellReferenceProtocol
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixAccess.KnownFrameSynth.KnownQubitEuler
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.KnownFrameSynth.KnownQubitEuler
 
 @[expose] public section
 

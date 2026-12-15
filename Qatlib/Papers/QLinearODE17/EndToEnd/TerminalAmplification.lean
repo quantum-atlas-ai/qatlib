@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 public import Qatlib.Papers.QLinearODE17.Structure.Theorem9Readout
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSingValue19.AlgorithmApps.PaperQsvtEndpointDefs
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.Lemma35DolphWindow
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.DolphWindow
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.Lemma35DolphWindow
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.DolphWindow
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdaptiveInfo.ClassicalDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveInfo.ClassicalDefs
 public import Qatlib.Papers.DecisionTrees97.ClassicalWord.LevelPred
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Data.Fin.Tuple.Basic

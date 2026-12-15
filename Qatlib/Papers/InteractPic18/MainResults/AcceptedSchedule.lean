@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.RobustCoherentImplementation
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.RobustCoherentImplementation
 public import Qatlib.Papers.InteractPic18.MainResults.MainAlgorithm
 public import Qatlib.Papers.InteractPic18.MainResults.RobustOAA
 

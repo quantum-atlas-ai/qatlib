@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.WildcardSrch12.MainResults.OneQueryCGT
 public import Qatlib.Papers.WildcardSrch12.MainResults.Sampling
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

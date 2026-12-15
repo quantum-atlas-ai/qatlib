@@ -6,14 +6,14 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.CoordinateFiber
-public import Qatlib.Concepts.BlockEncoding.Basic
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.FiberBridge
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
-public import Qatlib.Concepts.BlockEncoding.Postselection
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.CoordinateFiber
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.FiberBridge
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.Analysis.Normed.Module.Normalize

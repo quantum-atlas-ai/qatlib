@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.CyclicFourierAssembly
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.ReversibleModel.ReversibleOperationDefs
-public import Qatlib.Concepts.CircuitLang.QueryWords
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 @[expose] public section

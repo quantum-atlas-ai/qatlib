@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 public import Qatlib.Papers.AdiabaticQLS23.MainResults.BlockEncoding
 import Mathlib.Tactic
 

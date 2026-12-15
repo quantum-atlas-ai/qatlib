@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 public import Qatlib.Papers.PPTCompose26.Composition.NonTrivial
 
 @[expose] public section

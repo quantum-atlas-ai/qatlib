@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryModelComparisonDefs
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude
-public import Qatlib.Concepts.QueryComplexity.Reflections.SpanProgram
-public import Qatlib.Concepts.QueryComplexity.Reflections.TwoReflectionQueryAlgorithmStat
-public import Qatlib.Concepts.QueryComplexity.Reflections.TwoReflectionQueryAlgorithmRefl
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryModelComparisonDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Reflections.SpanProgram
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Reflections.TwoReflectionQueryAlgorithmStat
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Reflections.TwoReflectionQueryAlgorithmRefl
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section

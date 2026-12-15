@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.EffectiveSpectralGapQuan
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.ResidualModels
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.EffectiveSpectralGapQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.ResidualModels
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

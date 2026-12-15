@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PolynomialCalc.EndpointFilter
+public import Qatlib.Concepts.Linear.Transforms.PolynomialCalc.EndpointFilter
 public import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

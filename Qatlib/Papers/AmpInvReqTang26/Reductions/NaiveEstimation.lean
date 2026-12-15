@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.NaiveAmplificationTrial
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.NaiveEstimationStats
-public import Qatlib.Concepts.LinearLearning.ConcisePipeline.RandomizedCost
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.ConcisePipeline.RandomizedCost
 
 @[expose] public section
 

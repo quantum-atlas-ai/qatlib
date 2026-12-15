@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.TensorRegisters.SwapReadout.BranchWeights
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout.BranchWeights
 public import Qatlib.Papers.QDataFit12.SparseHHL.SourceClaims.SourceCostModel
 public import Qatlib.Papers.StateHSP24.MainResults.SourceSwapTest
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QQueryIntro25.MainResults.SourceModel
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.OrAndSearchUpper
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.OrAndSearchUpper
 
 @[expose] public section
 

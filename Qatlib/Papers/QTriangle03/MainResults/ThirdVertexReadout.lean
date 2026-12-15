@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.WalkAlgorithms.Theorem4Quan
-public import Qatlib.Concepts.WalkSearch.QuantumAccess.SafeGroverNative
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.AlgebraicOracle
+public import Qatlib.Concepts.Search.Walks.WalkSearch.WalkAlgorithms.Theorem4Quan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.QuantumAccess.SafeGroverNative
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.AlgebraicOracle
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Ring
 

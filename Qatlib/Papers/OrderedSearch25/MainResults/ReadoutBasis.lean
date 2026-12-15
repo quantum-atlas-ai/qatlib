@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.TiPolynomialCircuit
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.TiPolynomialCircuit
 
 @[expose] public section
 

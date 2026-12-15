@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QPCAAssume18.ClassicalPca.ClassicalPCA
-public import Qatlib.Concepts.SketchSpectral.SketchAnalysis.SketchSingularValueL2StabilitySamp
+public import Qatlib.Concepts.Linear.Sketches.SketchSpectral.SketchAnalysis.SketchSingularValueL2StabilitySamp
 
 @[expose] public section
 

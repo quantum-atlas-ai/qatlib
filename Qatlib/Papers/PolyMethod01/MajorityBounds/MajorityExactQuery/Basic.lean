@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PolyMethod01.MajorityBounds.MajorityExactDegree
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryModelComparison
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryModelComparison
 
 @[expose] public section
 

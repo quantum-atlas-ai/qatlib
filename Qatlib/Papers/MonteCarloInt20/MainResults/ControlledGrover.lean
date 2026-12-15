@@ -9,8 +9,8 @@ module
 public import Qatlib.Papers.MonteCarloInt20.MainResults.InnerCircuit
 public import Qatlib.Papers.MonteCarloInt20.MainResults.InnerValidity
 public import Qatlib.Papers.MonteCarloInt20.MainResults.ActualNested
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.TokenPreservingGrover
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.TokenPreservingAmplitudeEstimation
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.TokenPreservingGrover
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.TokenPreservingAmplitudeEstimation
 
 @[expose] public section
 

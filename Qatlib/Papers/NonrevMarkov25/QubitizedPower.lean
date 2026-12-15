@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PolynomialCalc.QubitizedPower
+public import Qatlib.Concepts.Linear.Transforms.PolynomialCalc.QubitizedPower
 public import Qatlib.Papers.NonrevMarkov25.SzegedyFrame
 
 @[expose] public section

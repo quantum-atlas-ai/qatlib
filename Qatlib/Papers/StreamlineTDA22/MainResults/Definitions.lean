@@ -11,8 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.Real.Sqrt
-public import Qatlib.Concepts.BlockEncoding.Basic
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement
 
 @[expose] public section
 

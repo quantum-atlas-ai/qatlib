@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessNativeOutput
-public import Qatlib.Concepts.QmaCompleteness.HistoryHam.QmaCompletenessRefined
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessNativeOutput
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.HistoryHam.QmaCompletenessRefined
 public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.Nat.Log

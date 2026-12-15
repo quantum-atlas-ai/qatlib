@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
 public import Qatlib.Papers.QPowerSimon97.Recovery.NativeRetryConstructionDefs
-public import Qatlib.Concepts.HspRecovery.Distinguisher.BoundedErrorNearPeriodSimo
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Distinguisher.BoundedErrorNearPeriodSimo
 public import Qatlib.Papers.QPowerSimon97.Recovery.NativeRetryConstructionAmplification
 
 @[expose] public section

@@ -1,8 +1,8 @@
-"""Optional Public reuse of a signed, exact Staging audit.
+"""Public verification of a signed, exact Staging audit.
 
 The payload is never trusted before Ed25519 verification. All cached archive
-bytes must match the signed full inventory. Anything else is a cache miss:
-the ordinary Public Build/Axiom Audit path must execute.
+bytes must match the signed full inventory. A miss blocks a public release.
+Ordinary development builds can perform their own mathematical checks.
 """
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ import hashlib
 import json
 import os
 import tempfile
+import http.client
+import time
 from pathlib import Path
 import re
 import shutil
@@ -42,6 +44,21 @@ def stage_producer(payload: dict) -> dict:
             or not RUN_ID.fullmatch(str(producer["run_attempt"]))):
         raise ValueError("receipt producer is not the trusted Staging main build workflow")
     return producer
+
+
+def retry_transport(operation, *args):
+    """Retry a bounded number of transient transfers. Never retry invalid evidence."""
+    for attempt in range(3):
+        try:
+            return operation(*args)
+        except urllib.error.HTTPError as exc:
+            exc.close()
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (TimeoutError, ConnectionError, http.client.IncompleteRead, urllib.error.URLError):
+            if attempt == 2:
+                raise
+        time.sleep(2**attempt)
 
 
 def download_archive(archives: Path, name: str, expected: str) -> None:
@@ -92,8 +109,8 @@ def fetch_missing_archives(payload: dict, archives: Path, *, workers: int = 12) 
     print("SIGNED_ARCHIVE_COLD_MISSING",len(missing),flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         # First exception cancels work not yet started. Completed work is exact
-        # independently verified public archive data, useful for normal fallback.
-        futures=[pool.submit(download_archive,archives,name,digest) for name,digest in missing]
+        # independently verified public archive data, reusable on a later attempt.
+        futures=[pool.submit(retry_transport,download_archive,archives,name,digest) for name,digest in missing]
         try:
             for n,future in enumerate(futures,1):
                 future.result()
@@ -183,8 +200,8 @@ def main() -> int:
         destination.mkdir(parents=True, exist_ok=True)
         data = destination / "staging-receipt.json"
         signature = destination / "staging-receipt.sig"
-        read_public_file(RECEIPT_BASE + "/" + tree + "/receipt.json", data, MAX_RECEIPT_BYTES)
-        read_public_file(RECEIPT_BASE + "/" + tree + "/receipt.sig", signature, 128)
+        retry_transport(read_public_file, RECEIPT_BASE + "/" + tree + "/receipt.json", data, MAX_RECEIPT_BYTES)
+        retry_transport(read_public_file, RECEIPT_BASE + "/" + tree + "/receipt.sig", signature, 128)
         result = confirm_public_receipt(a.repo, a.revision, a.mapping, a.archives,
                                         data, signature, a.key, receipt.read_json(a.platform), allow_download=a.allow_download)
         a.out.write_bytes(receipt.canonical(result))

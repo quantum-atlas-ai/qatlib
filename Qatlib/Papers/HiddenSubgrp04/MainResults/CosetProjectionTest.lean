@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.Reduction.OracleTwirling
-public import Qatlib.Foundations.FiniteGroups.HiddenCosets.OracleFibers
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.OracleTwirling
+public import Qatlib.Foundations.Math.Algebra.FiniteGroups.HiddenCosets.OracleFibers
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.GroupTheory.Index
 import Mathlib.Tactic.FieldSimp

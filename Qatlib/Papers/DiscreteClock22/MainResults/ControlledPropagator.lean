@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockControlError
-public import Qatlib.Concepts.QsvtCore.HamiltonianSim.HermitianEvolutionLipschitzGily
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.HamiltonianSim.HermitianEvolutionLipschitzGily
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 @[expose] public section

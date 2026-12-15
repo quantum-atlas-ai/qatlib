@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRegression16.MainResults.Readout.SourceReadout
-public import Qatlib.Foundations.TensorRegisters.HadamardReadout.DirectSum
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.AlgebraicOracle
+public import Qatlib.Foundations.Information.States.TensorRegisters.HadamardReadout.DirectSum
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.AlgebraicOracle
 
 /-!
 # Reciprocal rotation and sign-preserving prediction

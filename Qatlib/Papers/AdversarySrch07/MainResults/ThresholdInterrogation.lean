@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdversarySrch07.MainResults.OrdinaryQueryLowerBound
-import Qatlib.Concepts.QueryModelSpace.SpaceTransport.MaskedBitQueries
-import Qatlib.Concepts.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
+import Qatlib.Concepts.Query.Oracles.QueryModelSpace.SpaceTransport.MaskedBitQueries
+import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
 
 @[expose] public section
 

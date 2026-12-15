@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TimeEvolution.TimeOrderedEvolution
-public import Qatlib.Concepts.LchsSimulation.TimeLchs
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.TimeOrderedEvolution
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeLchs
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.Real.Sqrt
 

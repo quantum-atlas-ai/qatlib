@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Papers.Trainability23.VarianceScaling.FiniteEnsemble
 public import Qatlib.Papers.Trainability23.PairwiseLoss.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp

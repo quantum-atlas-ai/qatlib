@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 public import Mathlib.Basic.Complex.BigOperators
 import QuantumInfo.Channels.Dual
 import Mathlib.Tactic.FieldSimp

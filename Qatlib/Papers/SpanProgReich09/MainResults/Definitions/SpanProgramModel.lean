@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.ResidualModels
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.ResidualModels
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic

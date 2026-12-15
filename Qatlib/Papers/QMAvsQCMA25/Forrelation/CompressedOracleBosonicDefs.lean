@@ -6,11 +6,11 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.CompressedOracleBounds
-public import Qatlib.Concepts.BosonFock.BosonOperators.Basic
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.CompressedOracleBounds
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Basic
 public import Qatlib.Papers.QMAvsQCMA25.Forrelation.CompressedOracleBounds
-public import Qatlib.Concepts.QmaCompleteness.WitnessSampler.TwoOracleDefs
-public import Qatlib.Concepts.FreshFallback.BitScanLedger.ClassicalOracleWitnessBounds
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.WitnessSampler.TwoOracleDefs
+public import Qatlib.Concepts.Query.Oracles.FreshFallback.BitScanLedger.ClassicalOracleWitnessBounds
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false

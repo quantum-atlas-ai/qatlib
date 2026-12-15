@@ -69,8 +69,8 @@ public import Mathlib.Tactic.NormNum.Inv
 public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Tactic.Ring.Common
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
-public import Qatlib.Concepts.HspRecovery.BackendAudit.CharacterTableRecoveryProbability
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.BackendAudit.CharacterTableRecoveryProbability
 
 @[expose] public section
 

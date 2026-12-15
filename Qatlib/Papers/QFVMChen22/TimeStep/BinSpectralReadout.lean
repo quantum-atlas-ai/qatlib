@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.BinSpectralReference
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.MwSpectralMixture
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.MwSpectralMixture
 public import Mathlib.LinearAlgebra.Lagrange
 
 @[expose] public section

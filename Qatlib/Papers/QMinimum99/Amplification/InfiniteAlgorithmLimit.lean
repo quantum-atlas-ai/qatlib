@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.BBHTCall
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.FinalRemarksAmplificationAqua
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.ClockBounds
-public import Qatlib.Concepts.AmplitudeSearch.InterruptMin.ClockMinimumExecutor
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.BBHTCall
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.FinalRemarksAmplificationAqua
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.ClockBounds
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.InterruptMin.ClockMinimumExecutor
 public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Algebra.Order.Archimedean

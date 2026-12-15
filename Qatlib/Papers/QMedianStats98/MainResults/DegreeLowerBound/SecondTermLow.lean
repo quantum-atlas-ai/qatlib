@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMedianStats98.MainResults.DegreeLowerBound.GridMarkov
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SharpMarkovBernstein
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SharpMarkovBernstein
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 

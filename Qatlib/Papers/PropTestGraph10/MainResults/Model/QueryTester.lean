@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.Complexity
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.Complexity
 public import Qatlib.Papers.PropTestGraph10.MainResults.Model.Graph
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real

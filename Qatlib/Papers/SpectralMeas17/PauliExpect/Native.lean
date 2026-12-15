@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.PauliCliffordLawsProofs
-public import Qatlib.Foundations.MatrixGeometry.LcuFrame.Moments
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.PauliCliffordLawsProofs
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.LcuFrame.Moments
 
 @[expose] public section
 

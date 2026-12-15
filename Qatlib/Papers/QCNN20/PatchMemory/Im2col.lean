@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QRAM.AmplitudeAccess.Preparation
-public import Qatlib.Concepts.QRAM.WordAccess.Lookup
+public import Qatlib.Concepts.Execution.Memory.QRAM.AmplitudeAccess.Preparation
+public import Qatlib.Concepts.Execution.Memory.QRAM.WordAccess.Lookup
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.TwirlChannel
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.TwirlChannel
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Tactic

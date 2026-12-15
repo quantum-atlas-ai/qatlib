@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QspSimulation.Achievability.CountedHamiltonian
-public import Qatlib.Concepts.QspSimulation.Achievability.SimQspRefined
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.CountedHamiltonian
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.SimQspRefined
 
 @[expose] public section
 

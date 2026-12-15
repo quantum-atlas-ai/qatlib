@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Qatlib.Concepts.GramQueryCore.GramRealization.GramQueryRealization
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GramRealization.GramQueryRealization
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.QuraQubitRotation
 
 @[expose] public section

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
 
 @[expose] public section
 

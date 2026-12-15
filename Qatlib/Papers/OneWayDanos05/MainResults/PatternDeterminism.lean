@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.OneWayDanos05.MainResults.BiFlowAdjunction
 public import Qatlib.Papers.OneWayDanos05.MainResults.FlowFrame
-public import Qatlib.Concepts.PauliClifford.ExactRank.MatrixTensor
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.MatrixTensor
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.Entanglement.BellWitness.Separable
-public import Qatlib.Concepts.Entanglement.Separability.EntanglementBoundaryConsumers
+public import Qatlib.Foundations.Information.Entropy.Entanglement.BellWitness.Separable
+public import Qatlib.Concepts.Information.Entropy.Entanglement.Separability.EntanglementBoundaryConsumers
 
 @[expose] public section
 

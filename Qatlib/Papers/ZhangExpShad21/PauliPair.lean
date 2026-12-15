@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.QuadraticPauliShadows
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticPauliShadows
 public import Qatlib.Papers.ZhangExpShad21.PurityInsertion
 import Mathlib.Tactic
 

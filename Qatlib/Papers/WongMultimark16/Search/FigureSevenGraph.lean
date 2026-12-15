@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Logic.Equiv.Fin.Basic

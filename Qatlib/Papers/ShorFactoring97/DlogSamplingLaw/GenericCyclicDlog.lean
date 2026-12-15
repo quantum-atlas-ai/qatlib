@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.CfOrder.CompositeOrderDlogSampling
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CfOrder.CompositeOrderDlogSampling
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 public import Mathlib.RingTheory.ZMod.UnitsCyclic
 public import Mathlib.Data.Nat.Totient

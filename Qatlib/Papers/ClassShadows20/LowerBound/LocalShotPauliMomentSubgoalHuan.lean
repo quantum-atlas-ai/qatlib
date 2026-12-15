@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ClassShadows20.LowerBound.LocalMomentContracts
 public import Qatlib.Papers.ClassShadows20.LowerBound.LocalShotPauliMomentSubgoalStat
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.QubitConjugationDesign
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.QubitConjugationDesign
 public import Qatlib.Papers.ClassShadows20.LowerBound.LocalProductMoments
 
 @[expose] public section

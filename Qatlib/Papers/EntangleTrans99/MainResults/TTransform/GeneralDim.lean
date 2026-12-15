@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.EntangleTrans99.MainResults.Majorization.TopK
 public import Qatlib.Papers.EntangleTrans99.MainResults.TTransform.Basic
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.EntanglementDefs
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.EntanglementDefs
 
 @[expose] public section
 

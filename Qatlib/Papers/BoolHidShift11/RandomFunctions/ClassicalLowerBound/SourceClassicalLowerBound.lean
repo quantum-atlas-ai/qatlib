@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.BoolHidShift11.InputModel.BHSPModel.SourceBHSP
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
 public import Mathlib.Logic.Equiv.Fintype
 
 @[expose] public section

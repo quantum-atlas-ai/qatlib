@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.Eq9ResourceTeleportationStat
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.Eq9ResourceTeleportationStat
 
 @[expose] public section
 

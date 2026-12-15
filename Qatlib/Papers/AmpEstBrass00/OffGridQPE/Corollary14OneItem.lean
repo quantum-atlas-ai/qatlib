@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpEstBrass00.OffGridQPE
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.Corollary14Defs
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.Corollary14Defs
 import Mathlib.Tactic.NormNum.RealSqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

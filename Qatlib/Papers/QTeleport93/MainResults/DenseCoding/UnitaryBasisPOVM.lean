@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.NoSignalCode.QuantumMessageCount
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.NoSignalCode.QuantumMessageCount
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement
 
 @[expose] public section
 

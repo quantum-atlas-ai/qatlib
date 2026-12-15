@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 
 module
-public import Qatlib.Foundations.ChannelTheory.GateSetGauge.TraceReadout
+public import Qatlib.Foundations.Information.Channels.ChannelTheory.GateSetGauge.TraceReadout
 
 /-!
 # Similarity of a gate-set observation

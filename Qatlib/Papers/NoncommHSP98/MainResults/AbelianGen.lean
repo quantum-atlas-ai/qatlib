@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.StabilizerAlg.NearUniformGen.NearUniformGenerationSubgoalQuan
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Coding.Stabilizers.StabilizerAlg.NearUniformGen.NearUniformGenerationSubgoalQuan
 public import Qatlib.Papers.ExactSimon97.MainResults.GeneralSampler
 
 @[expose] public section

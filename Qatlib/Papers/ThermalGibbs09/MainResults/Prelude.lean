@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixExpTrace.ExpPerturbation
+public import Qatlib.Concepts.Operator.Functions.MatrixExpTrace.ExpPerturbation
 
 @[expose] public section
 

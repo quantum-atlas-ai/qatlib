@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Topology.Order.LiminfLimsup
 public import QuantumInfo.ForMathlib.Matrix
-public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
 public import Qatlib.Papers.StateTesting26.MainResults.Model.StateModel
 
 @[expose] public section

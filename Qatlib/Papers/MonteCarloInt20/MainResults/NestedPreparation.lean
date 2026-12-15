@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MonteCarloInt20.QaeLaw.ActualReadout
-public import Qatlib.Concepts.AmplitudeCore.PayoffMedian.QuantumPayoffEstimation
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PayoffMedian.QuantumPayoffEstimation
 
 @[expose] public section
 

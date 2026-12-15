@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UniformBqp.FiniteGateWord.FiniteThermal.FiniteThermalUniformH
-public import Qatlib.Concepts.UniformBqp.FiniteGateWord.FiniteThermal.FiniteThermalNativePredicate
+public import Qatlib.Concepts.Query.Classes.UniformBqp.FiniteGateWord.FiniteThermal.FiniteThermalUniformH
+public import Qatlib.Concepts.Query.Classes.UniformBqp.FiniteGateWord.FiniteThermal.FiniteThermalNativePredicate
 public import Qatlib.Papers.ThermalDrift26.ThermalSampling.Intake.FiniteThermalOAA
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
 
 @[expose] public section
 

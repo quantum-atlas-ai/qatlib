@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMetropolis11.AcceptanceCoin.PhaseEstimationPOVM.SourcePhaseEstimationPOVM
-public import Qatlib.Concepts.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
-public import Qatlib.Concepts.ShadowModels.ProductPOVM.TensorPauliTwirl
-public import Qatlib.Foundations.MixedFidelity.TraceNormRankBound
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.TensorPauliTwirl
+public import Qatlib.Foundations.Information.States.MixedFidelity.TraceNormRankBound
 
 /-!
 # Exact Metropolis mixing for the zero Hamiltonian

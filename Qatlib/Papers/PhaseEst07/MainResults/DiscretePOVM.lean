@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.PhaseReadout.PhaseEstimation
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 import Mathlib.Tactic
 
 @[expose] public section

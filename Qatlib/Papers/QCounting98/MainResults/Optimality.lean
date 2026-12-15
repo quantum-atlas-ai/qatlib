@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SensitivityDefinitions
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ApproxPolynomialBlockSensitivityBeal
-public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.AdaptiveBlockSensitivityQueryBoundBeal
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SensitivityDefinitions
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ApproxPolynomialBlockSensitivityBeal
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveQuery.AdaptiveBlockSensitivityQueryBoundBeal
 
 @[expose] public section
 

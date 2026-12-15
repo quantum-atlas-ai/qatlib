@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Retained.RetainedSpinInstrument
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.RetainedSpinInstrument
 public import Mathlib.Tactic.Ring
 
 @[expose] public section

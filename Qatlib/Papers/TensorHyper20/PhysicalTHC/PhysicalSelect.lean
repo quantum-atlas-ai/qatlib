@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.TensorHyper20.PhysicalTHC.PhysicalModes
 public import Qatlib.Papers.TensorHyper20.MainResults.LambdaTHC
-public import Qatlib.Concepts.LcuPostselect.ScaledLCU.OrientedSelect
+public import Qatlib.Concepts.Linear.Transforms.LcuPostselect.ScaledLCU.OrientedSelect
 
 @[expose] public section
 

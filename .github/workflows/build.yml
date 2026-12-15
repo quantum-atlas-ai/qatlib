@@ -46,6 +46,11 @@ on:
         required: false
         type: boolean
         default: false
+      preserve_notation:
+        description: Group a fresh declaration export by the spelling of unitary groups in the paired catalogue
+        required: false
+        type: boolean
+        default: false
       previous_registry_run_id:
         description: Optional successful Staging main workflow run ID for declaration reuse
         required: false
@@ -56,6 +61,10 @@ on:
         type: string
       previous_manifest_sha256:
         description: Independently verified previous declaration manifest SHA256
+        required: false
+        type: string
+      previous_binding_sha256:
+        description: Require complete reuse of a grouped declaration export with this verified binding SHA256
         required: false
         type: string
 
@@ -75,9 +84,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          clean: false
           fetch-depth: 0
           persist-credentials: false
           ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
+      - name: Clean source files without deleting the Lake workspace
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git reset --hard --quiet HEAD
+          git clean -ffdxq -e /.lake/
+          test ! -L .lake
       - id: select
         name: Detect changes requiring Lean validation
         env:
@@ -109,6 +126,12 @@ jobs:
                   changed.append(next(fields))
                   if status.startswith(('R', 'C')):
                       changed.append(next(fields))
+              # These clients and their transport contracts run in Lint. They
+              # do not feed the mathematical target or the kernel audit.
+              client_only = {'scripts/get_cache.lean', 'scripts/QatlibCache.lean',
+                             '.github/workflows/publish-cache.yml'}
+              if os.environ.get('GITHUB_REPOSITORY') == 'quantum-atlas-ai/qatlib-staging':
+                  changed = [p for p in changed if p not in client_only]
               build = any(fnmatch.fnmatchcase(p, glob) for p in changed for glob in patterns)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write(f'build={str(build).lower()}\n')
@@ -132,6 +155,7 @@ jobs:
       PREVIOUS_REGISTRY_RUN_ID: ${{ inputs.previous_registry_run_id }}
       PREVIOUS_REGISTRY_COMMIT: ${{ inputs.previous_registry_commit }}
       PREVIOUS_MANIFEST_SHA256: ${{ inputs.previous_manifest_sha256 }}
+      PREVIOUS_BINDING_SHA256: ${{ inputs.previous_binding_sha256 }}
     steps:
       - name: Configure cache directory and build threads
         env:
@@ -200,6 +224,13 @@ jobs:
           EXPORT_REGISTRY: ${{ inputs.export_registry }}
         run: |
           set -euo pipefail
+          if [[ -n "$PREVIOUS_BINDING_SHA256" ]]; then
+            if [[ ! "$PREVIOUS_BINDING_SHA256" =~ ^[0-9a-f]{64}$ || "${{ inputs.preserve_notation }}" == true ]]; then
+              echo "::error::Exact reuse needs a pinned binding and cannot request a fresh rendering plan."
+              exit 1
+            fi
+            test -n "$PREVIOUS_REGISTRY_RUN_ID"
+          fi
           if [[ -z "$PREVIOUS_REGISTRY_RUN_ID$PREVIOUS_REGISTRY_COMMIT$PREVIOUS_MANIFEST_SHA256" ]]; then
             echo 'reuse=false' >> "$GITHUB_OUTPUT"
             exit 0
@@ -231,6 +262,18 @@ jobs:
           git worktree add --detach "$previous" "$PREVIOUS_REGISTRY_COMMIT"
           python3 scripts/previous_registry.py validate --repo . --previous "$previous" \
             --admission "$RUNNER_TEMP/previous-registry-admission.json" --artifact "$RUNNER_TEMP/previous-registry-artifact-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          artifact="$RUNNER_TEMP/previous-registry-artifact-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 - "$artifact" <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          grouped = json.loads((root / "declarations.manifest.json").read_bytes()).get("render_batches_sha256")
+          pinned = os.environ.get("PREVIOUS_BINDING_SHA256")
+          if grouped and not pinned:
+              raise SystemExit("Grouped registry needs a verified binding digest or an explicit fresh export.")
+          if pinned and (not grouped or hashlib.sha256((root / "registry-binding.json").read_bytes()).hexdigest() != pinned):
+              raise SystemExit("Pinned grouped registry binding unavailable or changed.")
+          PY
           printf 'PREVIOUS_REGISTRY_SOURCE=%s\n' "$previous" >> "$GITHUB_ENV"
 
       - name: Clean worktree while preserving Lake state
@@ -299,7 +342,7 @@ jobs:
           set -euo pipefail
           echo 'reuse=false' >> "$GITHUB_OUTPUT"
           if [[ -z "$STAGING_PUBLIC_KEY" || -z "$STAGING_PLATFORM" ]]; then
-            echo 'No trusted Staging verification policy; running complete Public gates.'
+            echo 'No trusted Staging verification policy. Exact reuse unavailable.'
             exit 0
           fi
           d="$RUNNER_TEMP/qatlib-signed-receipt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -320,17 +363,59 @@ jobs:
             test -s .lake/outputs.jsonl
             echo 'reuse=true' >> "$GITHUB_OUTPUT"
           else
-            echo 'Exact signed evidence or verified archive bytes unavailable; running complete Public gates.'
+            echo 'Exact signed evidence or verified archive bytes unavailable.'
+          fi
+
+      - name: Require exact signed reuse for Public releases
+        env:
+          PR_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          MAPPING_HIT: ${{ steps.check_r2.outputs.hit_kind }}
+          RECEIPT_OUTCOME: ${{ steps.receipt.outcome }}
+          REUSE: ${{ steps.receipt.outputs.reuse }}
+        run: |
+          set -euo pipefail
+          # Release traffic must never fall through to the compilation lane.
+          if [[ "$GITHUB_REPOSITORY" != 'quantum-atlas-ai/qatlib' ]]; then exit 0; fi
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] ||
+             [[ "$GITHUB_EVENT_NAME" == pull_request && "$GITHUB_BASE_REF" == main &&
+                "$PR_REPO" == "$GITHUB_REPOSITORY" &&
+                ( "$GITHUB_HEAD_REF" == next/* || "$GITHUB_HEAD_REF" == release/* ) ]]; then
+            if [[ "$MAPPING_HIT" != exact || "$RECEIPT_OUTCOME" != success || "$REUSE" != true ]]; then
+              echo '::error::Release blocked. Verify the exact mapping, trusted receipt and signed archives before retrying.'
+              exit 1
+            fi
+            test -s .lake/outputs.jsonl
+            echo 'RELEASE_VERIFIED_WITHOUT_COMPILATION'
           fi
 
       - name: Upload exact Public receipt verification (not a new local audit)
+        id: upload_receipt
+        continue-on-error: true
         if: steps.receipt.outputs.reuse == 'true'
         uses: actions/upload-artifact@v4
-        with:
+        with: &receipt_artifact
           name: public-staging-reuse-${{ github.sha }}
           path: ${{ runner.temp }}/qatlib-signed-receipt-${{ github.run_id }}-${{ github.run_attempt }}/public-reuse.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Back off before retrying the receipt upload
+        if: steps.upload_receipt.outcome == 'failure'
+        run: sleep 10
+
+      - name: Retry the receipt upload from the same verified files
+        id: upload_receipt_retry
+        if: steps.upload_receipt.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with: *receipt_artifact
+
+      - name: Confirm the receipt upload
+        if: steps.upload_receipt.outcome != 'skipped'
+        env:
+          ARTIFACT_ID: ${{ steps.upload_receipt.outcome == 'success' && steps.upload_receipt.outputs.artifact-id || steps.upload_receipt_retry.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
 
       - name: Install elan
         if: steps.receipt.outputs.reuse != 'true'
@@ -475,7 +560,14 @@ jobs:
           logs="$RUNNER_TEMP/verification-gates"
           evidence="$RUNNER_TEMP/qatlib-verified-registry"
           mkdir -p "$evidence"
-          lake lint 2>&1 | tee "$logs/lint.log"
+          {
+            lake lint &&
+            lake build get_cache &&
+            python3 scripts/test_get_cache.py &&
+            python3 -B scripts/test_cache_entry.py &&
+            python3 scripts/test_lint_imports.py &&
+            python3 scripts/test_build_contracts.py
+          } 2>&1 | tee "$logs/lint.log"
           python3 - "$logs" "$evidence" <<'PY_SCRIPT'
           import hashlib, json, os, platform, subprocess, sys
           from pathlib import Path
@@ -527,42 +619,86 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: quantum-atlas-ai/qatlib-metadata
-          ref: 7f1a38d25afc8f021d7837a7dacdb35f27d03a4e
+          ref: ${{ inputs.previous_binding_sha256 && '70e4f4457af747dea3a98e1124448f4d9338e638' || 'fe4db0d75041d644bf2568fbde9dfa5c2650cdfb' }}
           path: .lake/ci-metadata-registry
           sparse-checkout: |
             python
             pyproject.toml
             metadata/schemas/v4
+            metadata/manifest.json
+            metadata/theorems.json
+            metadata/theorems/
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
       - name: Export actual complete compiled declaration registry
         if: github.repository == 'quantum-atlas-ai/qatlib-staging' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.export_registry && steps.pin_target.outputs.target_sha == github.sha
+        env:
+          STAGING_PUBLIC_KEY: ${{ vars.QATLIB_STAGE_RECEIPT_PUBLIC_KEY }}
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/qatlib-verified-registry"
           venv="$RUNNER_TEMP/qatlib-registry-venv"
-          test "$(git -C .lake/ci-metadata-registry rev-parse HEAD)" = '7f1a38d25afc8f021d7837a7dacdb35f27d03a4e'
+          expected='fe4db0d75041d644bf2568fbde9dfa5c2650cdfb'
+          if [[ -n "$PREVIOUS_BINDING_SHA256" ]]; then expected='70e4f4457af747dea3a98e1124448f4d9338e638'; fi
+          test "$(git -C .lake/ci-metadata-registry rev-parse HEAD)" = "$expected"
           python3 -m venv "$venv"
           "$venv/bin/python" -m pip install --disable-pip-version-check --index-url "${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple/}" .lake/ci-metadata-registry
-          lean_paths=()
-          for package in "$GITHUB_WORKSPACE"/.lake/packages/*; do
-            path="$package/.lake/build/lib/lean"
-            if [[ -d "$path" ]]; then lean_paths+=(--lean-path "$path"); fi
-          done
-          test "${#lean_paths[@]}" -gt 0
-          previous_args=()
-          if [[ "${{ steps.previous_registry.outputs.reuse }}" == true ]]; then
-            previous_args+=(--previous-registry "$RUNNER_TEMP/previous-registry-artifact-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/declarations.jsonl")
-            previous_args+=(--previous-snapshot "$PREVIOUS_REGISTRY_SOURCE")
-            previous_args+=(--previous-manifest-sha256 "$PREVIOUS_MANIFEST_SHA256")
+          if [[ -n "$PREVIOUS_BINDING_SHA256" ]]; then
+            test "${{ steps.previous_registry.outputs.reuse }}" = true
+            test -n "$STAGING_PUBLIC_KEY"
+            key_file="$RUNNER_TEMP/exact-previous-approved-key.pem"
+            printf '%s\n' "$STAGING_PUBLIC_KEY" > "$key_file"
+            previous_artifact="$RUNNER_TEMP/previous-registry-artifact-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            "$venv/bin/python" -m qatlib_metadata.exact_reuse \
+              --repo-root . --commit "$TARGET_SHA" \
+              --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+              --evidence "$evidence" --artifact-dir .lake/build/lib/lean \
+              --trusted-key "$key_file" --previous-snapshot "$PREVIOUS_REGISTRY_SOURCE" \
+              --previous-evidence "$previous_artifact" --previous-commit "$PREVIOUS_REGISTRY_COMMIT" \
+              --previous-run-id "$PREVIOUS_REGISTRY_RUN_ID" \
+              --previous-manifest-sha256 "$PREVIOUS_MANIFEST_SHA256" \
+              --previous-binding-sha256 "$PREVIOUS_BINDING_SHA256"
+          else
+            lean_paths=()
+            for package in "$GITHUB_WORKSPACE"/.lake/packages/*; do
+              path="$package/.lake/build/lib/lean"
+              if [[ -d "$path" ]]; then lean_paths+=(--lean-path "$path"); fi
+            done
+            test "${#lean_paths[@]}" -gt 0
+            previous_args=()
+            if [[ "${{ inputs.preserve_notation }}" == true ]]; then
+              if [[ "${{ steps.previous_registry.outputs.reuse }}" == true ]]; then
+                echo "::error::Notation grouping requires a fresh compiled registry."
+                exit 1
+              fi
+              plan="$evidence/render-batches.json"
+              "$venv/bin/python" -m qatlib_metadata.render_plan --root .lake/ci-metadata-registry \
+                --modules "$evidence/modules.txt" --out "$plan" --batch-size 64
+              previous_args+=(--render-batches "$plan" --batch-size 64 --timeout 14400)
+            elif [[ "${{ steps.previous_registry.outputs.reuse }}" == true ]]; then
+              previous_args+=(--previous-registry "$RUNNER_TEMP/previous-registry-artifact-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/declarations.jsonl")
+              previous_args+=(--previous-snapshot "$PREVIOUS_REGISTRY_SOURCE")
+              previous_args+=(--previous-manifest-sha256 "$PREVIOUS_MANIFEST_SHA256")
+            fi
+            "$venv/bin/python" -c 'from qatlib_metadata.declarations import main; raise SystemExit(main())' --repo-root . \
+              --commit "$TARGET_SHA" --modules "$evidence/modules.txt" --namespace Qatlib \
+              --out "$evidence/declarations.jsonl" "${lean_paths[@]}" "${previous_args[@]}"
           fi
-          "$venv/bin/python" -c 'from qatlib_metadata.declarations import main; raise SystemExit(main())' --repo-root . \
-            --commit "$TARGET_SHA" --modules "$evidence/modules.txt" --namespace Qatlib \
-            --out "$evidence/declarations.jsonl" "${lean_paths[@]}" "${previous_args[@]}"
           python3 scripts/verification_receipt.py bind-registry \
             --receipt "$evidence/unsigned-evidence.json" --registry "$evidence/declarations.jsonl" \
             --manifest "$evidence/declarations.manifest.json" --out "$evidence/registry-binding.json"
+          if [[ -n "$PREVIOUS_BINDING_SHA256" ]]; then
+            python3 - "$evidence" <<'PY_CHECK'
+          import json, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          report = json.loads((root / "exact-reuse.json").read_bytes())
+          actual = json.loads((root / "registry-binding.json").read_bytes())
+          if report["current_binding"] != actual:
+              raise SystemExit("New grouped registry binding differs from the signed inventory.")
+          PY_CHECK
+          fi
 
       - name: Release the temporary previous registry source checkout
         if: always() && steps.previous_registry.outputs.reuse == 'true'
@@ -572,13 +708,33 @@ jobs:
           if [[ -d "$previous" ]]; then git worktree remove "$previous"; fi
 
       - name: Upload complete Staging registry and unsigned verification evidence
+        id: upload_registry
+        continue-on-error: true
         if: github.repository == 'quantum-atlas-ai/qatlib-staging' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.export_registry && steps.pin_target.outputs.target_sha == github.sha
         uses: actions/upload-artifact@v4
-        with:
+        with: &registry_artifact
           name: qatlib-verified-registry-${{ github.sha }}
           path: ${{ runner.temp }}/qatlib-verified-registry
           retention-days: 30
           if-no-files-found: error
+
+      - name: Back off before retrying the registry upload
+        if: steps.upload_registry.outcome == 'failure'
+        run: sleep 10
+
+      - name: Retry the registry upload from the same verified files
+        id: upload_registry_retry
+        if: steps.upload_registry.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with: *registry_artifact
+
+      - name: Confirm the registry upload
+        if: steps.upload_registry.outcome != 'skipped'
+        env:
+          ARTIFACT_ID: ${{ steps.upload_registry.outcome == 'success' && steps.upload_registry.outputs.artifact-id || steps.upload_registry_retry.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
 
       - name: Stage delta cache bundle for Cache workflow
         id: stage_delta
@@ -618,14 +774,34 @@ jobs:
           PY
 
       - name: Upload delta cache bundle
+        id: upload_delta
+        continue-on-error: true
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.stage_delta.outcome == 'success'
         uses: actions/upload-artifact@v4
-        with:
+        with: &delta_artifact
           name: qatlib-cache-delta-${{ github.sha }}
           path: cache-staging
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
+
+      - name: Back off before retrying the delta upload
+        if: steps.upload_delta.outcome == 'failure'
+        run: sleep 10
+
+      - name: Retry the delta upload from the same verified files
+        id: upload_delta_retry
+        if: steps.upload_delta.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with: *delta_artifact
+
+      - name: Confirm the delta upload
+        if: steps.upload_delta.outcome != 'skipped'
+        env:
+          ARTIFACT_ID: ${{ steps.upload_delta.outcome == 'success' && steps.upload_delta.outputs.artifact-id || steps.upload_delta_retry.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
 
   build:
     name: Build and kernel audit
@@ -647,5 +823,5 @@ jobs:
           else
             test "$BUILD_REQUIRED" = false
             test "$BUILD_RESULT" = skipped
-            echo 'No Lean build inputs changed; documentation-only PR passed.'
+            echo 'No mathematical build or audit inputs changed. Other checks run separately.'
           fi

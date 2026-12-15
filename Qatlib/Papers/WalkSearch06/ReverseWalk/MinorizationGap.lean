@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.WalkSearch06.ReverseWalk.TimeReversal
-public import Qatlib.Concepts.WalkSearch.MnrsAmplify.Proposition3
+public import Qatlib.Concepts.Search.Walks.WalkSearch.MnrsAmplify.Proposition3
 
 @[expose] public section
 

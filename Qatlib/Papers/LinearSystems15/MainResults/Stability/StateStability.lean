@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.Postselection
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real

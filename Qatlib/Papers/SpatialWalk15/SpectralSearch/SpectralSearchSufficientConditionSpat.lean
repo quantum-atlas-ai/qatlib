@@ -7,7 +7,7 @@ Authors: Quantum Atlas Contributors
 module
 
 public import Qatlib.Papers.SpatialWalk15.SpectralSearch.SpectralSearchSufficientConditionStat
-public import Qatlib.Concepts.WalkSearch.RankOneSpectralSearch
+public import Qatlib.Concepts.Search.Walks.WalkSearch.RankOneSpectralSearch
 
 @[expose] public section
 open Qatlib.Concepts.WalkSearch.RankOneSpectralSearch.RankOneSpectralSearch Qatlib.Foundations.BornMetrics.EventProbability Qatlib.Foundations.InstrumentCore.Measurement Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement Qatlib.Foundations.PureStateMath.BornBridge Qatlib.Foundations.PureStateMath Qatlib.Foundations.PureStateMath.Reflection

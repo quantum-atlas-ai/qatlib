@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.BranchUnitary.Truncation
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.BranchUnitary.Truncation
 
 @[expose] public section
 

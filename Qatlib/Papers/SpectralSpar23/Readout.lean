@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.WeightedEnergy.Forms
+public import Qatlib.Foundations.Discrete.Spectra.WeightedEnergy.Forms
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

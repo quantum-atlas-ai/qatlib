@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpTransform14.TrialModels
-public import Qatlib.Concepts.AmpTransform.NoiseEnvelope.AmplifiedProgression
+public import Qatlib.Concepts.Search.Amplitude.AmpTransform.NoiseEnvelope.AmplifiedProgression
 
 @[expose] public section
 

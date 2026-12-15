@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.MnrsAmplify.Theorem3
+public import Qatlib.Concepts.Search.Walks.WalkSearch.MnrsAmplify.Theorem3
 public import Qatlib.Papers.QWalk3Dist13.MainResults.SourceModel.CostLedger
 
 @[expose] public section

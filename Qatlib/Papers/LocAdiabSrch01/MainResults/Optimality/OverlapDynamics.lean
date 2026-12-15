@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.ContinuousAdv
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.ContinuousAdv
 public import Qatlib.Papers.LocAdiabSrch01.MainResults.Optimality.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeCore.AmplifyCore.Theorem2QuadraticSpeedupQuan
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.AmplifyCore.Theorem2QuadraticSpeedupQuan
 
 @[expose] public section
 

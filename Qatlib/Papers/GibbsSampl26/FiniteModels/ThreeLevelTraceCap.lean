@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GibbsSampl26.FiniteModels.ThreeLevelClockInvariantForm
-public import Qatlib.Concepts.GibbsSource.TraceBounds.ProbabilityClock
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.TraceBounds.ProbabilityClock
 
 @[expose] public section
 

@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LinearLearning.ConcisePipeline.DataFitSourceContinuation
-public import Qatlib.Concepts.LinearLearning.ConcisePipeline.DataFitActualParameterRestrictedQuan
-public import Qatlib.Concepts.LinearLearning.ConcisePipeline.DataFitActualQualityRestrictedQuan
-public import Qatlib.Concepts.LinearLearning.ConcisePipeline.DataFitConciseSelectionRestrictedQuan
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.ConcisePipeline.DataFitSourceContinuation
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.ConcisePipeline.DataFitActualParameterRestrictedQuan
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.ConcisePipeline.DataFitActualQualityRestrictedQuan
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.ConcisePipeline.DataFitConciseSelectionRestrictedQuan
 
 @[expose] public section
 

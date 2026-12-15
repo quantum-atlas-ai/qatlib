@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCNN20.Forward.MedianSampling
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.LocalQFTReadout
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.LocalQFTReadout
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.AncillaErrorLaws
 
 @[expose] public section
 

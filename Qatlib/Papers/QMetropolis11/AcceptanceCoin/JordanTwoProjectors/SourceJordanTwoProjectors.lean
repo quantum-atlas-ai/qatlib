@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedInstrument.RewindAlgebra.JordanTwoProjectorsStat
-public import Qatlib.Concepts.MixedInstrument.RewindAlgebra.JordanTwoProjectorsQuan
+public import Qatlib.Concepts.Information.Instruments.MixedInstrument.RewindAlgebra.JordanTwoProjectorsStat
+public import Qatlib.Concepts.Information.Instruments.MixedInstrument.RewindAlgebra.JordanTwoProjectorsQuan
 
 @[expose] public section
 

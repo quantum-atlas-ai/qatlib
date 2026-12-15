@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.HKOTRecordUpdate
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.HKOTProjectiveMetric
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.HKOTConfidence
-public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.FiniteSupport.JointTranscript
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveQuery.FiniteSupport.JointTranscript
 
 @[expose] public section
 

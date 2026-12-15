@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.Normed.Operator.Mul
-public import Qatlib.Foundations.TimeEvolution.DysonError.FactorialTail
+public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.DysonError.FactorialTail
 
 @[expose] public section
 

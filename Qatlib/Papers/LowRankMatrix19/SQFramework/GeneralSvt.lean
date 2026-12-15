@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowRankMatrix19.SQFramework.GeneralSvtDefs
-public import Qatlib.Concepts.WalkSearch.Spectral.Approximation
-public import Qatlib.Concepts.AmpTransform.LegendreWindow.LegendreCompleteWindow
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Spectral.Approximation
+public import Qatlib.Concepts.Search.Amplitude.AmpTransform.LegendreWindow.LegendreCompleteWindow
 
 @[expose] public section
 

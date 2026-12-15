@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.OpCalculus.ContourCalc.BanachPolynomial
-public import Qatlib.Concepts.LchsSimulation.Quadrature.GaussLegendreRule
+public import Qatlib.Foundations.Operator.Functions.OpCalculus.ContourCalc.BanachPolynomial
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.Quadrature.GaussLegendreRule
 
 @[expose] public section
 

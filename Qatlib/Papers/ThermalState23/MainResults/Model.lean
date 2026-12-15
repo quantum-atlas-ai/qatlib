@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.GkslBridge.GkslBridge.QuantumMixingSourceBoundsDefs
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Dynamics.OpenSystems.GkslBridge.GkslBridge.QuantumMixingSourceBoundsDefs
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

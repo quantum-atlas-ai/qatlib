@@ -9,11 +9,11 @@ module
 public import Mathlib.Data.ZMod.Basic
 public import Qatlib.Papers.MonteCarloInt20.PrnJump.Kernel.LowWord
 public import Qatlib.Papers.MonteCarloInt20.PrnJump.Kernel.Mux
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.WireContext
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.WireContext
 public import Mathlib.Data.Nat.ModEq
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.BooleanDAGSplice
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.BooleanDAGDivider
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.BooleanDAGMultiplier
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.BooleanDAGSplice
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.BooleanDAGDivider
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.BooleanDAGMultiplier
 
 @[expose] public section
 

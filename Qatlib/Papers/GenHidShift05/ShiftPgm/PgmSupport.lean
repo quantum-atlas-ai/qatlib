@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.GenHidShift05.ShiftPgm.PgmFrame
 public import Qatlib.Papers.GenHidShift05.ShiftPgm.SolutionBlocks
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 

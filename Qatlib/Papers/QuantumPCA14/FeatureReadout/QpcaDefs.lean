@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CopyEvolution.SelfTomography.CopyEvolutionDefs
-public import Qatlib.Concepts.CopyEvolution.Discriminate.FiniteCopyHelstromDiscriminationQuan
-public import Qatlib.Concepts.CopyEvolution.Discriminate.TrainingSetFiniteDiscriminationQuan
-public import Qatlib.Concepts.CopyEvolution.CopyExponent.LowRankExponentiationRestrictedQuan
-public import Qatlib.Concepts.CopyEvolution.SelfTomography.GramFirstRegisterDensityQuan
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.SelfTomography.CopyEvolutionDefs
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.FiniteCopyHelstromDiscriminationQuan
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.TrainingSetFiniteDiscriminationQuan
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.CopyExponent.LowRankExponentiationRestrictedQuan
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.SelfTomography.GramFirstRegisterDensityQuan
 
 @[expose] public section
 set_option linter.unusedVariables false

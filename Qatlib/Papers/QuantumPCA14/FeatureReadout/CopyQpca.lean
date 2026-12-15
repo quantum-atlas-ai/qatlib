@@ -6,14 +6,14 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CopyEvolution.SelfTomography.CopyEvolutionDefs
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
-public import Qatlib.Concepts.SdpDuality.ConeSeparation.MeasurementStatistics
-public import Qatlib.Concepts.HspRecovery.SieveLaw.NormalizedBranchDistance
-public import Qatlib.Concepts.HspRecovery.SieveLaw.SharpSelectiveStability
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement
-public import Qatlib.Concepts.HhlAlgorithms.UniformHHL.UniformHHLFilter
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureKraus
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.SelfTomography.CopyEvolutionDefs
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.ConeSeparation.MeasurementStatistics
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.SieveLaw.NormalizedBranchDistance
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.SieveLaw.SharpSelectiveStability
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleMeasurement
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.UniformHHL.UniformHHLFilter
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ChannelStructureKraus
 
 @[expose] public section
 set_option linter.unusedTactic false

@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UniformBqp.BvParityBound.ParityAverageSuccessBoundStat
+public import Qatlib.Concepts.Query.Classes.UniformBqp.BvParityBound.ParityAverageSuccessBoundStat
 public import Qatlib.Papers.QComplexity97.XorSeparation.ParityOracleSeparationRestricted
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CollisionLB26.QueryModel.ActualWord
-public import Qatlib.Concepts.CompressedQuery.CyclicRecord.WordTransport
+public import Qatlib.Concepts.Query.Oracles.CompressedQuery.CyclicRecord.WordTransport
 
 @[expose] public section
 

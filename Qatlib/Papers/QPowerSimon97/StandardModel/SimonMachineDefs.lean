@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QPowerSimon97.Recovery.NativeRetryConstruction
-public import Qatlib.Concepts.StoppingCore.BranchCostCore.WeightedUnboundedExecution
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.BranchCostCore.WeightedUnboundedExecution
 public import Mathlib.Data.Bool.Basic
 
 @[expose] public section

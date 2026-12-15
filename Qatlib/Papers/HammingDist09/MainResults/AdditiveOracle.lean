@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HammingDist09.MainResults.AlgorithmA
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
-public import Qatlib.Foundations.PureStateMath.BornBridge.BornDistribution
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.BornDistribution
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 /-!

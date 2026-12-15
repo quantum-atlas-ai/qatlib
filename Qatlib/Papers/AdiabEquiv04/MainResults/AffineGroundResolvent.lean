@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.AdiabEquiv04.MainResults.ClockGroundEnergy
 public import Qatlib.Papers.AdiabEquiv04.MainResults.GroundBandData
 public import Qatlib.Papers.AdiabEquiv04.MainResults.ReducedClockResolvent
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

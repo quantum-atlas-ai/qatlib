@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.MbqcFlowCoreDefs
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.MbqcFlowCoreDefs
 
 @[expose] public section
 

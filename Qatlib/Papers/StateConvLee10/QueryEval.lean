@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.FunctionEvaluationAdversaryAlgQuan
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.FunctionEvaluationAdversaryAlgQuan
 
 @[expose] public section
 

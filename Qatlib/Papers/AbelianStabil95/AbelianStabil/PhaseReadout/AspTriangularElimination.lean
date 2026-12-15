@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.AspSourceOrbit
-public import Qatlib.Concepts.IntWordFraming.WordFraming.FourierRecovery
+public import Qatlib.Concepts.Execution.Encoding.IntWordFraming.WordFraming.FourierRecovery
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 @[expose] public section

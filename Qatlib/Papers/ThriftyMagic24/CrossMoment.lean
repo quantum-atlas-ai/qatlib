@@ -5,9 +5,9 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.MultiShotShadow
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.MultiShotShadow
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Qatlib.Concepts.MonteCarloMean.FinDistBounds.GroupedShadowMeans
+import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.GroupedShadowMeans
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 

@@ -10,7 +10,7 @@ public import Qatlib.Papers.NonabelianHSP98.MainResults.VectorModel.Orthogonal
 public import Qatlib.Papers.NonabelianHSP98.MainResults.Lemma41
 public import Qatlib.Papers.NonabelianHSP98.MainResults.VectorModel.Counting
 public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 
 @[expose] public section
 

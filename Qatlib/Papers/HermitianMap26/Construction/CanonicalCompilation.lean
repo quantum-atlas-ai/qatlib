@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.HermitianMap26.Construction.MainResult
 public import Qatlib.Papers.HermitianMap26.Construction.Variance
-public import Qatlib.Concepts.KrausCompile.SignedChoi
+public import Qatlib.Concepts.Dynamics.OpenSystems.KrausCompile.SignedChoi
 
 @[expose] public section
 

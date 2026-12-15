@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ParityLimit98.MainResults.LowerBound.ParityBalance
-public import Qatlib.Concepts.ProbabilityCore.Concentration.CubeQueryInterfaces
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.CubeQueryInterfaces
 
 @[expose] public section
 

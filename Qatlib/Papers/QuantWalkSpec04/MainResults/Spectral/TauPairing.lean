@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.TauEmbedding.SzegedyLemma10PairingQuan
-public import Qatlib.Concepts.WalkSearch.TauEmbedding.SzegedyTheorem5InteriorNormQuan
-public import Qatlib.Concepts.WalkSearch.TauEmbedding.BipartiteTauCorrespondence
+public import Qatlib.Concepts.Search.Walks.WalkSearch.TauEmbedding.SzegedyLemma10PairingQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.TauEmbedding.SzegedyTheorem5InteriorNormQuan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.TauEmbedding.BipartiteTauCorrespondence
 
 @[expose] public section
 

@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixWeights.WeightsCore
+public import Qatlib.Concepts.Optimization.Semidefinite.MatrixWeights.WeightsCore
 public import Qatlib.Papers.QSDPBinOpt19.MainResults.SourceMainResults
 public import Mathlib.Basic.Sign.Basic
-import Qatlib.Concepts.GibbsMetropolis.RationalBath.ApproximateRationalGibbs
+import Qatlib.Concepts.Dynamics.Thermal.GibbsMetropolis.RationalBath.ApproximateRationalGibbs
 
 /-!
 # Hamiltonian Updates and MaxQP separation

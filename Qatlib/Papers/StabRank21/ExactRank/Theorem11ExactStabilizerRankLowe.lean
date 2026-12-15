@@ -6,7 +6,7 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.ExactRank.ExactRankCollision
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.ExactRankCollision
 public import Qatlib.Papers.StabRank21.ExactRank.Theorem11ExactStabilizerRankStat
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.TimeEvolution.TelegraphLimit.UniformDecay
+public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.TelegraphLimit.UniformDecay
 public import Qatlib.Papers.ParabolicPDE24.MainResults.Normalization
 
 @[expose] public section

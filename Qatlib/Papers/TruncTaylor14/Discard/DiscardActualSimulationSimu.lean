@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TruncTaylor14.Discard.DiscardActualSimulationStat
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.ResetDiscardSegmentationCorrectedSimu
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.ResetDiscardSegmentationCorrectedSimu
 
 @[expose] public section
 

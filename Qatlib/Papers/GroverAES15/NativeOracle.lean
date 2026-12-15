@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CipherCircuits.CipherOracle
-public import Qatlib.Concepts.SearchStopping.KnownCount.PreparedSearch
+public import Qatlib.Concepts.Algebraic.Cryptography.CipherCircuits.CipherOracle
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.PreparedSearch
 
 @[expose] public section
 

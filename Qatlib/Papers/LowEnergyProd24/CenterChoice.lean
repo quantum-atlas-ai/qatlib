@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.AffineCenter
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.AffineCenter
 public import Qatlib.Papers.LowEnergyProd24.LocalModel.LocalData
 
 @[expose] public section

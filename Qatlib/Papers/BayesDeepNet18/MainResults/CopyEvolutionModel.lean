@@ -27,7 +27,7 @@ Paper version read: arXiv:1806.11463 (PDF pages 4-6).
 -/
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Qatlib.Papers.BayesDeepNet18.MainResults.SourceOperators
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.CStarAlgebra.Matrix

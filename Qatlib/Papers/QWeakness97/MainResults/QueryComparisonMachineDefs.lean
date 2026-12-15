@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryModelComparisonDefs
-public import Qatlib.Concepts.UniformBqp.OracleAmplify.StandardOracleSequentialCopiesStat
-public import Qatlib.Concepts.UniformBqp.OracleAmplify.StandardOracleTidyAmplificationStat
-public import Qatlib.Concepts.UniformBqp.OracleAmplify.StandardOracleSequentialCopiesStre
-public import Qatlib.Concepts.UniformBqp.OracleAmplify.StandardOracleTidyAmplificationStre
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryModelComparisonDefs
+public import Qatlib.Concepts.Query.Classes.UniformBqp.OracleAmplify.StandardOracleSequentialCopiesStat
+public import Qatlib.Concepts.Query.Classes.UniformBqp.OracleAmplify.StandardOracleTidyAmplificationStat
+public import Qatlib.Concepts.Query.Classes.UniformBqp.OracleAmplify.StandardOracleSequentialCopiesStre
+public import Qatlib.Concepts.Query.Classes.UniformBqp.OracleAmplify.StandardOracleTidyAmplificationStre
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section

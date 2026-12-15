@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.BellReferenceProtocol
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.BellTeleportationInstrument
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.CountedBellTeleportation
-public import Qatlib.Concepts.QuditTeleport.DepolarizingLaw.SingletConventionBridgeTele
-public import Qatlib.Concepts.QuditTeleport.DepolarizingLaw.TeleportGuessingDepolarizingTele
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.BellReferenceProtocol
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.BellTeleportationInstrument
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.CountedBellTeleportation
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.DepolarizingLaw.SingletConventionBridgeTele
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.DepolarizingLaw.TeleportGuessingDepolarizingTele
 
 @[expose] public section
 

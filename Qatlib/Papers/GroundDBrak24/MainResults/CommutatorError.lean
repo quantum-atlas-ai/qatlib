@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.LieStrang.CommutatorProductFormula
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.CommutatorProductFormula
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

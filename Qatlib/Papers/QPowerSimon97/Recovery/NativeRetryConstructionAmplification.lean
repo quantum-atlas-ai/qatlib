@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QPowerSimon97.Recovery.NativeRetryConstructionDefs
-public import Qatlib.Concepts.HspRecovery.Distinguisher.BoundedErrorNearPeriodSimo
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Distinguisher.BoundedErrorNearPeriodSimo
 
 @[expose] public section
 

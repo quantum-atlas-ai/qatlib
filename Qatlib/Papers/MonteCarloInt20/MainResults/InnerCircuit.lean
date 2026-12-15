@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.MonteCarloInt20.MainResults.InnerOracle
 public import Qatlib.Papers.MonteCarloInt20.MainResults.NestedWord
-public import Qatlib.Foundations.CircuitReversal.ReversalAlgebra.CircuitReversal
+public import Qatlib.Foundations.Circuit.Words.CircuitReversal.ReversalAlgebra.CircuitReversal
 
 @[expose] public section
 

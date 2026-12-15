@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.SearchAlgorithm.Algorithm3SuccessQuan
+public import Qatlib.Concepts.Search.Finding.WalkFind.SearchAlgorithm.Algorithm3SuccessQuan
 
 /-!
 # Query cost along the collision-isolation tree

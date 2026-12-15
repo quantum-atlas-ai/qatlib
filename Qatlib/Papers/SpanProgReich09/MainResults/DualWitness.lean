@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpanProgReich09.MainResults.Definitions.SpanProgramModel
-public import Qatlib.Foundations.PureStateMath.DualSep.FiniteDual
+public import Qatlib.Foundations.Information.States.PureStateMath.DualSep.FiniteDual
 
 @[expose] public section
 

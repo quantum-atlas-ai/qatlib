@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.YepezCovariant.LatticeStep
-public import Qatlib.Foundations.MatrixAlgebra.CliffordWalk.Euler
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CliffordWalk.Euler
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecificLimits.Basic

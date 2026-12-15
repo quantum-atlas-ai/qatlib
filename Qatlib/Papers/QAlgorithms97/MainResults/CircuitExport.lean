@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitExport.Programs
-public import Qatlib.Concepts.CircuitExport.Semantics
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitExport.Programs
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitExport.Semantics
 public import Qatlib.Papers.QAlgorithms97.MainResults.DeutschJozsa
 
 @[expose] public section

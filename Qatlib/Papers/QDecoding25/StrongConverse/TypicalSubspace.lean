@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QDecoding25.MainResults.DecodingModel
-public import Qatlib.Foundations.PureStateMath.Qubit
-import Qatlib.Concepts.MixedFidelity.FidelityMetric.RankOneTraceNormBound
-import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.RankOneTraceNormBound
+import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.Matrix.Order
 

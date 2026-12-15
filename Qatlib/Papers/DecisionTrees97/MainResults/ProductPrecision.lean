@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DecisionTrees97.MainResults.ActualProductFormula
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic

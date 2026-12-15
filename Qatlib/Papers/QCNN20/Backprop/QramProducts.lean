@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCNN20.Backprop.Gradients
-public import Qatlib.Concepts.QRAM.AmplitudeAccess.MatrixProduct
+public import Qatlib.Concepts.Execution.Memory.QRAM.AmplitudeAccess.MatrixProduct
 
 @[expose] public section
 

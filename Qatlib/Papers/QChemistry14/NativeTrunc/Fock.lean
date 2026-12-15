@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.OperatorCutoff.Contraction
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.OperatorCutoff.Contraction
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.Fermion
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.Fermion
 
 @[expose] public section
 

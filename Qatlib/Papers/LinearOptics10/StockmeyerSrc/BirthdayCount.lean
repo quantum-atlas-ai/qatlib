@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.FockCard
-public import Qatlib.Concepts.BosonFock.BosonOperators.FockFree
-public import Qatlib.Concepts.BosonFock.BosonOperators.ChooseRatio
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.FockCard
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.FockFree
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.ChooseRatio
 
 @[expose] public section
 

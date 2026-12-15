@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ThermalRate98.MainResults.ThermalTrace
 public import Qatlib.Papers.ThermalRate98.MainResults.PhysicalRateFormula
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 
 @[expose] public section
 

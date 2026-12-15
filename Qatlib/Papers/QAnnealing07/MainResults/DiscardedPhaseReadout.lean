@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.LocalUnitaryDiscard
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.LocalUnitaryDiscard
 public import Mathlib.Data.List.Range
 public import Mathlib.Data.Nat.BitIndices
 import Mathlib.Tactic.Ring

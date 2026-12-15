@@ -21,16 +21,58 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          clean: false
           fetch-depth: 0
           ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
 
       - name: Clean worktree while preserving Lake state
-        run: git clean -ffdx -e .lake
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git reset --hard --quiet HEAD
+          git clean -ffdxq -e /.lake/
+          test ! -L .lake
+
+      - name: Check source diff
+        run: |
+          check_range() {
+            local base="$1"
+            if git rev-parse --verify "$base" >/dev/null 2>&1; then
+              git diff --check "$base...HEAD"
+            elif git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+              git diff --check HEAD^...HEAD
+            else
+              git diff --check HEAD
+            fi
+          }
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            check_range "${{ github.event.pull_request.base.sha }}"
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            check_range "${{ github.event.before }}"
+          else
+            check_range HEAD^
+          fi
+
+      - name: Verify signed native lint on exact Public releases
+        id: signed_lint
+        if: >-
+          github.repository == 'quantum-atlas-ai/qatlib' &&
+          ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+           (github.event_name == 'pull_request' && github.base_ref == 'main' &&
+            github.event.pull_request.head.repo.full_name == github.repository &&
+            (startsWith(github.head_ref, 'next/') || startsWith(github.head_ref, 'release/'))))
+        timeout-minutes: 5
+        env:
+          STAGING_PUBLIC_KEY: ${{ vars.QATLIB_STAGE_RECEIPT_PUBLIC_KEY }}
+          STAGING_PLATFORM: ${{ vars.QATLIB_STAGE_RECEIPT_PLATFORM }}
+        run: python3 -B scripts/public_lint.py
 
       - name: Reuse complete local Lake package mirrors
+        if: steps.signed_lint.outputs.reuse != 'true'
         run: python3 scripts/ci_package_mirrors.py
 
       - name: Install elan
+        if: steps.signed_lint.outputs.reuse != 'true'
         run: |
           set -o pipefail
           if command -v lean >/dev/null 2>&1 && command -v lake >/dev/null 2>&1; then
@@ -50,35 +92,34 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Run style and import checks
+        if: steps.signed_lint.outputs.reuse != 'true'
+        run: lake lint
+
+      - name: Check source navigation and bilingual pages
         run: |
-          check_range() {
-            local base="$1"
-            if git rev-parse --verify "$base" >/dev/null 2>&1; then
-              git diff --check "$base...HEAD"
-            elif git rev-parse --verify HEAD^ >/dev/null 2>&1; then
-              git diff --check HEAD^...HEAD
-            else
-              git diff --check HEAD
-            fi
-          }
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            check_range "${{ github.event.pull_request.base.sha }}"
-          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            check_range "${{ github.event.before }}"
-          else
-            check_range HEAD^
-          fi
-          lake lint
+          python3 scripts/test_site_source.py
+          python3 scripts/test_site_typography.py
+
+      - name: Check targeted cache and source builds without network access to cache services
+        if: steps.signed_lint.outputs.reuse != 'true'
+        run: |
+          lake build get_cache
+          python3 scripts/test_get_cache.py
+          python3 -B scripts/test_cache_entry.py
 
       - name: Check native import parsing regressions
+        if: steps.signed_lint.outputs.reuse != 'true'
         run: python3 scripts/test_lint_imports.py
 
       - name: Check source and kernel axiom audit regressions
         run: python3 scripts/test_axiom_audit.py
 
       - name: Check Lean build and compiled-cache contracts
+        if: steps.signed_lint.outputs.reuse != 'true'
         run: python3 scripts/test_build_contracts.py
 
+      - name: Check the signed lint contract
+        run: python3 -B scripts/test_public_lint.py
 
       - name: Check out a fixed Metadata API and fixtures
         uses: actions/checkout@v4

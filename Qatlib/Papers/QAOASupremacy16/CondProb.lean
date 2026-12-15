@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Conditioning
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Conditioning
 public import Qatlib.Papers.QAOASupremacy16.LocalGadget.Native
 
 @[expose] public section

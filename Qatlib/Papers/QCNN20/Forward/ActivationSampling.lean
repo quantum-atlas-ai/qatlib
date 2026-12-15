@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCNN20.Forward.AddressedAmplitudeEstimation
-public import Qatlib.Foundations.InstrumentCore.Measurement.MeasurementLaws
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.MeasurementLaws
 
 @[expose] public section
 

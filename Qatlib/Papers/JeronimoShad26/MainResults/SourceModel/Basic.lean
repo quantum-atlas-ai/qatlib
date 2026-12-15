@@ -14,9 +14,9 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Concepts.SchattenDiamond.DiamondSdp
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelity
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondSdp
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelity
 
 @[expose] public section
 

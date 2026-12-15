@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.CyclicShiftWord
-public import Qatlib.Concepts.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.WireContext
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.WireContext
 
 @[expose] public section
 

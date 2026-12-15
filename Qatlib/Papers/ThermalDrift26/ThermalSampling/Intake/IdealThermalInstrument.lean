@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 

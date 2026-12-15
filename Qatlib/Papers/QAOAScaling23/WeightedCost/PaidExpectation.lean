@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOAScaling23.BiasedProcess.WeightedVisits
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.Composition
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.Composition
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.MultiscaleBisection
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.RepeatedReadout
 public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Qatlib.Foundations.MatrixGeometry.BranchUnitary.Defs
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.BranchUnitary.Defs
 
 @[expose] public section
 

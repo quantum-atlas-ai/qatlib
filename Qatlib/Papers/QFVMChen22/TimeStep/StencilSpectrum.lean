@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.ReciprocalReadout
-public import Qatlib.Concepts.QlsReadoutSpec.WalkQSVT.WalkSpectralResolutionLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.WalkQSVT.WalkSpectralResolutionLows
 
 @[expose] public section
 

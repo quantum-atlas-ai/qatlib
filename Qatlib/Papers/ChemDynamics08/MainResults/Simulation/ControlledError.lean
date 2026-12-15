@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.LieStrang.ProductFormulaConsumers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.ProductFormulaConsumers
 
 @[expose] public section
 

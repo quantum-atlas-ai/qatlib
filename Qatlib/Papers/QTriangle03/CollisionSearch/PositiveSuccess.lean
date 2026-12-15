@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.CollisionSearch.Theorem3Quan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.CollisionSearch.Theorem3Quan
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

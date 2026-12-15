@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.MatrixProd07.MainResults.Defs
 public import Qatlib.Papers.MatrixProd07.MainResults.Appendix
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.TensorNetwork
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.TensorNetwork
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.ToLin

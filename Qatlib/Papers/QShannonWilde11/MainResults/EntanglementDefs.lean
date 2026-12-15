@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.EntanglementEntropy
-public import Qatlib.Concepts.Entanglement.Separability.EntanglementSeparability
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.EntanglementEntropy
+public import Qatlib.Concepts.Information.Entropy.Entanglement.Separability.EntanglementSeparability
 
 @[expose] public section
 

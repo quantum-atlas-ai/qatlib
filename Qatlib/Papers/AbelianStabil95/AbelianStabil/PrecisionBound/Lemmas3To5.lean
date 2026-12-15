@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.Normed.Ring.Basic
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
-public import Qatlib.Concepts.NumericalWord.MixedWordError.HeterogeneousNumericalWord
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
+public import Qatlib.Concepts.Execution.Encoding.NumericalWord.MixedWordError.HeterogeneousNumericalWord
 
 @[expose] public section
 

@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GradientOracle.CentralDiff.CentralDifferenceExactnessOpti
-public import Qatlib.Concepts.GradientOracle.CentralDiff.CentralDifferenceDefs
-public import Qatlib.Concepts.GradientOracle.GradientAlgo.CentralDifferenceGridDefs
-public import Qatlib.Concepts.GradientOracle.GradientAlgo.AnalyticCentralDifferenceGridErrorOpti
-public import Qatlib.Concepts.GradientOracle.GradientAlgo.TensorChebyshevGridBoundOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.CentralDiff.CentralDifferenceExactnessOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.CentralDiff.CentralDifferenceDefs
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.GradientAlgo.CentralDifferenceGridDefs
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.GradientAlgo.AnalyticCentralDifferenceGridErrorOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.GradientAlgo.TensorChebyshevGridBoundOpti
 
 @[expose] public section
 

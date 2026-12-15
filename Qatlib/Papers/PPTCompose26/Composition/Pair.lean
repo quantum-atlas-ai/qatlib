@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.PairLemma
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.GurvitsBarnum
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.PPTDecomposition
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.PairLemma
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.GurvitsBarnum
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.PPTDecomposition
 
 @[expose] public section
 

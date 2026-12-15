@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedInstrument.Contraction.ContractionMixingDecayQuan
-public import Qatlib.Concepts.MixedInstrument.Contraction.ContractionFixedPointErrorQuan
-public import Qatlib.Concepts.QuantumGibbs.RejectionRewind.RejectionBudgetQuan
+public import Qatlib.Concepts.Information.Instruments.MixedInstrument.Contraction.ContractionMixingDecayQuan
+public import Qatlib.Concepts.Information.Instruments.MixedInstrument.Contraction.ContractionFixedPointErrorQuan
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.RejectionRewind.RejectionBudgetQuan
 
 @[expose] public section
 

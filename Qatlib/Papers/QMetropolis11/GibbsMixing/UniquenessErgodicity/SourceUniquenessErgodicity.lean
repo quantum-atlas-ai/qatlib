@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.Stinespring.PhyslibChannels
-public import Qatlib.Foundations.PureStateMath.BornBridge.PhyslibStates
-public import Qatlib.Concepts.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceFixedPointQuan
-public import Qatlib.Concepts.ReferenceError.DensityToRaw.ChannelTraceContraction
-public import Qatlib.Foundations.PureStateMath.BornBridge.PhyslibStates
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.PhyslibChannels
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PhyslibStates
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceFixedPointQuan
+public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PhyslibStates
 public import Qatlib.Papers.QMetropolis11.GibbsMixing.UniquenessErgodicity.ErgodicDefinition
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Order.MonotoneConvergence

@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.MatrixGeometry.State
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.State
 import Mathlib.Tactic
 
 /-!

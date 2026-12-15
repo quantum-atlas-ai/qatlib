@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GroverArbAmp98.MainResults.PeakBounds
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 import Mathlib.Algebra.Order.Floor.Semiring
 
 @[expose] public section

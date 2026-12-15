@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFinanceMC18.GbmDefs
-public import Qatlib.Foundations.StochasticCalc.LognormalPay.SecondMoment
+public import Qatlib.Foundations.Math.Calculus.StochasticCalc.LognormalPay.SecondMoment
 
 @[expose] public section
 

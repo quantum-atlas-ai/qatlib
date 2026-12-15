@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 import Mathlib.Tactic
-public import Qatlib.Concepts.CopyEvolution.Discriminate.ParallelQSVT
-public import Qatlib.Concepts.SignalPrimitive.MainResults.Theorem1Simulation
-public import Qatlib.Concepts.SignalPrimitive.MainResults.Theorem1TaylorTruncationLowc
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.ParallelQSVT
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.MainResults.Theorem1Simulation
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.MainResults.Theorem1TaylorTruncationLowc
 public import Qatlib.Papers.Qubitization19.LCUConsumers.SourceLCU
 public import Qatlib.Papers.Qubitization19.MainResults.SourceDefinitions
 

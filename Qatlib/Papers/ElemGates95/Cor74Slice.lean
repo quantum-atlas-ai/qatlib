@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateKit.Cor74Counts
-public import Qatlib.Concepts.GateKit.GateContract
+public import Qatlib.Concepts.Circuit.Gates.GateKit.Cor74Counts
+public import Qatlib.Concepts.Circuit.Gates.GateKit.GateContract
 
 @[expose] public section
 

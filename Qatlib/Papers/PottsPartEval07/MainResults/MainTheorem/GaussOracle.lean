@@ -7,7 +7,7 @@ module
 
 
 public import Qatlib.Papers.GaussSumEst02.CharacterState
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.InstrumentCore.Measurement.Basic
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Tactic.FieldSimp

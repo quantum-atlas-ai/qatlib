@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOAScaling23.CausalSearch.NativeSearch
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.ClockedPaid
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.LawTransport
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.ClockedPaid
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.LawTransport
 public import Qatlib.Papers.QAOAScaling23.BudgetPrefix.Budget
 public import Qatlib.Papers.QAOAScaling23.BiasedProcess.CostClasses
 

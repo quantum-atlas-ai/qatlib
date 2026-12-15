@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.KoopmanSim26.SpectralRep.DiagonalizedLCHS
-public import Qatlib.Concepts.KoopmanFlow.FlowAction
+public import Qatlib.Concepts.Dynamics.Equations.KoopmanFlow.FlowAction
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Algebra.Algebra.Basic

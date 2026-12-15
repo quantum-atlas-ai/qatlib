@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PhaseGeometry.Phase
-public import Qatlib.Concepts.QspSimulation.Achievability.RealPartQSVT
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.QsvtCore
-public import Qatlib.Concepts.QsvtCore.QsVtMain.LengthQSVT
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.GslwSourceModulusTransport
+public import Qatlib.Concepts.Operator.Norms.PhaseGeometry.Phase
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.RealPartQSVT
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.QsvtCore
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QsVtMain.LengthQSVT
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.GslwSourceModulusTransport
 
 @[expose] public section
 

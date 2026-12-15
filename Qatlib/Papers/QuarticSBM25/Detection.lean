@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MarginalSBM.MarginalModel
+public import Qatlib.Concepts.Optimization.Inference.MarginalSBM.MarginalModel
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Topology.Defs.Filter

@@ -7,7 +7,7 @@ module
 
 public import Qatlib.Papers.HHLManyBody22.HomOverlap.BornReadout
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizerCoreDefs
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizerCoreDefs
 
 /-!
 # Two-copy Bell signs for Pauli queries

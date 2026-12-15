@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixAccess.KnownFrameSynth.KnownFrameLocalSynthesis
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.KnownFrameSynth.KnownFrameLocalSynthesis
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Data.ZMod.Basic
 public import Qatlib.Papers.QMechSim97.MainResults.Defs

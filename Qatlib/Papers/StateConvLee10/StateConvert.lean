@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.EffectiveSpectralGapQuan
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.WitnessSpectralMassesQuan
-public import Qatlib.Concepts.QueryComplexity.StateConversion.RealBudgetConversionAlgorithmQuan
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.EffectiveSpectralGapQuan
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.WitnessSpectralMassesQuan
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.StateConversion.RealBudgetConversionAlgorithmQuan
 
 @[expose] public section
 

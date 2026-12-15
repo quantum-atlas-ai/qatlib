@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorLocality
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorLocality
 import Mathlib.Tactic
 
 @[expose] public section

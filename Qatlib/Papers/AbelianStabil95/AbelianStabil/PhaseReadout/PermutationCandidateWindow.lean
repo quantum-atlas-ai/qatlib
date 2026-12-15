@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PermutationCandidateBits
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PermutationPhaseContinuedFraction
-public import Qatlib.Concepts.PeriodSampling.OrderRecovery.BoundedRationalOrderDecoder
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.OrderRecovery.BoundedRationalOrderDecoder
 
 @[expose] public section
 

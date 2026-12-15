@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.KnownCount.Theorem1
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Theorem1
 
 @[expose] public section
 

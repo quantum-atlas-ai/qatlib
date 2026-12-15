@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QPowerSimon97.Recovery.NativeRetryConstruction
-public import Qatlib.Concepts.QftPreparation.LocalQFTImplementation
-public import Qatlib.Concepts.AbelianDecoders.SimonDecoding.VerifiedSimonRetry
-public import Qatlib.Concepts.HspRecovery.Reduction.CountedSimonDecoder
+public import Qatlib.Concepts.Algebraic.Fourier.QftPreparation.LocalQFTImplementation
+public import Qatlib.Concepts.Algebraic.HiddenStructure.AbelianDecoders.SimonDecoding.VerifiedSimonRetry
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.CountedSimonDecoder
 public import Qatlib.Papers.QPowerSimon97.StandardModel.SimonMachineDefs
 
 @[expose] public section

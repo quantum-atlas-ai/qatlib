@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.QMetropolis11.AcceptanceCoin.CoherentInstrumentSubgoalStat
 public import Qatlib.Papers.QMetropolis11.AcceptanceCoin.CoherentInstrumentSubgoalQuan
-public import Qatlib.Concepts.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceFixedPointQuan
-public import Qatlib.Concepts.MixedInstrument.RewindAlgebra.RejectionFailureBoundQuan
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceFixedPointQuan
+public import Qatlib.Concepts.Information.Instruments.MixedInstrument.RewindAlgebra.RejectionFailureBoundQuan
 
 @[expose] public section
 

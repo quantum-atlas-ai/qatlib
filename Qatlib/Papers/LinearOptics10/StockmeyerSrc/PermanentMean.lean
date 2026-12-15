@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Concentration.SignChar
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.SignChar
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.RyserBound
 public import Mathlib.LinearAlgebra.Matrix.Permanent
 public import Mathlib.Algebra.BigOperators.Ring.Finset

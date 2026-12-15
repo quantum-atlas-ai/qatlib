@@ -46,8 +46,8 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Function.Defs
 import Mathlib.Tactic
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
-public import Qatlib.Concepts.HspRecovery.BackendAudit.FiniteAbelianDuality
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.BackendAudit.FiniteAbelianDuality
 
 @[expose] public section
 

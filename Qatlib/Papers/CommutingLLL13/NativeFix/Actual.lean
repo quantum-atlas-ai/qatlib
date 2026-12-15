@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.ProjectiveFix.ShortRun
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.ProjectiveFix.ShortRun
 public import Qatlib.Papers.CommutingLLL13.NativeFix.Bits
 
 @[expose] public section

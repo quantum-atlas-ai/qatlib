@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedBayes.BayesRatioCore.ContractModels
+public import Qatlib.Concepts.Search.Ordered.OrderedBayes.BayesRatioCore.ContractModels
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Linarith
 

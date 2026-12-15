@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ThermalDrift26.ThermalSampling.Intake.DirectThermalSourceCircuit
-public import Qatlib.Concepts.ReferenceError.DensityToRaw.ChannelTraceContraction
-public import Qatlib.Concepts.GibbsMetropolis.RationalBath.ApproximateRationalGibbs
+public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsMetropolis.RationalBath.ApproximateRationalGibbs
 public import Mathlib.Tactic.FinCases
 
 @[expose] public section

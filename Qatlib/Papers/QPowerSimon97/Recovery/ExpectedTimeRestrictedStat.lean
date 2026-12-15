@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AbelianDecoders.SimonDecoding.VerifiedSimonRetry
-public import Qatlib.Concepts.StoppingCore.BranchCostCore.WeightedUnboundedExecution
+public import Qatlib.Concepts.Algebraic.HiddenStructure.AbelianDecoders.SimonDecoding.VerifiedSimonRetry
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.BranchCostCore.WeightedUnboundedExecution
 
 @[expose] public section
 

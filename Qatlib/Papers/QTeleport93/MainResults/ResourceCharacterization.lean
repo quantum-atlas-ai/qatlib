@@ -6,16 +6,16 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.Eq9MaxEntMarginals
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.Eq9MaxEntCharacterizationTele
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.Eq9ResourceTeleportationTele
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.FourFixedCorrectionsMaxEntConverseTele
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.PureResourceConverseConsumer
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.QuditResourceMarginalConverse
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.QuditMaxEntCharacterization
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.QuditMaxEntResourceTeleportation
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.QuditPureResourceMaxEntForm
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.Eq9MaxEntMarginals
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.Eq9MaxEntCharacterizationTele
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.Eq9ResourceTeleportationTele
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.FourFixedCorrectionsMaxEntConverseTele
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.PureResourceConverseConsumer
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.QuditResourceMarginalConverse
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.QuditMaxEntCharacterization
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.QuditMaxEntResourceTeleportation
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.QuditPureResourceMaxEntForm
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 
 @[expose] public section
 

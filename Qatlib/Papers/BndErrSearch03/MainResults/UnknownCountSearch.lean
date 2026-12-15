@@ -8,9 +8,9 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.Real.Sqrt
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3RestartExpectedSubgoal
-public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3Corrected
-public import Qatlib.Concepts.QueryComplexity.AdaptiveInfo.NeedleSearch
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3RestartExpectedSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.Theorem3Corrected
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveInfo.NeedleSearch
 
 @[expose] public section
 

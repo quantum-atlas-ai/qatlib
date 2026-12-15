@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmpTransform.SuccessRatio.AmplifiedPeriodRecovery
+public import Qatlib.Concepts.Search.Amplitude.AmpTransform.SuccessRatio.AmplifiedPeriodRecovery
 public import Mathlib.Data.Nat.Log
 
 @[expose] public section

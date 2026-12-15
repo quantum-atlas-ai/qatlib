@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LaurentPolys.BoundaryCanon.BoundaryCanonicalComplement
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.BoundaryCanon.BoundaryCanonicalComplement
 public import Mathlib.Algebra.Polynomial.FieldDivision
 
 /-!

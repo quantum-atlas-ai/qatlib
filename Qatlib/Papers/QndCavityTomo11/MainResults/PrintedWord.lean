@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateVocabulary.GateVocab.GateVocabularyDefs
-public import Qatlib.Foundations.MatrixAlgebra.CliffordWalk.Euler
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.GateVocabularyDefs
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CliffordWalk.Euler
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 @[expose] public section

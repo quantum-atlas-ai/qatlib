@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ElemGates95.QubitControl.Section5
-public import Qatlib.Concepts.CircuitImpl.MultiControl.Corollary62Elem
-public import Qatlib.Concepts.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
-public import Qatlib.Concepts.CircuitImpl.MultiControl.CountToffoliGadget
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.Corollary62Elem
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.CountToffoliGadget
 
 @[expose] public section
 

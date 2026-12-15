@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HermitianMap26.Construction.Definitions
-public import Qatlib.Concepts.KrausCompile.Normalize
-public import Qatlib.Concepts.KrausCompile.BinaryTree.PhysicalSemantics
+public import Qatlib.Concepts.Dynamics.OpenSystems.KrausCompile.Normalize
+public import Qatlib.Concepts.Dynamics.OpenSystems.KrausCompile.BinaryTree.PhysicalSemantics
 
 @[expose] public section
 

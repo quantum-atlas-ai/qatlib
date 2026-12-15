@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSingValue19.AlgorithmApps.LcuQsvtDefs
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.QsvtModulusTransport
-public import Qatlib.Concepts.LcuQsvtApprox.SparseWalkFrame
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.QsvtModulusTransport
+public import Qatlib.Concepts.Linear.Transforms.LcuQsvtApprox.SparseWalkFrame
 
 @[expose] public section
 

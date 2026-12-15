@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.BSSSdpSymmetry
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.BSSSdpSymmetry
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 

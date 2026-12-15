@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ExactSimon97.MachineEnum
 public import Qatlib.Papers.ExactSimon97.MainResults.GenExpect
-public import Qatlib.Concepts.StabilizerAlg.NearUniformGen.AbelianStabilizerDefs
+public import Qatlib.Concepts.Coding.Stabilizers.StabilizerAlg.NearUniformGen.AbelianStabilizerDefs
 
 @[expose] public section
 

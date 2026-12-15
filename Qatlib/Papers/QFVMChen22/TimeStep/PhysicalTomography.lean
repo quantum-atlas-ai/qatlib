@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.PhysicalBasisReadout
-public import Qatlib.Concepts.QRAM.SignedReadout.CalibratedRetry
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.CalibratedRetry
 
 @[expose] public section
 

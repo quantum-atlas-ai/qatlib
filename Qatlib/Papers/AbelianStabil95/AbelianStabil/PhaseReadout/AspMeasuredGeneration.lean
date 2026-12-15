@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.AspMeasuredLaw
-public import Qatlib.Concepts.HspRecovery.AbelianSampling.MeasuredGenerationSubgoalQuan
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.AbelianSampling.MeasuredGenerationSubgoalQuan
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.AspAlgorithm.SamplingParameters
 public import Mathlib.Data.ZMod.Basic
 

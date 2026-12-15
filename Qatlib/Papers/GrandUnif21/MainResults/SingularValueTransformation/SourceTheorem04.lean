@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.OddApproximation
-public import Qatlib.Concepts.WalkSearch.Spectral.Approximation
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.PhaseSynthesis
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.OddApproximation
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Spectral.Approximation
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.PhaseSynthesis
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.AmplificationReadout
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.ForwardSubstitution
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.PhyslibBridge
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PhyslibBridge
 
 @[expose] public section
 

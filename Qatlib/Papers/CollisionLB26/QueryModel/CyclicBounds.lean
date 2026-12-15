@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CollisionLB26.QueryModel.CyclicCell
-public import Qatlib.Concepts.CompressedQuery.CyclicRecord.OffDiagonal
-public import Qatlib.Concepts.CompressedQuery.CyclicRecord.Action
+public import Qatlib.Concepts.Query.Oracles.CompressedQuery.CyclicRecord.OffDiagonal
+public import Qatlib.Concepts.Query.Oracles.CompressedQuery.CyclicRecord.Action
 
 @[expose] public section
 

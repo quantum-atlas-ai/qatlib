@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CodingDecoding.CssTesters.CssPauli
+public import Qatlib.Concepts.Coding.Decoding.CodingDecoding.CssTesters.CssPauli
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic

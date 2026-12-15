@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelityDefs
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.Pseudoinverse
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityDefs
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.Pseudoinverse
 
 @[expose] public section
 

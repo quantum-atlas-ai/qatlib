@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.Maps
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.Maps
 
 @[expose] public section
 

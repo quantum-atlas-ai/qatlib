@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Foundations.TensorRegisters.GramExpansion
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.TensorRegisters.GramExpansion
 
 @[expose] public section
 

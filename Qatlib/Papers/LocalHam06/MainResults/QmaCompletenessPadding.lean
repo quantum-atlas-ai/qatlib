@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QmaCompleteness.HistoryHam.QmaCompletenessRefined
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.HistoryHam.QmaCompletenessRefined
 import Mathlib.Tactic
 
 @[expose] public section

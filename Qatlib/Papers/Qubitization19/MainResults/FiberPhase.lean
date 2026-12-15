@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.Qubitization19.MainResults.PhasedIterate
 public import Qatlib.Papers.Qubitization19.MainResults.SourceDefinitions
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
 
 @[expose] public section
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SingleQuery97.MainResults.DatabaseDefs
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Data.Fin.Embedding
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Data.Nat.Log

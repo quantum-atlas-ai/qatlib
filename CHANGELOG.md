@@ -6,6 +6,10 @@ All notable changes to **Qatlib** are documented in this file.
 
 * **Toolchain baseline tags (`v4.X.0`)**: Immutable tags pinned 1:1 to the initial
   verified snapshot for the Lean / Mathlib / Physlib `v4.X.0` toolchain.
+* **Library snapshots (`vYYYY.M.N`)**: The library version records the UTC
+  year, month and one-based release number within that month. For example,
+  `v2026.12.9` is the ninth release in December 2026. Snapshot tags are
+  immutable. See `lean-toolchain` for the Lean version of each snapshot.
 * **Rolling releases (`main`)**: Every commit published on `main` is a complete,
   self-contained public release dated in UTC (with `.2`, `.3`, … suffixes when
   multiple releases land on the same UTC date), accompanied by precompiled Lake
@@ -13,6 +17,38 @@ All notable changes to **Qatlib** are documented in this file.
   `lake exe get_cache`).
 
 ---
+
+## [2026-12-15] — Mathematical module paths and exact imports
+
+### Added
+
+* **Import guide.** The [module map](docs/module-moves.tsv) pairs each of
+  the 5,782 former shared module paths with its new import. For example,
+  `Qatlib.Concepts.Circuit.Words.CircuitLang.WirePerm` supplies the wire
+  permutation API under its existing Lean namespace.
+* **Build a selected result.** Use `lake exe get_cache --plan` with one or
+  more module names to inspect their dependencies. Choose `--source` to
+  compile the selected Qatlib sources or `--only` to require cached outputs.
+  The same source mode accepts `Qatlib` for a complete library build.
+
+### Changed
+
+* **Foundations and Concepts.** The 617 foundational modules and 5,165
+  concept modules are grouped by mathematical area, topic and object.
+  More specific paths identify individual operations and properties.
+  Update import lines using the map. Existing fully qualified declaration
+  names, namespaces and paper identifiers remain valid.
+* **Version selection.** The library now records a calendar version and a
+  corresponding snapshot tag. Pin the snapshot or its full commit for a
+  reproducible project. The toolchain remains Lean 4.35.0.
+
+### Fixed
+
+* **Cache preparation.** At the root of a Qatlib checkout, the standard
+  `lake exe cache get` command now runs Mathlib's cache client and then
+  prepares the Physlib and Qatlib caches. This also serves automated
+  builders that follow the command with `lake build`. The default build
+  still covers the full library.
 
 ## [2026-12-12] — Quantum Query Protocols, Circuit Semantics, and Resource Bounds
 

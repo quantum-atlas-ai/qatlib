@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.EqualityOracle
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.EqualityOracle
 public import Mathlib.Algebra.Group.Defs
 
 @[expose] public section

@@ -20,7 +20,7 @@ lake exe get_cache
 3. 构建你所修改的模块：
 
 ```bash
-lake build Qatlib.Foundations.ChannelTheory.ChoiKraus
+lake build Qatlib.Foundations.Information.Channels.ChannelTheory.ChoiKraus
 ```
 
 ## 维护者候选缓存验证

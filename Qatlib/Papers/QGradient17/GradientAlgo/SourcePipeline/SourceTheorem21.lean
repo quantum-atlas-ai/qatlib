@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SignalPrimitive.GridGradient.Basic
-public import Qatlib.Concepts.GradientOracle.GradientAlgo.AlmostAffineGradientOpti
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.GridGradient.Basic
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.GradientAlgo.AlmostAffineGradientOpti
 
 @[expose] public section
 

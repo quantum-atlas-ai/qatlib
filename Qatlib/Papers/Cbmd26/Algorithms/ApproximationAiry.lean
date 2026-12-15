@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.ApproximationSharpQSVT
-public import Qatlib.Foundations.CbmdAnalysis.Core.AiryMixture
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.AiryMixture
 
 @[expose] public section
 

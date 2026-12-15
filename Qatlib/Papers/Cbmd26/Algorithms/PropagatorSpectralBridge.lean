@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.ApproximateQSVTBridge
-public import Qatlib.Foundations.CbmdAnalysis.Core.WaveBesselODE
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.WaveBesselODE
 
 @[expose] public section
 

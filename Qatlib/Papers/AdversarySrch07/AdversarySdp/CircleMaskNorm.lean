@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.CircleWeights
-import Qatlib.Foundations.MatrixAlgebra.ComplexToReal.RealSpectralNorm
-import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.ComplexToReal.RealSpectralNorm
+import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
 import Mathlib.LinearAlgebra.Matrix.Permutation
 
 @[expose] public section

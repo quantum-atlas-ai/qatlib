@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QShannonWilde11.MainResults.Model.SourceModel
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.CountedBellTeleportation
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.CountedBellTeleportation
 
 @[expose] public section
 

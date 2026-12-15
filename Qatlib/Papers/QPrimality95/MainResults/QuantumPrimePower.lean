@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QPrimality95.MainResults.PrimePowerFactorization
-public import Qatlib.Concepts.PeriodSampling.OrderRecovery.ContinuedFractionOrderConsumers
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.OrderRecovery.ContinuedFractionOrderConsumers
 
 @[expose] public section
 

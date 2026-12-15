@@ -7,13 +7,13 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.OptimalFixedPointDefs
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.AmplitudeAmplification
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.AmplitudeAmplification
 
 @[expose] public section
 

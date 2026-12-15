@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpectralReadout.PhaseReadout.QmaCompletenessNoBound
-public import Qatlib.Concepts.QmaCompleteness.HistoryHam.QmaCompletenessRefined
+public import Qatlib.Concepts.Linear.Spectrum.SpectralReadout.PhaseReadout.QmaCompletenessNoBound
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.HistoryHam.QmaCompletenessRefined
 
 @[expose] public section
 

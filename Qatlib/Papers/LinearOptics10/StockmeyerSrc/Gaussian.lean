@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Concentration.ComplexShift
-public import Qatlib.Foundations.ProbabilityCore.Concentration.ComplexScale
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.ComplexShift
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.ComplexScale
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.EmptyBoundary
 
 @[expose] public section

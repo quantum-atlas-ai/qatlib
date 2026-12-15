@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.VarTimeAmpAmp10.MainTheorem.VariableTimeAmplificationDefs
-public import Qatlib.Concepts.QlsReadoutSpec.PrepLowerBound.GroverLowerBoundInstance
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.PrepLowerBound.GroverLowerBoundInstance
 public import Qatlib.Papers.VarTimeAmpAmp10.CoherentAA.LowerBoundModels
-public import Qatlib.Concepts.BlockEncoding.Postselection
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
 
 @[expose] public section
 set_option linter.unusedVariables false

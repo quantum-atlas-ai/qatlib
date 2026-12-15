@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOAScaling23.CausalSearch.NativeCoin
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.ClockedBind
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.BitSampledPreparedSearch
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.ClockedBind
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.BitSampledPreparedSearch
 
 @[expose] public section
 

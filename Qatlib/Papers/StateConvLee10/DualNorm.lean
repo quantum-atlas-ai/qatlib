@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.DualNormSDPAndClosureQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.DualNormSDPAndClosureQuan
 
 @[expose] public section
 

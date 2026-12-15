@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MonitoredShad23.ReplicaMoment
-public import Qatlib.Concepts.CopyEvolution.Discriminate.PartialSwapEvolution
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.PartialSwapEvolution
 
 /-!
 # Average purity from the monitored replica moment

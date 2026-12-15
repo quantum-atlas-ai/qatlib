@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalshMoment.Forrelation.FiniteAbelian
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.FiniteAbelian
 public import Mathlib.Analysis.Complex.Norm
 import Mathlib.Tactic
 

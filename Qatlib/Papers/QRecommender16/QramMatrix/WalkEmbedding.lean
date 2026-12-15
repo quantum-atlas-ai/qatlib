@@ -7,12 +7,12 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRecommender16.QramMatrix.MatrixStorage
-public import Qatlib.Concepts.QRAM.AmplitudeAccess.UnitaryPreparation
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.LocalQFTReadout
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Execution.Memory.QRAM.AmplitudeAccess.UnitaryPreparation
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.LocalQFTReadout
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 public import Qatlib.Papers.QRecommender16.MainResults.SpectralEstimation.BireflectionFactorization
-public import Qatlib.Foundations.InstrumentCore.Measurement.MeasurementLaws
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.MeasurementLaws
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 
 @[expose] public section
 

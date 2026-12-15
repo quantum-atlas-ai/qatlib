@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.BornMetrics.FiniteStats.MetricCore
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.FiniteStats.MetricCore
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic

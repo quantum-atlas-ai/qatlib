@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TruncTaylor14.Discard.DiscardActualSimulationSimu
-public import Qatlib.Concepts.ReferenceError.DensityToRaw.FiniteReferenceDensityError
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument
+public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.FiniteReferenceDensityError
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument
 
 @[expose] public section
 

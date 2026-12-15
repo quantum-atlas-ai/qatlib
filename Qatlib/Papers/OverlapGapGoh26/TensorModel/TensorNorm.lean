@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.TensorDiff
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.TensorDiff
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.CStarAlgebra.Module.Defs

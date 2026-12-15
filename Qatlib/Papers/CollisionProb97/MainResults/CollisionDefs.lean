@@ -11,7 +11,7 @@ public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3SourceFamily
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.Theorem3SourceFamily
 
 @[expose] public section
 

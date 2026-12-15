@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.GroupTheory.Perm.Fin
 public import Qatlib.Papers.DiracLatGas13.MainResults.ChiralCollide
 

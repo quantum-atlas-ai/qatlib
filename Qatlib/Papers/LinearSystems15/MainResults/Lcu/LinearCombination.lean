@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Algebra.Ring.GeomSum
 public import Lean.Elab.Tactic.Omega

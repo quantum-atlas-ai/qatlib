@@ -8,16 +8,16 @@ module
 
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.SearchCoreDefs
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.Search
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.NativeAeReadout
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.Search
-public import Qatlib.Concepts.AmplitudeCore.PayoffMedian.QuantumPayoffEstimation
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.HeterogeneousBlockMedian
-public import Qatlib.Concepts.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryLowerBounds
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.NativeAeReadout
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.Search
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PayoffMedian.QuantumPayoffEstimation
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.HeterogeneousBlockMedian
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceQueryLowerBounds
 
 @[expose] public section
 

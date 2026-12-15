@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3Corrected
-public import Qatlib.Concepts.SearchStopping.UnknownCount.SearchSchedule
-public import Qatlib.Concepts.SearchStopping.UnknownCount.SearchTimeout
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.Theorem3Corrected
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.SearchSchedule
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.SearchTimeout
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Algebra.Order.Floor.Semiring

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CollisionLB26.QueryModel.ActualWord
-public import Qatlib.Concepts.AdversaryBounds.LabelProgress.RelabelGram
-public import Qatlib.Concepts.AdversaryBounds.LabelProgress.SupportRange
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.LabelProgress.RelabelGram
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.LabelProgress.SupportRange
 
 @[expose] public section
 

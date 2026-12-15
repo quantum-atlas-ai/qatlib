@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.GraphModelMath.SrgQuotient.Hamiltonian
+public import Qatlib.Foundations.Discrete.Graphs.GraphModelMath.SrgQuotient.Hamiltonian
 
 @[expose] public section
 

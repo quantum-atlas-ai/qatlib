@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.NativeNumerics.NumericalQFT
-public import Qatlib.Concepts.QftPreparation.LocalQft
+public import Qatlib.Concepts.Execution.Precision.NativeNumerics.NumericalQFT
+public import Qatlib.Concepts.Algebraic.Fourier.QftPreparation.LocalQft
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NonabelianHSP98.MainResults.Theorem62
-public import Qatlib.Concepts.WalkFind.UniformThree.HiddenSubgroupOracle
+public import Qatlib.Concepts.Search.Finding.WalkFind.UniformThree.HiddenSubgroupOracle
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.Tactic.FieldSimp

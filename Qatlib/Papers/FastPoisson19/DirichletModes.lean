@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.DirichletModes
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.DirichletModes
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Real.Sqrt
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Basic.Complex.Basic
 public import Qatlib.Papers.HamLCUSim12.LCUDeferred.SubtractionRetryDefs
 

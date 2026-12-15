@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MonteCarloMean.PilotVariance.BitMomentsBounds
-public import Qatlib.Concepts.MonteCarloMean.PilotVariance.UnknownVariancePilot
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.PilotVariance.BitMomentsBounds
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.PilotVariance.UnknownVariancePilot
 
 @[expose] public section
 

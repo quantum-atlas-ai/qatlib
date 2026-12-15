@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OperatorAccess.EncodedAccess
-public import Qatlib.Concepts.MatrixAccess.KnownFrameSynth.KnownFrameLocalSynthesis
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
-public import Qatlib.Concepts.AEMeanReadout.LayeredMeanLaw.RationalWeightPreparation
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Concepts.Linear.Access.OperatorAccess.EncodedAccess
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.KnownFrameSynth.KnownFrameLocalSynthesis
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LayeredMeanLaw.RationalWeightPreparation
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 
 @[expose] public section
 

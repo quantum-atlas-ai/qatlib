@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
 public import Qatlib.Papers.ClassShadows20.LowerBound.StatisticsDefs
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.ExecutionDefs
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.CliffordBasisShadowNormSubgoalStat
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.ExecutionDefs
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.CliffordBasisShadowNormSubgoalStat
 public import Qatlib.Papers.ClassShadows20.LowerBound.PovmInformationHidingSubgoalStat
-public import Qatlib.Concepts.ShadowModels.UStatBackend.OrderedHigherUStatistic
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.OrderedHigherUStatistic
 
 @[expose] public section
 

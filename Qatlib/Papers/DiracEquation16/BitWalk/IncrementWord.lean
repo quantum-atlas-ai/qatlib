@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.BinaryShift
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.BinaryShift
 
 @[expose] public section
 

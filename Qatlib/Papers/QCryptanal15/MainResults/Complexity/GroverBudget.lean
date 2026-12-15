@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QCryptanal15.MainResults.Complexity.Core
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Qatlib.Concepts.AmplitudeCore.AmplifyCore.Theorem2QuadraticSpeedupQuan
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.AmplifyCore.Theorem2QuadraticSpeedupQuan
 
 @[expose] public section
 

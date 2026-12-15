@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.SpectralCutoff.Projectors
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SpectralCutoff.Projectors
 public import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
 public import QuantumInfo.ForMathlib.Matrix
 

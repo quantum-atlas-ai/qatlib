@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.StarCut22.MainResults.DegreePhase
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.NativeMinimumAmplificationComparison
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.NativeMinimumAmplificationComparison
 public import Mathlib.Data.Nat.Log
 
 @[expose] public section

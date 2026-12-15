@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeHammingMoments
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeProductSliceCloseness
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeHammingMoments
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeProductSliceCloseness
 
 @[expose] public section
 

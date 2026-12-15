@@ -10,7 +10,7 @@ public import Qatlib.Papers.ClassShadows20.LowerBound.LocalShotPauliMomentSubgoa
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.PauliPairRecords
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.PauliPairRecords
 
 @[expose] public section
 

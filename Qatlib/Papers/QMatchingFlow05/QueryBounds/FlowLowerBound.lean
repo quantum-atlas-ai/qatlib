@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMatchingFlow05.SearchTools.Defs
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
-public import Qatlib.Concepts.QueryComplexity.Amplification.MajorityVote
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.MajorityAndRestriction
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Amplification.MajorityVote
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.MajorityAndRestriction
 
 @[expose] public section
 

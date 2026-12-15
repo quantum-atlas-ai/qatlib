@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.ElecStructure10.MainResults.NumberNumber.NumberNumberPauliDecomposition
 public import Qatlib.Papers.ElecStructure10.MainResults.DoubleExcitation.DoubleExcitationPauliDecomposition
-public import Qatlib.Concepts.TrotterFormula.TimeOrdered.TypesOfTrotterError
-public import Qatlib.Concepts.AmplitudeCore.PhaseEstimation.Theorem11Quan
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.TimeOrdered.TypesOfTrotterError
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PhaseEstimation.Theorem11Quan
 
 @[expose] public section
 

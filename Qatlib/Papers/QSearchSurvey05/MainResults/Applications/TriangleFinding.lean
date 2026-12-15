@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.WalkAlgorithms.Theorem4Quan
+public import Qatlib.Concepts.Search.Walks.WalkSearch.WalkAlgorithms.Theorem4Quan
 
 @[expose] public section
 

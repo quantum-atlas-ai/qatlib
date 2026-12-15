@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.QuantumChannel
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Data.Fin.SuccPred

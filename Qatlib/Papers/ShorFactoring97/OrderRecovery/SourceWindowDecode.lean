@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PeriodSampling.OrderRecovery.BoundedRationalOrderDecoder
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.OrderRecovery.BoundedRationalOrderDecoder
 import Mathlib.Tactic
 
 @[expose] public section

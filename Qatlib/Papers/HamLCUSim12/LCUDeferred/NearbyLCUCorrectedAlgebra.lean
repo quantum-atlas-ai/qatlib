@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HamLCUSim12.LCUDeferred.NearbyLCUCorrectedDefinitions
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.Theorem13CorrectedHami
-public import Qatlib.Concepts.BlockEncoding.Postselection
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Theorem13CorrectedHami
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
 
 @[expose] public section
 

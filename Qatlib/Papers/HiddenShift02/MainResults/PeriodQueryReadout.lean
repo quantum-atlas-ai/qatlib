@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.HiddenShift02.MainResults.AmplitudePreparation
 public import Qatlib.Papers.HiddenShift02.MainResults.RingCharacter
-public import Qatlib.Concepts.WalkFind.UniformThree.HiddenSubgroupOracle
+public import Qatlib.Concepts.Search.Finding.WalkFind.UniformThree.HiddenSubgroupOracle
 
 @[expose] public section
 

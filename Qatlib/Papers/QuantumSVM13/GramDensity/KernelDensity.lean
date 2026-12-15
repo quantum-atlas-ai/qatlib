@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CopyEvolution.GramReadout
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.GramReadout
 public import Qatlib.Papers.QuantumSVM13.GramDensity
 
 @[expose] public section

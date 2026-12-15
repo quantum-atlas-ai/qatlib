@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.OrderedInsert99.MainResults.InvariantDefs
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.LaurentCircleSpectralFactorTransport
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.LaurentCircleFactorUniquenessTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.LaurentCircleSpectralFactorTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.LaurentCircleFactorUniquenessTransport
 
 @[expose] public section
 

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorNetwork.CanonicalMPS
-public import Qatlib.Concepts.TensorNetwork.GaugeInvariance
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.TensorNetworkCoreDefs
+public import Qatlib.Concepts.ManyBody.Networks.TensorNetwork.CanonicalMPS
+public import Qatlib.Concepts.ManyBody.Networks.TensorNetwork.GaugeInvariance
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.TensorNetworkCoreDefs
 
 @[expose] public section
 

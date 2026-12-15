@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.WeightedModes
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.WeightedModes
 public import Qatlib.Papers.TensorHyper20.MainResults.DiagonalCoulomb
 
 @[expose] public section

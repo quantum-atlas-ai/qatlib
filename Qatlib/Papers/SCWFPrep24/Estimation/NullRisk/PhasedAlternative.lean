@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.RotatingBell
-public import Qatlib.Concepts.SpinorSampling.Retained.LowSpinLossBridge
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.LowSpinLossBridge
 
 @[expose] public section
 

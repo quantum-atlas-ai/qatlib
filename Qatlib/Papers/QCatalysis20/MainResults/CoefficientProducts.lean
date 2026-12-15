@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.AxisRotations.SphericalAngles
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.AxisRotations.SphericalAngles
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.CbDegreeBridge.CbFormsAux
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.CbDegreeBridge.CbFormsAux
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
 @[expose] public section

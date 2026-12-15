@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.ForwardHist.ActualPaths
 public import Qatlib.Papers.AmpInvReqTang26.BiasedFourier.ActualGram
-public import Qatlib.Foundations.MatrixAlgebra.FrameProject.TensorErrors
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.PurificationErrors
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.FrameProject.TensorErrors
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PurificationErrors
 
 @[expose] public section
 

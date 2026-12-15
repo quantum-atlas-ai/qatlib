@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryComparisonSource
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryModelComparisonContinuation
-public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.BooleanQueryMinimumBounds
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryComparisonSource
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryModelComparisonContinuation
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveQuery.BooleanQueryMinimumBounds
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section

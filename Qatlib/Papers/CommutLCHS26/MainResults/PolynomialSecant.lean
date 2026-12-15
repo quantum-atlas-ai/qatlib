@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.BlockRobustness
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.BlockRobustness
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Complex.RealDeriv

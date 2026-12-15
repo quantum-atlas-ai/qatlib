@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Matching.CopyMultiplicities
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Matching.CopyMultiplicities
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.SharedInput
-public import Qatlib.Concepts.SpinorSampling.Retained.RetainedSpinCohorts
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.RetainedSpinCohorts
 
 @[expose] public section
 

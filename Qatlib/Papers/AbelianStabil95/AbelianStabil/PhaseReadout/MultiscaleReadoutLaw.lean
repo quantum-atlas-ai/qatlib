@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.EightIntervalDecoder
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.MultiscaleBisection
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.HeterogeneousBlockMedian
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.HeterogeneousBlockMedian
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
 
 @[expose] public section
 

@@ -7,8 +7,8 @@ module
 
 
 public import Qatlib.Papers.PottsPartEval07.MainResults.MainTheorem.LatticeDecode
-public import Qatlib.Concepts.AmplitudeCore.PhaseEstimation.Theorem11Quan
-public import Qatlib.Concepts.SpectralReadout.OffGridPhaseReadout
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PhaseEstimation.Theorem11Quan
+public import Qatlib.Concepts.Linear.Spectrum.SpectralReadout.OffGridPhaseReadout
 
 @[expose] public section
 

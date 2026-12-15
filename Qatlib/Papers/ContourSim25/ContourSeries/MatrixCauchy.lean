@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixContour.ResidueFormula.CircleCauchy
+public import Qatlib.Concepts.Operator.Functions.MatrixContour.ResidueFormula.CircleCauchy
 
 @[expose] public section
 

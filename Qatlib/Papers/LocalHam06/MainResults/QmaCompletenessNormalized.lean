@@ -11,7 +11,7 @@ public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessEncoding
 public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessScaledSize
 public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessHermitian
 public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessFullSpace
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessNativeNorm
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessNativeNorm
 
 @[expose] public section
 

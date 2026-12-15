@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.RandCompile.ChannelBudget.FiniteDiamondQdriftCore
-public import Qatlib.Concepts.CopyEvolution.Discriminate.ControlledCopyEvolution
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ChannelBudget.FiniteDiamondQdriftCore
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.ControlledCopyEvolution
 
 @[expose] public section
 

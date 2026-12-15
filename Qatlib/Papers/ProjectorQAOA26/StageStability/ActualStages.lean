@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ProjectorQAOA26.StageStability.ActualWord
-public import Qatlib.Foundations.TimeEvolution.DysonError.DiscreteGronwall
+public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.DysonError.DiscreteGronwall
 
 @[expose] public section
 

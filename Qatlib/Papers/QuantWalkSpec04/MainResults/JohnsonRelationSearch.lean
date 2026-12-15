@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QuantWalkSpec04.MainResults.Applications
 public import Qatlib.Papers.ClawFinding07.MainResults.Spectral.JohnsonSpectrum
-public import Qatlib.Concepts.QuantumGibbs.FormAlgebra.ExplicitNeighborSetupProgram
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.FormAlgebra.ExplicitNeighborSetupProgram
 
 /-!
 # Relation search on the concrete Johnson walk

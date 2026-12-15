@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MincutOracles.QueryModels
+public import Qatlib.Foundations.Discrete.Access.MincutOracles.QueryModels
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs

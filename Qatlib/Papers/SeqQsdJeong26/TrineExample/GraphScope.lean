@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.DecisionRisk.HarmonicError.GraphPairCertificate
+public import Qatlib.Foundations.Probability.Estimation.DecisionRisk.HarmonicError.GraphPairCertificate
 
 @[expose] public section
 

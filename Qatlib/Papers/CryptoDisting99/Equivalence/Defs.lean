@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteInformationDivergence
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelity
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.MeasurementStatisticsExt
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteInformationDivergence
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelity
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 
 @[expose] public section

@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMatchingFlow05.LayerBfs.SparseGraph
-public import Qatlib.Concepts.AdversaryBounds.WeightedAdvComp.HiddenRowParity
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.AlphabetAdversary
-import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.WeightedAdvComp.HiddenRowParity
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.AlphabetAdversary
+import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 
 @[expose] public section
 

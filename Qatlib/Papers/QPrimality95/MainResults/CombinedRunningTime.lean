@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QPrimality95.MainResults.CostDefs
-public import Qatlib.Foundations.CostRecurrences.FiniteWeights
+public import Qatlib.Foundations.Execution.Cost.CostRecurrences.FiniteWeights
 
 @[expose] public section
 

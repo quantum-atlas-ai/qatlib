@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.CommutatorDecomposition
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.CommutatorDecomposition
 
 @[expose] public section
 

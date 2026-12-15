@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Nat.Dist
-public import Qatlib.Concepts.QuantumEntropy.EntropyCalculus
-public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
+public import Qatlib.Concepts.Information.Entropy.QuantumEntropy.EntropyCalculus
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.GkslSemigroup.LindbladSemigroupCoreDefs
 
 @[expose] public section
 

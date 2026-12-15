@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.RectangularBudgetRealizationQuan
-public import Qatlib.Concepts.GramQueryCore.GammaDuality.FilteredGamma2Value
-public import Qatlib.Concepts.GramQueryCore.FilteredCert.FilteredGamma2
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.RectangularBudgetRealizationQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GammaDuality.FilteredGamma2Value
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredCert.FilteredGamma2
 
 @[expose] public section
 

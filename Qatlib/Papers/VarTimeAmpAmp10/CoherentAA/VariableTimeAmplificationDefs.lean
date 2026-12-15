@@ -13,17 +13,17 @@ public import Qatlib.Papers.VarTimeAmpAmp10.StopModel.AverageStopTailBoundVari
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.VariableTimeAlgorithmVari
 public import Qatlib.Papers.VarTimeAmpAmp10.StopModel.VariableTimeModelWellFormedVari
 public import Qatlib.Papers.VarTimeAmpAmp10.StopModel.CascadePrefixTransportVari
-public import Qatlib.Concepts.QlsReadoutSpec.WalkQSVT.ApplicationModels
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.WalkQSVT.ApplicationModels
 public import Qatlib.Papers.VarTimeAmpAmp10.CoherentAA.LowerBoundModels
-public import Qatlib.Concepts.BitWordCompiler.WordComposition.NativeModels
-public import Qatlib.Concepts.QlsReadoutSpec.WalkQSVT.SpectralModels
-public import Qatlib.Concepts.QlsReadoutSpec.PrepLowerBound.GroverCorrectedOracle
-public import Qatlib.Concepts.QlsReadoutSpec.PrepLowerBound.InitialStatePrepLowerBoundStat
-public import Qatlib.Concepts.QlsReadoutSpec.BlockPrecond.OptimalCoefficientBlockEncodingStat
-public import Qatlib.Concepts.QlsReadoutSpec.BlockPrecond.BlockPrecondCorrectedSubgoalStat
-public import Qatlib.Concepts.LinearLearning.ConcisePipeline.RandomizedCost
-public import Qatlib.Concepts.QsvtCore.LinearSystems.NearOptimalReciprocal
-public import Qatlib.Concepts.GateVocabulary.FiniteGateDescription
+public import Qatlib.Concepts.Execution.Encoding.BitWordCompiler.WordComposition.NativeModels
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.WalkQSVT.SpectralModels
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.PrepLowerBound.GroverCorrectedOracle
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.PrepLowerBound.InitialStatePrepLowerBoundStat
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.BlockPrecond.OptimalCoefficientBlockEncodingStat
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.BlockPrecond.BlockPrecondCorrectedSubgoalStat
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.ConcisePipeline.RandomizedCost
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.LinearSystems.NearOptimalReciprocal
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.FiniteGateDescription
 
 @[expose] public section
 

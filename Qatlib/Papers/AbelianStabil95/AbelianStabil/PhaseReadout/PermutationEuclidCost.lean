@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PermutationPhaseContinuedFraction
-public import Qatlib.Concepts.FinitePrecision.ComputableInput.BitRational.Division
+public import Qatlib.Concepts.Execution.Precision.FinitePrecision.ComputableInput.BitRational.Division
 public import Mathlib.Data.Nat.Size
 
 @[expose] public section

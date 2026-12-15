@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.ResidualModels
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.ContinuousProgram
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.ConversionBridges
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.ResidualModels
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.ContinuousProgram
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.ConversionBridges
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 @[expose] public section

@@ -144,7 +144,7 @@ public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.Separation.GDelta
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Defs
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.Complexity
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.Complexity
 
 @[expose] public section
 

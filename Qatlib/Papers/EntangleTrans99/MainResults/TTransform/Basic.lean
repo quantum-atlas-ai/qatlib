@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.Entanglement.Separability.EntanglementLOCCDefs
+public import Qatlib.Concepts.Information.Entropy.Entanglement.Separability.EntanglementLOCCDefs
 public import Qatlib.Papers.EntangleTrans99.MainResults.Majorization.Basic
 
 @[expose] public section

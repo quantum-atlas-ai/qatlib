@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryDegree
-public import Qatlib.Concepts.QueryComplexity.TriangleDegreeBounds.BooleanPolynomial
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryDegree
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.TriangleDegreeBounds.BooleanPolynomial
 public import Qatlib.Papers.LiftingWu25.ProtocolSetup.HybridModel
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Nat.Find

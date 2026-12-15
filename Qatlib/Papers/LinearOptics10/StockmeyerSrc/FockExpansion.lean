@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.RowFibers
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.RowFibers
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.FockNormalize
 
 @[expose] public section

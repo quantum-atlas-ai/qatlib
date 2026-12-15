@@ -9,9 +9,9 @@ module
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.CircleMaskNorm
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.CircleRepresentation
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.DualBounds
-public import Qatlib.Concepts.AdversaryBounds.OptimizedAdv.RealRayleighWitness
-public import Qatlib.Concepts.AdversaryBounds.OptimizedAdv.TranslationAverage
-public import Qatlib.Foundations.MatrixAlgebra.ComplexToReal.RealSpectralNorm
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.OptimizedAdv.RealRayleighWitness
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.OptimizedAdv.TranslationAverage
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.ComplexToReal.RealSpectralNorm
 
 @[expose] public section
 

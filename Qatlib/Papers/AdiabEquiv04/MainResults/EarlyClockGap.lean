@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.EigenRayleigh
 public import Qatlib.Papers.AdiabEquiv04.MainResults.SpectralGap
 

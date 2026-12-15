@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Basic.Complex.BigOperators
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Qatlib.Foundations.MixedFidelity.TraceNormRankBound
+public import Qatlib.Foundations.Information.States.MixedFidelity.TraceNormRankBound
 
 @[expose] public section
 

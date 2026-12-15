@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CodingDecoding.CssTesters.CssCode
+public import Qatlib.Concepts.Coding.Decoding.CodingDecoding.CssTesters.CssCode
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 

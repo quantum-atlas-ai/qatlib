@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.StandardDefs.WindowSim.Theorem2QtmCircuitSimulationQuan
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.QtmPhi3WindowSimulationQuan
+public import Qatlib.Foundations.Execution.Machines.StandardDefs.WindowSim.Theorem2QtmCircuitSimulationQuan
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.QtmPhi3WindowSimulationQuan
 
 @[expose] public section
 

@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.Waterfill.LevelFidelity.CoherentReweightingCore
-public import Qatlib.Concepts.Waterfill.LevelFidelity.CoherentReweighting
-public import Qatlib.Concepts.NativeNumerics.WaterFilling
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedQueryCircuit
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Search.Sampling.Waterfill.LevelFidelity.CoherentReweightingCore
+public import Qatlib.Concepts.Search.Sampling.Waterfill.LevelFidelity.CoherentReweighting
+public import Qatlib.Concepts.Execution.Precision.NativeNumerics.WaterFilling
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedQueryCircuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 
 @[expose] public section
 

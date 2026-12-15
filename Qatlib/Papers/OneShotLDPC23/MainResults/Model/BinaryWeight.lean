@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CssGreedyDecode.SyndromeGreedy.QuantumLDPCDecoding
+public import Qatlib.Concepts.Coding.Decoding.CssGreedyDecode.SyndromeGreedy.QuantumLDPCDecoding
 public import Mathlib.Data.Nat.Choose.Bounds
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 public import Mathlib.Tactic.Linarith

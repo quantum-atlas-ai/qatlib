@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Retained.LowSpinLossBridge
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.LowSpinLossBridge
 
 @[expose] public section
 

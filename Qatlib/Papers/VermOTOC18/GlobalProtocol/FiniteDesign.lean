@@ -5,11 +5,11 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.ProjectiveMoment
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.SharedSettingRecords
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsDefs
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureDefs
-import Qatlib.Foundations.MatrixGeometry.FrameBounds.ProjectionBlocks
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.ProjectiveMoment
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.SharedSettingRecords
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.MeasurementStatisticsDefs
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ChannelStructureDefs
+import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.FrameBounds.ProjectionBlocks
 import Mathlib.Tactic.Positivity
 
 /-!

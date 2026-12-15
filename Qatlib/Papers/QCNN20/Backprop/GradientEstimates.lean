@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCNN20.Backprop.QramProducts
-public import Qatlib.Concepts.QRAM.AmplitudeAccess.MatrixProductNorm
+public import Qatlib.Concepts.Execution.Memory.QRAM.AmplitudeAccess.MatrixProductNorm
 
 @[expose] public section
 

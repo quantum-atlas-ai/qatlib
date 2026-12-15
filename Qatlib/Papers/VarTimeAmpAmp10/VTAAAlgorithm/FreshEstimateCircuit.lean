@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HhlAlgorithms.Postselection.FreshTrials
-public import Qatlib.Concepts.PhaseErrorBound.PhaseErrorSum.ResourceDerivation
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.Postselection.FreshTrials
+public import Qatlib.Concepts.Circuit.Synthesis.PhaseErrorBound.PhaseErrorSum.ResourceDerivation
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.PrescribedEstimate
 
 @[expose] public section

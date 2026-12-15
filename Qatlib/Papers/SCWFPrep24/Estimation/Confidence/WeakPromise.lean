@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Retained.RetainedBellLowMean
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.RetainedBellLowMean
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.SharedInput
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.WeakPair
 

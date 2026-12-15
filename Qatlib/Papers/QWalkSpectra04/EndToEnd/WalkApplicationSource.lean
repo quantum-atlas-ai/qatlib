@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QWalkSpectra04.EndToEnd.WalkApplicationSourceDefs
-public import Qatlib.Concepts.QuantumGibbs.FormAlgebra.DetectionExecution
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.FormAlgebra.DetectionExecution
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.CompressedOracleBounds
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.CompressedOracleBounds
 public import Qatlib.Papers.QMAvsQCMA25.Forrelation.CompressedQueryDynamics
 
 @[expose] public section

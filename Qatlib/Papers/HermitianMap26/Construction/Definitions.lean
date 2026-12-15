@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Data.Nat.Log
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureKraus
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ChannelStructureKraus
 
 @[expose] public section
 

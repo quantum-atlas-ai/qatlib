@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DiscreteSim08.MainResults.Defs
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.ConversionBridges
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.ConversionBridges
 
 @[expose] public section
 

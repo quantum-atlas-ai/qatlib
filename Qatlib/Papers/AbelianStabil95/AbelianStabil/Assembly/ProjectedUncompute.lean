@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.CoherentCompute.ProjectedError.RestrictedUncompute
-public import Qatlib.Foundations.CoherentCompute.ProjectedError.ProjectionSuccess
+public import Qatlib.Foundations.Circuit.Reversible.CoherentCompute.ProjectedError.RestrictedUncompute
+public import Qatlib.Foundations.Circuit.Reversible.CoherentCompute.ProjectedError.ProjectionSuccess
 
 @[expose] public section
 

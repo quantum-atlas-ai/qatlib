@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LaurentPolys.FiniteBitCost.FiniteQSPGates
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.FiniteBitCost.FiniteQSPGates
 
 @[expose] public section
 

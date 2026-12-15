@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.Postselection
-public import Qatlib.Foundations.OperatorErrors.OperatorError
-public import Qatlib.Concepts.HhlAlgorithms.GridExactHHL.GridHHLSolutionOutput
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.GridExactHHL.GridHHLSolutionOutput
 
 @[expose] public section
 

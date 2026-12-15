@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.EffectiveGauge.HopfAtlas.GaugeUniqueness
+public import Qatlib.Concepts.ManyBody.Fields.EffectiveGauge.HopfAtlas.GaugeUniqueness
 
 @[expose] public section
 

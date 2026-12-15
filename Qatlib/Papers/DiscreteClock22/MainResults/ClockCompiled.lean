@@ -7,13 +7,13 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockJointLCU
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.ScaleEightCoherentAmplification
-public import Qatlib.Concepts.LocalMachine.LocalTransport.ControlledQueryCircuit
-public import Qatlib.Concepts.CopyEvolution.Discriminate.ParallelQSVT
-public import Qatlib.Concepts.Execution.WorkspaceCP.ProjectedUnitaryEncoding
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-public import Qatlib.Concepts.QspSimulation.Achievability.ComputedSignalConsumers
-public import Qatlib.Concepts.QsvtCore.HamiltonianSim.HermitianEvolutionLipschitzGily
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.ScaleEightCoherentAmplification
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.ControlledQueryCircuit
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.ParallelQSVT
+public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.ProjectedUnitaryEncoding
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.ComputedSignalConsumers
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.HamiltonianSim.HermitianEvolutionLipschitzGily
 import Mathlib.Tactic.Ring
 
 @[expose] public section

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitLang.XorOracle
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.XorOracle
 public import Qatlib.Papers.QWeakness97.MainResults.PermCoupling
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 
 @[expose] public section
 

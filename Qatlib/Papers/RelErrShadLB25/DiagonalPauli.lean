@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.BooleanFourier.CubeExpansion.WalshExpansion
+public import Qatlib.Foundations.Math.Boolean.BooleanFourier.CubeExpansion.WalshExpansion
 public import Mathlib.Basic.Complex.BigOperators
 
 /-!

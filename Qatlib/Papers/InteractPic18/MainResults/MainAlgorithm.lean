@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.InteractionEvo.MeanDerivGrid.InteractionPictureDefs
-public import Qatlib.Concepts.CoherentSim.FactorialTaylor.FactorialTaylorSimulation
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.MeanDerivGrid.InteractionPictureDefs
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.FactorialTaylor.FactorialTaylorSimulation
 
 @[expose] public section
 

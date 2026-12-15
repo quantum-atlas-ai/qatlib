@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.BosonPermanent
-public import Qatlib.Concepts.CountingClasses.ClassTransport.LinearOpticsComplexityModelsDefs
-public import Qatlib.Concepts.CountingClasses.ClassTransport.CountingComplexityDefs
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.BosonPermanent
+public import Qatlib.Concepts.Query.Classes.CountingClasses.ClassTransport.LinearOpticsComplexityModelsDefs
+public import Qatlib.Concepts.Query.Classes.CountingClasses.ClassTransport.CountingComplexityDefs
 public import Mathlib.LinearAlgebra.Matrix.Permanent
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Analysis.Complex.Basic

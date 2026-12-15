@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.LayeredMean.LayeredQuantumMean
-public import Qatlib.Concepts.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.LayeredMean.LayeredQuantumMean
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section

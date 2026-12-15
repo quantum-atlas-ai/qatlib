@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MarkovChains.ReverseKernel.Discriminant
-public import Qatlib.Foundations.MatrixGeometry.StochasticFrame.SwapCompression
-public import Qatlib.Foundations.MatrixGeometry.StochasticFrame.Reflection
+public import Qatlib.Foundations.Probability.Chains.MarkovChains.ReverseKernel.Discriminant
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.StochasticFrame.SwapCompression
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.StochasticFrame.Reflection
 
 @[expose] public section
 

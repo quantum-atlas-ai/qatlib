@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.HiddenGraph.SubsetQueries
+public import Qatlib.Foundations.Discrete.Access.HiddenGraph.SubsetQueries
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs

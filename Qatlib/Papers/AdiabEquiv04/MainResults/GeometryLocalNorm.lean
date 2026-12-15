@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.Basic
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegistersDefs
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegistersDefs
 public import Qatlib.Papers.AdiabEquiv04.MainResults.GeometryClockBits
 
 @[expose] public section

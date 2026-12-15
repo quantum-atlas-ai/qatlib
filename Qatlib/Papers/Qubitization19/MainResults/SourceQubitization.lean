@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 import Mathlib.Tactic
-public import Qatlib.Concepts.AmplitudeCore.InvFreePhase.Qubitization
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
-public import Qatlib.Concepts.SignalPrimitive.LCUConsumers.InvariantSubspaceSubgoal
-public import Qatlib.Concepts.SignalPrimitive.MainResults.InvariantSubspaceSubgoal
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreePhase.Qubitization
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.LCUConsumers.InvariantSubspaceSubgoal
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.MainResults.InvariantSubspaceSubgoal
 public import Qatlib.Papers.Qubitization19.LCUConsumers.SourceLCU
 public import Qatlib.Papers.Qubitization19.MainResults.SourceDefinitions
 

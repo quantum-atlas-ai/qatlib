@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixWeights.WeightsCore
-public import Qatlib.Concepts.MatrixExpTrace.GibbsNorm
-public import Qatlib.Foundations.MatrixExpTrace.CompJensen
+public import Qatlib.Concepts.Optimization.Semidefinite.MatrixWeights.WeightsCore
+public import Qatlib.Concepts.Operator.Functions.MatrixExpTrace.GibbsNorm
+public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.CompJensen
 
 @[expose] public section
 

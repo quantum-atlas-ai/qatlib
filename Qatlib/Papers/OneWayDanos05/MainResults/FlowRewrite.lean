@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.MbqcFlowCore
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.IsingClusterResource
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.MbqcFlowCore
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.IsingClusterResource
 
 @[expose] public section
 

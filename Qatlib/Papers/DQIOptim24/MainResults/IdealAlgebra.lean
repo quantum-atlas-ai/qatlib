@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DQIOptim24.MainResults.Source.Definitions
-public import Qatlib.Concepts.CodingDecoding.DecoderCapacity.Basic
+public import Qatlib.Concepts.Coding.Decoding.CodingDecoding.DecoderCapacity.Basic
 
 @[expose] public section
 

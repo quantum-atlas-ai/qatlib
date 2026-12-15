@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PhaseFreshCells
-public import Qatlib.Concepts.FinitePrecision.ComputableInput.BitRational.Comparison
+public import Qatlib.Concepts.Execution.Precision.FinitePrecision.ComputableInput.BitRational.Comparison
 
 @[expose] public section
 

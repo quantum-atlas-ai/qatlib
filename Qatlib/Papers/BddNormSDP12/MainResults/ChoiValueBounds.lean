@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.SdpObjective.ObjectiveSearch.SdpObjective
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpObjective.ObjectiveSearch.SdpObjective
 import Mathlib.Tactic.NormNum
 
 /-!

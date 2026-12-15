@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.OrderedSearch06.SdpForm.Basic
-import Qatlib.Concepts.OrderedOracle.TiSdpBridge.Theorem9SDPCharacterizationTransport
-import Qatlib.Concepts.OrderedOracle.TiSdpBridge.LaurentCayleyTransport
+import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.Theorem9SDPCharacterizationTransport
+import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.LaurentCayleyTransport
 import Mathlib.Tactic.Linarith
 
 /-!

@@ -11,10 +11,10 @@ public import Qatlib.Papers.AdiabEquiv04.MainResults.Composition.HistoryAmplific
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.EigenRayleigh
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.ComputationDefs
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.HistoryConstruction
-public import Qatlib.Concepts.CircuitLang.WireReg
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
-public import Qatlib.Concepts.ReferenceError.DensityToRaw.ChannelTraceContraction
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.WireReg
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
+public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 
 @[expose] public section
 

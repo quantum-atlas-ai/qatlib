@@ -5,9 +5,9 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.PauliClifford.ExactRank.MeasuredPauliShadows
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.FermionMatchgateConjugation
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeSymmetry
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.MeasuredPauliShadows
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.FermionMatchgateConjugation
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeSymmetry
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 
 /-! # Routed random Pauli readout and adjacent Majorana rotations

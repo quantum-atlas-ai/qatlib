@@ -20,7 +20,7 @@ lake exe get_cache
 3. Build the module you are working on:
 
 ```bash
-lake build Qatlib.Foundations.ChannelTheory.ChoiKraus
+lake build Qatlib.Foundations.Information.Channels.ChannelTheory.ChoiKraus
 ```
 
 ## Maintainer candidate cache verification

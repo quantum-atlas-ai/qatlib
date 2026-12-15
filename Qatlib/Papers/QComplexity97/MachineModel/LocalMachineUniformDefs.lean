@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LocalMachine.LocalTransport.LocalMachine
-public import Qatlib.Concepts.LocalMachine.LocalTransport.LocalMachineDefs
-public import Qatlib.Foundations.StandardDefs.WindowSim.QtmSimulationDefs
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.StandardModelDefs
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.LocalMachine
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.LocalMachineDefs
+public import Qatlib.Foundations.Execution.Machines.StandardDefs.WindowSim.QtmSimulationDefs
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.StandardModelDefs
 
 @[expose] public section
 

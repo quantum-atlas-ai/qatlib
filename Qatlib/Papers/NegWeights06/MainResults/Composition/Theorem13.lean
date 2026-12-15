@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversaryNegativeWeightComposition
-public import Qatlib.Concepts.AdversaryBounds.OptimizedAdv
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversaryNegativeWeightComposition
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.OptimizedAdv
 
 @[expose] public section
 

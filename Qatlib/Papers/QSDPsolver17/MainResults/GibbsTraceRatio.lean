@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSDPsolver17.MainResults.UpperBound.RatioError
-public import Qatlib.Concepts.MatrixExpTrace.GibbsNorm
-import Qatlib.Concepts.MatrixWeights.WeightsCore
+public import Qatlib.Concepts.Operator.Functions.MatrixExpTrace.GibbsNorm
+import Qatlib.Concepts.Optimization.Semidefinite.MatrixWeights.WeightsCore
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
 @[expose] public section

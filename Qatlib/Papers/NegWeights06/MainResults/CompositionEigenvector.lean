@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdversaryBounds.WeightedAdvComposition
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.WeightedAdvComposition
 
 /-!
 # Product eigenvector of a composed adversary matrix

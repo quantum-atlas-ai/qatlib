@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.VarTimeAmpAmp10.StopModel.VariableTimeModelWellFormedStat
 public import Qatlib.Papers.VarTimeAmpAmp10.StopModel.VariableTimeModelWellFormedContracts
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
 
 @[expose] public section
 

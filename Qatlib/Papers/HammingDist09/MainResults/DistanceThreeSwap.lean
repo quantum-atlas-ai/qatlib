@@ -8,10 +8,10 @@ module
 
 public import Qatlib.Papers.HammingDist09.MainResults.Distance
 public import Qatlib.Papers.HammingDist09.MainResults.PgmOptimal
-public import Qatlib.Foundations.PureStateMath.Qubit
-import Qatlib.Foundations.MatrixGeometry.State
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.State
 import Qatlib.Papers.HammingDist09.MainResults.AlgorithmA
-import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 
 /-!
 # Three- and five-bit learning with binary responses

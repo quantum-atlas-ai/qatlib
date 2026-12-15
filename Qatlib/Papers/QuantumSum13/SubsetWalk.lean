@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.JoinWalk.SortedJoin
-public import Qatlib.Concepts.JoinWalk.LeafSampling
-public import Qatlib.Concepts.WalkSearch.MnrsAmplify.TolerantReadout
+public import Qatlib.Concepts.Search.Finding.JoinWalk.SortedJoin
+public import Qatlib.Concepts.Search.Finding.JoinWalk.LeafSampling
+public import Qatlib.Concepts.Search.Walks.WalkSearch.MnrsAmplify.TolerantReadout
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Data.Finset.Powerset

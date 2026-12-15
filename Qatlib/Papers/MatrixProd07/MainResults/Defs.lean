@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorNetwork.GaugeInvariance
-public import Qatlib.Concepts.TensorNetwork.CanonicalMPS
+public import Qatlib.Concepts.ManyBody.Networks.TensorNetwork.GaugeInvariance
+public import Qatlib.Concepts.ManyBody.Networks.TensorNetwork.CanonicalMPS
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
 @[expose] public section

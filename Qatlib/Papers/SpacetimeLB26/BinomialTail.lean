@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.SharpBinomial
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.SharpBinomial
 
 @[expose] public section
 

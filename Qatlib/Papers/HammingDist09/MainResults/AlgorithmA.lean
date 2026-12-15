@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HammingDist09.MainResults.Basic
-public import Qatlib.Concepts.QspSimulation.Achievability.CircuitWellFormed
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.CircuitWellFormed
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 
 @[expose] public section
 

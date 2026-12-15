@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.LchsRep.GeneralAnalyticLchsKernel
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.StaticNoncommutingLCHS
-public import Qatlib.Concepts.QspSimulation.Achievability.MatrixExponentialApproximation
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.LchsRep.GeneralAnalyticLchsKernel
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.StaticNoncommutingLCHS
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.MatrixExponentialApproximation
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic

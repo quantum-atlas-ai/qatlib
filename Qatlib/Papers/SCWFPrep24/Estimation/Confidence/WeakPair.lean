@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Model.ConfidenceWeakSpin
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Model.ConfidenceWeakSpin
 
 @[expose] public section
 

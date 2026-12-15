@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.MagnitudeThreshold
-public import Qatlib.Concepts.QRAM.AmplitudeAccess.UnitaryPreparation
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.HybridError
+public import Qatlib.Concepts.Execution.Memory.QRAM.AmplitudeAccess.UnitaryPreparation
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.HybridError
 
 @[expose] public section
 

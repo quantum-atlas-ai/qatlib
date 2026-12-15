@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitLang.QueryWords
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
 public import Qatlib.Papers.Instantaneous08.MainResults.GraphProgram
 public import Qatlib.Papers.Instantaneous08.MainResults.ZNetworkGate
 

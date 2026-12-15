@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QRAM.AmplitudeAccess.UnitaryPreparation
+public import Qatlib.Concepts.Execution.Memory.QRAM.AmplitudeAccess.UnitaryPreparation
 public import Qatlib.Papers.QCNN20.Forward.HadamardReadout
 public import Mathlib.Analysis.Real.Pi.Bounds
 

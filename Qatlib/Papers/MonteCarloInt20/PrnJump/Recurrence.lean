@@ -9,7 +9,7 @@ module
 public import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
 public import Qatlib.Papers.MonteCarloInt20.PrnJump.Kernel.ModularReversibleWord
-public import Qatlib.Concepts.HspRecovery.RecordExtract.ExecutionSemantics
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.RecordExtract.ExecutionSemantics
 
 @[expose] public section
 

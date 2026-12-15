@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AffineHSP02.MainResults.FourierReadout
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.VariationDecode
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.VariationDecode
 
 @[expose] public section
 

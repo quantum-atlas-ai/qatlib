@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ParabolicPDE24.FourierModel.FourierSystem
-public import Qatlib.Concepts.ChannelTheory.Naimark.EtaProjection
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.EtaProjection
 
 @[expose] public section
 

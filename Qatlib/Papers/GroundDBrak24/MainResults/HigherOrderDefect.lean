@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.CommutatorTaylorJets
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.CommutatorTaylorJets
 public import Qatlib.Papers.GroundDBrak24.MainResults.HigherOrder
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Abel

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.QuantumGibbsRefinedDefs
-public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.QuantumGibbs
-public import Qatlib.Concepts.FourierRecovery.ModularFourier.FourierGradient
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuantumGibbsRefinedDefs
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.GkslSemigroup.QuantumGibbs
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.ModularFourier.FourierGradient
 public import Mathlib.Data.Nat.Basic
 
 @[expose] public section

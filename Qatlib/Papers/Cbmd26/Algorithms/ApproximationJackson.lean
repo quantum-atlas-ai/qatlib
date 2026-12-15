@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.CbmdAnalysis.Approximation.Causalean.Mathlib.Analysis.Approximation.Chebyshev.TensorExtraction
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Approximation.Causalean.Mathlib.Analysis.Approximation.Chebyshev.TensorExtraction
 public import Mathlib.Algebra.MvPolynomial.Equiv
 
 @[expose] public section

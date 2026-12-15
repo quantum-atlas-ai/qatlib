@@ -8,9 +8,9 @@ module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockThreshold
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockFourier
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.PrepareUnitary
-public import Qatlib.Foundations.OperatorErrors.OperatorError
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.PrepareUnitary
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 import Mathlib.Tactic.Positivity
 
 @[expose] public section

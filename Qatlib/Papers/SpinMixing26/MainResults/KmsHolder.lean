@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.DirichletForm.KmsDirichlet.KmsInnerProduct
+public import Qatlib.Foundations.Discrete.Spectra.DirichletForm.KmsDirichlet.KmsInnerProduct
 
 @[expose] public section
 

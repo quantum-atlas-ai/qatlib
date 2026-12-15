@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedInstrument.RewindAlgebra.JordanTwoProjectorsStat
+public import Qatlib.Concepts.Information.Instruments.MixedInstrument.RewindAlgebra.JordanTwoProjectorsStat
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.LinearAlgebra.Matrix.Notation

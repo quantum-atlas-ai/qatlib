@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 public import Qatlib.Papers.Influence26.QuerySimulation.DecisionTree
 public import Qatlib.Papers.Influence26.InfluenceBound.Bridge.Capstone
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeDegenerateVariance
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeDegenerateVariance
 
 /-! # From bounded quantum query circuits to deterministic estimators of acceptance
 

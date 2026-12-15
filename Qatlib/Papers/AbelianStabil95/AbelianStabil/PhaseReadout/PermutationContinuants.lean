@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PermutationCandidateBits
-public import Qatlib.Concepts.FinitePrecision.ComputableInput.BitRational.Gcd
-public import Qatlib.Concepts.HspRecovery.AbelianSampling.ContinuedFractionRecoveryCorrected
+public import Qatlib.Concepts.Execution.Precision.FinitePrecision.ComputableInput.BitRational.Gcd
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.AbelianSampling.ContinuedFractionRecoveryCorrected
 
 @[expose] public section
 

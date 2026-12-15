@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.SearchEstimationDefs
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.CountRelDefs
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AmplitudeReadoutRefined
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.CountingCertainty
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.CountRelDefs
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.AmplitudeReadoutRefined
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.CountingCertainty
 
 @[expose] public section
 
