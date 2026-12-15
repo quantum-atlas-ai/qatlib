@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QuantumSearch05.MainResults.Basic
-public import Qatlib.Foundations.BornMetrics.EventProbability
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement
 
 @[expose] public section
 

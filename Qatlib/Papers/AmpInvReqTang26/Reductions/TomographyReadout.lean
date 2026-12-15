@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.ControlledDecontrol
-public import Qatlib.Foundations.BornMetrics.FiniteStats.MetricCore
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.FiniteStats.MetricCore
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
 
 @[expose] public section
 

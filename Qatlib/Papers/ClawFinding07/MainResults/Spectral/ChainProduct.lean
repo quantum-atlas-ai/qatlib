@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.ProjectorCS
+public import Qatlib.Concepts.Search.Walks.WalkSearch.ProjectorCS
 
 @[expose] public section
 

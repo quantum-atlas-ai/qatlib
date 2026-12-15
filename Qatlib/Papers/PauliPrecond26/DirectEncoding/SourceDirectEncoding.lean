@@ -15,7 +15,7 @@ public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Basic.Complex.Basic
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 
 @[expose] public section
 

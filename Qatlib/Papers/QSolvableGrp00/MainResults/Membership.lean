@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 import Mathlib.Tactic
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

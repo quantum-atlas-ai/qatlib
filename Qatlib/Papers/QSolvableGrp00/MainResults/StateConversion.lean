@@ -14,7 +14,7 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Qatlib.Papers.QSolvableGrp00.MainResults.OrderFinding
 
 @[expose] public section

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MCMontanaro15.MonteCarlo.MonteCarloDefs
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDistTV
-public import Qatlib.Concepts.SqEstimation.InnerProduct.SQInnerProductEstimation
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FinDistTV
+public import Qatlib.Concepts.Linear.Sketches.SqEstimation.InnerProduct.SQInnerProductEstimation
 
 @[expose] public section
 

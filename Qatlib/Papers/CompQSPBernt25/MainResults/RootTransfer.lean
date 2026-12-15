@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LaurentPolys.BoundaryCanon.DeflatedSchwarzAndFilterComp
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.BoundaryCanon.DeflatedSchwarzAndFilterComp
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Data.Fintype.BigOperators
 

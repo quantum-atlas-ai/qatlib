@@ -6,7 +6,7 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.NativeNumerics.NlfftPipeline.InverseNLFFTSU2Finite
+public import Qatlib.Concepts.Execution.Precision.NativeNumerics.NlfftPipeline.InverseNLFFTSU2Finite
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false

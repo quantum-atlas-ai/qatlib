@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
-public import Qatlib.Concepts.RiskEstimation.PopulationGap.GibbsMetropolisDefs
-public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.QuantumGibbs
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.QuantumGibbsRefinedDefs
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
+public import Qatlib.Concepts.Optimization.Learning.RiskEstimation.PopulationGap.GibbsMetropolisDefs
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.GkslSemigroup.QuantumGibbs
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuantumGibbsRefinedDefs
 
 @[expose] public section
 

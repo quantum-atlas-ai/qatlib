@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QBoltzmann16.MainResults.VisibleSector
-public import Qatlib.Concepts.GateVocabulary.GateVocab.GateVocabulary
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.GateVocabulary
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Tactic

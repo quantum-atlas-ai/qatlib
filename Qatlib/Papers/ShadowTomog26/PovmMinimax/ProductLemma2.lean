@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ShadowTomog26.PovmMinimax.ActualLemma2
-public import Qatlib.Foundations.ProbabilityCore.SimplexWeights
-public import Qatlib.Concepts.ShadowModels.ProductPOVM.ProductOptimum
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.SimplexWeights
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.ProductOptimum
 
 @[expose] public section
 

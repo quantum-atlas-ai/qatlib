@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDistTV
-public import Qatlib.Concepts.EstimatorLaws.TvStability.MontanaroChebyshevProductIdentityStat
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FinDistTV
+public import Qatlib.Concepts.Probability.Estimation.EstimatorLaws.TvStability.MontanaroChebyshevProductIdentityStat
 
 @[expose] public section
 

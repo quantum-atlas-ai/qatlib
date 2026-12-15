@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Influence26.QuerySimulation.QueryWeights
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubePolynomial
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubePolynomial
 
 /-!
 # Restricted oracle circuits and averages over short seeds

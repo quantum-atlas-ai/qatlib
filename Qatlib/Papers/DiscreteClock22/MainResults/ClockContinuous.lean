@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.GaussianMesh
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockTrotter
-public import Qatlib.Concepts.LchsSimulation.TimeOrdered.TimeOrderedConsumers
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeOrdered.TimeOrderedConsumers
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

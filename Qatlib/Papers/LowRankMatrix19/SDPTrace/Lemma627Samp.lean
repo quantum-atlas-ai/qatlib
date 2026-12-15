@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.NumericError.RatioError
+public import Qatlib.Foundations.Execution.Precision.NumericError.RatioError
 public import Qatlib.Papers.LowRankMatrix19.SDPTrace.Lemma627Stat
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.DiagonalKernels
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.DiagonalKernels
 public import Qatlib.Papers.GraphIsom13.BinaryEncoding
 public import Qatlib.Papers.GraphIsom13.AutoEncoding
 

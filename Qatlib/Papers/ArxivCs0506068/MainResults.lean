@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QmaCompleteness.HistoryHam.QmaCompletenessDefs
-public import Qatlib.Concepts.CountingClasses.ClassTransport.CountingComplexityDefs
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelityDefs
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.HistoryHam.QmaCompletenessDefs
+public import Qatlib.Concepts.Query.Classes.CountingClasses.ClassTransport.CountingComplexityDefs
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityDefs
 
 @[expose] public section
 

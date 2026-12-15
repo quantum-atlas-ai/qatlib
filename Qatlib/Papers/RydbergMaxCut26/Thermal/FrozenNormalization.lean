@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.RydbergMaxCut26.Thermal.GibbsSpectral
-public import Qatlib.Concepts.MatrixExpTrace.GibbsNorm
+public import Qatlib.Concepts.Operator.Functions.MatrixExpTrace.GibbsNorm
 
 @[expose] public section
 

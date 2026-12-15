@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.MarkingOracle
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.MarkingOracle
 public import Qatlib.Papers.AmpInvReqTang26.AccessModel.ActualAccess
 public import Qatlib.Papers.AmpInvReqTang26.BiasedFourier.UnbiasedGram
 

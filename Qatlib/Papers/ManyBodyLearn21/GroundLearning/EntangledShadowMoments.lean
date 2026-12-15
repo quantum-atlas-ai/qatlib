@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ManyBodyLearn21.GroundLearning.ShadowMomentBounds
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-import Qatlib.Concepts.InstrumentCore.PovmBridge.MeasurementNetwork
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
+import Qatlib.Concepts.Information.Instruments.InstrumentCore.PovmBridge.MeasurementNetwork
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum

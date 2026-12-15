@@ -10,7 +10,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.Tactic.Ring
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 
 @[expose] public section
 

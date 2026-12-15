@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
-public import Qatlib.Concepts.CircuitLang.QueryWords
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PhaseAddressedGates
 
 @[expose] public section

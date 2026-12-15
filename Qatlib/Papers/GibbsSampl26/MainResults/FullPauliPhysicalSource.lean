@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GibbsSource.SourceForms.FullPhysicalSource
-public import Qatlib.Concepts.GibbsSource.SourceForms.FullPauliSource
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.FullPhysicalSource
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.FullPauliSource
 
 @[expose] public section
 

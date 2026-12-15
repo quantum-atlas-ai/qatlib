@@ -7,11 +7,11 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QComplexity97.XorSeparation.ParityBoundedErrorSeparationStat
-public import Qatlib.Concepts.UniformBqp.BvParityBound.ParityAverageSuccessBoundBern
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Concepts.UniformBqp.BvParityBound.ParityOracleSeparationRestrictedDefs
+public import Qatlib.Concepts.Query.Classes.UniformBqp.BvParityBound.ParityAverageSuccessBoundBern
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Concepts.Query.Classes.UniformBqp.BvParityBound.ParityOracleSeparationRestrictedDefs
 
 @[expose] public section
 

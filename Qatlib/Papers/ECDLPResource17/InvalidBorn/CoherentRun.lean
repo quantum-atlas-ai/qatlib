@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
 public import Qatlib.Papers.ECDLPResource17.InvalidBorn.ActualFailure
-public import Qatlib.Concepts.TensorRegisters.CohGraph.Controlled
-public import Qatlib.Concepts.TensorRegisters.CohGraph.GraphOverlap
+public import Qatlib.Concepts.Information.States.TensorRegisters.CohGraph.Controlled
+public import Qatlib.Concepts.Information.States.TensorRegisters.CohGraph.GraphOverlap
 
 @[expose] public section
 

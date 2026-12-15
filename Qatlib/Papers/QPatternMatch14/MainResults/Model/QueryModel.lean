@@ -12,8 +12,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Basic.Real.Basic
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfaces
 public import Qatlib.Papers.QPatternMatch14.MainResults.Model.PatternStrings
 
 @[expose] public section

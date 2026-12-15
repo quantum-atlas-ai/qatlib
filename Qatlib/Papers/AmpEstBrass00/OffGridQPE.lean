@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpectralReadout.OffGridPhaseReadout
-public import Qatlib.Concepts.AmplitudeCore.PhaseEstimation.Theorem11Quan
+public import Qatlib.Concepts.Linear.Spectrum.SpectralReadout.OffGridPhaseReadout
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PhaseEstimation.Theorem11Quan
 
 @[expose] public section
 

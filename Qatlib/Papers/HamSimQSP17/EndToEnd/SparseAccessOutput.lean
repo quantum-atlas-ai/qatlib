@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HamSimQSP17.EndToEnd.CountedSingleOutput
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.SparseAccessConstruction
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.SparseAccessConstruction
 
 @[expose] public section
 

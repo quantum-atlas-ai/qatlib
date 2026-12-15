@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Qatlib.Papers.LatticeHam18.MainResults.Model.LatticeModel
-public import Qatlib.Concepts.TimeEvolution.DysonPropagator.ContractiveDuhamel
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.DysonPropagator.ContractiveDuhamel
 
 @[expose] public section
 

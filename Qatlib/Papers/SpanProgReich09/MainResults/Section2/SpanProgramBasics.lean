@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Qatlib.Papers.SpanProgReich09.MainResults.Definitions.SpanProgramModel
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 

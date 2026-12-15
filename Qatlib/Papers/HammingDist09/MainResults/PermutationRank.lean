@@ -10,7 +10,7 @@ public import Qatlib.Papers.HammingDist09.MainResults.AlgorithmA
 public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.Data.Matrix.Block
-import Qatlib.Foundations.MatrixGeometry.State
+import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.State
 import Qatlib.Papers.Trainability23.HaarAverages.HaarCompact
 
 /-!

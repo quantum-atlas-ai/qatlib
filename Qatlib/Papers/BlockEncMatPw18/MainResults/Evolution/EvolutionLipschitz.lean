@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.QsvtCore.HamiltonianSim.HermitianEvolutionLipschitzGily
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.HamiltonianSim.HermitianEvolutionLipschitzGily
 
 @[expose] public section
 

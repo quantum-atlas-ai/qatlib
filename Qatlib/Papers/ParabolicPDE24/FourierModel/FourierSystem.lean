@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.TimeEvolution.TelegraphLimit.TelegraphMode
+public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.TelegraphLimit.TelegraphMode
 
 @[expose] public section
 

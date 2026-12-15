@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.GraphQuery.TriangleModels.TriangleOracles
+public import Qatlib.Foundations.Discrete.Access.GraphQuery.TriangleModels.TriangleOracles
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.BigOperators.Group.Finset

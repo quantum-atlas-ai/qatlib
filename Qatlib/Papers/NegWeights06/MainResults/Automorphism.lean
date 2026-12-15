@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversaryIteration
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversaryIteration
 
 /-!
 # Relabeling adversary matrices and disagreement filters

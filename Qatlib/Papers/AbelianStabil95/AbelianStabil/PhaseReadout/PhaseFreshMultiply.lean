@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PhaseFreshRipple
-public import Qatlib.Concepts.FinitePrecision.ComputableInput.BitRational.Arithmetic
+public import Qatlib.Concepts.Execution.Precision.FinitePrecision.ComputableInput.BitRational.Arithmetic
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Qatlib.Concepts.ImaginaryFlow.DiffusionAnneal
+public import Qatlib.Concepts.Dynamics.StateDynamics.ImaginaryFlow.DiffusionAnneal
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 

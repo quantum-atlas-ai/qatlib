@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCircuitYao93.QtmSimulation.PolynomialPhi3
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.QtmPhi3Encoding
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.QtmPhi3Encoding
 
 @[expose] public section
 

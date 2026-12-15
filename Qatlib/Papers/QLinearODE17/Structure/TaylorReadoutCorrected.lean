@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QLinearODE17.Structure.Theorem9Aux
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

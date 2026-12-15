@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.AxisRotations.Rotation
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.AxisRotations.Rotation
 
 @[expose] public section
 

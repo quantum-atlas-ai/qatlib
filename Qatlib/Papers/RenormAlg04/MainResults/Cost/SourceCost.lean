@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.TensorNetworkExt
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.TensorNetworkExt
 
 @[expose] public section
 

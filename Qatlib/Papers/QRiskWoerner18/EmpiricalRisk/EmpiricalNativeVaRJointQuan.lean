@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRiskWoerner18.EmpiricalRisk.EmpiricalNativeVaRJointStat
-public import Qatlib.Concepts.RiskEstimation.VaRQuantile.NativeVaRFiniteRestrictedQuan
+public import Qatlib.Concepts.Optimization.Learning.RiskEstimation.VaRQuantile.NativeVaRFiniteRestrictedQuan
 
 @[expose] public section
 

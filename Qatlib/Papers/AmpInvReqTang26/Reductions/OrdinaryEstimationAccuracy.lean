@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.SortedMedianGeneralDelta
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.SortedMedianGeneralDelta
 public import Qatlib.Papers.AmpInvReqTang26.AccessModel.ActualAccess
 public import Mathlib.Analysis.Real.Pi.Bounds
 

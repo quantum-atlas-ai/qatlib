@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.Equation12Simu
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Equation12Simu
 
 @[expose] public section
 

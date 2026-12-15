@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PPTCompose26.Composition.Main
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.PairLemma
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.PairLemma
 
 @[expose] public section
 

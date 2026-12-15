@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.BinaryShift
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.RootChars
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.BinaryShift
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.RootChars
 public import Qatlib.Papers.DiracEquation16.SpinGates.NativeSpin
 
 @[expose] public section

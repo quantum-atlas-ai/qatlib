@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.ShadowModels.ProductPOVM.TensorPauliTwirl
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.TensorPauliTwirl
 
 /-!
 # Opposite phases cannot be separated by one linear observable

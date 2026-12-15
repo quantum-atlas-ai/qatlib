@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Influence26.InfluenceBound.Main
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeMvPolynomial
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.Theorem43DistAAEquivalenceDist
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeMvPolynomial
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.Theorem43DistAAEquivalenceDist
 
 /-!
 # Influence under product and slice distributions

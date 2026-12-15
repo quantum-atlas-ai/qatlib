@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.WalkSearch.RankOneSpectralSearch
+public import Qatlib.Concepts.Search.Walks.WalkSearch.RankOneSpectralSearch
 public import Qatlib.Papers.QWalkDiff01.MainResults.TimeAverage
 public import Mathlib.Tactic.FinCases
 

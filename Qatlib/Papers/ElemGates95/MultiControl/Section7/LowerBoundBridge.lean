@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ElemGates95.MultiControl.Section7.LowerBound
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
 
 @[expose] public section
 

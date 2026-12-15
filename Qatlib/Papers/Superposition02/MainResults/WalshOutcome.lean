@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ExactSimon97.MainResults.FourierCoset
-import Qatlib.Concepts.WalshMoment.Forrelation.BooleanHadamardPhase
+import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.BooleanHadamardPhase
 import Mathlib.Tactic.FinCases
 
 @[expose] public section

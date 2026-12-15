@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 
 @[expose] public section
 

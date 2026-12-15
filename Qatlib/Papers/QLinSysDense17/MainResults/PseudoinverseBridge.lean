@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QlsReadoutSpec.PseudoInverse
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.PseudoInverse
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.SparseOverlapEncoding
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.SparseOverlapEncoding
 public import Mathlib.Analysis.CStarAlgebra.Exponential
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Exponential

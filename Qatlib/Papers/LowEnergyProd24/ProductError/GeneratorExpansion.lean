@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowEnergyProd24.ProductError.CoefficientRecursion
-public import Qatlib.Foundations.MatrixAlgebra.CommutatorExp.GeneratorSeries
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CommutatorExp.GeneratorSeries
 
 @[expose] public section
 

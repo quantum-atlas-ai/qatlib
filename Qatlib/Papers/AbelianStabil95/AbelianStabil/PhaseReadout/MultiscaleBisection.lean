@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.KitaevReadout.EigenphaseEstimateSubgoalQuan
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.KitaevReadout.EigenphaseEstimateSubgoalQuan
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PrecisionArithmetic
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.ReadoutParameters
 

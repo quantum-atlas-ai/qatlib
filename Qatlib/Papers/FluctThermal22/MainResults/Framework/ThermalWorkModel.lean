@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixExpTrace.ExpPerturbation
+public import Qatlib.Concepts.Operator.Functions.MatrixExpTrace.ExpPerturbation
 import Mathlib.Tactic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic

@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Matrix.Block
-public import Qatlib.Concepts.MeasuredSpace.TapeLedger
+public import Qatlib.Concepts.Execution.Cost.MeasuredSpace.TapeLedger
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

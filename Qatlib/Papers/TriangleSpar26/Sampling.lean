@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MotifCuts.PairExpansion
+public import Qatlib.Concepts.Discrete.Flows.MotifCuts.PairExpansion
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

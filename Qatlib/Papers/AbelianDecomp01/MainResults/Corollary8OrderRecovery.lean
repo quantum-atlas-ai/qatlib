@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.CyclicGcdDecoder
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.CyclicGcdDecoder
 
 @[expose] public section
 

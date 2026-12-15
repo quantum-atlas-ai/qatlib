@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ResourceBounds.AdaptiveCosts
+public import Qatlib.Foundations.Execution.Cost.ResourceBounds.AdaptiveCosts
 
 @[expose] public section
 

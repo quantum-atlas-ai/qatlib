@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateArtifacts.Ledger
-public import Qatlib.Concepts.GateArtifacts.CleanReset
+public import Qatlib.Concepts.Circuit.Synthesis.GateArtifacts.Ledger
+public import Qatlib.Concepts.Circuit.Synthesis.GateArtifacts.CleanReset
 public import Qatlib.Papers.QAlgorithms97.MainResults.DeutschJozsa
-public import Qatlib.Concepts.CostModels.Budget
+public import Qatlib.Concepts.Execution.Cost.CostModels.Budget
 
 @[expose] public section
 

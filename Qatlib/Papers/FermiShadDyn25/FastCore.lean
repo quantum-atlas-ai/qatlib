@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Topology.Algebra.InfiniteSum.Module

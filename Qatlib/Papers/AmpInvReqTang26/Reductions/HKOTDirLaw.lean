@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.HKOTRecordDir
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.HKOTOrthRotate
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.GKKTSphereLaw
-public import Qatlib.Concepts.CompressedQuery.CyclicRecord.Action
+public import Qatlib.Concepts.Query.Oracles.CompressedQuery.CyclicRecord.Action
 
 @[expose] public section
 

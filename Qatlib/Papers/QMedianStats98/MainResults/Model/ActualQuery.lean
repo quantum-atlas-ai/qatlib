@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMedianStats98.MainResults.Model.Basic
-public import Qatlib.Concepts.ProbabilityCore.Concentration.CubeQueryInterfaces
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ActualPolynomial
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.CubeQueryInterfaces
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ActualPolynomial
 
 @[expose] public section
 

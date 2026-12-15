@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QcaDynamics.PathCoeffs
+public import Qatlib.Concepts.ManyBody.Lattices.QcaDynamics.PathCoeffs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Basic.Complex.Basic

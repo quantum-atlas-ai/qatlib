@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ImaginaryFlow.GroundLimit.GroundSpaceDamping
+public import Qatlib.Concepts.Dynamics.StateDynamics.ImaginaryFlow.GroundLimit.GroundSpaceDamping
 public import Qatlib.Papers.TranscorrChem20.MainResults.ImaginaryTime.MatrixEvolution
 
 @[expose] public section

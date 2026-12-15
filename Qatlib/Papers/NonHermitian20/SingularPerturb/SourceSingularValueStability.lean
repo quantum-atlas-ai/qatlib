@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.Matrix.Spectrum
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PrimalityCerts.LucasTests.LucasWitnesses
+public import Qatlib.Foundations.Math.Arithmetic.PrimalityCerts.LucasTests.LucasWitnesses
 public import Qatlib.Papers.QPrimality95.MainResults.CostDefs
 
 @[expose] public section

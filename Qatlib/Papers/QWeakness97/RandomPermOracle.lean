@@ -8,11 +8,11 @@ module
 
 public import Qatlib.Papers.QWeakness97.OracleCostBridge
 public import Qatlib.Papers.QWeakness97.MainResults.PermCoupling
-public import Qatlib.Concepts.CircuitLang.XorOracle
-public import Qatlib.Concepts.QPrograms.OracleBridge
-public import Qatlib.Concepts.QPrograms.QueryBilling
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.XorOracle
+public import Qatlib.Concepts.Execution.Programs.QPrograms.OracleBridge
+public import Qatlib.Concepts.Execution.Programs.QPrograms.QueryBilling
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
 
 @[expose] public section
 

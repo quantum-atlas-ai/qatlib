@@ -7,7 +7,7 @@ Authors: Quantum Atlas Contributors
 module
 
 public import Qatlib.Papers.QMAvsQCMA25.OracleSeparator.CumulativeSamplerProgram
-public import Qatlib.Concepts.QmaCompleteness.WitnessSampler.Theorem62CumulativeSamplerSepa
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.WitnessSampler.Theorem62CumulativeSamplerSepa
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false

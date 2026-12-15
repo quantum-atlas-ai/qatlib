@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BinaryOptEncode.ExactGadgets.LocalGadgets
+public import Qatlib.Concepts.Optimization.Discrete.BinaryOptEncode.ExactGadgets.LocalGadgets
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.LinearAlgebra.Matrix.Defs

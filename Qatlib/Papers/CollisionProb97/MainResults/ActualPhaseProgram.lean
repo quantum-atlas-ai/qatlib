@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.AlgebraicOracle
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.QueryCircuit
-public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3SourceFamily
-public import Qatlib.Concepts.TableAccess.LookupCompile.FiniteTableAccess
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.AlgebraicOracle
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.QueryCircuit
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.Theorem3SourceFamily
+public import Qatlib.Concepts.Execution.Memory.TableAccess.LookupCompile.FiniteTableAccess
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 import Mathlib.Tactic
 
 @[expose] public section

@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.TunableUniversalityLows
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.AmplificationProductsLows
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.OptimalThresholdAllocationLows
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.TunableActualQueryComplexityLows
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.OptimizedTunableConsumerLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.TunableUniversalityLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.AmplificationProductsLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.OptimalThresholdAllocationLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.TunableActualQueryComplexityLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.OptimizedTunableConsumerLows
 
 @[expose] public section
 

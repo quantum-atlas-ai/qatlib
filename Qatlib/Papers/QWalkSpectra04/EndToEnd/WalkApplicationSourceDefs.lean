@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuantumGibbs.FormAlgebra.DetectionExecutionDefs
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.FormAlgebra.DetectionExecutionDefs
 
 @[expose] public section
 

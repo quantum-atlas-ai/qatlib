@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAlgorithms97.MainResults.OracleInterfaces
-public import Qatlib.Concepts.UniformBqp.BvParityBound.ParityOracleSeparationRestricted
+public import Qatlib.Concepts.Query.Classes.UniformBqp.BvParityBound.ParityOracleSeparationRestricted
 public import Qatlib.Papers.QComplexity97.XorSeparation.ParityOracleSeparationRestricted
 
 @[expose] public section

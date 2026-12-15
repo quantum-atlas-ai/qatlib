@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SimplexDec98.MainResults.Code
-public import Qatlib.Foundations.QueryWordCore.Circuit
-import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.Fermion
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.Fermion
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

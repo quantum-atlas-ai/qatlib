@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.Fermion
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.FermionMatchgateConjugation
-public import Qatlib.Foundations.MatrixGeometry.AxisRotations.SphericalAngles
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.Fermion
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.FermionMatchgateConjugation
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.AxisRotations.SphericalAngles
 
 @[expose] public section
 

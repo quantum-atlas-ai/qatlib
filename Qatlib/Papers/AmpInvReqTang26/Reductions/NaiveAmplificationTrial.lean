@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpInvReqTang26.AccessModel.ActualAccess
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.ObservedCircuit
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurementLaws
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.ObservedCircuit
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurementLaws
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 @[expose] public section

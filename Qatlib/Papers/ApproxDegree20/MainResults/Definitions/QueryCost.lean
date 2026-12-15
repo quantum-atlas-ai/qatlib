@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.TriangleDegreeBounds.Support
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.TriangleDegreeBounds.Support
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
 
 @[expose] public section
 

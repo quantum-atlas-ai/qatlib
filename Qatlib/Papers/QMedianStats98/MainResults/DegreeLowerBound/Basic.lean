@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMedianStats98.MainResults.Model.Basic
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SharpMarkovDerivative
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SharpMarkovDerivative
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ProjectorQAOA26.FeasibleGap.UniformDefs
-public import Qatlib.Foundations.MatrixAlgebra.RankOneSecular.LowestPair
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.RankOneSecular.LowestPair
 
 @[expose] public section
 

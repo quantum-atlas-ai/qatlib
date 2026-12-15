@@ -6,13 +6,13 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LcuQsvtApprox.PhaseRecovery.LcuQsvtDefs
-public import Qatlib.Concepts.ResourceBounds.AsymBounds.ResourceBoundsDefs
-public import Qatlib.Concepts.ResourceBounds.AsymBounds.ResourceBoundsExt
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.OddApproximation
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.GslwSourceQsvt
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.Corollary8ComplexPhaseExistenceGily
-public import Qatlib.Concepts.QspSimulation.Achievability.LcuQsvt
+public import Qatlib.Concepts.Linear.Transforms.LcuQsvtApprox.PhaseRecovery.LcuQsvtDefs
+public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.ResourceBoundsDefs
+public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.ResourceBoundsExt
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.OddApproximation
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.GslwSourceQsvt
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.Corollary8ComplexPhaseExistenceGily
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.LcuQsvt
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Qatlib.Papers.QSDPSolvers17.MainResults.Model.SdpInstance
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementNetworkLOCC
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.PureToMixedConditional
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.MeasurementNetworkLOCC
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.PureToMixedConditional
 
 @[expose] public section
 

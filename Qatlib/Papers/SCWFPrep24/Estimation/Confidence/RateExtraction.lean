@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.FiniteStats.BornEstimator.ConfidenceLog
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.ConfidenceLog
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.WeakPair
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.PhysicalScales
 

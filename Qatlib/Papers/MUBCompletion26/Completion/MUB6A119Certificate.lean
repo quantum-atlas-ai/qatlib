@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.MUBCompletion26.Completion.MUB6A119Data
 public import Qatlib.Papers.MUBCompletion26.Completion.MUB6GraphLabelGap
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

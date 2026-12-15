@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3RestartExpectedSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3RestartExpectedSubgoal
 
 @[expose] public section
 

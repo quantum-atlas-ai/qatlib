@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SdpDuality.StrongDuality.SdpDuality
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.StrongDuality.SdpDuality
 
 @[expose] public section
 

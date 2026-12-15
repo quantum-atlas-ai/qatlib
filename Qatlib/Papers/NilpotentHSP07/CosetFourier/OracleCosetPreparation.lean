@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.UniformThree.FiniteAbelianState
+public import Qatlib.Concepts.Search.Finding.WalkFind.UniformThree.FiniteAbelianState
 public import Qatlib.Papers.NilpotentHSP07.MainResults.HidingSet
 public import Qatlib.Papers.NilpotentHSP07.MainResults.Reductions
 public import Mathlib.LinearAlgebra.Matrix.Permutation

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ExactSimon97.MainResults.ActualSimonTrial
 public import Qatlib.Papers.ExactSimon97.MainResults.BasisAlgorithm
-public import Qatlib.Concepts.HspRecovery.Reduction.BooleanRecoveryTail
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.BooleanRecoveryTail
 import Mathlib.Data.List.Find
 
 @[expose] public section

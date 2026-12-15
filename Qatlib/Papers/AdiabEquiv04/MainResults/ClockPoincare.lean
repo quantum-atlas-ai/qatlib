@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Adaptive.PartialAddressPathPoincare
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Adaptive.PartialAddressPathPoincare
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.AdiabaticDefs
 
 @[expose] public section

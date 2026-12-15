@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Vec
 public import Mathlib.Basic.Complex.BigOperators
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelity
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelity
 
 @[expose] public section
 

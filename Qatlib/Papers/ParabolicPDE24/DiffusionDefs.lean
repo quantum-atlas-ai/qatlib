@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.MatrixGram
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.MatrixGram
 
 @[expose] public section
 

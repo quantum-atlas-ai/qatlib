@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.GeneralOutputGramBridgesQuan
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.QueryDistanceLowerBound
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.GeneralOutputGramBridgesQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.QueryDistanceLowerBound
 
 @[expose] public section
 

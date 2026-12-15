@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CssGreedyDecode.SyndromeGreedy.QuantumLDPCDecoding
+public import Qatlib.Concepts.Coding.Decoding.CssGreedyDecode.SyndromeGreedy.QuantumLDPCDecoding
 
 @[expose] public section
 

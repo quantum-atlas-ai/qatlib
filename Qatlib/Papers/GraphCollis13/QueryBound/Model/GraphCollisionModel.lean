@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GraphQuery.EdgeQuery.GraphCollision
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.Complexity
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Discrete.Access.GraphQuery.EdgeQuery.GraphCollision
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.Complexity
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
 
 @[expose] public section
 

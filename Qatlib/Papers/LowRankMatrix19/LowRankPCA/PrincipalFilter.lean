@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.HermitianFunctionStability
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.HermitianFunctionStability
 
 @[expose] public section
 

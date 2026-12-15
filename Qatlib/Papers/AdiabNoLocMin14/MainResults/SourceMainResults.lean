@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GraphLaplacian.LaplacianPsd.GraphLaplacian
+public import Qatlib.Concepts.Discrete.Spectra.GraphLaplacian.LaplacianPsd.GraphLaplacian
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 
 @[expose] public section

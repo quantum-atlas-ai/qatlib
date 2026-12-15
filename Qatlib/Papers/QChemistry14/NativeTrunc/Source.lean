@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QChemistry14.NativeTrunc.Fock
-public import Qatlib.Foundations.MatrixGeometry.OperatorCutoff.Cutoff
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.OperatorCutoff.Cutoff
 
 @[expose] public section
 

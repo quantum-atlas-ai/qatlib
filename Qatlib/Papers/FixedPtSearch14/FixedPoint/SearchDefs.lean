@@ -6,18 +6,18 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.NativeAeReadout
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.Search
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.SearchCoreDefs
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceSearchBounds
-public import Qatlib.Concepts.AmplitudeCore.PayoffMedian.QuantumPayoffEstimation
-public import Qatlib.Concepts.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
-public import Qatlib.Concepts.StoppingCore.InterruptBridge.StoppingExt
-public import Qatlib.Concepts.SpectralReadout.OffGridPhaseReadout
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryLowerBounds
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.NativeAeReadout
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.Search
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.SearchCoreDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceSearchBounds
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PayoffMedian.QuantumPayoffEstimation
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.InterruptBridge.StoppingExt
+public import Qatlib.Concepts.Linear.Spectrum.SpectralReadout.OffGridPhaseReadout
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceQueryLowerBounds
 
 @[expose] public section
 

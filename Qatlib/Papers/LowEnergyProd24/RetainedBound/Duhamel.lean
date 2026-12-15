@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowEnergyProd24.ImaginaryLeak.InteractionWeight
-public import Qatlib.Foundations.MatrixAlgebra.CommutatorExp.DuhamelWord
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CommutatorExp.DuhamelWord
 
 @[expose] public section
 

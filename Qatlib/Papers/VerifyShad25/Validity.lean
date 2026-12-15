@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 import Mathlib.Tactic
 
 /-!

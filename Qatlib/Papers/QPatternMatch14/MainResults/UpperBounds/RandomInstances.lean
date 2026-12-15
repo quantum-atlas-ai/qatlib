@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.PreparedRelativeAeCertifiedStopping
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.PreparedRelativeAeCertifiedStopping
 public import Qatlib.Papers.QPatternMatch14.MainResults.Model.Instances
 
 @[expose] public section

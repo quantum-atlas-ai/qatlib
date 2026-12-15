@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.NonlinBool08.MainResults.HiddenShift.HspCounting
 public import Qatlib.Papers.NonlinBool08.MainResults.HiddenShift.Theorems
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 
 @[expose] public section
 

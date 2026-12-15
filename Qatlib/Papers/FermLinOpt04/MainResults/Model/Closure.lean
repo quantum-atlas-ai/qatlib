@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.FermLinOpt04.MainResults.Model.GaussianMap
-public import Qatlib.Concepts.MpsAdaptation.MpsTransfer.FermionMatchgateConjugation
+public import Qatlib.Concepts.ManyBody.Networks.MpsAdaptation.MpsTransfer.FermionMatchgateConjugation
 
 @[expose] public section
 

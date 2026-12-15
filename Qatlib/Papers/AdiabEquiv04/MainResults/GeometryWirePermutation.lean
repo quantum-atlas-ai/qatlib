@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitLang.WirePerm
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.WirePerm
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.HistoryConstruction
 
 @[expose] public section

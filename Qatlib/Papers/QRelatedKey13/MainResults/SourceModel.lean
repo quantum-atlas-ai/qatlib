@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.Reduction.BooleanSimonSampling
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Reduction.BooleanSimonSampling
 
 @[expose] public section
 

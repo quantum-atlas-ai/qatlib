@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QsampleCoup25.MainResults.QuantizedCoupling
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureKraus
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ChannelStructureKraus
 
 /-!
 # Kraus operators of a shared-seed coupling

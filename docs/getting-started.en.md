@@ -23,24 +23,42 @@ git = "https://github.com/quantum-atlas-ai/qatlib.git"
 rev = "main" # Track the latest theorems (recommended); or pin to "v4.35.0" for the initial toolchain baseline
 ```
 
-From your project root, lock the current commit in `lake-manifest.json` and fetch all three layers of prebuilt caches (`Mathlib`, `Physlib`, and `Qatlib`) so you do not have to compile `Qatlib` from source:
+When you first add Qatlib, run `lake update Qatlib` in the downstream project and commit `lake-manifest.json`. After an intentional upgrade, repeat the preparation step for the new revision. A clone of Qatlib already includes its lock file.
+
+If several dependencies provide cache clients with the same name, select Qatlib with `lake exe Qatlib/get_cache` and Mathlib with `lake exe mathlib/cache get`.
+
+### <a id="first-build"></a>Choose the work for the first build
+
+At the Qatlib repository root, `lake exe cache get` runs the Mathlib cache client and then prepares Physlib and Qatlib artifacts for `lake build`. Use `lake exe mathlib/cache get` for Mathlib alone. Requests with arguments go directly to Mathlib. A subsequent build can still compile missing outputs from source.
+
+Start with a concrete theorem module. The first command parses Lean imports and reports counts. A Mathlib root can itself import many modules. The second command prepares the selected dependencies and checks them with Lake.
 
 ```bash
-lake update
-lake exe get_cache
+lake exe get_cache --plan Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+lake exe get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 ```
-
-> **How version locking and cache updates work**:
-> - Setting `rev = "main"` fetches the latest theorems on `main` when you run `lake update` and records the exact commit SHA in `lake-manifest.json`; if you prefer to freeze at the initial toolchain release snapshot, set `rev = "v4.35.0"`.
-> - `lake update` only updates source checkouts and `lake-manifest.json`—it **does not automatically fetch prebuilt caches**. Whenever you run `lake update` (or `lake update Qatlib`), follow it with `lake exe get_cache`.
-
-Then import `Qatlib` or the specific modules you need in your `.lean` files (prefer importing specific submodules in large projects to keep your import closure minimal):
 
 ```lean
-import Qatlib.Foundations.ChannelTheory.ChoiKraus
-import Qatlib.Concepts.QsvtCore.ApproxToolkit.DolphWindow
 import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 ```
+
+You can list several exact modules separated by spaces. Lake may first install the pinned packages and build the cache clients. The targeted path asks the Mathlib cache for the upstream roots and loads Physlib mappings only when needed. For a very long argument list it requests the full Mathlib cache. Qatlib mappings come from the current revision or its matching source tree. Lake selects artifacts by dependency hash. A missing target returns a failure from `--only`, which never falls back to compiling Qatlib. Check connectivity and the pin before retrying. Neither a successful download nor a cache-only check audits proofs.
+
+For a small selection, downloading a revision manifest and setting up the cache can take longer than compiling the files. If the plan shows just a few Qatlib modules and no external dependencies, try `--source` first.
+
+For a source build, start **instead** in a fresh checkout with the same lock. Choose one command below. These commands prepare upstream caches, ignore Qatlib artifact mappings and retain existing local build traces. Use a fresh checkout for independent measurements. A retry in the same checkout can reuse completed work.
+
+```bash
+lake exe get_cache --source Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+```
+
+The next command requests every Qatlib module. Run it only if you need the full build. When measuring full compilation including dependencies, start with clean dependency build directories and an empty cache and run `LAKE_ARTIFACT_CACHE=false lake --no-cache build Qatlib` in a POSIX shell. That route also compiles Mathlib and Physlib and can take much longer.
+
+```bash
+lake exe get_cache --source Qatlib
+```
+
+For a memory-constrained POSIX host, begin with `LEAN_NUM_THREADS=2` before the command, or set `$env:LEAN_NUM_THREADS = "2"` in PowerShell. Reduce it to 1 on memory pressure. Place the checkout and caches on fast local storage. Keep partial output after a failure. Avoid running a second build while unpacking dependencies. For normal edits after preparation use `lake build +Qatlib.Papers.GroverSearch96.MainResults.GainConvergence`. The umbrella import and the full audit traverse the library.
 
 ## 3. Local Development, Three-Tier Cache & Incremental Builds
 
@@ -55,9 +73,11 @@ lake exe get_cache
 ```
 
 `lake exe get_cache` (implemented in [`scripts/get_cache.lean`](../scripts/get_cache.lean)) runs three steps in sequence:
-1. **`[1/3] Mathlib cache`**: Runs `lake exe cache get` to download prebuilt `.olean` artifacts for `Mathlib` and its upstream dependencies (`Batteries`, `Aesop`, `Qq`, etc.).
-2. **`[2/3] Physlib cache`**: Reads `.lake/packages/Physlib/lake-cache.toml` and runs `lake cache get Physlib` to fetch upstream `Physlib` / `QuantumInfo` artifacts.
-3. **`[3/3] Qatlib cache`**: Reads [`lake-cache.toml`](../lake-cache.toml) (public read endpoint `https://lake-cache.quantum-atlas.ai`) and runs `lake cache get Qatlib` to restore prebuilt `Qatlib` artifacts into the local Lake cache and `.lake/build/`.
+1. The Mathlib client first restores the requested mathematical dependencies. For query lower bounds, it extracts `Archive.Sensitivity` from the Mathlib package directory. This keeps the files next to their owning package and uses the project’s locked dependencies.
+2. **Physlib** uses its package cache service and the scope for the pinned toolchain.
+3. **Qatlib** registers mappings and downloads available archives. Lake materializes the required outputs during a build.
+
+The no-argument command retains best-effort cache preparation. A subsequent `lake build Qatlib` may compile every missing module. To avoid unexpected compilation, use the targeted `--only` command or verify the entire prepared tree with `lake --no-build build Qatlib`.
 
 ### 3.2 Targeted Builds & Unified Linter
 
@@ -65,7 +85,7 @@ Once the cache is populated, `lake build` only recompiles modified files and the
 
 ```bash
 # Build a specific module (recommended for day-to-day development)
-lake build Qatlib.Foundations.ChannelTheory.ChoiKraus
+lake build Qatlib.Foundations.Information.Channels.ChannelTheory.ChoiKraus
 lake build Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 
 # Build the entire library

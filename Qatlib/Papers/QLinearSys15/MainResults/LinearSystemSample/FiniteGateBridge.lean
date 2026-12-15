@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateVocabulary.FiniteGateDescription
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.FiniteGateDescription
 
 @[expose] public section
 

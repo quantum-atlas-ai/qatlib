@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.FiniteGroupAlg.CharP.MonoidAlgebra
+public import Qatlib.Foundations.Math.Algebra.FiniteGroupAlg.CharP.MonoidAlgebra
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.GroupWithZero.Action.Pi
 

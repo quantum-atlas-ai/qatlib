@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LcuQsvtApprox.PhaseRecovery.SignalDefs
+public import Qatlib.Concepts.Linear.Transforms.LcuQsvtApprox.PhaseRecovery.SignalDefs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Tactic.FinCases

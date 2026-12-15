@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 @[expose] public section

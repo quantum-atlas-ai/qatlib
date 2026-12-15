@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockTransport
 public import Qatlib.Papers.DiscreteClock22.MainResults.ControlledPropagator
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 import Mathlib.Tactic.Ring
 
 @[expose] public section

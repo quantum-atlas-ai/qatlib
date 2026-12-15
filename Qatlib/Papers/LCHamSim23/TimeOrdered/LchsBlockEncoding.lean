@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TimeEvolution.TimeOrderedEvolution
-public import Qatlib.Concepts.LchsSimulation.TimeLchs
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.PrepareUnitary
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.TimeOrderedEvolution
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeLchs
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.PrepareUnitary
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 
 @[expose] public section
 

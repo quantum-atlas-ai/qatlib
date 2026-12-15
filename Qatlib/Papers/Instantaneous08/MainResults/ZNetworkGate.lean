@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Matrix.Mul
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Qatlib.Papers.Instantaneous08.MainResults.ConstantAction.Bias
 
 @[expose] public section

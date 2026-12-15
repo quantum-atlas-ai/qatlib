@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.MeasurementPatterns
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.MeasurementPatterns
 
 @[expose] public section
 

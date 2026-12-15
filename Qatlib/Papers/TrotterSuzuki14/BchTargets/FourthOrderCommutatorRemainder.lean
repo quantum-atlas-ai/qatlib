@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterCommutatorSegments
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterCommutatorSegments
 
 /-!
 # Commutator-scaled remainder for the actual fourth-order Suzuki word

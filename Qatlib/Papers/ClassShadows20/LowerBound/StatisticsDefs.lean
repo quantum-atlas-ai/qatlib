@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.ExecutionDefs
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.QubitConjugationDesign
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
-public import Qatlib.Concepts.ShadowModels.UStatBackend.OrderedHigherUStatistic
-public import Qatlib.Concepts.MonteCarloMean.PilotVariance.UnknownVariancePilot
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.ExecutionDefs
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.QubitConjugationDesign
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.OrderedHigherUStatistic
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.PilotVariance.UnknownVariancePilot
 
 @[expose] public section
 

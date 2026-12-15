@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.WalkReduction.BasisExact.Transport
-public import Qatlib.Foundations.WalkReduction.CubicSpectrum.FourBlock
+public import Qatlib.Foundations.Search.Walks.WalkReduction.BasisExact.Transport
+public import Qatlib.Foundations.Search.Walks.WalkReduction.CubicSpectrum.FourBlock
 import Mathlib.Tactic.NormNum.RealSqrt
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.CyclicNativeLabelY
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.WireContext
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.WireContext
 
 @[expose] public section
 

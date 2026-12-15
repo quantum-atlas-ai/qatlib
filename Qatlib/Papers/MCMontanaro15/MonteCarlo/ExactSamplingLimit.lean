@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.EstimatorLaws.TvStability.MontanaroThm8ExactSamplingSubgoalMont
+public import Qatlib.Concepts.Probability.Estimation.EstimatorLaws.TvStability.MontanaroThm8ExactSamplingSubgoalMont
 public import Qatlib.Papers.MCMontanaro15.MonteCarlo.MonteCarloDefs
 
 @[expose] public section

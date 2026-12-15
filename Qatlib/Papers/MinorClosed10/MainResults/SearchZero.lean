@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MinorClosed10.MainResults.SearchModel
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.ConstantCost
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.ConstantCost
 public import Mathlib.Tactic.NormNum
 
 @[expose] public section

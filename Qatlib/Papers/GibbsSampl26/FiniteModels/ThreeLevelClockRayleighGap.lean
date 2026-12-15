@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.GibbsSampl26.FiniteModels.ThreeLevelClockInvariantForm
 public import Qatlib.Papers.GibbsSampl26.FiniteModels.ThreeLevelTraceCap
-public import Qatlib.Concepts.GibbsSource.SourceForms.FullSpaceRayleighMinimum
-public import Qatlib.Concepts.GibbsSource.SpectralGeom.ParentSuperoperator
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.FullSpaceRayleighMinimum
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SpectralGeom.ParentSuperoperator
 public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.MeasureTheory.Measure.CompleteLattice
 public import Mathlib.MeasureTheory.Measure.Continuity

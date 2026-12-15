@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMinimum99.InterruptMin.ClassicalProbes
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.MarkedSupport.MarkedColumns
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.MarkedSupport.MarkedColumns
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 /-!
 # Quantum query optimality on injective minimum-finding tables

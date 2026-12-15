@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ResourceBounds.LogBudgets
+public import Qatlib.Foundations.Execution.Cost.ResourceBounds.LogBudgets
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.Real.Pi.Bounds

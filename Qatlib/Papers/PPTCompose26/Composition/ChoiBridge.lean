@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PPTCompose26.Composition.Reduction
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.Lift
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.Maps
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.Lift
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.Maps
 
 @[expose] public section
 

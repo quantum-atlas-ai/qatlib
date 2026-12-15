@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.VariableTimeAmplificationAnswers
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMedianStats98.MainResults.Model.Basic
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SymmetrizationAverageSubgoalBeal
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.BlockSubstitution
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SymmetrizationAverageSubgoalBeal
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.BlockSubstitution
 
 @[expose] public section
 

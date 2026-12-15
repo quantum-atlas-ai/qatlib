@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ElbenRandMeas19.MainResults.ProductMeasurement
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.LocalUnitaryDiscard
-public import Qatlib.Foundations.PureStateMath.BornBridge.PartialTraceCovariance
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.LocalUnitaryDiscard
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PartialTraceCovariance
 import Mathlib.Tactic.Ring
 
 /-!

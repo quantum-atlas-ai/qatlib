@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TruncTaylor14.PrepareSelectCount
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.TaylorDiscardSegment
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.TaylorDiscardSegment
 
 @[expose] public section
 

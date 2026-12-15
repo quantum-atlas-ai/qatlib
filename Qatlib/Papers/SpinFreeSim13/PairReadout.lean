@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpinFreeSim13.PairProjector
-public import Qatlib.Foundations.TensorRegisters.SwapReadout
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout
 
 @[expose] public section
 

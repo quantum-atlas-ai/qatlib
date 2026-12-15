@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdaptiveInfo.EntropyBound
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveInfo.EntropyBound
 public import Qatlib.Papers.SingleQuery97.MainResults.ClassicalAdaptive
 
 @[expose] public section

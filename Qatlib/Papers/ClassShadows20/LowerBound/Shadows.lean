@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ClassShadows20.LowerBound.ShadowsDefs
-public import Qatlib.Concepts.RiskEstimation.PopulationGap.GibbsMetropolisDefs
+public import Qatlib.Concepts.Optimization.Learning.RiskEstimation.PopulationGap.GibbsMetropolisDefs
 public import Qatlib.Papers.ClassShadows20.LowerBound.LocalProductRecordInformation
 
 set_option linter.unusedVariables false

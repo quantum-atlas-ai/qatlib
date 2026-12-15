@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 public import Qatlib.Papers.MonteCarloInt20.MainResults.ExecutedAccuracy
 public import Qatlib.Papers.MonteCarloInt20.QaeLaw.FiniteCodePrecision
 

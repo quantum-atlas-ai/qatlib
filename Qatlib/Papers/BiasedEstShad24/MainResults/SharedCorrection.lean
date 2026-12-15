@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.SparsePauliCovariance
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.SparsePauliCovariance
 import Mathlib.Tactic.Ring
 
 /-!

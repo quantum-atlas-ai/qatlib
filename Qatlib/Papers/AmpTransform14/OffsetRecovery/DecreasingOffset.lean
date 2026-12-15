@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmpTransform.SuccessRatio.AmplifiedPeriodRecovery
-public import Qatlib.Concepts.AmpTransform.NoiseEnvelope.AmplifiedProgression
+public import Qatlib.Concepts.Search.Amplitude.AmpTransform.SuccessRatio.AmplifiedPeriodRecovery
+public import Qatlib.Concepts.Search.Amplitude.AmpTransform.NoiseEnvelope.AmplifiedProgression
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.UnitaryDigraph.MainResults.NoGo.Proposition2
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 import Mathlib.Tactic.FinCases
 
 @[expose] public section

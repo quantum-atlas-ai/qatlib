@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ParityLimit98.MainResults.LowerBound.PhysicalReadout
-public import Qatlib.Concepts.StoppingCore.InterruptBridge.BitToPhaseSameInput
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.InterruptBridge.BitToPhaseSameInput
 
 @[expose] public section
 

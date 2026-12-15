@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpectralFilter.BusySpectrum.BipartiteDiscriminantSpectrum
-public import Qatlib.Concepts.SpectralFilter.BusySpectrum.BipartiteSpectrumConsumers
-public import Qatlib.Concepts.WalkSearch.FrameSpectral.BipartiteSpectralFolding
-public import Qatlib.Concepts.SpectralReadout.PhaseReadout.BoundarySpectralSectors
-public import Qatlib.Concepts.Execution.WorkspaceCP.ProjectedUnitaryEncoding
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.BusySpectrum.BipartiteDiscriminantSpectrum
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.BusySpectrum.BipartiteSpectrumConsumers
+public import Qatlib.Concepts.Search.Walks.WalkSearch.FrameSpectral.BipartiteSpectralFolding
+public import Qatlib.Concepts.Linear.Spectrum.SpectralReadout.PhaseReadout.BoundarySpectralSectors
+public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.ProjectedUnitaryEncoding
 
 @[expose] public section
 

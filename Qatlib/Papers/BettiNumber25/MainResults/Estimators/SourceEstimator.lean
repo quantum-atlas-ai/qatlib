@@ -14,8 +14,8 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfaces
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Papers.BettiNumber25.MainResults.TraceEstimation.SourceBernoulliTrace
 public import Qatlib.Papers.BettiNumber25.MainResults.SpectralTrace.SourceSpectralTrace
 

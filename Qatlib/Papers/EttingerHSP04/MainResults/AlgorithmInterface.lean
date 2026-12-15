@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.EttingerHSP04.MainResults.EttingerHSP04MainResults
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.Coset.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset

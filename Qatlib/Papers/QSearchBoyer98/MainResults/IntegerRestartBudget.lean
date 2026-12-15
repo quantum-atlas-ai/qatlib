@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSearchBoyer98.MainResults.RestartAsymptotics
-public import Qatlib.Concepts.SearchStopping.PaidRestart.ActualRestartExpectedReceipt
-public import Qatlib.Concepts.SearchStopping.PaidRestart.ActualRestartSearchWord
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.PaidRestart.ActualRestartExpectedReceipt
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.PaidRestart.ActualRestartSearchWord
 import Mathlib.Tactic
 
 @[expose] public section

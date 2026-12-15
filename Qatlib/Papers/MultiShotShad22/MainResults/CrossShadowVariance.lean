@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.MultiShotShadow
-public import Qatlib.Foundations.PureStateMath.BornBridge.PhyslibStates
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.MultiShotShadow
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PhyslibStates
 import Mathlib.Tactic
 
 /-!

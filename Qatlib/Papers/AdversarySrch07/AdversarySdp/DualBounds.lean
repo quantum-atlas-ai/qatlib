@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.OddCertificate
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.SingletonValue
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.ToeplitzPairing
-public import Qatlib.Foundations.SdpDuality.ConeSeparation.TraceContraction
+public import Qatlib.Foundations.Optimization.Semidefinite.SdpDuality.ConeSeparation.TraceContraction
 
 @[expose] public section
 

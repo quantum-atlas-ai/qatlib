@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.Defs
-public import Qatlib.Concepts.BosonFock.BosonOperators.CoeffPoly
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.CoeffPoly
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.InteractionEvo.DysonGrid.DysonTruncationGrid
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.DysonGrid.DysonTruncationGrid
 
 @[expose] public section
 

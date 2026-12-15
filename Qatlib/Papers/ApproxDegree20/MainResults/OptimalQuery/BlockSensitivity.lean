@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ApproxDegree20.MainResults.OptimalQuery.AttainedCost
-public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.BooleanQueryMinimumBounds
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveQuery.BooleanQueryMinimumBounds
 
 @[expose] public section
 

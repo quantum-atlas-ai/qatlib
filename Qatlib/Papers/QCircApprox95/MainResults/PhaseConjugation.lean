@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LocalCircuits.LocalGateCosts.Costs
+public import Qatlib.Concepts.Execution.Machines.LocalCircuits.LocalGateCosts.Costs
 public import Qatlib.Papers.QCircApprox95.MainResults.Unitary
 public import Mathlib.Logic.Equiv.Defs
 

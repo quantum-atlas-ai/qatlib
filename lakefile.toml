@@ -1,4 +1,5 @@
 name = "Qatlib"
+version = "2026.12.9"
 keywords = [
   "lean4",
   "quantum-computing",
@@ -44,3 +45,8 @@ srcDir = "scripts"
 name = "audit"
 srcDir = "scripts"
 supportInterpreter = true
+
+[[lean_exe]]
+name = "cache"
+root = "QatlibCache"
+srcDir = "scripts"

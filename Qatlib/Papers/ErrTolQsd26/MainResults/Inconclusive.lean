@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 public import Qatlib.Papers.QMatching02.MainResults.OptimalityCriterion
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Tactic.FinCases

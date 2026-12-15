@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 
 @[expose] public section
 

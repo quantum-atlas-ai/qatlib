@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GraphCut20.CutQuery
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.BinaryShift
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.CharacterQFT
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.BinaryShift
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.CharacterQFT
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 
 /-!
 # Coherent cut queries and exact Fourier readout

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SdpMmwSolver.OracleError.SdpAlphaRescaleLemma2Quan
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.OracleError.SdpAlphaRescaleLemma2Quan
 
 @[expose] public section
 

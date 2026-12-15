@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.AffineCenter
-public import Qatlib.Foundations.MatrixGeometry.SpectralCutoff.Projectors
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.AffineCenter
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SpectralCutoff.Projectors
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!

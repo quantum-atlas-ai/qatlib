@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdaptiveInfo.ClassicalDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveInfo.ClassicalDefs
 import Mathlib.Tactic
 
 /-!

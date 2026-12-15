@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LinearSystems09.Runtime
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section

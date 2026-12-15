@@ -70,7 +70,7 @@ public import Mathlib.Tactic.NormNum.Result
 public import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Tactic.Ring.Common
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

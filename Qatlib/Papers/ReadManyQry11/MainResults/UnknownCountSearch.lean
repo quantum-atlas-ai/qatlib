@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ReadManyQry11.MainResults.SourceModel
-public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3Corrected
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.Theorem3Corrected
 
 @[expose] public section
 

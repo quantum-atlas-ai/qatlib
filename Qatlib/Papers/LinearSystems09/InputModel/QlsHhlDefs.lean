@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.QlsHhl
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.HamiltonianInputModels
-public import Qatlib.Concepts.LocalMachine.LocalTransport.LeastSquaresOutputSpec
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.QlsHhl
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.HamiltonianInputModels
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.LeastSquaresOutputSpec
 
 @[expose] public section
 

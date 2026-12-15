@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.StencilSpectrum
-public import Qatlib.Concepts.WalkSearch.MultiBandFilter.MultiBandPhaseFilter
+public import Qatlib.Concepts.Search.Walks.WalkSearch.MultiBandFilter.MultiBandPhaseFilter
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 @[expose] public section

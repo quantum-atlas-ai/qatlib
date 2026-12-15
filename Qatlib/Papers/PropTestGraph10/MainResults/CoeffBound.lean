@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.CubeCoeff
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.CubeCoeff
 public import Qatlib.Papers.PropTestGraph10.MainResults.Model.AcceptancePolynomial
 public import Mathlib.Tactic.Linarith
 

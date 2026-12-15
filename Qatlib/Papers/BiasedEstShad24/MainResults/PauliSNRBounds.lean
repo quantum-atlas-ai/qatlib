@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.BiasedEstShad24.MainResults.Shrinkage
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.SparsePauliCovariance
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.SparsePauliCovariance
 import Mathlib.Tactic.Linarith
 
 /-!

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.Postselection
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
 import Mathlib.Tactic
 
 @[expose] public section

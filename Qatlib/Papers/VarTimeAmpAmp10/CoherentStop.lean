@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitLang.XorOracle
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.XorOracle
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Matrix.Mul

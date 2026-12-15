@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument
-public import Qatlib.Foundations.FiniteStats.BornEstimator.EffectNormalize
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.EffectNormalize
 
 /-!
 # Finite monitored records and their dual state ensemble

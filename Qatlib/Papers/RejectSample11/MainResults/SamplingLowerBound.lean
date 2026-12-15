@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.Waterfill.LevelFidelity.FidelityLevelSubgoalQuan
+public import Qatlib.Concepts.Search.Sampling.Waterfill.LevelFidelity.FidelityLevelSubgoalQuan
 
 @[expose] public section
 

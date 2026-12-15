@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Tactic.Abel

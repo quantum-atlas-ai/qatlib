@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
-public import Qatlib.Concepts.HhlErrorBridge.FilterStability
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
+public import Qatlib.Concepts.Linear.Solvers.HhlErrorBridge.FilterStability
 
 @[expose] public section
 

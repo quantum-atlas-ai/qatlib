@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.RecursionCost.LevelBounds
+public import Qatlib.Concepts.Execution.Cost.RecursionCost.LevelBounds
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum
 

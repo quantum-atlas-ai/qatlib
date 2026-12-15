@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.Basic
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Basic
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Qatlib.Papers.DivergChaos12.MainResults.PolynomialProxies
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ManyBodyFermi97.MainResults.Measurement
-public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.PhaseReadout.PhaseEstimation
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.Theorem43DistAAEquivalenceDist
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.Corollary48BiasedProductAAEquivDist
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.Proposition412ProductSliceTransferDist
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.Theorem43DistAAEquivalenceDist
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.Corollary48BiasedProductAAEquivDist
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.Proposition412ProductSliceTransferDist
 
 @[expose] public section
 

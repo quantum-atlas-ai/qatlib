@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Data.Finset.Lattice.Fold
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsDefs
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.MeasurementStatisticsDefs
 public import Qatlib.Papers.SeqQsdJeong26.Approximation.ActionPosterior
 import Mathlib.Tactic.Choose
 

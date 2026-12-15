@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.StreamlineTDA22.MainResults.OverlapFilter
-public import Qatlib.Concepts.QsvtCore.QsVtMain.LengthQSVT
-public import Qatlib.Concepts.QsvtCore.QsVtStability.SquareRootQSVTRobustness
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QsVtMain.LengthQSVT
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QsVtStability.SquareRootQSVTRobustness
 import Mathlib.Tactic.Linarith
 
 @[expose] public section

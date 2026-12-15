@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRiskWoerner18.EmpiricalRisk.EmpiricalNativeCVaRTargetErrorStat
-public import Qatlib.Concepts.RiskEstimation.CVaREstimation.NativeCVaRFiniteRestrictedQuan
+public import Qatlib.Concepts.Optimization.Learning.RiskEstimation.CVaREstimation.NativeCVaRFiniteRestrictedQuan
 
 @[expose] public section
 

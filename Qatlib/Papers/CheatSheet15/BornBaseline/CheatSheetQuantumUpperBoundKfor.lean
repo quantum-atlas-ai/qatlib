@@ -8,11 +8,11 @@ module
 
 public import Qatlib.Papers.CheatSheet15.BornBaseline.CheatSheetQuantumUpperBoundStat
 
-public import Qatlib.Concepts.HspRecovery.RecordExtract.ExecutionSemantics
-public import Qatlib.Concepts.QueryComplexity.Amplification.ParallelCopies
-public import Qatlib.Concepts.QueryComplexity.Amplification.SubroutineCleaning
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.RecordExtract.ExecutionSemantics
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Amplification.ParallelCopies
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Amplification.SubroutineCleaning
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
 public import Mathlib.Logic.Equiv.Fintype
 
 @[expose] public section

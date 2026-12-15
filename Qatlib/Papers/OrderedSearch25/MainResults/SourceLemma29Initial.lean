@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.LaurentGram
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.OrderedSearchInstance
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.LaurentGram
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.OrderedSearchInstance
 
 @[expose] public section
 

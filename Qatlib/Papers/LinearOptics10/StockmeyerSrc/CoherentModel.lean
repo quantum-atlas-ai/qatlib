@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CountingClasses.ClassTransport.LinearOpticsComplexityModelsDefs
+public import Qatlib.Concepts.Query.Classes.CountingClasses.ClassTransport.LinearOpticsComplexityModelsDefs
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.HaarTail
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic

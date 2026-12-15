@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryModelSpace.SpaceTransport.EnabledBitQuery
+public import Qatlib.Concepts.Query.Oracles.QueryModelSpace.SpaceTransport.EnabledBitQuery
 public import Qatlib.Papers.GraphConnect03.MainResults.UpperBounds.QuantumNeighborSearch
 
 @[expose] public section

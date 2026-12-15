@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpectralMeas17.SignalReadout
-public import Qatlib.Concepts.SpectralReadout.OffGridPhaseReadout
-public import Qatlib.Concepts.HspRecovery.KitaevReadout.HadamardTestBitLawSubgoalQuan
+public import Qatlib.Concepts.Linear.Spectrum.SpectralReadout.OffGridPhaseReadout
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.KitaevReadout.HadamardTestBitLawSubgoalQuan
 
 @[expose] public section
 

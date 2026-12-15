@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ReversibleTree.Transitions
+public import Qatlib.Concepts.Circuit.Reversible.ReversibleTree.Transitions
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith

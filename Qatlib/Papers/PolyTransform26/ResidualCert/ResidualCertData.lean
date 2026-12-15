@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.ResponseAlgebra.NCResponseData
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.ResponseAlgebra.NCResponseData
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 

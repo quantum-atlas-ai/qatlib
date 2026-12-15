@@ -7,9 +7,9 @@ module
 
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.RecordDrivenCascadeAux
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.RecordDrivenSectorTransport
-public import Qatlib.Foundations.InstrumentCore.Measurement.Basic
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
-import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
+import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 import Mathlib.Tactic.Ring
 
 /-!

@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.FiniteEnsembleShadows
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.FiniteEnsembleShadows
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination

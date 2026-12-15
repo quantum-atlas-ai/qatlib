@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessGates
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessNativeOutput
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessNativeLocality
-public import Qatlib.Concepts.QmaCompleteness.HistoryHam.QmaCompletenessEnergy
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessGates
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessNativeOutput
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessNativeLocality
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.HistoryHam.QmaCompletenessEnergy
 
 @[expose] public section
 

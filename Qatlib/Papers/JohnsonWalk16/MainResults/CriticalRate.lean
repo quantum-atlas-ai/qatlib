@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.WalkReduction.CubicSpectrum.FourBlock
+public import Qatlib.Foundations.Search.Walks.WalkReduction.CubicSpectrum.FourBlock
 
 @[expose] public section
 

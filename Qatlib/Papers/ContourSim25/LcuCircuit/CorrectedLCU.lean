@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ContourSim25.LcuCircuit.PhaseCounter
-public import Qatlib.Concepts.BlockEncoding.LCU
+public import Qatlib.Concepts.Linear.Access.Lcu.PrepareSelect
 
 @[expose] public section
 

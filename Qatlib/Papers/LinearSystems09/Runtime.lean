@@ -6,14 +6,14 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.SectionIIAmplifiedRuntimeCorrectedStat
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvFilter.SectionIIAmplifiedRuntimeCorrectedHarr
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
-public import Qatlib.Concepts.HhlAlgorithms.SinEnvProgram.NearGridHHLOutput
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.SectionIIAmplifiedRuntimeCorrectedStat
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvFilter.SectionIIAmplifiedRuntimeCorrectedHarr
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.SinEnvelopeHHLConsumers
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.SinEnvProgram.NearGridHHLOutput
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 
 @[expose] public section
 

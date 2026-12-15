@@ -11,8 +11,8 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegistersDefs
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegisters
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegistersDefs
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegisters
 
 @[expose] public section
 

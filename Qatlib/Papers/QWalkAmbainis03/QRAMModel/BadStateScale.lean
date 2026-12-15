@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.QRAMModel.QRAMClaims
-public import Qatlib.Concepts.WalkFind.QRAMModel.TruncationHybridQuan
+public import Qatlib.Concepts.Search.Finding.WalkFind.QRAMModel.QRAMClaims
+public import Qatlib.Concepts.Search.Finding.WalkFind.QRAMModel.TruncationHybridQuan
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

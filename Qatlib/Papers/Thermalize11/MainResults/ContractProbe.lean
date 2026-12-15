@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Thermalize11.MainResults.Microcanonical
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 
 @[expose] public section
 

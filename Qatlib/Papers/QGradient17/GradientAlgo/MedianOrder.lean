@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GradientOracle.ReadoutTools.AlmostAffineGradient
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.ReadoutTools.AlmostAffineGradient
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 @[expose] public section

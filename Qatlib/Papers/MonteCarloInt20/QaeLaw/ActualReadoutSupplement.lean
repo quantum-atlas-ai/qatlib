@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.MonteCarloInt20.QaeLaw.SmoothPayoff
 public import Qatlib.Papers.MonteCarloInt20.QaeLaw.StepPayoff
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.NativeAeReadout
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.NativeAeReadout
 public import Qatlib.Papers.MonteCarloInt20.QaeLaw.ActualReadout
 
 @[expose] public section

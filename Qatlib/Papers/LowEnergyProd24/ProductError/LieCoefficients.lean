@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowEnergyProd24.ProductError.LieTerms
-public import Qatlib.Foundations.MatrixAlgebra.CommutatorExp.FactorialWeights
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CommutatorExp.FactorialWeights
 public import Mathlib.Algebra.Order.Antidiag.Prod
 
 @[expose] public section

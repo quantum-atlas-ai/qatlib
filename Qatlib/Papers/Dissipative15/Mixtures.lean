@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.Dissipative15.Dilation
 public import Qatlib.Papers.Dissipative15.Truncation
 import Mathlib.Tactic.NoncommRing
-import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
+import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 @[expose] public section

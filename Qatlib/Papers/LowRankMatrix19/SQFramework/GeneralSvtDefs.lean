@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SketchSpectral.SketchAnalysis.SketchArithmetic
+public import Qatlib.Concepts.Linear.Sketches.SketchSpectral.SketchAnalysis.SketchArithmetic
 public import Qatlib.Papers.LowRankMatrix19.SQFramework.SqClosureEstimationDefs
-public import Qatlib.Concepts.SketchSpectral.EvenSVT.EvenSVTDecompositionNormBoundsSamp
+public import Qatlib.Concepts.Linear.Sketches.SketchSpectral.EvenSVT.EvenSVTDecompositionNormBoundsSamp
 public import Qatlib.Papers.LowRankMatrix19.SDPTrace.Lemma627Samp
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds

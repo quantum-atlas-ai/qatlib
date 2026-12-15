@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LinearSystems09.HermitianLift.Basic
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.QsvtModulusTransport
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.QsvtModulusTransport
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

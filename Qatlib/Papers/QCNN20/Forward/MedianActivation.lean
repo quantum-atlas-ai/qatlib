@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCNN20.Forward.AddressedAmplitudeEstimation
-public import Qatlib.Concepts.QueryComplexity.Amplification.ParallelCopies
-public import Qatlib.Concepts.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Amplification.ParallelCopies
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PayoffMedian.SignedCenteredQuantumMean
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section

@@ -8,9 +8,9 @@ module
 
 public import Qatlib.Papers.QCNN20.Forward.MedianPreparation
 public import Qatlib.Papers.QCNN20.Forward.MedianAccuracy
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
-public import Qatlib.Concepts.HhlAlgorithms.Postselection.RationalHHLNoiseConsumers
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3KnownCountSubgoal
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.Postselection.RationalHHLNoiseConsumers
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3KnownCountSubgoal
 
 @[expose] public section
 

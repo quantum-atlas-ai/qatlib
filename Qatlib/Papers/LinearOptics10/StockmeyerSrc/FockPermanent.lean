@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.FunctionFibers
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.FunctionFibers
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.Defs
 
 @[expose] public section

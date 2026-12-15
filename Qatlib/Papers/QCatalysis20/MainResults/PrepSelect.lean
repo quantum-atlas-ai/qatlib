@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.State
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.State
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 public import Mathlib.LinearAlgebra.UnitaryGroup
 
 @[expose] public section

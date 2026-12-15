@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfacesDefs
 public import Qatlib.Papers.NonlinBool08.MainResults.BentCore.Basic
-import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
+import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfaces
 import Qatlib.Papers.NonlinBool08.MainResults.MaioranaMcFarland.Lemma4
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 

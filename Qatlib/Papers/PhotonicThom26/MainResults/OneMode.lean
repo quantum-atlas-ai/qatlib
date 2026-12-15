@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FinCases
-public import Qatlib.Concepts.BosonFock.BosonOperators.BosonPermanent
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.BosonPermanent
 
 /-!
 # Fixed-number photon counting on one optical mode

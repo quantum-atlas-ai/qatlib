@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.RandCompile.ChannelBudget.InteractionPicture
-public import Qatlib.Concepts.InteractionEvo.EffCosts.EffectiveSparseHAMT
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ChannelBudget.InteractionPicture
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.EffCosts.EffectiveSparseHAMT
 public import Qatlib.Papers.InteractPic18.MainResults.InteractionPicture.InteractionPictureIdentities
 
 @[expose] public section

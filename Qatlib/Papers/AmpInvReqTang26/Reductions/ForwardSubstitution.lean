@@ -9,8 +9,8 @@ module
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.ActualEstReduce
 public import Qatlib.Papers.AmpInvReqTang26.QueryBounds.Theorems
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.ActualMarking
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Logic.Equiv.Fin.Basic
 

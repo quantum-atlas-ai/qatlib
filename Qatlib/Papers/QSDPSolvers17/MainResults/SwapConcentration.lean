@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.BornBridge.PhyslibStates
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PhyslibStates
 public import Qatlib.Papers.StateHSP24.MainResults.SourceMultipartite
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfaces
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import QuantumInfo.Channels.Dual
 

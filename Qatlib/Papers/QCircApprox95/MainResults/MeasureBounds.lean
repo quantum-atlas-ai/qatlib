@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LocalCircuits.MetricCover
+public import Qatlib.Concepts.Execution.Machines.LocalCircuits.MetricCover
 public import Qatlib.Papers.QCircApprox95.MainResults.HaarFrames
 
 @[expose] public section

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.CoherentVariableTimeDefs
-public import Qatlib.Concepts.QsvtCore.QsVtMain.CPPPhaseCompiler
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QsVtMain.CPPPhaseCompiler
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 
 @[expose] public section
 

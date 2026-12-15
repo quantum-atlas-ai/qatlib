@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.QsvtCoreRefined
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.QsvtModulusTransport
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.OddApproximation
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.QsvtCoreRefined
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.QsvtModulusTransport
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.OddApproximation
 
 @[expose] public section
 

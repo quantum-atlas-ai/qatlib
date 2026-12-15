@@ -6,10 +6,10 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.WalshMoment.Forrelation.StrongYesInstancePropertyStat
-public import Qatlib.Concepts.WalshMoment.Forrelation.SpectralForrelationBasicsSepa
-public import Qatlib.Concepts.SketchArith.SketchBuild.FiniteBoundedDifferences
-public import Qatlib.Concepts.WalshMoment.Forrelation.BooleanHadamardPhase
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.StrongYesInstancePropertyStat
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.SpectralForrelationBasicsSepa
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.FiniteBoundedDifferences
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.BooleanHadamardPhase
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false

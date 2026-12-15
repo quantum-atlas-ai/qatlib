@@ -6,14 +6,14 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizerCoreDefs
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizerDefs
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordTableauConstruction
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.StabilizerDesign
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizerDimension
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizerRun
-public import Qatlib.Concepts.ErrorCorrection.ErrorClasses.Stabilizer
-public import Qatlib.Concepts.ErrorCorrection.Recovery.Stabilizer
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizerCoreDefs
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizerDefs
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordTableauConstruction
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.StabilizerDesign
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizerDimension
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizerRun
+public import Qatlib.Concepts.Coding.Codes.ErrorCorrection.ErrorClasses.Stabilizer
+public import Qatlib.Concepts.Coding.Codes.ErrorCorrection.Recovery.Stabilizer
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 

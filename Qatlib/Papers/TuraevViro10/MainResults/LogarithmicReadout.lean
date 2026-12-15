@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.TuraevViro10.MainResults.ReadoutSampling
 public import Qatlib.Papers.TuraevViro10.MainResults.HadamardTestSupplement
-public import Qatlib.Concepts.ProbabilityCore.Concentration.ProbabilityInterfaces
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.ProbabilityInterfaces
 
 /-!
 # Logarithmic confidence for Turaev–Viro readout

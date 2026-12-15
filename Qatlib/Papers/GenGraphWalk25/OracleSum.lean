@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HyperedgePorts.Boundary
+public import Qatlib.Concepts.Discrete.Graphs.HyperedgePorts.Boundary
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma

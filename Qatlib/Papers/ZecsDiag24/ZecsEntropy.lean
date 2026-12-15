@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ZecsDiag24.RankOneZecs
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.EntanglementEntropy
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.EntanglementEntropy
 
 /-!
 # Entanglement-entropy crosstalk criterion for the ZECS reconstruction

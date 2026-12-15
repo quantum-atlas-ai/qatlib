@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.CyclicWords.Comparison
+public import Qatlib.Foundations.Discrete.Strings.CyclicWords.Comparison
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma

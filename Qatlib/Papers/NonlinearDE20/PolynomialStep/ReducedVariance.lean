@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.EnvironmentFrame
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.EnvironmentFrame
 public import Qatlib.Papers.NonlinearDE20.AffineLift.AffinePostselect
 
 @[expose] public section

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.SpectralForms.HilbertBounds.OperatorNorm
+public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.HilbertBounds.OperatorNorm
 
 @[expose] public section
 

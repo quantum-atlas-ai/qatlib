@@ -8,10 +8,10 @@ module
 
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.HarmonicCorners
 public import Qatlib.Papers.AdversarySrch07.AdversarySdp.CircleMaskNorm
-import Qatlib.Foundations.MatrixAlgebra.ComplexToReal.RealSpectralNorm
-import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversaryIteration
-import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.ComplexToReal.RealSpectralNorm
+import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversaryIteration
+import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

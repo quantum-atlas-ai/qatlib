@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GraphConnect03.RelationBound.HiddenPortRelation
-public import Qatlib.Concepts.GraphConnect.LowerReduct.RelationQueryBound
+public import Qatlib.Concepts.Discrete.Flows.GraphConnect.LowerReduct.RelationQueryBound
 
 @[expose] public section
 

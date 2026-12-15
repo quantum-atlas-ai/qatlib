@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QuerySpaceExtensions
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QuerySpaceExtensions
 public import Qatlib.Papers.HybridQuery26.QueryModel.TranscriptPotential
 
 @[expose] public section

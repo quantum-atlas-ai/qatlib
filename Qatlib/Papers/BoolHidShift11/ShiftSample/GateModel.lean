@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import Qatlib.Papers.BoolHidShift11.InputModel.BHSPModel.SourceBHSP
 
 @[expose] public section

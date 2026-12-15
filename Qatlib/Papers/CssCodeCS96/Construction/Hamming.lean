@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ErrorCorrection.CssBuild.Classical
+public import Qatlib.Concepts.Coding.Codes.ErrorCorrection.CssBuild.Classical
 public import Qatlib.Papers.CssCodeCS96.Construction.Repetition
 import Mathlib.Data.Matrix.Mul
 

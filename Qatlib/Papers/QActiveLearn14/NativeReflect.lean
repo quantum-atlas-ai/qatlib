@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.FlagProjection.Coherence
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.FlagProjection.Coherence
 
 @[expose] public section
 

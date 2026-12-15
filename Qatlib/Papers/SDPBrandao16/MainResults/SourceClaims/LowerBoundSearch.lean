@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Qatlib.Concepts.SearchStopping.QueryLowerBound.FixedQueryLowerBound
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.QueryLowerBound.FixedQueryLowerBound
 
 @[expose] public section
 

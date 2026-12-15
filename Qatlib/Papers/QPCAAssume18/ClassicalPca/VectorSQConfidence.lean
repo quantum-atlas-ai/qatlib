@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QPCAAssume18.ClassicalPca.Budget
-public import Qatlib.Concepts.SqEstimation.InnerProduct.SQInnerProductEstimation
+public import Qatlib.Concepts.Linear.Sketches.SqEstimation.InnerProduct.SQInnerProductEstimation
 
 @[expose] public section
 

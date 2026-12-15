@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.Reflections.ReflectionsPhaseBridge
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Reflections.ReflectionsPhaseBridge
 
 @[expose] public section
 

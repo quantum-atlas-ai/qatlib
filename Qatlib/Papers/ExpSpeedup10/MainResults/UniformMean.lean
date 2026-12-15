@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Concentration.SignMoments
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.SignMoments
 public import Qatlib.Papers.ExpSpeedup10.MainResults.Model.SourceCore
 
 @[expose] public section

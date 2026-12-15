@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSystemSim96.MainResults.ShortTimeStepFactorization
-public import Qatlib.Concepts.QftPreparation.LocalQft
+public import Qatlib.Concepts.Algebraic.Fourier.QftPreparation.LocalQft
 
 @[expose] public section
 

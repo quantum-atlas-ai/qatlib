@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ShadowEstimator
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ShadowEstimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Papers.ClassShadows20.LowerBound.LocalShotPauliMomentDefs
 
 @[expose] public section

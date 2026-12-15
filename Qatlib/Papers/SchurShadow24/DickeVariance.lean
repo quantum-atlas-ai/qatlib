@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.GKKTHaarMoments
 public import Mathlib.MeasureTheory.Group.Integral
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ShadowEstimator
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ShadowEstimator
 
 @[expose] public section
 

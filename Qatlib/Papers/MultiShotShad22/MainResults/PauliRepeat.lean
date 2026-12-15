@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.SharedSettingRecords
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.SharedSettingRecords
 import Mathlib.Tactic
 
 /-!

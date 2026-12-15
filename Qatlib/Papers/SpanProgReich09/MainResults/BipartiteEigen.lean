@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.BipEigen.Core
+public import Qatlib.Foundations.Information.States.PureStateMath.BipEigen.Core
 public import Qatlib.Papers.SpanProgReich09.MainResults.Section8.SpectralModel
 
 @[expose] public section

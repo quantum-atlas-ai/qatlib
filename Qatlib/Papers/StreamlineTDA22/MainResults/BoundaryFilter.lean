@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.StreamlineTDA22.MainResults.OverlapFilter
-public import Qatlib.Concepts.WalkSearch.Spectral.Approximation
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Spectral.Approximation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

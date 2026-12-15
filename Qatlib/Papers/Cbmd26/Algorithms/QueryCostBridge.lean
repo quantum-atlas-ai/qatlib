@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.InputBridge
-public import Qatlib.Concepts.LocalMachine.LocalTransport.ControlledQueryCircuit
-public import Qatlib.Concepts.QsvtCore.QueryLowerBound.SubroutineExpansion
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.ControlledQueryCircuit
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QueryLowerBound.SubroutineExpansion
 
 @[expose] public section
 

@@ -7,14 +7,14 @@ Authors: Quantum Atlas Contributors
 module
 
 public import Qatlib.Papers.QMAvsQCMA25.Forrelation.MarriottWatrousAmplificationStat
-public import Qatlib.Concepts.WalshMoment.Forrelation.QmaVerifierSpectralForrelationSepa
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.QSVT
-public import Qatlib.Concepts.WalshMoment.Forrelation.CountedThresholdQSVT
-public import Qatlib.Concepts.QsvtCore.LinearSystems.RealPolynomialCompletionClosed
-public import Qatlib.Concepts.WalshMoment.Forrelation.ThresholdApproximation
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.QmaVerifierSpectralForrelationSepa
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.QSVT
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.CountedThresholdQSVT
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.LinearSystems.RealPolynomialCompletionClosed
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.ThresholdApproximation
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Qatlib.Concepts.SketchArith.SketchBuild.FiniteBoundedDifferences
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.FiniteBoundedDifferences
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 @[expose] public section

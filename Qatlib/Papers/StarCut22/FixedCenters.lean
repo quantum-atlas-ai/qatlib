@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.StarQuotient.Contraction
+public import Qatlib.Concepts.Discrete.Flows.StarQuotient.Contraction
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.BigOperators

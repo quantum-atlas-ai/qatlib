@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Retained.PhysicalBell
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.PhysicalBell
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.Checkerboard
-public import Qatlib.Concepts.StoppingCore.InterruptBridge.QuerySpaceExtensions
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.InterruptBridge.QuerySpaceExtensions
 
 @[expose] public section
 

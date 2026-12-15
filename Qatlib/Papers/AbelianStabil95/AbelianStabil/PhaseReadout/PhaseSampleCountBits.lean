@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PhaseSampleIntegers
-public import Qatlib.Concepts.FinitePrecision.ComputableInput.BitRational.Arithmetic
+public import Qatlib.Concepts.Execution.Precision.FinitePrecision.ComputableInput.BitRational.Arithmetic
 public import Mathlib.Algebra.BigOperators.Fin
 
 @[expose] public section

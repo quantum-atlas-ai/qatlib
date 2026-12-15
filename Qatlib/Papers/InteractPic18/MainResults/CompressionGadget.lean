@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.InteractionEvo.MeanDerivGrid.EffectiveCompressionGadget
-public import Qatlib.Concepts.InteractionEvo.EffCosts.EffectiveDysonDefinitions
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.MeanDerivGrid.EffectiveCompressionGadget
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.EffCosts.EffectiveDysonDefinitions
 
 @[expose] public section
 

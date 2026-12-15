@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.CoherentInput
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.PairInformation
-public import Qatlib.Concepts.SpinorSampling.NativeRecords.CountCohorts
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.IsometricMixture
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.NativeRecords.CountCohorts
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.IsometricMixture
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.RawChannelWord.CptpWordBound.RawChannelWord
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
+public import Qatlib.Concepts.Information.Channels.RawChannelWord.CptpWordBound.RawChannelWord
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
 
 @[expose] public section
 

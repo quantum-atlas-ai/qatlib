@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSearchBoyer96.MainResults.CountingSampler
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.LocalAmplitudeEstimation
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.CyclicPeriodSampling
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.LocalAmplitudeEstimation
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.CyclicPeriodSampling
 
 @[expose] public section
 

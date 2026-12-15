@@ -8,7 +8,7 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.Complex
 public import Mathlib.Basic.Complex.Basic
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 import Mathlib.Analysis.Normed.Ring.Finite
 import Mathlib.Analysis.Complex.Norm
 import Mathlib.Analysis.Real.Sqrt

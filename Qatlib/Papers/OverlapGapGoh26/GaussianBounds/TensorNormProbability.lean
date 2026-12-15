@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.SphereNets.Multilinear
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SphereNets.Multilinear
 public import Qatlib.Papers.OverlapGapGoh26.GaussianBounds.FiniteTupleTail
 
 @[expose] public section

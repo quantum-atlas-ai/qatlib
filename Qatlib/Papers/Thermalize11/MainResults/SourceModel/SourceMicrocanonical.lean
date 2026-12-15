@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelityDefs
-public import Qatlib.Concepts.ReferenceError.DensityToRaw.ChannelTraceContraction
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityDefs
+public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 public import QuantumInfo.ForMathlib.Matrix
 

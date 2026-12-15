@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QSystemSim96.MainResults.FiniteGridComponents
 public import Qatlib.Papers.QSystemSim96.MainResults.SimulationCost
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 
 @[expose] public section
 

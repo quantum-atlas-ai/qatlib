@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PhaseFreshMux
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PhaseFreshSubtract
-public import Qatlib.Concepts.FinitePrecision.ComputableInput.BitRational.Division
+public import Qatlib.Concepts.Execution.Precision.FinitePrecision.ComputableInput.BitRational.Division
 
 @[expose] public section
 

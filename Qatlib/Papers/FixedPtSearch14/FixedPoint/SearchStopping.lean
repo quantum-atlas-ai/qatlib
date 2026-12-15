@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.NativeMinimumConstruction
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.NativeMinimumConstructionDefs
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.SearchStoppingDefs
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.NativeMinimumConstruction
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.NativeMinimumConstructionDefs
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.SearchStoppingDefs
 
 @[expose] public section
 

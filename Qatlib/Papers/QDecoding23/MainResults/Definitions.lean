@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 public import QuantumInfo.Measurements.POVM
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real

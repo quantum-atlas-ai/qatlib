@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.PauliClifford.ExactRank.PauliShadowStatistics
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.ShadowPurityConsumers
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.PauliShadowStatistics
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.ShadowPurityConsumers
 import Mathlib.Tactic
 
 /-!

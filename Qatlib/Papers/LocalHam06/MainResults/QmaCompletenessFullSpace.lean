@@ -9,9 +9,9 @@ module
 public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessNative
 public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessPhysical
 public import Qatlib.Papers.LocalHam06.MainResults.QmaCompletenessPadding
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessNativeBoundary
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessNativeEnergy
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QmaCompletenessEntryBounds
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessNativeBoundary
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessNativeEnergy
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QmaCompletenessEntryBounds
 
 @[expose] public section
 

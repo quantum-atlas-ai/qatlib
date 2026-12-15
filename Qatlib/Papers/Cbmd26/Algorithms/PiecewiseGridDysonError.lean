@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.PiecewiseGridFreeze
-public import Qatlib.Concepts.InteractionEvo.MeanDerivGrid.DysonMeanDerivativeGrid
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.MeanDerivGrid.DysonMeanDerivativeGrid
 
 @[expose] public section
 

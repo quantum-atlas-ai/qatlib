@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeCore.InvFreePhase.Qubitization
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreePhase.Qubitization
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
 
 @[expose] public section
 

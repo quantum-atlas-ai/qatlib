@@ -5,9 +5,9 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument
 public import Mathlib.Data.Finset.Powerset
 
 /-!

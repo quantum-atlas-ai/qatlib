@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ThermalGradient.LocalVariation
+public import Qatlib.Concepts.Dynamics.Thermal.ThermalGradient.LocalVariation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

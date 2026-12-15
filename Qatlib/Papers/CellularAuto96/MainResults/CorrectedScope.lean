@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CellularAuto96.MainResults.ActualEvolution
-public import Qatlib.Concepts.QcaDynamics.PeriodicNoGo.RadiusBound
+public import Qatlib.Concepts.ManyBody.Lattices.QcaDynamics.PeriodicNoGo.RadiusBound
 
 @[expose] public section
 

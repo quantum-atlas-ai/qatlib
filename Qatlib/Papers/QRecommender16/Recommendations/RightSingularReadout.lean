@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.QRecommender16.Recommendations.PhaseReadout
 public import Qatlib.Papers.QRecommender16.Recommendations.ThresholdFlag
 public import Qatlib.Papers.QRecommender16.Recommendations.ThresholdSampling
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 public import Qatlib.Papers.QAlgorithms97.MainResults.PhaseEstimation.ActualDyadicReadout
 public import Qatlib.Papers.QAlgorithms97.MainResults.PhaseEstimation.ActualWindowMass
 

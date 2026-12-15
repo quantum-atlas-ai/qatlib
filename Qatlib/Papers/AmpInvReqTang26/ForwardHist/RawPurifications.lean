@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.ForwardHist.ActualTensor
 public import Qatlib.Papers.AmpInvReqTang26.ForwardHist.ActualNorm
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.BornDomination
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.BornDomination
 
 @[expose] public section
 

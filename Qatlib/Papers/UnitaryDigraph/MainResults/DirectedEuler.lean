@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.GraphDecomp.EulerCover.DirectedTrails
+public import Qatlib.Foundations.Discrete.Graphs.GraphDecomp.EulerCover.DirectedTrails
 public import Qatlib.Papers.UnitaryDigraph.MainResults.Eulerian.Theorem3
 public import Qatlib.Papers.UnitaryDigraph.MainResults.LineRepresentation
 

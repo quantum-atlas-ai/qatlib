@@ -7,12 +7,12 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.OrderedSearch06.LaurentDefs
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.OrderedSearchSDP
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.ExactLaurentProgramIffSDPTransport
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.TiPolynomialCircuit
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.TiPolynomialTransitionKernelTransport
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.TiInvariantProgramCharacterizationTransport
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.TiPolynomialActualAlgorithmTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.OrderedSearchSDP
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.ExactLaurentProgramIffSDPTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.TiPolynomialCircuit
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.TiPolynomialTransitionKernelTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.TiInvariantProgramCharacterizationTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.TiPolynomialActualAlgorithmTransport
 
 @[expose] public section
 

@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.SparseEncoding
-public import Qatlib.Concepts.QRAM.AmplitudeAccess.UnitaryPreparation
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.LocalQFTReadout
-public import Qatlib.Concepts.BlockEncoding.Postselection
+public import Qatlib.Concepts.Execution.Memory.QRAM.AmplitudeAccess.UnitaryPreparation
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.LocalQFTReadout
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
 public import Mathlib.Analysis.Matrix.Spectrum
 
 @[expose] public section

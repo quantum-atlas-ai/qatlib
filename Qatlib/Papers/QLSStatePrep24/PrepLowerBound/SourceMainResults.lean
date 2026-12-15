@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QlsReadoutSpec.PrepLowerBound.InitialStatePrepLowerBoundLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.PrepLowerBound.InitialStatePrepLowerBoundLows
 
 @[expose] public section
 

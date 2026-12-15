@@ -12,7 +12,7 @@ public import Mathlib.Data.Sym.Card
 public import Mathlib.Data.Finset.Sym
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Fintype.Card
-public import Qatlib.Concepts.QmaCompleteness.HistoryHam.QmaCompletenessVerifier
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.HistoryHam.QmaCompletenessVerifier
 
 @[expose] public section
 

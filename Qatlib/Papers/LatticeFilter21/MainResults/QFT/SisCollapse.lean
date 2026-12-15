@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LatticeFilter21.MainResults.Model.Problems
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.CharacterQFT
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.CharacterQFT
 
 @[expose] public section
 

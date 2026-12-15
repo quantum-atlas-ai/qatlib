@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TensorNetwork08.MainResults.StatDefs
-public import Qatlib.Concepts.QueryComplexity.NormObstruction.Lemma33FactorizationToAlgorithmQuan
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.NormObstruction.Lemma33FactorizationToAlgorithmQuan
 
 @[expose] public section
 

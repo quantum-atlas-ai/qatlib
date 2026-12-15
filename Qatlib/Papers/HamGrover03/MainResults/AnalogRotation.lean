@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TimeEvolution.TimeOrderedEvolution
-public import Qatlib.Concepts.LchsSimulation.TimeOrdered.TimeOrderedConsumers
-public import Qatlib.Concepts.WalkSearch.RankOneSpectralSearch
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.TimeOrderedEvolution
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeOrdered.TimeOrderedConsumers
+public import Qatlib.Concepts.Search.Walks.WalkSearch.RankOneSpectralSearch
 public import Qatlib.Papers.AnalogDigital96.MainResults.EvolutionBridge
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 

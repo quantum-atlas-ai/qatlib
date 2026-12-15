@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.InvFFTSU2Ni25.NlfftPipeline.Algorithm1Inve
-public import Qatlib.Concepts.NativeNumerics.NlfftPipeline.NonlinearFourierSU2
+public import Qatlib.Concepts.Execution.Precision.NativeNumerics.NlfftPipeline.NonlinearFourierSU2
 public import Qatlib.Papers.InvFFTSU2Ni25.NlfftPipeline.Algorithm1FiniteInve
 public import Qatlib.Papers.InvFFTSU2Ni25.NlfftPipeline.Lemma22Inve
 

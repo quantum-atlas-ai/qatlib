@@ -15,7 +15,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Qatlib.Concepts.ClassicalTape.TapeCompilation.BitMachineTime
+public import Qatlib.Concepts.Execution.Machines.ClassicalTape.TapeCompilation.BitMachineTime
 
 @[expose] public section
 

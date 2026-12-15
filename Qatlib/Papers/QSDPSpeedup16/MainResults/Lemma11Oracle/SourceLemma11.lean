@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SdpMmwSolver.OracleError.SdpStep2SampledOracle
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.OracleError.SdpStep2SampledOracle
 import Mathlib.Tactic
 
 @[expose] public section

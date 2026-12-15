@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SignalPrimitive.SparseSim.SparseSimCorrectedRestrictedLowc
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.SparseSim.SparseSimCorrectedRestrictedLowc
 
 @[expose] public section
 

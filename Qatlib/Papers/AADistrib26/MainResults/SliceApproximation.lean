@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeSliceContinuity
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeProductSliceCloseness
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeProductSliceMoments
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeSliceContinuity
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeProductSliceCloseness
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeProductSliceMoments
 
 @[expose] public section
 

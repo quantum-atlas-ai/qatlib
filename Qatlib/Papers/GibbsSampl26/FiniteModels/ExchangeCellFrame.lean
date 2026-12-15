@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GibbsSource.SourceForms.FullPauliCoordinates
-public import Qatlib.Concepts.GibbsSource.SourceForms.NormalizedPauli
-public import Qatlib.Concepts.GibbsSource.SourceForms.FullPhysicalSource
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.FullPauliCoordinates
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.NormalizedPauli
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsSource.SourceForms.FullPhysicalSource
 
 @[expose] public section
 

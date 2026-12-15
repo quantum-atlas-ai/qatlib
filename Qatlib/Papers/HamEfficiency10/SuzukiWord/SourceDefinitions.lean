@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QspSimulation.Achievability.MatrixExponentialApproximation
-public import Qatlib.Concepts.TrotterFormula.SuzukiFourth.SuzukiFourthOrder
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.MatrixExponentialApproximation
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.SuzukiFourth.SuzukiFourthOrder
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 

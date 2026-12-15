@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LaurentPolys.ProfileFftBound.CanonicalComplementFFTConsumers
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.ProfileFftBound.CanonicalComplementFFTConsumers
 
 @[expose] public section
 

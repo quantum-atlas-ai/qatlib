@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdversarySrch07.MainResults.OracleLayout
-import Qatlib.Concepts.QueryModelSpace.SpaceTransport.MaskedBitQueries
-import Qatlib.Concepts.QueryComplexity.DegreeMethod.AlphabetAdversary
+import Qatlib.Concepts.Query.Oracles.QueryModelSpace.SpaceTransport.MaskedBitQueries
+import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.AlphabetAdversary
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PolynomialCalc.ChebyshevScale
+public import Qatlib.Concepts.Linear.Transforms.PolynomialCalc.ChebyshevScale
 
 @[expose] public section
 

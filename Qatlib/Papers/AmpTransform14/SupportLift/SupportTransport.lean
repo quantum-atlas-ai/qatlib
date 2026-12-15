@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AbelianDecoders.FourierSupport.SparseFourierSupport
-public import Qatlib.Concepts.AmpTransform.ErrorStream.ConditionalAmplifiedNoiseConsumers
-public import Qatlib.Concepts.AmpTransform.NoiseEnvelope.AmplifiedProgression
+public import Qatlib.Concepts.Algebraic.HiddenStructure.AbelianDecoders.FourierSupport.SparseFourierSupport
+public import Qatlib.Concepts.Search.Amplitude.AmpTransform.ErrorStream.ConditionalAmplifiedNoiseConsumers
+public import Qatlib.Concepts.Search.Amplitude.AmpTransform.NoiseEnvelope.AmplifiedProgression
 
 @[expose] public section
 

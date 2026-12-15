@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
 public import Qatlib.Papers.QLearningGeom03.MainResults.AmplitudeAmplification
 
 @[expose] public section

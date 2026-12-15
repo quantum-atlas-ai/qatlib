@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.TwoLevelLower
-public import Qatlib.Concepts.SpectralFilter.BusySpectrum.BipartiteDiscriminantSpectrum
+public import Qatlib.Concepts.Search.Walks.WalkSearch.TwoLevelLower
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.BusySpectrum.BipartiteDiscriminantSpectrum
 public import Qatlib.Papers.QWalkSpectra04.WalkDefinition.SzegedyDefOneQuantizedWalkDefs
 
 @[expose] public section

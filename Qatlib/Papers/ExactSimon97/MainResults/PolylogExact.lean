@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeCore.AmplifyCore.Theorem4QuadraticSpeedupWithKnownAQuan
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.AmplifyCore.Theorem4QuadraticSpeedupWithKnownAQuan
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 import Mathlib.Tactic
-public import Qatlib.Concepts.TrotterFormula.RecursiveSuzuki.RecursiveSuzukiConsumers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.RecursiveSuzuki.RecursiveSuzukiConsumers
 public import Qatlib.Papers.TrotterError19.MainResults.SourceModel
 
 @[expose] public section

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QWalkGraphs00.MainResults.Cayley
 public import Qatlib.Papers.QWalkGraphs00.MainResults.Cycle.CycleWalk
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Tactic.FinCases
 

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuantumGibbs.DetailedBalance.QuantumDetailedBalance
-public import Qatlib.Concepts.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceFixedPointQuan
-public import Qatlib.Concepts.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceCriterionQuan
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.DetailedBalance.QuantumDetailedBalance
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceFixedPointQuan
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.DetailedBalance.QuantumDetailedBalanceCriterionQuan
 
 @[expose] public section
 

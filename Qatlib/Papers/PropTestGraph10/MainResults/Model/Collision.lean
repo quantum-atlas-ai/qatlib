@@ -9,7 +9,7 @@ module
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.Complexity
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.Complexity
 
 @[expose] public section
 

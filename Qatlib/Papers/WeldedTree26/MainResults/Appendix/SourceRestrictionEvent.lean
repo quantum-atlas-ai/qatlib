@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.InstrumentCore.Measurement.Basic
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Analysis.Complex.Basic
 

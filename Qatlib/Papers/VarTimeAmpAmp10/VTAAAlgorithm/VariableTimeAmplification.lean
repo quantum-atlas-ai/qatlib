@@ -14,8 +14,8 @@ public import Qatlib.Papers.VarTimeAmpAmp10.StopModel.CascadePrefixTransportVari
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.RecordDrivenVariableTimeAlgorithmVari
 public import Qatlib.Papers.VarTimeAmpAmp10.Estimate.EstimateSandwichVari
 public import Qatlib.Papers.VarTimeAmpAmp10.StopModel.AverageStopTailBoundVari
-public import Qatlib.Concepts.QlsReadoutSpec.PrepLowerBound.InitialStatePrepLowerBoundLows
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.PrepLowerBound.InitialStatePrepLowerBoundLows
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.VariableTimeAmplificationAnswers
 public import Qatlib.Papers.VarTimeAmpAmp10.VTAAAlgorithm.VariableTimeAmpCounterexamples
 public import Qatlib.Papers.VarTimeAmpAmp10.CoherentAA.TightAASuccessBound

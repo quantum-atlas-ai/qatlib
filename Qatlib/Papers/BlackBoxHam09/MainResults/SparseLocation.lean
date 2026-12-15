@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.BlackBoxHam09.MainResults.Model.BlackBoxHamModel
-import Qatlib.Concepts.CircuitLang.WirePerm
+import Qatlib.Concepts.Circuit.Words.CircuitLang.WirePerm
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Logic.Equiv.Fintype

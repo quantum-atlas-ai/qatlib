@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ElemDistinct17.MainResults.ReducedSubspace
-public import Qatlib.Concepts.WalkFind.WalkSpectrum.JohnsonPhaseAsymptoticQuan
+public import Qatlib.Concepts.Search.Finding.WalkFind.WalkSpectrum.JohnsonPhaseAsymptoticQuan
 public import Mathlib.Algebra.Order.Round
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 

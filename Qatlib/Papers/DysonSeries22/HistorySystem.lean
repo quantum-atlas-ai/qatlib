@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.TimeEvolution.DysonError.HistorySolver
+public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.DysonError.HistorySolver
 public import Qatlib.Papers.DysonSeries22.TimeSteps
 public import Qatlib.Papers.DysonSeries22.HistoryReadout
 

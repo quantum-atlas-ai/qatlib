@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PurifyLearn24.MainResults.PurityReadout
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.ShadowPurityConsumers
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.ShadowPurityConsumers
 public import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity

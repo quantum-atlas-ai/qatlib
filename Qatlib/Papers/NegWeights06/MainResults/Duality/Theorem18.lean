@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversarySdpDuality
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversarySdpDuality
 
 @[expose] public section
 

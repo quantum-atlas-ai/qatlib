@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.QRAMModel.TruncatedDataStructureBadMass
+public import Qatlib.Concepts.Search.Finding.WalkFind.QRAMModel.TruncatedDataStructureBadMass
 public import Qatlib.Papers.AADistrib26.MainResults.DecisionTreeDerandomization
 
 /-!

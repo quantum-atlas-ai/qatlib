@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TranscorrChem20.MainResults.ImaginaryTime.MatrixEvolution
-public import Qatlib.Concepts.ImaginaryFlow.Normalize
+public import Qatlib.Concepts.Dynamics.StateDynamics.ImaginaryFlow.Normalize
 
 @[expose] public section
 

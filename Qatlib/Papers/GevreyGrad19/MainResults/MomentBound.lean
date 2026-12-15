@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GevreyGrad19.MainResults.Model.GevreyGradDefinitions
-public import Qatlib.Concepts.GradientOracle.CentralDiff.CentralDifferencePowerSumBoundOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.CentralDiff.CentralDifferencePowerSumBoundOpti
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring

@@ -6,7 +6,7 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.NativeNumerics.NlfftPipeline.NonlinearFourierSU2
+public import Qatlib.Concepts.Execution.Precision.NativeNumerics.NlfftPipeline.NonlinearFourierSU2
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false

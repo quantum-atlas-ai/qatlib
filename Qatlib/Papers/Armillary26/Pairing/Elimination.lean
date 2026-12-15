@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CodeCert.PermBlocks.Rank
+public import Qatlib.Concepts.Coding.Codes.CodeCert.PermBlocks.Rank
 import Mathlib.Data.Fintype.BigOperators
 
 @[expose] public section

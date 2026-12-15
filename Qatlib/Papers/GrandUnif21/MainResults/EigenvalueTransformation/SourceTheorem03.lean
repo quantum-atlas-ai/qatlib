@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SignalPrimitive.HermitianQSVT
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.Realization
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.OperatorResponse
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.PhaseSynthesis
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.HermitianQSVT
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.Realization
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.OperatorResponse
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.PhaseSynthesis
 
 @[expose] public section
 

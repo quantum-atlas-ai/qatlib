@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.NativeRecords.RawCurrentRecords
-public import Qatlib.Concepts.SpinorSampling.FiniteExecution.ElementaryReadout
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.NativeRecords.RawCurrentRecords
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.FiniteExecution.ElementaryReadout
 
 @[expose] public section
 

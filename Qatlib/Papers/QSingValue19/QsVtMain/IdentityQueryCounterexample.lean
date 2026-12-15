@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QsvtCore.QueryLowerBound.ScalarSignalQueryBounds
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QueryLowerBound.ScalarSignalQueryBounds
 
 @[expose] public section
 

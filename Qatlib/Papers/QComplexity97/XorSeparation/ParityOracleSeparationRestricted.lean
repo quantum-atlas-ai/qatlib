@@ -6,14 +6,14 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UniformBqp.BvParityBound.ParityClassicalLowerBound
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Concepts.UniformBqp.BvParityBound.ParityOracleSeparationRestricted
-public import Qatlib.Concepts.UniformBqp.BvParityBound.ParityOracleSeparationRestrictedDefs
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Query.Classes.UniformBqp.BvParityBound.ParityClassicalLowerBound
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Concepts.Query.Classes.UniformBqp.BvParityBound.ParityOracleSeparationRestricted
+public import Qatlib.Concepts.Query.Classes.UniformBqp.BvParityBound.ParityOracleSeparationRestrictedDefs
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
 
 @[expose] public section
 

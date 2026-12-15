@@ -6,7 +6,7 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.ExactRank.StabilizerRank
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.StabilizerRank
 
 @[expose] public section
 open Qatlib.Foundations.BornMetrics.EventProbability Qatlib.Foundations.InstrumentCore.Measurement Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement Qatlib.Concepts.PauliClifford.ExactRank Qatlib.Concepts.PauliClifford.ExactRank.StabilizerRank Qatlib.Foundations.PureStateMath.BornBridge Qatlib.Foundations.PureStateMath Qatlib.Foundations.PureStateMath.Reflection Qatlib.Foundations.QueryWordCore.Circuit

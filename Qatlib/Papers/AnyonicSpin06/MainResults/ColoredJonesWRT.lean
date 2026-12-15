@@ -18,7 +18,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.FieldSimp
-public import Qatlib.Concepts.SqEstimation.TraceBilinear
+public import Qatlib.Concepts.Linear.Sketches.SqEstimation.TraceBilinear
 
 @[expose] public section
 

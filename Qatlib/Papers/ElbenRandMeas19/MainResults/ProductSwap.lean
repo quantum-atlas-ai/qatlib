@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ElbenRandMeas19.MainResults.SymbolSwap
-import Qatlib.Concepts.MonteCarloMean.FinDistBounds.ProjectiveMoment
+import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.ProjectiveMoment
 
 /-!
 # Product swap moments

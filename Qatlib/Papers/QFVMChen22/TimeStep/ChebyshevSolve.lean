@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.Linearization
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.PrepareUnitary
-public import Qatlib.Concepts.PolynomialCalc.QubitizedPower
-public import Qatlib.Concepts.WalkSearch.Spectral.Approximation
-public import Qatlib.Foundations.MatrixAlgebra.HermitianLift
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.PrepareUnitary
+public import Qatlib.Concepts.Linear.Transforms.PolynomialCalc.QubitizedPower
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Spectral.Approximation
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.HermitianLift
 public import Qatlib.Papers.LinearSystems15.MainResults.Reciprocal.ChebyshevReciprocal
 
 @[expose] public section

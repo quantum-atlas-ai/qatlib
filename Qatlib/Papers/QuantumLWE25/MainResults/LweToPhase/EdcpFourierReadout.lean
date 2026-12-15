@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FourierRecovery.ModularFourier.FiniteHarmonic.State
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.ModularFourier.FiniteHarmonic.State
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
 @[expose] public section

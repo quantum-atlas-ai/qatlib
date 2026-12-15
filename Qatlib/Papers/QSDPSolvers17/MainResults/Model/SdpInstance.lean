@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Concepts.MatrixWeights.WeightsCore
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Concepts.Optimization.Semidefinite.MatrixWeights.WeightsCore
 
 @[expose] public section
 

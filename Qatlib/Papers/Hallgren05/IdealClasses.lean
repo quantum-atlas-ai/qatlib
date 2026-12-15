@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FiniteLatticeIO.GridBounds
-public import Qatlib.Concepts.FiniteLatticeIO.RelationSmith
+public import Qatlib.Concepts.Algebraic.Arithmetic.FiniteLatticeIO.GridBounds
+public import Qatlib.Concepts.Algebraic.Arithmetic.FiniteLatticeIO.RelationSmith
 public import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.Tactic.Abel
 

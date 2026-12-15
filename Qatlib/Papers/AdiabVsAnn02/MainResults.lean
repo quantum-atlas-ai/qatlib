@@ -184,7 +184,7 @@ public import Mathlib.Topology.Neighborhoods
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.UniformSpace.Defs
-public import Qatlib.Concepts.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
+public import Qatlib.Concepts.Dynamics.Thermal.GibbsMetropolis.RationalBath.DiagonalMetropolisKernel
 
 @[expose] public section
 

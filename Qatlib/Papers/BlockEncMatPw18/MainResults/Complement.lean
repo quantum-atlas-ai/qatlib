@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.CoordinateFiber
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.BlockRobustness
-public import Qatlib.Foundations.MatrixGeometry.BranchUnitary.Defs
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.CoordinateFiber
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.BlockRobustness
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.BranchUnitary.Defs
 public import Mathlib.Logic.Equiv.Prod
 
 @[expose] public section

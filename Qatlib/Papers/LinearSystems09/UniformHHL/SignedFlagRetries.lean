@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HhlAlgorithms.UniformHHL.OffGridSignedHHL
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.UniformHHL.OffGridSignedHHL
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

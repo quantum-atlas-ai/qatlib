@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.GramRealization.GramQueryRealization
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GramRealization.GramQueryRealization
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.ConjugateExterior
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.ConjugateRouting
 

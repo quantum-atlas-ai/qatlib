@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum

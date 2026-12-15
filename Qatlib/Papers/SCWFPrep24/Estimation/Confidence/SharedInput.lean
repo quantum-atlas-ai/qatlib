@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.NativeRecords.SharedCopyPhases
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.NativeRecords.SharedCopyPhases
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.Checkerboard
 
 @[expose] public section

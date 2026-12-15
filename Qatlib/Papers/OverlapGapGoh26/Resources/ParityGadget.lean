@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.TensorDiff
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.TensorDiff
 public import Qatlib.Papers.OverlapGapGoh26.Resources.IndependentFaults
 public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Complex.Trigonometric

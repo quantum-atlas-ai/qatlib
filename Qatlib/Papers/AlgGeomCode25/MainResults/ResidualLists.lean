@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Foundations.FiniteCounts.SubsetIncidence.UniformPermutation
+public import Qatlib.Foundations.Math.Combinatorics.FiniteCounts.SubsetIncidence.UniformPermutation
 import Mathlib.Tactic
 
 /-!

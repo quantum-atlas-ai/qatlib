@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ContourMatFun21.MainResults.Inverse.InverseExtension
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.AncillaErrorLaws
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.AncillaErrorLaws
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!

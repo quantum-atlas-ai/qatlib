@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.NativeQuantumMachineDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.NativeQuantumMachineDefs
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 
 @[expose] public section

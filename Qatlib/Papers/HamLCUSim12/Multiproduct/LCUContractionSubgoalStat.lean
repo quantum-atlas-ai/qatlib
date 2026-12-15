@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
 
 @[expose] public section
 

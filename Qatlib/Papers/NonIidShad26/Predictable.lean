@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsDefs
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.MeasurementStatisticsDefs
 import Mathlib.Tactic.Ring
 
 /-!

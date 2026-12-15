@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeCore.PhaseEstimation.Theorem11Quan
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PhaseEstimation.Theorem11Quan
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 

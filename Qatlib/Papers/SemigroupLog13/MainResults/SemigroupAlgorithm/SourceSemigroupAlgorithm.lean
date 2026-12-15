@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SemigroupLog13.MainResults.SemigroupCore.SourceSemigroupCore
-public import Qatlib.Concepts.ResourceBounds.AsymBounds.ResourceBounds
-public import Qatlib.Foundations.PureStateMath.BornBridge.BornDistribution
+public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.ResourceBounds
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.BornDistribution
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DihedralHSP04.MainResults.CombinationCorrectness
-public import Qatlib.Concepts.HspRecovery.RecordExtract.DihedralSummandExtraction
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.RecordExtract.DihedralSummandExtraction
 
 /-!
 # Modular subset-sum measurement in the dihedral sieve

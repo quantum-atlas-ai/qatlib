@@ -10,8 +10,8 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
-public import Qatlib.Concepts.TimeEvolution.TimeOrderedEvolution
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.TimeOrderedEvolution
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

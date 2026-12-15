@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.TimeEvolution.DysonPropagator.ContractiveDuhamel
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.DysonPropagator.ContractiveDuhamel
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic

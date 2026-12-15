@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HybridQuery26.QueryModel.ClassificationLowerBound
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryLowerBounds
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceQueryLowerBounds
 
 @[expose] public section
 

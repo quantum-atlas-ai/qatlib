@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.QueryCostBridge
-public import Qatlib.Concepts.SignalPrimitive.HermitianQSVT
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.HermitianQSVT
 public import Mathlib.Analysis.Matrix.Order
 
 @[expose] public section

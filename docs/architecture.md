@@ -27,9 +27,11 @@
 
 为了在大型形式化库中保持清晰的命名空间与较小的编译扇出，目录与模块遵循以下组织规范：
 
-- **严格 `UpperCamelCase` 模块路径**：所有目录与 `.lean` 文件名均采用大驼峰命名（如 `Qatlib/Concepts/QsvtCore/`、`Qatlib/Papers/GroverSearch96/`），不包含下划线或编号前缀。
+- **严格 `UpperCamelCase` 模块路径**：所有目录与 `.lean` 文件名均采用大驼峰命名（如 `Qatlib/Concepts/Linear/Transforms/QsvtCore/`、`Qatlib/Papers/GroverSearch96/`），不包含下划线或编号前缀。
 - **定义与证明按主题拆分**：在多文件子目录中，核心数据结构与模型定义通常置于 `Defs.lean`、`*Defs.lean` 或 `Basic.lean` 中，专题引理按数学子主题拆分为独立模块，论文的核心结论定理汇总于 `MainResults/` 子目录下，避免单文件过大。
 - **按需导入叶模块**：`Qatlib.Foundations`、`Qatlib.Concepts`、`Qatlib.Papers` 为目录层级前缀；库内与下游模块推荐按需精确导入具体叶模块（如 `import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence`），仅在需要全库符号时导入顶层聚合入口 `import Qatlib`。
+
+共享模块按 `依赖层.大类.专题.对象` 组织，按需细分操作和证明。论文目录保留文献键。迁移时按[导入对照表](module-moves.tsv)替换叶模块的导入，声明全名和命名空间保持稳定。一个数学对象可以有多种表示，也可以横跨两个共享层。
 
 ### 独立页面更新
 

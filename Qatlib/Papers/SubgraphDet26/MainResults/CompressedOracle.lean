@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.SubgraphDet26.MainResults.GraphModel
 public import Qatlib.Papers.SubgraphDet26.MainResults.CertificateSearch
-public import Qatlib.Concepts.CompressedQuery.CompressOracle.CompressedOracle
+public import Qatlib.Concepts.Query.Oracles.CompressedQuery.CompressOracle.CompressedOracle
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 
 @[expose] public section

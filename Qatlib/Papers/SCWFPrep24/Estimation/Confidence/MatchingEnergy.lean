@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.PriorMoments
-public import Qatlib.Concepts.SketchArith.SketchBuild.FiniteBoundedDifferences
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.FiniteBoundedDifferences
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.WeakPromise
-public import Qatlib.Concepts.SpinorSampling.NativeRecords.CountCohorts
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.NativeRecords.CountCohorts
 
 @[expose] public section
 

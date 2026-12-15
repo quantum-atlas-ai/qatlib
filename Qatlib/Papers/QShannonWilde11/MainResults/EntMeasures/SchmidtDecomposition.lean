@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.Entanglement
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.Entanglement
 
 @[expose] public section
 

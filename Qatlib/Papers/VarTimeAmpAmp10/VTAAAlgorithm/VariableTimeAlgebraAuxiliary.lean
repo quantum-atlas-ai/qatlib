@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.VarTimeAmpAmp10.CoherentAA.VariableTimeAmplificationDefs
-public import Qatlib.Concepts.QlsReadoutSpec.BlockPrecond.OptimalCoefficientBlockEncodingStat
-public import Qatlib.Concepts.QlsReadoutSpec.BlockPrecond.BlockPrecondCorrectedSubgoalStat
-public import Qatlib.Concepts.QlsReadoutSpec.BlockPrecond.OptimalCoefficientBlockEncodingLows
-public import Qatlib.Concepts.QlsReadoutSpec.BlockPrecond.BlockPrecondCorrectedSubgoalLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.BlockPrecond.OptimalCoefficientBlockEncodingStat
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.BlockPrecond.BlockPrecondCorrectedSubgoalStat
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.BlockPrecond.OptimalCoefficientBlockEncodingLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.BlockPrecond.BlockPrecondCorrectedSubgoalLows
 
 @[expose] public section
 

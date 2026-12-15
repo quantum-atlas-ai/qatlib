@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.RandCompiler19.ControlledDrift
-public import Qatlib.Concepts.RandCompile.ChannelBudget.FiniteDiamondQdriftCore
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ChannelBudget.FiniteDiamondQdriftCore
 
 @[expose] public section
 

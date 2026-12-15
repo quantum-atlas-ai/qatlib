@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QSDPSpeedup16.MainResults.Lemma16Gibbs.SourceLemma16
-public import Qatlib.Concepts.SdpMmwSolver.OracleError.SdpSparsificationGibbsError
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.OracleError.SdpSparsificationGibbsError
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section

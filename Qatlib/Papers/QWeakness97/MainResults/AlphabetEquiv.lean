@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LocalMachine.LocalTransport.LocalMachineDefs
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.LocalMachineDefs
 public import Mathlib.Logic.Equiv.Basic
 
 @[expose] public section

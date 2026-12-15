@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QLinearODE17.TaylorAnalysis.TaylorODESystem
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.SparseOverlapEncoding
-public import Qatlib.Concepts.QsvtCore.LinearSystems.FiniteInversePhaseConsumers
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.SparseOverlapEncoding
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.LinearSystems.FiniteInversePhaseConsumers
 
 @[expose] public section
 

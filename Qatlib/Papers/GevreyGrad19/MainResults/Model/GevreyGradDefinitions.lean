@@ -20,7 +20,7 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Qatlib.Concepts.GradientOracle.CentralDiff.CentralDifferenceExactnessOpti
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.CentralDiff.CentralDifferenceExactnessOpti
 
 @[expose] public section
 

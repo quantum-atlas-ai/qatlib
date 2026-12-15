@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.DegreeVariableDependence
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.DegreeVariableDependence
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

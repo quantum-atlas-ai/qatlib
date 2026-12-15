@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import QuantumInfo.ForMathlib.Matrix
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Data.ZMod.Basic

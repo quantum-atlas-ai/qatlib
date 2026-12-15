@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PolyMethod01.SymDegree.SymmetricBandCost
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.OrAndSearchUpper
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.OrAndSearchUpper
 public import Qatlib.Papers.PolyMethod01.MajorityBounds.MajorityExactDegree
 
 @[expose] public section

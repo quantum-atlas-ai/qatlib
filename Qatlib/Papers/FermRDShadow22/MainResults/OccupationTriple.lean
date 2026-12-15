@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FermionAlgebra.CarJordanWigner.OrbitalPairDensity
-public import Qatlib.Foundations.BooleanEnergy.QuboForms.Hamiltonian
+public import Qatlib.Concepts.ManyBody.Particles.FermionAlgebra.CarJordanWigner.OrbitalPairDensity
+public import Qatlib.Foundations.Math.Boolean.BooleanEnergy.QuboForms.Hamiltonian
 import Mathlib.Tactic.NormNum
 
 /-!

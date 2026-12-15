@@ -20,9 +20,9 @@ public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Logic.Relation
 import Mathlib.Tactic
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude
 
 @[expose] public section
 

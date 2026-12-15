@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.TaylorDiscardSegment
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.ResetDiscardDefinitions
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.TaylorDiscardSegment
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.ResetDiscardDefinitions
 
 @[expose] public section
 

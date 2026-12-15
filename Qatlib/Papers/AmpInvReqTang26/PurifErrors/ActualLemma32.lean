@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.PurificationErrors
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PurificationErrors
 
 @[expose] public section
 

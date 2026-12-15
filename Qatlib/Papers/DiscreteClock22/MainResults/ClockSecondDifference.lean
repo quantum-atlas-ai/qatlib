@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockTransport
-public import Qatlib.Foundations.PhaseGeometry.PhaseTaylor
+public import Qatlib.Foundations.Operator.Norms.PhaseGeometry.PhaseTaylor
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity

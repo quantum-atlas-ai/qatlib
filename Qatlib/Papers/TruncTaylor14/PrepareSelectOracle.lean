@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TruncTaylor14.PrepareSelectCount
-public import Qatlib.Concepts.CircuitLang.XorOracle
-public import Qatlib.Concepts.CircuitLang.WordOps
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.XorOracle
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.WordOps
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

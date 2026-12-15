@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QPCAAssume18.ClassicalPca.NativeSpectrum
 public import Qatlib.Papers.QPCAAssume18.ClassicalPca.LiftResidual
-public import Qatlib.Foundations.MatrixAlgebra.SpectralPerturb
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.SpectralPerturb
 
 @[expose] public section
 

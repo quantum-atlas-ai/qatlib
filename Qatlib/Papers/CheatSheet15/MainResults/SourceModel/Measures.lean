@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CheatSheet15.MainResults.SourceModel
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude
 public import Mathlib.Order.Lattice.Nat
 
 @[expose] public section

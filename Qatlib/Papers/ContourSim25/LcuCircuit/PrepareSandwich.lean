@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.LCU
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Linear.Access.Lcu.PrepareSelect
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 
 @[expose] public section
 /-!

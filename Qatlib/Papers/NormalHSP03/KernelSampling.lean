@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Qatlib.Concepts.HspRecovery.CosetProjector.FixedSubspaces
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CosetProjector.FixedSubspaces
 import Mathlib.Tactic.Linarith
 
 /-!

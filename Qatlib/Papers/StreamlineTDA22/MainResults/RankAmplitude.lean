@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
 public import Qatlib.Papers.StreamlineTDA22.ProjectorWord.OverlapReadout
 public import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic.Linarith

@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.BiasedFourier.ActualOverlap
 public import Qatlib.Papers.AmpInvReqTang26.RootLaws.Lemma23
-public import Qatlib.Foundations.MatrixAlgebra.TorusMoments.RootMoments
-public import Qatlib.Foundations.MatrixAlgebra.FrameProject.TensorErrors
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.TorusMoments.RootMoments
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.FrameProject.TensorErrors
 
 @[expose] public section
 

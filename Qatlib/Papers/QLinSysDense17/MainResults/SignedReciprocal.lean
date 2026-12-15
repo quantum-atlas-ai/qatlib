@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QLinSysDense17.MainResults.QsveCore
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.ScaleEightCoherentAmplification
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.ScaleEightCoherentAmplification
 
 @[expose] public section
 

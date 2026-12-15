@@ -19,8 +19,8 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
 
 @[expose] public section
 

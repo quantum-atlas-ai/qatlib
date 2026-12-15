@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkSearch.Primitives.VerifiedReductions
-public import Qatlib.Concepts.WalkSearch.WalkAlgorithms.MonotoneCertificateCor3
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Primitives.VerifiedReductions
+public import Qatlib.Concepts.Search.Walks.WalkSearch.WalkAlgorithms.MonotoneCertificateCor3
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Qatlib.Concepts.WalkSearch.WalkAlgorithms.Th5NumericPolylogQuan
+import Qatlib.Concepts.Search.Walks.WalkSearch.WalkAlgorithms.Th5NumericPolylogQuan
 import Mathlib.Data.Fin.SuccPred
 import Mathlib.Data.Fin.Tuple.Basic
 

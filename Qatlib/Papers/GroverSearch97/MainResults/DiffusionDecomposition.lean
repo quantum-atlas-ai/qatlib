@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Reflection.Basic
-public import Qatlib.Concepts.SearchStopping.KnownCount.Theorem1
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.Basic
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Theorem1
 
 @[expose] public section
 

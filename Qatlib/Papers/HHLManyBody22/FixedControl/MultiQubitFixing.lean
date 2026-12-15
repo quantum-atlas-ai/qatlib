@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Filter

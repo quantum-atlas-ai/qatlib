@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.BQPvsPHRaz18.OracleSep.ScoreExpectations
 public import Qatlib.Papers.QAlgorithms97.MainResults.OracleInterfaces
-public import Qatlib.Foundations.MatrixGeometry.BranchUnitary.Defs
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.BranchUnitary.Defs
 
 @[expose] public section
 

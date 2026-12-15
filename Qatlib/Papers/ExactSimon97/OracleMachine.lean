@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitLang.XorOracle
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.XorOracle
 public import Mathlib.Data.Fintype.Pi
 
 @[expose] public section

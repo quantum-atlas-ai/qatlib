@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HamEfficiency10.SuzukiWord.SourceDefinitions
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterLowerBoundFamily
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterLowerBoundFamily
 
 @[expose] public section
 

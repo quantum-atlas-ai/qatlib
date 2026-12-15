@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QDataFit12.SparseHHL.DataFittingDefs
-public import Qatlib.Concepts.AmpTransform.LegendreWindow.LegendreCompleteWindow
+public import Qatlib.Concepts.Search.Amplitude.AmpTransform.LegendreWindow.LegendreCompleteWindow
 
 @[expose] public section
 

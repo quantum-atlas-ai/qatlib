@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ChannelStructureStinespring
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ChannelStructureStinespring
 
 @[expose] public section
 

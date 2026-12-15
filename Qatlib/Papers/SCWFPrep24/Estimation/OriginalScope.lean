@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.Retained.LowSpinOriginal
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.LowSpinOriginal
 
 @[expose] public section
 

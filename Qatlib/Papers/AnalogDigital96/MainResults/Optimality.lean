@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.ContinuousAdv
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.ContinuousAdv
 
 @[expose] public section
 

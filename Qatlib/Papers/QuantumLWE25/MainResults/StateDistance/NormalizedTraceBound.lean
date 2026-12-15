@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QuantumLWE25.MainResults.SourceModel
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.PureStateOverlap
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.PureStateOverlap
 public import Mathlib.Analysis.Normed.Module.Normalize
 
 @[expose] public section

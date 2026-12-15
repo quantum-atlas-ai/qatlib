@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.FullLossNuisance
-public import Qatlib.Concepts.SpinorSampling.Retained.LowSpinAccounting
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.LowSpinAccounting
 public import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 

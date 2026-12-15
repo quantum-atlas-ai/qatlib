@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.BinHistoryUncompute
-public import Qatlib.Concepts.QRAM.SignedReadout.Calibration
-public import Qatlib.Concepts.QRAM.SignedReadout.EmbeddedReference
-public import Qatlib.Concepts.QRAM.SignedReadout.BornReadoutStability
-public import Qatlib.Concepts.QRAM.SignedReadout.InterferenceStability
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.Calibration
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.EmbeddedReference
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.BornReadoutStability
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.InterferenceStability
 
 @[expose] public section
 

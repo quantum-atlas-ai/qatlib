@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.Equation11Simu
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Equation11Simu
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
 
 @[expose] public section
 

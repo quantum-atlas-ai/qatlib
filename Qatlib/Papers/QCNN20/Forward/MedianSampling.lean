@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QCNN20.Forward.ActivationSampling
 public import Qatlib.Papers.QCNN20.Forward.MedianActivation
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.HybridError
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.HybridError
 
 @[expose] public section
 

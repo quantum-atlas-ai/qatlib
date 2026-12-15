@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SignalPrimitive.GridGradient.Basic
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.GridGradient.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Tactic.Ring

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpectralGap11.MainResults.SourceTheorem1GapAmplification
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 
 /-!
 # A constant-term frustration-free search family

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.Tree
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.Tree
 
 @[expose] public section
 

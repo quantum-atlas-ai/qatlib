@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MultistepODE.ClockSystem.Recurrence
+public import Qatlib.Concepts.Dynamics.Equations.MultistepODE.ClockSystem.Recurrence
 public import Qatlib.Papers.HighOrderODE10.MainResults.SourceModel
 
 @[expose] public section

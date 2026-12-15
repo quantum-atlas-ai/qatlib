@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.FastMixing26.MainResults.Definitions.SourceDefinitions
-public import Qatlib.Foundations.DirichletForm.KmsDirichlet.Basic
+public import Qatlib.Foundations.Discrete.Spectra.DirichletForm.KmsDirichlet.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 @[expose] public section

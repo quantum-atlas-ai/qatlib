@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeBounds.Theorem1DegreeLeLambdaSqDegr
-public import Qatlib.Concepts.QueryComplexity.DegreeBounds.Theorem3DegreeLeQueryCountSqDegr
-public import Qatlib.Concepts.QueryComplexity.DegreeBounds.Lemma9LambdaLeQueryCountRestrictedDegr
-public import Qatlib.Concepts.QueryComplexity.DegreeBounds.Lemma26F2DegreeLeDegreeDegr
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeBounds.Theorem1DegreeLeLambdaSqDegr
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeBounds.Theorem3DegreeLeQueryCountSqDegr
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeBounds.Lemma9LambdaLeQueryCountRestrictedDegr
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeBounds.Lemma26F2DegreeLeDegreeDegr
 
 @[expose] public section
 

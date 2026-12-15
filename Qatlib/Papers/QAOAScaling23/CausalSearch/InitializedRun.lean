@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOAScaling23.CausalSearch.Risk
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.FiniteDraw
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.FiniteDraw
 
 @[expose] public section
 

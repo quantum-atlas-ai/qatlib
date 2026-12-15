@@ -6,8 +6,8 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.WalshMoment.Forrelation.QmaVerifierSpectralForrelationStat
-public import Qatlib.Concepts.QmaCompleteness.HistoryHam.SpectralForrelation
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.QmaVerifierSpectralForrelationStat
+public import Qatlib.Concepts.Query.Classes.QmaCompleteness.HistoryHam.SpectralForrelation
 
 @[expose] public section
 open Qatlib.Concepts.QmaCompleteness.WitnessSampler Qatlib.Concepts.QmaCompleteness.WitnessSampler.SeparatingQMAFromQCMAWithAClassicalOracle2025 Qatlib.Concepts.WalshMoment.Forrelation Qatlib.Foundations.BornMetrics.EventProbability Qatlib.Foundations.InstrumentCore.Measurement Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement Qatlib.Foundations.PureStateMath.BornBridge Qatlib.Foundations.PureStateMath Qatlib.Foundations.PureStateMath.Reflection Qatlib.Foundations.QueryWordCore.Circuit Qatlib.Concepts.QueryWordCore.QueryMachinery

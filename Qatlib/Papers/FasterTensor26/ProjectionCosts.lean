@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuarticBosons.QuarticHamilton
+public import Qatlib.Concepts.ManyBody.Particles.QuarticBosons.QuarticHamilton
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.Linarith

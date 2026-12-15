@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.Cbmd26.Algorithms.SeparateOracleBridge
 public import Qatlib.Papers.Cbmd26.Algorithms.RegisterLCUBridge
 public import Qatlib.Papers.Cbmd26.Algorithms.ControlledAccessBridge
-public import Qatlib.Concepts.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
+public import Qatlib.Concepts.Linear.Transforms.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
 
 @[expose] public section
 

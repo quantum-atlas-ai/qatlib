@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MonitoredShad23.ShadowChannel
-import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegisters
+import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegisters
 
 /-!
 # Two-replica formula for the monitored shadow channel

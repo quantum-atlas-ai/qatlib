@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MeasureOnly00.TeleportBound.MeasurementPatternsDefs
-public import Qatlib.Concepts.QuditTeleport.ResourceIff.Eq9ResourceTeleportationTele
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.PureToMixedConditional
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.ResourceIff.Eq9ResourceTeleportationTele
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.PureToMixedConditional
 
 @[expose] public section
 

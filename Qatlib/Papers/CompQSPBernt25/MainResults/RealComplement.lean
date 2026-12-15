@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LaurentPolys.BoundaryCanon.ZeroMarginCanonicalComplementComp
-public import Qatlib.Concepts.LaurentPolys.BoundaryCanon.DeflatedSchwarzAndFilterComp
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.BoundaryCanon.ZeroMarginCanonicalComplementComp
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.BoundaryCanon.DeflatedSchwarzAndFilterComp
 
 @[expose] public section
 

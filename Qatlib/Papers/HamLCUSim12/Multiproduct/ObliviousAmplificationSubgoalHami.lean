@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HamLCUSim12.Multiproduct.ObliviousAmplificationSubgoalStat
-public import Qatlib.Concepts.AmplitudeCore.InvFreePhase.Qubitization
-public import Qatlib.Concepts.BlockEncoding.LinearCombination
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.InvFreePhase.Qubitization
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
 
 @[expose] public section
 

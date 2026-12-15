@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AnalogShadows23.TomographicEnsemble
-public import Qatlib.Foundations.FiniteStats.BornEstimator.EffectNormalize
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.EffectNormalize
 
 /-!
 # First moment of the ancilla readout ensemble

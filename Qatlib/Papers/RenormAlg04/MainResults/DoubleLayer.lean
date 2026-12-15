@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PepsTransfer.OpenGridPeps.Defs
+public import Qatlib.Concepts.ManyBody.Networks.PepsTransfer.OpenGridPeps.Defs
 
 @[expose] public section
 

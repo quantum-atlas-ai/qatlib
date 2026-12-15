@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TruncTaylor14.ResetDiscard.Equation15Bridge.SourceEquation15
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 

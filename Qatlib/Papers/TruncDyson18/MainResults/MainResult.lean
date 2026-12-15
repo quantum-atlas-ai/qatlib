@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.TruncDyson18.MainResults.SourceParameters
 public import Qatlib.Papers.TruncDyson18.MainResults.TruncationBudget
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

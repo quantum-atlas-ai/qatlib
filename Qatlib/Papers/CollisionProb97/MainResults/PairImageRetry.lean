@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
 public import Qatlib.Papers.CollisionProb97.MainResults.AcceptedImageRetry
 public import Qatlib.Papers.CollisionProb97.MainResults.ReturningStages
 

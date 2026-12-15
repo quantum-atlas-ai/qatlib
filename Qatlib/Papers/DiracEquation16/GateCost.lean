@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ResourceBounds.AsymBounds.ResourceBoundsRefinedDefs
+public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.ResourceBoundsRefinedDefs
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic

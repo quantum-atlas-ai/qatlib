@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.FixedGateSynthesis
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.FixedGateSynthesis
 import Mathlib.Tactic
 
 /-!

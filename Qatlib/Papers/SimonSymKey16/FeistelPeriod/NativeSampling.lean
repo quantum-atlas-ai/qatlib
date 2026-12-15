@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PeriodSampling.WeakPeriod
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.WeakPeriod
 public import Qatlib.Papers.SimonSymKey16.FeistelPeriod.Algebra
 
 @[expose] public section

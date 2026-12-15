@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AnalogShadows23.AncillaReadout
-public import Qatlib.Foundations.FiniteStats.BornEstimator.HardBornChi
-import Qatlib.Foundations.FiniteStats.BornEstimator.MeasurementScore
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.HardBornChi
+import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.MeasurementScore
 import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!

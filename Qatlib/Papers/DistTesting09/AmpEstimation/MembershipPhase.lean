@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.LowerBoundTools.AlphabetPhaseWordAssemblyQuan
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.LowerBoundTools.AlphabetPhaseWordAssemblyQuan
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.PreparedAmplitudeEstimation
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 public import Qatlib.Papers.AmpEstBrass00.OffGridQPE
 public import Qatlib.Papers.DistTesting09.AmpEstimation.OracleState
 

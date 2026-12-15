@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.FiniteGroups.HiddenCosets.Intersection
-public import Qatlib.Foundations.FiniteGroups.HiddenCosets.Generators
+public import Qatlib.Foundations.Math.Algebra.FiniteGroups.HiddenCosets.Intersection
+public import Qatlib.Foundations.Math.Algebra.FiniteGroups.HiddenCosets.Generators
 public import Mathlib.Data.Nat.Log
 public import Mathlib.SetTheory.Cardinal.Finite
 

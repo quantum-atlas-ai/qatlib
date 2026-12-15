@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CopyEvolution.Discriminate.PartialSwapEvolution
+public import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.PartialSwapEvolution
 public import Qatlib.Papers.DynamicProg24.MainResults.SourceModel
 import Mathlib.Tactic.Abel
 

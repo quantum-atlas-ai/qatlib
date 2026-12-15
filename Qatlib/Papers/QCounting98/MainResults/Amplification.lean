@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Lemma4RestrictedQuan
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Theorem2QuadraticSpeedupRestrictedQuan
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.Lemma4RestrictedQuan
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.Theorem2QuadraticSpeedupRestrictedQuan
 
 @[expose] public section
 

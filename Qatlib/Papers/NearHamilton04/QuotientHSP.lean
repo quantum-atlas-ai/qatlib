@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Finset.Basic
 public import Qatlib.Papers.NonAbelianHSP01.MainResults.Defs
-public import Qatlib.Concepts.HspRecovery.NormalizerLift
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.NormalizerLift
 
 /-!
 # Hidden-subgroup recovery in near-Hamiltonian groups

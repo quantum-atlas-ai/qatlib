@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.NoMarkDecision.BudgetedFind
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.NoMarkDecision.BudgetedFind
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
 /-!

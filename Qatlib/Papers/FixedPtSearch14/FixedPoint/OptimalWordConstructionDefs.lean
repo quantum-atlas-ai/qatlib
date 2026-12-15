@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.OptimalFixedPointCore
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.YlcWordAuxiliary
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
 
 @[expose] public section
 

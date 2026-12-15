@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PhaseErrorBound.PhaseErrorSum.MarkovBrothers
+public import Qatlib.Concepts.Circuit.Synthesis.PhaseErrorBound.PhaseErrorSum.MarkovBrothers
 
 @[expose] public section
 

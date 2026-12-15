@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BitColumnAccess.ColumnAssemble.BitColumnValueAccess
+public import Qatlib.Concepts.Execution.Memory.BitColumnAccess.ColumnAssemble.BitColumnValueAccess
 
 @[expose] public section
 

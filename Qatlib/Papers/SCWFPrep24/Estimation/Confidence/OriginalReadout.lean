@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.Confidence.OriginalQuantum
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.EventReadout
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.EventReadout
 
 @[expose] public section
 

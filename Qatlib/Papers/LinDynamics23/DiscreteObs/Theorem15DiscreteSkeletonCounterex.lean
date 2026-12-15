@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.WindowLchs.TimeDependentLCHSWindowConsumers
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.WindowLchs.TimeDependentLCHSWindowConsumers
 
 @[expose] public section
 

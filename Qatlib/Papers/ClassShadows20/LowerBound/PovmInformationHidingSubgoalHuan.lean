@@ -9,8 +9,8 @@ module
 public import Qatlib.Papers.ClassShadows20.LowerBound.PovmInformationHidingSubgoalStat
 public import Qatlib.Papers.ClassShadows20.LowerBound.FiniteMutualInformation
 public import QuantumInfo.ForMathlib.HermitianMat.Inner
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 
 @[expose] public section
 

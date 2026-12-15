@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SqEstimation.AliasPreprocess
+public import Qatlib.Concepts.Linear.Sketches.SqEstimation.AliasPreprocess
 public import Qatlib.Papers.LowRankMatrix19.SQFramework.SqClosureEstimation
 
 @[expose] public section

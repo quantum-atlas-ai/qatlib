@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QspSimulation.Achievability.Lc17AuxSourceCompilation
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.Lc17AuxSourceCompilation
 public import Qatlib.Papers.HamSimQSP17.SparseWalk.EigenphaseTarget
 
 @[expose] public section

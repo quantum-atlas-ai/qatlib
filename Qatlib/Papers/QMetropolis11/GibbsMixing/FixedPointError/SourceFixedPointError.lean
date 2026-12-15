@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedInstrument.Contraction.ContractionFixedPointErrorQuan
+public import Qatlib.Concepts.Information.Instruments.MixedInstrument.Contraction.ContractionFixedPointErrorQuan
 
 @[expose] public section
 

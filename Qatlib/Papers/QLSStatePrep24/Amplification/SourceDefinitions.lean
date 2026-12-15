@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.PaidModels
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.PaidModels
 
 @[expose] public section
 

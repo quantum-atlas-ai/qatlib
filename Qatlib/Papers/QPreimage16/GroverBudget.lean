@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.KnownCount.PreparedSearch
-public import Qatlib.Foundations.ResourceBounds.LogBudgets
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.PreparedSearch
+public import Qatlib.Foundations.Execution.Cost.ResourceBounds.LogBudgets
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.AspSourceOrbit
-public import Qatlib.Concepts.HspRecovery.AbelianSampling.OrbitCharacterCoordsSubgoalQuan
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.AbelianSampling.OrbitCharacterCoordsSubgoalQuan
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.MultiscaleBisection
 
 @[expose] public section

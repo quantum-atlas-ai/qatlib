@@ -11,7 +11,7 @@ public import Qatlib.Papers.Trainability23.VarianceScaling.Concentration.SourceM
 public import Qatlib.Papers.Trainability23.VarianceScaling.MMDLoss
 public import Mathlib.Probability.Moments.Variance
 public import Mathlib.MeasureTheory.Constructions.Pi
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 

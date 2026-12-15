@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GroverSearch96.MainResults.DiffusionAmplitudes
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3RotationSubgoal
-public import Qatlib.Concepts.SearchStopping.KnownCount.Theorem3Counterexample
-public import Qatlib.Concepts.SearchStopping.KnownCount.Corollary21Counterexample
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3RotationSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Theorem3Counterexample
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Corollary21Counterexample
 
 @[expose] public section
 

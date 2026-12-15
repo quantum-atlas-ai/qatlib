@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.CommutatorExp.ExponentialWord
-public import Qatlib.Foundations.MatrixGeometry.SpectralCutoff.Evolution
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CommutatorExp.ExponentialWord
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SpectralCutoff.Evolution
 public import Qatlib.Papers.LowEnergyProd24.LocalModel.Hamiltonian
 
 @[expose] public section

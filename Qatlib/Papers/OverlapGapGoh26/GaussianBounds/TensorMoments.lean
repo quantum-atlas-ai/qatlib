@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.OverlapGapGoh26.GaussianBounds.NormalizedNorm
-public import Qatlib.Foundations.ProbabilityCore.GaussPoincare.Moments
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.GaussPoincare.Moments
 
 @[expose] public section
 

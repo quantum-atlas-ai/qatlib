@@ -9,8 +9,8 @@ module
 public import Qatlib.Papers.OneDimSim15.MainResults.Model.SourceModel
 public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-import Qatlib.Concepts.TimeEvolution.DysonPropagator.ContractiveDuhamel
-import Qatlib.Foundations.OperatorErrors.OperatorError
+import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.DysonPropagator.ContractiveDuhamel
+import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 import Mathlib.Analysis.CStarAlgebra.Exponential
 import Mathlib.Tactic.Module
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.FixedPtSearch14.FixedPoint.OptimalFixedPointExt
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurementLaws
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurementLaws
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Algebra.Polynomial.Degree.Operations
 public import Mathlib.RingTheory.RootsOfUnity.Complex

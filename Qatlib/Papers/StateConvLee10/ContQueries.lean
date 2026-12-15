@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.ContinuousProgram
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.ConversionBridges
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.ContinuousProgram
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.ConversionBridges
 
 @[expose] public section
 

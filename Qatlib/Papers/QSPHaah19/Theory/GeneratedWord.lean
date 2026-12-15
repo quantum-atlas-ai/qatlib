@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixAccess.MatrixBackend.RationalQsp.NativeGeneratedSourcePackets
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RationalQsp.NativeGeneratedSourcePackets
 
 @[expose] public section
 

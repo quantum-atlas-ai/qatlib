@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.ReciprocalReadout
-public import Qatlib.Concepts.QRAM.SignedReadout.JointError
-public import Qatlib.Concepts.QRAM.SignedReadout.TranscriptStability
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.JointError
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.TranscriptStability
 
 @[expose] public section
 

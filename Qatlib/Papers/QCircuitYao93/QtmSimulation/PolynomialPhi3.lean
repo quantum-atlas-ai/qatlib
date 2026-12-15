@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.QtmPhi3WindowSimulationQuan
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.QtmPhi3WindowSimulationQuan
 
 @[expose] public section
 

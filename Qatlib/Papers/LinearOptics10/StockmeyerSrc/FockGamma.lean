@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.PermFibers
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.PermFibers
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.FockExpansion
-public import Qatlib.Concepts.BosonFock.BosonOperators.Basic
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Basic
 
 @[expose] public section
 

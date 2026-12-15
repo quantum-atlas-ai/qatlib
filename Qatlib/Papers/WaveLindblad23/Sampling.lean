@@ -5,11 +5,11 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.LindbladFlow.WaveMatrixProgram
-public import Qatlib.Concepts.LindbladFlow.GkslSemigroup.LindbladSemigroupEntropy
-import Qatlib.Concepts.CopyEvolution.Discriminate.CopyExponentialPrecision
-import Qatlib.Concepts.MixedFidelity.FidelityMetric.PhyslibBridge
-import Qatlib.Concepts.ReferenceError.DensityToRaw.ChannelTraceContraction
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.WaveMatrixProgram
+public import Qatlib.Concepts.Dynamics.OpenSystems.LindbladFlow.GkslSemigroup.LindbladSemigroupEntropy
+import Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.CopyExponentialPrecision
+import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PhyslibBridge
+import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

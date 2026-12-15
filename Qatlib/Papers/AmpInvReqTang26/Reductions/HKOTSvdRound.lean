@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.ForMathlib.SingularValueDecomposition
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.ForMathlib.SingularValueDecomposition
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

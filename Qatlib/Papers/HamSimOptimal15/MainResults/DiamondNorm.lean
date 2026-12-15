@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
-public import Qatlib.Concepts.ReferenceError.RefTraceError.FiniteReferenceTraceError
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorLeft
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.FiniteReferenceTraceError
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorLeft
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.BooleanDAGAdder
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.BooleanDAGAdder
 
 @[expose] public section
 

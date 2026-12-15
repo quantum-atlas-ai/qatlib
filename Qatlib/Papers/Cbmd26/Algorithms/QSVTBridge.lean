@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SignalPrimitive.HermitianQSVT
-public import Qatlib.Concepts.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.HermitianQSVT
+public import Qatlib.Concepts.Linear.Transforms.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
 public import Qatlib.Papers.Cbmd26.Algorithms.ComplexPolynomialSplit
 
 @[expose] public section

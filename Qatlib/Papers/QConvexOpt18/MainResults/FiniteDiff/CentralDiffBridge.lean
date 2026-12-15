@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Qatlib.Concepts.GradientOracle.CentralDiff.CentralDifferenceDefs
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.CentralDiff.CentralDifferenceDefs
 public import Qatlib.Papers.QConvexOpt18.MainResults.FiniteDiff.SourceFiniteDiff
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QuatLift26.Gauge.MaxComponent
-public import Qatlib.Concepts.EffectiveGauge.HopfAtlas.GaugeUniqueness
+public import Qatlib.Concepts.ManyBody.Fields.EffectiveGauge.HopfAtlas.GaugeUniqueness
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!

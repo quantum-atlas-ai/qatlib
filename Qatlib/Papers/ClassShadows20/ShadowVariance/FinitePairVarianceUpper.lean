@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.UStatBackend.FinitePairUStatistic
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.FinitePairUStatistic
 
 @[expose] public section
 

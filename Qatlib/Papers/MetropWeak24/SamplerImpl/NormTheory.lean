@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MetropWeak24.SamplerImpl.Basic
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.SchattenDiamond
-public import Qatlib.Concepts.ReferenceError.DensityToRaw.ChannelTraceContraction
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.SchattenDiamond
+public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
 
 @[expose] public section

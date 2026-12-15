@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ThermalGibbs09.MainResults.PartitionFunctionLipschitz.SourcePartitionFunctionLipschitz
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelityDefs
-public import Qatlib.Concepts.MatrixExpTrace.GibbsNorm
-public import Qatlib.Concepts.MatrixWeights.WeightsCore
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityDefs
+public import Qatlib.Concepts.Operator.Functions.MatrixExpTrace.GibbsNorm
+public import Qatlib.Concepts.Optimization.Semidefinite.MatrixWeights.WeightsCore
 
 @[expose] public section
 

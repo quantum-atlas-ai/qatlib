@@ -17,7 +17,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.FinitePreparation
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.FinitePreparation
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.AxisRotations.FiniteHistory
-public import Qatlib.Foundations.MatrixAlgebra.TensorDiff
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.AxisRotations.FiniteHistory
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.TensorDiff
 
 @[expose] public section
 

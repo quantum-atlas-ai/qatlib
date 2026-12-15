@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.GroupedShadowMeans
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.GroupedShadowMeans
 public import Qatlib.Papers.MultiShotShad22.MainResults.CrossShadowVariance
 import Mathlib.Tactic
 

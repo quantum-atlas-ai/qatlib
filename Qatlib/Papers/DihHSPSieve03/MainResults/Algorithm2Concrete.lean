@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.RecordExtract.Algorithm2
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.RecordExtract.Algorithm2
 
 @[expose] public section
 

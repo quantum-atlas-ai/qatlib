@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.TangentProject.EnergyGradient
-public import Qatlib.Foundations.MatrixGeometry.TangentProject.ProjectedHessian
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.TangentProject.EnergyGradient
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.TangentProject.ProjectedHessian
 public import Qatlib.Papers.RiemCircuit26.HessianGeometry.RiemannianHessian
 
 @[expose] public section

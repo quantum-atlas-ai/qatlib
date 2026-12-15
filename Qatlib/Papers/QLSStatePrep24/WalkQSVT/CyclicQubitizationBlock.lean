@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QlsReadoutSpec.WalkQSVT.CyclicQubitizationLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.WalkQSVT.CyclicQubitizationLows
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 
 @[expose] public section

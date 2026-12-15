@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LowEnergyProd24.LocalModel.SupportedSeries
-public import Qatlib.Foundations.MatrixAlgebra.CommutatorExp.Hadamard
-public import Qatlib.Foundations.MatrixGeometry.SpectralCutoff.Weights
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CommutatorExp.Hadamard
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SpectralCutoff.Weights
 
 @[expose] public section
 

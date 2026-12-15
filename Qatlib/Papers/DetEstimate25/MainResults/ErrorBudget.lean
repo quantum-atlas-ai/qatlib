@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DetEstimate25.MainResults.SpectrumStats
-public import Qatlib.Concepts.KrausCompile.BornMoments.IndependentShots
+public import Qatlib.Concepts.Dynamics.OpenSystems.KrausCompile.BornMoments.IndependentShots
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic

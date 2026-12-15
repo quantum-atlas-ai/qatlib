@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.OperatorErrors.OperatorError
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Qatlib.Concepts.BlockEncoding.Basic
-public import Qatlib.Concepts.Execution.WorkspaceCP.ProjectedUnitaryEncoding
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
+public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.ProjectedUnitaryEncoding
 
 @[expose] public section
 

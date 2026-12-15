@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.NestedComm
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.NestedComm
 
 /-!
 # Double-bracket flow and its Hermitian generator

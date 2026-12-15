@@ -12,7 +12,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Matrix.Diagonal
 public import Mathlib.Tactic.NormNum
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ParityPolynomialBound
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ParityPolynomialBound
 
 @[expose] public section
 

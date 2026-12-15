@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.StreamlineTDA22.MainResults.Definitions
-public import Qatlib.Concepts.QsvtCore.QsVtMain.ConventionQSVTGeneralGily
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.QSVT
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.OddApproximation
-public import Qatlib.Concepts.WalkSearch.Spectral.Approximation
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.QsVtMain.ConventionQSVTGeneralGily
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.QSVT
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.OddApproximation
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Spectral.Approximation
 
 @[expose] public section
 

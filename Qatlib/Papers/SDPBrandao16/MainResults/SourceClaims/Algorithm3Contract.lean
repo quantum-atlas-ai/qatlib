@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SdpMmwSolver.SdpContract.SdpRunDecisionContractQuan
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.SdpContract.SdpRunDecisionContractQuan
 
 @[expose] public section
 

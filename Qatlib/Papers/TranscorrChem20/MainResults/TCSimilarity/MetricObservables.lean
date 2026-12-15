@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TranscorrChem20.MainResults.TCSimilarity.Basic
-public import Qatlib.Concepts.ImaginaryFlow.Similarity.MatrixAction
+public import Qatlib.Concepts.Dynamics.StateDynamics.ImaginaryFlow.Similarity.MatrixAction
 
 @[expose] public section
 

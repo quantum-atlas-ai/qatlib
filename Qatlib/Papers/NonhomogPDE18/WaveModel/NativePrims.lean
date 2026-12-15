@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.L2Dynamics.PhaseShears.Word
+public import Qatlib.Foundations.Math.Calculus.L2Dynamics.PhaseShears.Word
 public import Qatlib.Papers.NonhomogPDE18.WaveModel.Defs
 
 @[expose] public section

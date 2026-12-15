@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.GslwSourceQsvt
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.GslwSourceQsvt
 
 @[expose] public section
 

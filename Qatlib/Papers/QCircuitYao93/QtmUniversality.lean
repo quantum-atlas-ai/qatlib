@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CircuitImpl.Phi3Universal.QtmUniform
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.Phi3Universal.QtmUniform
 
 @[expose] public section
 

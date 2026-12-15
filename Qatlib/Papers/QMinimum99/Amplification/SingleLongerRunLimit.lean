@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMinimum99.Amplification.InfiniteAlgorithmLimit
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.ClockBounds
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.ClockBounds
 
 @[expose] public section
 

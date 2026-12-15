@@ -20,7 +20,7 @@ public import Mathlib.Topology.Basic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.CyclicRecordLabelValue
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.CyclicShiftWord
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.BooleanDAGDivider
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.BooleanDAGDivider
 
 @[expose] public section
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HamSimOptimal15.MainResults.DiamondNorm
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

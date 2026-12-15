@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 public import Qatlib.Papers.Influence26.QuerySimulation.DecisionTree
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeProductPoincare
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeProductPoincare
 import Mathlib.Data.Fin.Tuple.Basic
 
 /-!

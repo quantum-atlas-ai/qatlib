@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SparseMarkov16.MainResults.Model.SparseMarkovModel
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorLeft
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorLeft
 import Qatlib.Papers.QComplexity97.PrecisionModel.SparseOperator
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring

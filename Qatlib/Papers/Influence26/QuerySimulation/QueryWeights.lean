@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 public import Qatlib.Papers.Influence26.QuerySimulation.Acceptance
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceMarkSetHybrid
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceMarkSetHybrid
 
 /-! # An influential variable receives query weight
 

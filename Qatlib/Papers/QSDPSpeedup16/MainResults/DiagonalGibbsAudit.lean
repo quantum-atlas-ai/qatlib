@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SdpDuality.ConeSeparation.SdpRunMacros
-public import Qatlib.Concepts.SdpDuality.ConeSeparation.MeasurementStatistics
-public import Qatlib.Concepts.ChannelTheory.Naimark.UnitaryReadout
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.OneShotChebyshev
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.ConeSeparation.SdpRunMacros
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.ConeSeparation.MeasurementStatistics
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.UnitaryReadout
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.OneShotChebyshev
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.HHLManyBody22.AdaptHhl.AdaptScaling
-public import Qatlib.Concepts.HhlAlgorithms.GridExactHHL.GridHHLSolutionOutput
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.GridExactHHL.GridHHLSolutionOutput
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 @[expose] public section

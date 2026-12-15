@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.StochasticCalc.LognormalPay.DiscountedMean
+public import Qatlib.Foundations.Math.Calculus.StochasticCalc.LognormalPay.DiscountedMean
 
 @[expose] public section
 

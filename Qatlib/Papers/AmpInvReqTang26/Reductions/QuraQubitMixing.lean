@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.QuraEncoding
-public import Qatlib.Concepts.GramQueryCore.GramRealization.GramQueryRealization
-public import Qatlib.Concepts.LocalMachine.LocalTransport.ControlledQueryCircuit
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GramRealization.GramQueryRealization
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.ControlledQueryCircuit
 
 @[expose] public section
 

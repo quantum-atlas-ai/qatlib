@@ -10,7 +10,7 @@ public import Qatlib.Papers.SparseUnitary09.MainResults.Model.SourceSparseUnitar
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Data.Matrix.PEquiv
-public import Qatlib.Concepts.UniformBqp.Phi3Compile.QtmPhi3WindowSimulationQuan
+public import Qatlib.Concepts.Query.Classes.UniformBqp.Phi3Compile.QtmPhi3WindowSimulationQuan
 
 @[expose] public section
 set_option linter.unusedTactic false

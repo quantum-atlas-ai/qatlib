@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.InteractionEvo.MeanDerivGrid.Lemma5DysonSourceParametersHami
-public import Qatlib.Concepts.InteractionEvo.DysonGrid.DysonTruncationGrid
-public import Qatlib.Concepts.InteractionEvo.MeanDerivGrid.DysonMeanDerivativeGrid
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.MeanDerivGrid.Lemma5DysonSourceParametersHami
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.DysonGrid.DysonTruncationGrid
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.MeanDerivGrid.DysonMeanDerivativeGrid
 
 @[expose] public section
 

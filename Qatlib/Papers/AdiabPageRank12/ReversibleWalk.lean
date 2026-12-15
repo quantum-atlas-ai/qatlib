@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.WalkSearch.Spectral.SzegedySpectral
+public import Qatlib.Concepts.Search.Walks.WalkSearch.Spectral.SzegedySpectral
 public import Qatlib.Papers.AdiabPageRank12.Hamiltonian
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.Basic
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Basic
 import Mathlib.Tactic.Positivity
 
 @[expose] public section

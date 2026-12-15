@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QLinearODE17.TaylorAnalysis.Theorem7Aux
 public import Qatlib.Papers.QLinearODE17.TaylorAnalysis.Theorem5Aux2
-public import Qatlib.Concepts.LocalMachine.LocalTransport.LeastSquaresOutputSpec
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.LeastSquaresOutputSpec
 
 @[expose] public section
 

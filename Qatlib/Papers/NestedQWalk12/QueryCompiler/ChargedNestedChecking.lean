@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.NestedQWalk12.WalkFramework.CachedStateTransitions
-public import Qatlib.Concepts.QueryWordCore.AdjointCircuits
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.AdjointCircuits
 public import Mathlib.Tactic.Ring
 
 /-!

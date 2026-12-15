@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixContour.ContourCalc.PolynomialPanelGauss
+public import Qatlib.Concepts.Operator.Functions.MatrixContour.ContourCalc.PolynomialPanelGauss
 public import Qatlib.Papers.CrouzeixLS26.LayerDilation.BanachGaussExistence
 
 @[expose] public section

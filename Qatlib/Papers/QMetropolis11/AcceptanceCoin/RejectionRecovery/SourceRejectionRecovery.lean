@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedInstrument.RewindAlgebra.RejectionFailureBoundQuan
+public import Qatlib.Concepts.Information.Instruments.MixedInstrument.RewindAlgebra.RejectionFailureBoundQuan
 
 @[expose] public section
 

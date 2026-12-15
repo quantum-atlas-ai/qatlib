@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.KnownCount.ObservedSearchLowerBound
-public import Qatlib.Concepts.SearchStopping.KnownCount.ObservedDecisionLowerBound
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.ObservedSearchLowerBound
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.ObservedDecisionLowerBound
 import Mathlib.Tactic
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceSearchConsumers
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceSearchConsumers
 
 @[expose] public section
 

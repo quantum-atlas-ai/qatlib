@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.UnitaryDigraph.MainResults.Quadrangular
-public import Qatlib.Concepts.CircuitLang.WirePerm
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.WirePerm
 public import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-!

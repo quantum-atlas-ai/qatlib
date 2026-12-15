@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SketchArith.SketchBuild.CompactImportanceSketch
-public import Qatlib.Concepts.SketchArith.SketchBuild.SketchFrobeniusConcentration
-public import Qatlib.Concepts.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
-public import Qatlib.Concepts.SqEstimation.RejectionSample.SQRejectionAndNorm
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.CompactImportanceSketch
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.SketchFrobeniusConcentration
+public import Qatlib.Concepts.Linear.Sketches.SpectralSketch.SpectrumPerturb.OrderedSpectralPerturbation
+public import Qatlib.Concepts.Linear.Sketches.SqEstimation.RejectionSample.SQRejectionAndNorm
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section

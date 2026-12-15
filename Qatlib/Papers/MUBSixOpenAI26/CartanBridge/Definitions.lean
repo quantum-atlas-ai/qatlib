@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MUBProductBases
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.MUBProductBases
 
 @[expose] public section
 

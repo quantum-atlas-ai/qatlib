@@ -13,7 +13,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
-public import Qatlib.Concepts.SqEstimation.InnerProduct.SQInnerProductEstimation
+public import Qatlib.Concepts.Linear.Sketches.SqEstimation.InnerProduct.SQInnerProductEstimation
 
 @[expose] public section
 

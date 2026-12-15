@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.SquareWords.Model
+public import Qatlib.Foundations.Discrete.Strings.SquareWords.Model
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockCutoffLCU
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 

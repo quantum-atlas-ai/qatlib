@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.DiscreteOptim.ReciprocalCost.IntegerChoice
+public import Qatlib.Foundations.Optimization.Discrete.DiscreteOptim.ReciprocalCost.IntegerChoice
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Algebra.Order.Floor.Ring

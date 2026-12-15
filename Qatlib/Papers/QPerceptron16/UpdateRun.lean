@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LinearLearning.MistakeUpdates
+public import Qatlib.Concepts.Optimization.Learning.LinearLearning.MistakeUpdates
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section

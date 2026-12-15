@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.CarlemanError17.MainResults.Core.SourceModel
 public import Qatlib.Papers.QEigenProc24.MainResults.BlockMatrix
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.GraphFraction.CoverLP.PowerAllocation
-public import Qatlib.Foundations.FiniteStats.BornEstimator.SecondMoment
-public import Qatlib.Foundations.FiniteStats.BornEstimator.IndependentShots
-public import Qatlib.Foundations.ProbabilityCore.SimplexWeights
+public import Qatlib.Foundations.Discrete.Graphs.GraphFraction.CoverLP.PowerAllocation
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.SecondMoment
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.IndependentShots
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.SimplexWeights
 
 @[expose] public section
 

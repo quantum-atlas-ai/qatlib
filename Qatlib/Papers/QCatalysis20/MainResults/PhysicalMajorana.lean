@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCatalysis20.MainResults.FiniteMajoranaWord
-public import Qatlib.Foundations.MatrixGeometry.AxisRotations.ComplexStructureExp
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.AxisRotations.ComplexStructureExp
 
 @[expose] public section
 

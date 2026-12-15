@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ElemGates95.QubitControl.Section4
-public import Qatlib.Concepts.MatrixAccess.KnownFrameSynth.KnownQubitControl
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.KnownFrameSynth.KnownQubitControl
 
 @[expose] public section
 

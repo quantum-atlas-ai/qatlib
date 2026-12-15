@@ -8,8 +8,8 @@ module
 
 public import Qatlib.Papers.QuadChar00.MainResults.Theorem3FiniteField
 public import Qatlib.Papers.QuadChar00.MainResults.Lemma5FiniteField
-public import Qatlib.Concepts.WalkFind.UniformThree.HiddenSubgroupOracle
-import Qatlib.Concepts.FiniteFieldAlgo.GaussSums.TraceFourierEigenphase
+public import Qatlib.Concepts.Search.Finding.WalkFind.UniformThree.HiddenSubgroupOracle
+import Qatlib.Concepts.Algebraic.Arithmetic.FiniteFieldAlgo.GaussSums.TraceFourierEigenphase
 import Mathlib.Tactic.Ring
 
 @[expose] public section

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.QueryDirectSumConsumerQuan
-public import Qatlib.Concepts.GramQueryCore.GammaDuality.FunctionCompositionBoundsQuan
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.QueryDirectSumConsumerQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GammaDuality.FunctionCompositionBoundsQuan
 
 @[expose] public section
 

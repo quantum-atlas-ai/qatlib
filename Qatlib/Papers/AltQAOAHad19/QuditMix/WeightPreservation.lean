@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeSymmetry
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeSymmetry
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 

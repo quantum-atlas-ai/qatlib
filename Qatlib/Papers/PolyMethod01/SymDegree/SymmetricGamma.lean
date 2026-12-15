@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ParityPolynomialBound
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ParityPolynomialBound
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
 public import Qatlib.Papers.PolyMethod01.SymDegree.SymmetricDegreeLower
 public import Mathlib.Data.Nat.Dist
 

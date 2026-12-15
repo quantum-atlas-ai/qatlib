@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GradientOracle.C2GradientAlg.NumericalGradientAlgorithmFast
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.C2GradientAlg.NumericalGradientAlgorithmFast
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 

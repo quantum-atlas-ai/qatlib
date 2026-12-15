@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SpinorSampling.NativeRecords.CountCohorts
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.NativeRecords.CountCohorts
 
 @[expose] public section
 

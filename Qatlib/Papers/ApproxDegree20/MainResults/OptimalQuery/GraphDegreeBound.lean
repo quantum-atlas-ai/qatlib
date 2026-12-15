@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ApproxDegree20.MainResults.OptimalQuery.AttainedCost
 public import Qatlib.Papers.ApproxDegree20.MainResults.OptimalQuery.SimpleGraphProperties
-public import Qatlib.Concepts.QueryComplexity.DegreeBounds.Lemma26F2DegreeLeDegreeDegr
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeBounds.Lemma26F2DegreeLeDegreeDegr
 import Mathlib.Analysis.Asymptotics.Defs
 
 @[expose] public section

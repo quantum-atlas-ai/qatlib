@@ -9,10 +9,10 @@ module
 public import Qatlib.Papers.ElemGates95.BorrowedAnd.Section7.BorrowedNetworks
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Qatlib.Papers.ElemGates95.ThreeQubit
-public import Qatlib.Concepts.CircuitImpl.MultiControl.BarencoSharp
-public import Qatlib.Concepts.CircuitImpl.MultiControl.Corollary710Elem
-public import Qatlib.Concepts.CircuitImpl.SqrtApprox.Lemma78Elem
-public import Qatlib.Concepts.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.BarencoSharp
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.Corollary710Elem
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.SqrtApprox.Lemma78Elem
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
 
 @[expose] public section
 

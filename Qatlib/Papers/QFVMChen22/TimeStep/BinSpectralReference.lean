@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.BinClock
-public import Qatlib.Concepts.GramQueryCore.ModelSemantics.VolterraAndOracleLogSemanticsQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.ModelSemantics.VolterraAndOracleLogSemanticsQuan
 
 @[expose] public section
 

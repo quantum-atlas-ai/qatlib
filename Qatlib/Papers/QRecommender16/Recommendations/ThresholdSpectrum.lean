@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRecommender16.Recommendations.ThresholdFlag
-public import Qatlib.Concepts.MatrixAccess.RitzPipeline.FixedGateSynthesis
-public import Qatlib.Foundations.BornMetrics.EventProbability
-public import Qatlib.Foundations.InstrumentCore.Measurement.MeasurementLaws
+public import Qatlib.Concepts.Linear.Access.MatrixAccess.RitzPipeline.FixedGateSynthesis
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.MeasurementLaws
 
 @[expose] public section
 

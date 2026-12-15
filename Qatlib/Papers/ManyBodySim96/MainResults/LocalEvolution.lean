@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegisters
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegisters
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 @[expose] public section

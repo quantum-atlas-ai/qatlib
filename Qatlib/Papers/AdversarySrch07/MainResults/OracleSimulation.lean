@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryModelSpace.SpaceTransport.MaskedBitQueries
-public import Qatlib.Concepts.QueryModelSpace.SpaceTransport.RestrictedBitQueries
+public import Qatlib.Concepts.Query.Oracles.QueryModelSpace.SpaceTransport.MaskedBitQueries
+public import Qatlib.Concepts.Query.Oracles.QueryModelSpace.SpaceTransport.RestrictedBitQueries
 public import Qatlib.Papers.AdversarySrch07.MainResults.OracleLayout
 
 @[expose] public section

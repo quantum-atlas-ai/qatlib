@@ -9,8 +9,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3KnownCountSubgoal
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3RotationSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3KnownCountSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3RotationSubgoal
 
 @[expose] public section
 

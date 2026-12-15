@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.UniqueCollision.QueryComplexityQuan
+public import Qatlib.Concepts.Search.Finding.WalkFind.UniqueCollision.QueryComplexityQuan
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

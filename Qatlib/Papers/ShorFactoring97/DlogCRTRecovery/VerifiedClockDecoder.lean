@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ShorFactoring97.DlogGoodProb.SourceClock
-public import Qatlib.Concepts.PeriodSampling.DlogCRTRecovery.DlogCandidateRecoveryAnsw
-public import Qatlib.Concepts.HspRecovery.JointDlog.JointBezoutDlogDecoder
+public import Qatlib.Concepts.Algebraic.Fourier.PeriodSampling.DlogCRTRecovery.DlogCandidateRecoveryAnsw
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.JointDlog.JointBezoutDlogDecoder
 public import Mathlib.GroupTheory.OrderOfElement
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 
 @[expose] public section
 

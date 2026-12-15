@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ClassShadows20.HigherMoments.FiniteTripleUStatistic
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.QuadraticObservableShadows
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.QuadraticObservableShadows
 
 @[expose] public section
 

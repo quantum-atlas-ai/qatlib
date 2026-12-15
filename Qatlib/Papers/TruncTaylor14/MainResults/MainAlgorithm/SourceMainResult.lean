@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.FactorialTaylor.FactorialTaylorConsumers
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.FactorialTaylor.FactorialTaylorConsumers
 
 @[expose] public section
 

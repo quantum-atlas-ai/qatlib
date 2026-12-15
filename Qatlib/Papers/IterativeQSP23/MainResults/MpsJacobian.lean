@@ -16,7 +16,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Qatlib.Concepts.LcuQsvtApprox.PhaseRecovery.SignalDefs
+public import Qatlib.Concepts.Linear.Transforms.LcuQsvtApprox.PhaseRecovery.SignalDefs
 
 @[expose] public section
 

@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.RiskEstimation.PopulationGap.SimTaylorDefs
-public import Qatlib.Concepts.QspSimulation.Achievability.CircuitWellFormed
-public import Qatlib.Concepts.CoherentSim.CoherentOAA.AdjointWord
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Optimization.Learning.RiskEstimation.PopulationGap.SimTaylorDefs
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.CircuitWellFormed
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.AdjointWord
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section

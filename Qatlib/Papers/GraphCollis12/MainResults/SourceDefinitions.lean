@@ -13,7 +13,7 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Qatlib.Concepts.GraphQuery.EdgeQuery.GraphCollision
+public import Qatlib.Concepts.Discrete.Access.GraphQuery.EdgeQuery.GraphCollision
 
 @[expose] public section
 

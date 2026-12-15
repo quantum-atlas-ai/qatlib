@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.StoppingCore.BranchCostCore.BranchCostExecution
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.BranchCostCore.BranchCostExecution
 import Mathlib.Tactic
 
 @[expose] public section

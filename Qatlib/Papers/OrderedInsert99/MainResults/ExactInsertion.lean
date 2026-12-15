@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.ExactLaurentProgramIffSDPTransport
-public import Qatlib.Concepts.OrderedOracle.TiSdpBridge.TiPolynomialActualAlgorithmTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.ExactLaurentProgramIffSDPTransport
+public import Qatlib.Concepts.Query.Oracles.OrderedOracle.TiSdpBridge.TiPolynomialActualAlgorithmTransport
 public import Qatlib.Papers.OrderedInsert99.MainResults.IteratedInsertion
 
 @[expose] public section

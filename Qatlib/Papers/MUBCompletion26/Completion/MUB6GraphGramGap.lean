@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.MutuallyUnbiased
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.MutuallyUnbiased
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Linarith

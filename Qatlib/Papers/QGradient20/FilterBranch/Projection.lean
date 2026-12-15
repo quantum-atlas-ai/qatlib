@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.Naimark.ProjectionBorn
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.ProjectionBorn
 public import Qatlib.Papers.QGradient20.FilterBranch.ActualVector
 
 @[expose] public section

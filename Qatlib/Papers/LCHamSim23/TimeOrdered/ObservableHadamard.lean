@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.LocalCapability
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.LocalCapability
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import Qatlib.Papers.SpinModels08.MainResults.HadamardTest
 
 /-! # Block-encoded Hadamard readout for LCHS observables

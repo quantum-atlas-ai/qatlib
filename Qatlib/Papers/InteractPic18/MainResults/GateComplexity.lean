@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.RandCompile.ChannelBudget.InteractionPicture
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ChannelBudget.InteractionPicture
 
 @[expose] public section
 

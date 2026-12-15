@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.RydbergMaxCut26.Rounding.PhysicalRounding
 public import Qatlib.Papers.RydbergMaxCut26.StateBounds.Variational
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
 
 @[expose] public section
 

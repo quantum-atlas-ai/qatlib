@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Corollary2FixedBudgetQuan
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Theorem5ApproximateCountingQuan
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.Corollary2FixedBudgetQuan
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.Theorem5ApproximateCountingQuan
 
 @[expose] public section
 

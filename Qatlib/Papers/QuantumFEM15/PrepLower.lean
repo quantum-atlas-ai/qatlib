@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.PrepQueries.NativePromise
-public import Qatlib.Concepts.QueryComplexity.PrepQueries.NativeQueries
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.PrepQueries.NativePromise
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.PrepQueries.NativeQueries
 
 @[expose] public section
 

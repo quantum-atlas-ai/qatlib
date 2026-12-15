@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpectralMeas17.PauliExpect.Coefficients
-public import Qatlib.Foundations.MatrixGeometry.LcuFrame.Spectrum
-public import Qatlib.Foundations.MatrixGeometry.LcuFrame.PlaneNorm
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.LcuFrame.Spectrum
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.LcuFrame.PlaneNorm
 
 @[expose] public section
 

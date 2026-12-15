@@ -9,7 +9,7 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Qatlib.Foundations.MatrixAlgebra.CliffordWalk.Euler
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CliffordWalk.Euler
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.PreparedRelativeAeCertifiedStopping
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.PreparedRelativeAeCertifiedStopping
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section

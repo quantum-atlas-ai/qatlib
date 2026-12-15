@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GraphConnect.AccessClock.ListOracle
+public import Qatlib.Concepts.Discrete.Flows.GraphConnect.AccessClock.ListOracle
 public import Qatlib.Papers.GraphConnect03.MainResults.UpperBounds.QuantumNeighborSearch
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AmplitudeReadoutRefinedDefs
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.AmplitudeReadoutRefinedDefs
 
 /-!
 # List-oracle access in depth-first connectivity search

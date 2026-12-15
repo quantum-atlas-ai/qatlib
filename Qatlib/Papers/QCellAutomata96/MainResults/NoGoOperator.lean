@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QcaDynamics.ScalarNoGo.FiniteSupport
+public import Qatlib.Concepts.ManyBody.Lattices.QcaDynamics.ScalarNoGo.FiniteSupport
 
 @[expose] public section
 

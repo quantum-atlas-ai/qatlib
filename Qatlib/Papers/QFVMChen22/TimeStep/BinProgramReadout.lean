@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.BinStage
-public import Qatlib.Concepts.SketchArith.GramAction.PostMeasurePerturbation
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.GramAction.PostMeasurePerturbation
 
 @[expose] public section
 

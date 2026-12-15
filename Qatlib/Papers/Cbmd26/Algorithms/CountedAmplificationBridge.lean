@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FairRandomBits.FiniteCoinExecution
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.FiniteCoinExecution
 public import Qatlib.Papers.Cbmd26.Algorithms.OuterBridge
 public import Qatlib.Papers.Cbmd26.Algorithms.QueryCostBridge
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.BitSampledPreparedSearch
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.BitSampledPreparedSearch
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 @[expose] public section

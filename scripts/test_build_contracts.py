@@ -17,6 +17,94 @@ from unittest.mock import patch
 
 SOURCE = Path(__file__).resolve().parents[1]
 
+class CacheDownloadTests(unittest.TestCase):
+    """Exercise the exact inline code without network access or credentials."""
+
+    def setUp(self):
+        workflow = (SOURCE / ".github/workflows/publish-cache.yml").read_text()
+        step = workflow.split("      - name: Download delta cache bundle from Build workflow\n", 1)[1]
+        code = textwrap.dedent(step.split("<<'PY'\n", 1)[1].split("          PY\n", 1)[0])
+        self.api = {"__name__": "read_only_fixture"}
+        exec(compile(code, "publish-cache.yml", "exec"), self.api)
+        self.root = self.enterContext(tempfile.TemporaryDirectory())
+        self.out = Path(self.root) / "archive.zip"
+
+    def test_retry_only_failed_ranges_and_refresh_expired_location(self):
+        import io
+        import urllib.error
+        from collections import Counter
+        urls, events = [], Counter()
+        data = b"abcdefghij"
+        digest = "sha256:" + hashlib.sha256(data).hexdigest()
+
+        def response(url, headers):
+            if url.startswith("https://api.github.com/"):
+                self.assertEqual(headers, {"Authorization": "Bearer test-only"})
+                # Refresh once after an expired download link.
+                address = "https://fixture.blob.core.windows.net/zip/" + str(len(urls))
+                urls.append(address)
+                raise urllib.error.HTTPError(url, 302, "", {"Location": address}, io.BytesIO())
+            self.assertIn(url, urls)
+            self.assertNotIn("Authorization", headers)
+            pair = headers["Range"].removeprefix("bytes=")
+            events[pair] += 1
+            if pair == "4-7" and events[pair] == 1:
+                raise urllib.error.HTTPError(url, 403, "", {}, io.BytesIO())
+            a, b = map(int, pair.split("-"))
+            result = io.BytesIO(data[a:b + 1])
+            result.status = 206
+            result.headers = {"Content-Range": f"bytes {pair}/{len(data)}"}
+            return result
+        self.api["request"] = response
+        loc = self.api["Location"]("https://api.github.com/repos/test/code", "test-only", 1)
+        with patch("time.sleep"):
+            self.api["fetch"](loc, len(data), digest, self.out, block=4, workers=2)
+        self.assertEqual(self.out.read_bytes(), data)
+        self.assertEqual(events, {"0-3": 1, "4-7": 2, "8-9": 1})
+        self.assertEqual(len(urls), 2)
+
+    def test_reject_wrong_digest_or_mislabeled_ranges(self):
+        import io
+        for i, (status, content_range, message) in enumerate([
+                (200, "bytes 0-2/3", "range"), (206, "bytes 0-1/3", "range"),
+                (206, "bytes 0-2/3", "digest")]):
+            result = io.BytesIO(b"abc")
+            result.status = status
+            result.headers = {"Content-Range": content_range}
+            self.api["request"] = lambda *args: result
+            with self.assertRaisesRegex(ValueError, message):
+                self.api["fetch"]({}, 3, "sha256:" + "0"*64, Path(self.root)/str(i))
+
+    def test_reject_ambiguous_member_paths_and_incomplete_archives(self):
+        import zipfile
+        dest = Path(self.root) / "stage"
+        for additional in ("../wrong", "evil.py", "bin/name", "not-an-archive.ltar", None):
+            with zipfile.ZipFile(self.out, "w") as z:
+                z.writestr("metadata.json", "{}")
+                if additional:
+                    z.writestr("full-outputs.jsonl", "")
+                    z.writestr(additional, "bad")
+            with self.assertRaises(ValueError):
+                self.api["unpack"](self.out, dest)
+            self.assertFalse(dest.exists())
+        with zipfile.ZipFile(self.out, "w") as z:
+            for name in ("metadata.json", "full-outputs.jsonl", "outputs.jsonl", "a"*16+".ltar"):
+                z.writestr(name, "data")
+        self.assertEqual(self.api["unpack"](self.out, dest), 4)
+
+    def test_require_exact_producer_and_archive_digest(self):
+        import io
+        rev = "c"*40
+        record = dict(name="qatlib-cache-delta-" + rev, expired=False, digest="sha256:" + "a"*64,
+                      id=1, size_in_bytes=3, workflow_run=dict(id=20, head_sha=rev))
+        for change in ({"workflow_run": dict(id=19, head_sha=rev)}, {"expired": True},
+                       {"name": "other"}, {"digest": ""}, {"size_in_bytes": 0}):
+            meta = dict(total_count=1, artifacts=[{**record, **change}])
+            self.api["request"] = lambda *args: io.BytesIO(json.dumps(meta).encode())
+            with self.assertRaises(ValueError):
+                self.api["archive_info"]("https://api.github.com/repos/test/code", "test-only", 20, rev)
+
+
 class BuildContracts(unittest.TestCase):
     def test_build_retries_partial_cache_transfers_in_the_same_directory(self):
         workflow = (SOURCE / ".github/workflows/build.yml").read_text()
@@ -292,6 +380,7 @@ fi
                 producer = root / "producer-workflow" / ".github" / "workflows"
                 producer.mkdir(parents=True)
                 (producer / "build.yml").write_text("name: Build\n")
+                (root / "producer-workflow/lake-cache.toml").write_text("")
                 output = root / "github.output"
                 environment = {**target_environment, **changes, "GITHUB_OUTPUT": str(output), "RUNNER_TEMP": str(root),
                                "PATH": directory + os.pathsep + os.environ["PATH"]}
@@ -314,6 +403,7 @@ fi
             producer = root / "producer-workflow" / ".github" / "workflows"
             producer.mkdir(parents=True)
             (producer / "build.yml").write_text("name: Build\n")
+            (root / "producer-workflow/lake-cache.toml").write_text("")
             output = root / "github.output"
             environment = {**target_environment, "GITHUB_OUTPUT": str(output), "RUNNER_TEMP": str(root),
                            "PATH": directory + os.pathsep + os.environ["PATH"]}
@@ -327,6 +417,56 @@ fi
             self.assertEqual(process.returncode, 0, process.stderr)
             self.assertIn("target_sha=" + target_sha, output.read_text())
             self.assertIn("input_tree=" + expected_input_tree, output.read_text())
+
+            self.assertIn("producer_dir=producer-workflow", output.read_text().splitlines())
+            directory_output = "${{ steps.target.outputs.producer_dir }}"
+            self.assertIn("working-directory: " + directory_output, cache)
+            self.assertIn("LAKE_CONFIG: ${{ github.workspace }}/" + directory_output + "/lake-cache.toml", cache)
+
+            # For an exact self-publication the verified target must supply
+            # the workflow. Never accept an unrelated producer directory.
+            self.assertIn("if: steps.metadata.outputs.target_sha != github.event.workflow_run.head_sha", cache)
+            environment["PRODUCER_SHA"] = target_sha
+            workflow = root / ".github/workflows/build.yml"
+            for phase in ("missing workflow", "missing configuration", "ready"):
+                output.write_text("")
+                if phase == "missing configuration":
+                    workflow.parent.mkdir(parents=True)
+                    workflow.write_text("name: Build\n")
+                if phase == "ready":
+                    (root / "lake-cache.toml").write_text("")
+                process = subprocess.run([sys.executable, "-c", target_python, str(output)],
+                                         cwd=root, env=environment, capture_output=True, text=True)
+                self.assertEqual(process.returncode == 0, phase == "ready", process.stderr)
+            self.assertIn("producer_dir=.", output.read_text().splitlines())
+            environment["ACTUAL_TARGET_SHA"] = producer_sha
+            process = subprocess.run([sys.executable, "-c", target_python, str(output)],
+                                     cwd=root, env=environment, capture_output=True, text=True)
+            self.assertNotEqual(process.returncode, 0)
+
+    def test_release_upload_retries_keep_the_verified_bundle_and_require_a_receipt(self):
+        workflow = (SOURCE / ".github/workflows/build.yml").read_text()
+        for name in ("registry", "delta", "receipt"):
+            with self.subTest(name=name):
+                first = workflow.split(f"        id: upload_{name}\n", 1)[1].split("\n\n", 1)[0]
+                retry = workflow.split(f"        id: upload_{name}_retry\n", 1)[1].split("\n\n", 1)[0]
+                self.assertIn("continue-on-error: true", first)
+                self.assertIn("if-no-files-found: error", first)
+                self.assertIn(f"with: &{name}_artifact", first)
+                self.assertIn(f"if: steps.upload_{name}.outcome == 'failure'", retry)
+                self.assertIn(f"with: *{name}_artifact", retry)
+                for step in (first, retry):
+                    self.assertIn("uses: actions/upload-artifact@v4", step)
+                    self.assertNotIn("overwrite:", step)
+                self.assertNotIn("continue-on-error", retry)
+                confirm = workflow.split(f"      - name: Confirm the {name} upload\n", 1)[1].split("\n\n", 1)[0]
+                self.assertIn(f"if: steps.upload_{name}.outcome != 'skipped'", confirm)
+                self.assertIn(f"steps.upload_{name}.outputs.artifact-id", confirm)
+                self.assertIn(f"steps.upload_{name}_retry.outputs.artifact-id", confirm)
+                script = textwrap.dedent(confirm.split("run: |", 1)[1])
+                for result, ok in [("12345", True), ("", False), ("0", False), ("abc", False)]:
+                    run = subprocess.run(["bash", "-ec", script], env={"ARTIFACT_ID": result}, timeout=10)
+                    self.assertEqual(run.returncode == 0, ok)
 
     def test_cache_publication_gate_requires_key_and_verifies_all_mappings(self):
         cache = (SOURCE / ".github/workflows/publish-cache.yml").read_text()
@@ -349,9 +489,14 @@ fi
 
         download = cache.split("      - name: Download delta cache bundle from Build workflow\n", 1)[1]
         download = download.split("\n      - name:", 1)[0]
-        self.assertIn("name: qatlib-cache-delta-${{ github.event.workflow_run.head_sha }}", download)
-        self.assertIn("path: ${{ runner.temp }}/cache-staging", download)
-        self.assertIn("run-id: ${{ github.event.workflow_run.id }}", download)
+        self.assertIn("BUILD_REVISION: ${{ github.event.workflow_run.head_sha }}", download)
+        self.assertIn("BUILD_RUN: ${{ github.event.workflow_run.id }}", download)
+        self.assertIn('name = "qatlib-cache-delta-" + revision', download)
+        self.assertIn('Path(os.environ["RUNNER_TEMP"]) / "cache-staging"', download)
+        self.assertIn('ARTIFACT_TOKEN: ${{ github.token }}', download)
+        self.assertNotIn("LAKE_CACHE_KEY", download)
+        self.assertNotIn("actions/checkout", download)
+        self.assertIn('item["workflow_run"]["head_sha"] == revision', download)
 
         publish = cache.split("      - name: Publish delta artifacts and full revision manifest to Cloudflare R2\n", 1)[1]
         self.assertIn("put_and_verify_mapping \"$object\"", publish)
@@ -406,6 +551,38 @@ fi
                                                   "BUILD_REQUIRED": required, "BUILD_RESULT": result},
                                              capture_output=True, text=True)
                     self.assertEqual(process.returncode == 0, success, process.stderr)
+
+    def test_client_only_staging_pr_runs_lint_without_a_mathematical_rebuild(self):
+        workflow = (SOURCE / ".github/workflows/build.yml").read_text()
+        selector = workflow.split("          python3 - <<'PY'\n", 1)[1].split("          PY\n", 1)[0]
+        clients = b"M\0scripts/get_cache.lean\0M\0scripts/QatlibCache.lean\0M\0.github/workflows/publish-cache.yml\0"
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "output"
+            for repo, event, extra, required in (
+                    ("qatlib-staging", "pull_request", b"", False),
+                    ("qatlib-staging", "pull_request", b"D\0Qatlib/A.lean\0", True),
+                    ("qatlib-staging", "pull_request", b"M\0scripts/audit.lean\0", True),
+                    ("qatlib-staging", "pull_request", b"M\0.github/workflows/build.yml\0", True),
+                    ("qatlib-staging", "pull_request", b"M\0lake-manifest.json\0", True),
+                    ("qatlib-staging", "pull_request", b"R100\0Qatlib/A.lean\0scripts/get_cache.lean\0", True),
+                    ("qatlib-staging", "workflow_dispatch", b"", True),
+                    ("qatlib-staging", "push", b"", True),
+                    ("qatlib", "pull_request", b"", True)):
+                with self.subTest(repo=repo, event=event, extra=extra), patch.dict(os.environ, {
+                        "GITHUB_REPOSITORY": "quantum-atlas-ai/"+repo,
+                        "EVENT_NAME": event, "BASE_SHA": "base", "GITHUB_OUTPUT": str(output)}), \
+                        patch.object(subprocess, "check_output", return_value=clients+extra):
+                    output.write_text("")
+                    exec(compile(textwrap.dedent(selector), "build-selector", "exec"), {})
+                    self.assertEqual(output.read_text(), f"build={str(required).lower()}\n")
+        lint = (SOURCE / ".github/workflows/lint.yml").read_text()
+        for command in ("lake build get_cache", "scripts/test_get_cache.py",
+                        "scripts/test_cache_entry.py", "scripts/test_build_contracts.py"):
+            self.assertIn(command, lint)
+        for job in (workflow.split("  compile:\n",1)[0],lint):
+            self.assertIn("clean: false", job)
+            self.assertIn("git clean -ffdxq -e /.lake/", job)
+            self.assertIn("test ! -L .lake", job)
 
     def test_build_rejects_root_lakefile_lean_before_selection(self):
         workflow = (SOURCE / ".github/workflows/build.yml").read_text()

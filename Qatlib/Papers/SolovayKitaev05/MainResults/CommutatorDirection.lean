@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SolovayKitaev05.MainResults.ExponentialCommutator
-public import Qatlib.Concepts.GateVocabulary.GateVocab.GateVocabulary
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.GateVocabulary
 public import Mathlib.Analysis.Matrix.Spectrum
 
 @[expose] public noncomputable section

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QCellAutomata96.MainResults.ParityReduction
 public import Qatlib.Papers.QCellAutomata96.MainResults.PairNormalForm
-public import Qatlib.Concepts.QcaDynamics.ParityWeights
+public import Qatlib.Concepts.ManyBody.Lattices.QcaDynamics.ParityWeights
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Analysis.Complex.Norm

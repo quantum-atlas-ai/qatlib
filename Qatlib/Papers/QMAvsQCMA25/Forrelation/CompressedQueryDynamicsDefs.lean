@@ -10,7 +10,7 @@ public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Algebra.Order.Antidiag.Pi
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Qatlib.Papers.QMAvsQCMA25.Forrelation.CompressedOracleBosonic
-public import Qatlib.Concepts.BosonFock.BosonOperators.Basic
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Basic
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false

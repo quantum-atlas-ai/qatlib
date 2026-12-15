@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.RecursiveSuzuki.Basic
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.RecursiveSuzuki.Basic
 
 @[expose] public section
 

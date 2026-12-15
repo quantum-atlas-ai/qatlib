@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Combinatorics.Young.YoungDiagram
 public import Mathlib.Combinatorics.Young.SemistandardTableau
 import Mathlib.Tactic

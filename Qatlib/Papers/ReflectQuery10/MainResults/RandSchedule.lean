@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.Reflections.ReflectionsPhaseBridge
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.ReflectionsQueryProgram
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Reflections.ReflectionsPhaseBridge
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.ReflectionsQueryProgram
 
 @[expose] public section
 

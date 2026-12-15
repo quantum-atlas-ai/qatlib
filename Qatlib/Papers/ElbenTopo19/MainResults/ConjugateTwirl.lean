@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ElbenRandMeas19.MainResults.SymbolSwap
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.EntanglementDefs
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.Defs
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.EntanglementDefs
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.Defs
 
 /-!
 # Conjugated basis settings and the time-reversal pair kernel

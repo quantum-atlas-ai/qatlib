@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LinDynamics23.DiscreteObs.Proposition20HybridObservableBiasStat
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.NegativeAdversary
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.NegativeAdversary
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversarySourceOptimizers
-public import Qatlib.Concepts.SignedWeights.Representations.Composition.Corollary14
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversarySourceOptimizers
+public import Qatlib.Concepts.Query.LowerBounds.SignedWeights.Representations.Composition.Corollary14
 
 /-!
 # Lower bound for nonnegative adversary composition

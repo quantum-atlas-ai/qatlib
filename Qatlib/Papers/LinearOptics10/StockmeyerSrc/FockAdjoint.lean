@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.BosonOperators.WeightedPair
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.WeightedPair
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.Defs
 
 @[expose] public section

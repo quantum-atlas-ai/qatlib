@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ExactSimon97.MainResults.ShrinkLemma
-public import Qatlib.Concepts.HspRecovery.Distinguisher.BooleanSamplingProbability
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Distinguisher.BooleanSamplingProbability
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
 
 @[expose] public section
 

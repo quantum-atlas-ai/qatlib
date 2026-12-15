@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCNN20.Forward.CoherentPreparation
-public import Qatlib.Concepts.CircuitLang.QueryWords
-public import Qatlib.Foundations.BornMetrics.EventProbability
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 
 @[expose] public section
 

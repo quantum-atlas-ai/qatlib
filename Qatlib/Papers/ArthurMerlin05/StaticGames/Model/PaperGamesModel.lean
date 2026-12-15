@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelity
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Foundations.PureStateMath.Tensor
-public import Qatlib.Concepts.CountingClasses.ClassTransport.CountingComplexityDefs
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelity
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
+public import Qatlib.Concepts.Query.Classes.CountingClasses.ClassTransport.CountingComplexityDefs
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.TrotterFormula.LieStrang.CommutatorProductFormula
-public import Qatlib.Foundations.MatrixAlgebra.CliffordWalk.Euler
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.CommutatorProductFormula
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CliffordWalk.Euler
 
 @[expose] public section
 

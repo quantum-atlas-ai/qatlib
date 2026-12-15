@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.PrefixGates
-public import Qatlib.Concepts.HspRecovery.RecordExtract.NonabelianSieve
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.RecordExtract.NonabelianSieve
 public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 
 @[expose] public section

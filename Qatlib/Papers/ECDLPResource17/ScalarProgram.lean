@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CurveGroups.AffineAdd.CyclicBitRun
+public import Qatlib.Concepts.Math.Arithmetic.CurveGroups.AffineAdd.CyclicBitRun
 
 @[expose] public section
 

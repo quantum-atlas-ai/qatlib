@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MatrixContour.ContourCalc.DoubleLayerResidual
-public import Qatlib.Foundations.OpCalculus.PerturbTwo.ScalarTwoPerturbation
+public import Qatlib.Concepts.Operator.Functions.MatrixContour.ContourCalc.DoubleLayerResidual
+public import Qatlib.Foundations.Operator.Functions.OpCalculus.PerturbTwo.ScalarTwoPerturbation
 public import Qatlib.Papers.CrouzeixLS26.LayerDilation.RationalSupportPolygon
 
 @[expose] public section

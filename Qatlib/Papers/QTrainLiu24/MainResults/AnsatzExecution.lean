@@ -8,9 +8,9 @@ module
 
 public import Qatlib.Papers.QTrainLiu24.MainResults.AnsatzResources
 public import Qatlib.Papers.QTrainLiu24.MainResults.GenerationModel.SourceGenerationModel
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.EulerDecomposition
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
-public import Qatlib.Concepts.GateVocabulary.GateVocab.CircuitRelabel
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.EulerDecomposition
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.GateVocab.CircuitRelabel
 
 @[expose] public section
 

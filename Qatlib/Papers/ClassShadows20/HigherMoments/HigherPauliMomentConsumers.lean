@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.UStatBackend.OrderedHigherUStatistic
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.OrderedHigherUStatistic
 public import Qatlib.Papers.ClassShadows20.HigherMoments.HigherPauliShadows
 
 @[expose] public section

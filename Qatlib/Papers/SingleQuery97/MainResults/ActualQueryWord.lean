@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.AlgebraicOracle
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.AlgebraicOracle
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
 public import Qatlib.Papers.QComplexity97.XorSeparation.ParityOracleSeparationRestricted
 
 @[expose] public section

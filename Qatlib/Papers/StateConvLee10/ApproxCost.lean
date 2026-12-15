@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.StateConversion.OptimizedConversionEndpointsQuan
-public import Qatlib.Concepts.QueryComplexity.StateConversion.OptimizedReturnedWordConsumersQuan
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.StateConversion.OptimizedConversionEndpointsQuan
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.StateConversion.OptimizedReturnedWordConsumersQuan
 
 @[expose] public section
 

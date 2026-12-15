@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.GateVocabulary.FiniteGateDescription
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.FiniteGateDescription
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 import Mathlib.Tactic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse

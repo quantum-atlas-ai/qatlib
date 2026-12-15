@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MethodOfLines26.ParabolicBase.Source.Model
-public import Qatlib.Concepts.BlockEncoding.StateBlockEncoding.Basic
-public import Qatlib.Concepts.SignalPrimitive.MainResults.Theorem1Simulation
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.MainResults.Theorem1Simulation
 
 @[expose] public section
 

@@ -7,8 +7,10 @@
 
 本目录包含在 [`lakefile.toml`](../lakefile.toml) 中注册的 Lean 维护与内核审计可执行工具，以及文档门户构建脚本：
 
+- **`QatlibCache.lean`** · 在 Qatlib 仓库根目录执行 `lake exe cache get` 会先调用 Mathlib，再准备 Physlib 和 Qatlib 缓存，随后可用 `lake build` 构建全库。只需 Mathlib 时使用 `lake exe mathlib/cache get`。带参数的 Mathlib 请求直接传给原工具。缓存缺件仍可能触发源码编译。
 - **`get_cache.lean`**（`lake exe get_cache`）：
   按 [`lake-cache.toml`](../lake-cache.toml) 自动拉取上游 `Mathlib`、`Physlib` 与 `Qatlib` 三层预编译构建缓存。
+  `--plan`、`--only`、`--source` 的范围与失败处理见[首次构建指南](../docs/getting-started.md#first-build)。
 - **`lint.lean`**（`lake lint` 或 `lake exe lint`，在 `lakefile.toml` 中配置为 `lintDriver = "lint"`）：
   只读静态源码、风格、导入、语义忠实度与文献引用检查器：
   1. **源码与风格检查**：校验标准 Apache-2.0 版权头、`Qatlib/` 允许的顶层目录（`Foundations`、`Concepts`、`Papers`）、严格的 `UpperCamelCase` 目录与文件名、全仓大小写不敏感路径零碰撞（`ERR_CASE`）、Unix `\n` 换行符、无行尾多余空白、分号前无空格，以及不含调试型 `set_option` 指令。

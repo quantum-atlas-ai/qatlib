@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixGeometry.TupleDeletion.PositiveGap
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.TupleDeletion.PositiveGap
 
 @[expose] public section
 

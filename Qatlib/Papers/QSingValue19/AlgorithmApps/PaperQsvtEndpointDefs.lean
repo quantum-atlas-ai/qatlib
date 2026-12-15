@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.PaperQsvtEndpoint
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.QsvtCoreRefined
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.DolphWindow
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.PaperQsvtEndpoint
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.QsvtCoreRefined
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.DolphWindow
 
 @[expose] public section
 

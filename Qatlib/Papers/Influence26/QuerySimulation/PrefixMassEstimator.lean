@@ -7,7 +7,7 @@ module
 
 public import Qatlib.Papers.Influence26.QuerySimulation.OracleCompletion
 public import Qatlib.Papers.Influence26.QuerySimulation.HeavyAddressSearch
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 import Mathlib.Tactic
 
 /-!

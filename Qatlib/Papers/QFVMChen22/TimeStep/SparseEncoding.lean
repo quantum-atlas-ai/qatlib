@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.ChebyshevSolve
-public import Qatlib.Concepts.QsvtCore.PhaseExistence.SparseAccessConstruction
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.PhaseExistence.SparseAccessConstruction
 public import Mathlib.Data.List.Dedup
 
 @[expose] public section

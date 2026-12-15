@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRecommender16.Recommendations.ConditionalReadout
-public import Qatlib.Concepts.HhlAlgorithms.Postselection.RationalHHLNoiseConsumers
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Concepts.Linear.Solvers.HhlAlgorithms.Postselection.RationalHHLNoiseConsumers
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 
 @[expose] public section
 

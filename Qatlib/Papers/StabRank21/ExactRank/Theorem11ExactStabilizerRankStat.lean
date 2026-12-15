@@ -6,7 +6,7 @@ Authors: Quantum Atlas Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.ExactRank.StabilizerRank
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.ExactRank.StabilizerRank
 public import Qatlib.Papers.StabRank21.ExactRank.MagicStateAmplitudeDefs
 
 @[expose] public section

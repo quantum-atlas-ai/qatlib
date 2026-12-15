@@ -4,6 +4,8 @@ import hashlib
 import io
 from pathlib import Path
 import subprocess
+import tempfile
+import textwrap
 import unittest
 from unittest.mock import Mock,patch
 
@@ -116,6 +118,78 @@ class PublicReceiptTest(unittest.TestCase):
         self.assertIn("github.repository == 'quantum-atlas-ai/qatlib-staging'",signing)
         self.assertIn("github.ref == 'refs/heads/main'",signing)
         self.assertIn("github.event_name == 'workflow_dispatch'",signing)
+
+    def test_release_guard_stops_before_any_compile_on_a_miss(self):
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/build.yml").read_text()
+        marker="      - name: Require exact signed reuse for Public releases"
+        guard=workflow.split(marker,1)[1].split("      - name:",1)[0]
+        self.assertNotIn("continue-on-error",guard)
+        self.assertNotIn("if:",guard)
+        self.assertIn("steps.receipt.outcome",guard)
+        self.assertLess(workflow.index(marker),workflow.index("      - name: Install elan"))
+        script=textwrap.dedent(guard.split("run: |",1)[1])
+        standard=dict(GITHUB_REPOSITORY=p.PUBLIC,GITHUB_REF="refs/pull/123/merge",
+                      GITHUB_EVENT_NAME="pull_request",GITHUB_HEAD_REF="next/math",
+                      PR_REPO=p.PUBLIC,GITHUB_BASE_REF="main",MAPPING_HIT="exact",
+                      RECEIPT_OUTCOME="success",REUSE="true")
+        with tempfile.TemporaryDirectory() as tmp:
+            def check(ok,verified=False,**overrides):
+                proc=subprocess.run(["bash","-ec",script],env={**standard,**overrides},cwd=tmp,
+                                    text=True,capture_output=True,timeout=10)
+                self.assertEqual(proc.returncode==0,ok,(overrides,proc.stderr))
+                self.assertEqual("RELEASE_VERIFIED_WITHOUT_COMPILATION" in proc.stdout,verified)
+            check(False)
+            data=Path(tmp)/".lake/outputs.jsonl"
+            data.parent.mkdir()
+            data.write_text("verified manifest")
+            for route in ({},{"GITHUB_HEAD_REF":"release/one"},
+                          {"GITHUB_EVENT_NAME":"push","GITHUB_REF":"refs/heads/main",
+                           "PR_REPO":"","GITHUB_HEAD_REF":"","GITHUB_BASE_REF":""}):
+                check(True,True,**route)
+                for miss in (dict(MAPPING_HIT="none"),dict(MAPPING_HIT="ancestor"),
+                             dict(REUSE="false"),dict(REUSE=""),dict(RECEIPT_OUTCOME="failure"),
+                             dict(RECEIPT_OUTCOME="skipped"),dict(RECEIPT_OUTCOME="cancelled")):
+                    check(False,**route,**miss)
+            for ordinary in (dict(GITHUB_HEAD_REF="work/proof"),dict(PR_REPO="fork/test"),
+                             dict(GITHUB_REPOSITORY=p.STAGE),dict(GITHUB_EVENT_NAME="workflow_dispatch")):
+                check(True,REUSE="false",**ordinary)
+
+    def test_signed_lint_captures_all_native_checks_and_propagates_failure(self):
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/build.yml").read_text()
+        capture=workflow.split("      - name: Capture actual Staging gate",1)[1].split("      - name:",1)[0]
+        self.assertIn("set -euo pipefail",capture)
+        body=capture.split('mkdir -p "$evidence"',1)[1].split("          python3 - ",1)[0]
+        for name in ("lake lint","lake build get_cache","test_get_cache.py","test_cache_entry.py",
+                     "test_lint_imports.py","test_build_contracts.py"):
+            self.assertIn(name,body)
+        with tempfile.TemporaryDirectory() as tmp:
+            prefix="""set -euo pipefail
+logs=.
+n=0
+probe() { n=$((n+1)); echo "$n"; test "$n" != "$STOP"; }
+lake() { probe; }
+python3() { probe; }
+"""
+            for fail in range(7):
+                proc=subprocess.run(["bash","-ec",prefix+body],env={"STOP":str(fail)},cwd=tmp,
+                                    text=True,capture_output=True,timeout=10)
+                self.assertEqual(proc.returncode==0,fail==0,proc.stderr)
+                self.assertEqual(proc.stdout.strip().splitlines()[-1],str(fail or 6))
+
+    def test_transport_retries_are_bounded_and_integrity_errors_stop_immediately(self):
+        with patch.object(p.time,"sleep") as delay:
+            get=Mock(side_effect=[ConnectionResetError(),TimeoutError(),"ok"])
+            self.assertEqual(p.retry_transport(get),"ok")
+            self.assertEqual(delay.call_count,2)
+            get=Mock(side_effect=ConnectionResetError())
+            with self.assertRaises(ConnectionResetError):
+                p.retry_transport(get)
+            self.assertEqual(get.call_count,3)
+            for exc in (ValueError("digest"),p.urllib.error.HTTPError("file",404,"missing",{},None)):
+                get=Mock(side_effect=exc)
+                with self.assertRaises(type(exc)):
+                    p.retry_transport(get)
+                self.assertEqual(get.call_count,1)
 
     def test_real_signature_from_protected_key_material_matches_approved_public_key(self):
         self.signature.write_bytes(b"previous fixture")

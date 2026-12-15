@@ -7,7 +7,7 @@ Authors: Quantum Atlas Contributors
 module
 
 public import Qatlib.Papers.QMAvsQCMA25.Forrelation.CompressedQueryDynamicsDefs
-public import Qatlib.Concepts.WalshMoment.Forrelation.StrongYesInstancePropertyStat
+public import Qatlib.Concepts.Math.Boolean.WalshMoment.Forrelation.StrongYesInstancePropertyStat
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Algebra.Order.Antidiag.Pi
 public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset

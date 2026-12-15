@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.FiniteStats.BornEstimator.HardBornChi
-public import Qatlib.Concepts.ShadowModels.ProductPOVM.PauliInvolution
-public import Qatlib.Concepts.ShadowModels.ProductPOVM.PauliScoreEquality
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.HardBornChi
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.PauliInvolution
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.PauliScoreEquality
 
 @[expose] public section
 

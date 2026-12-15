@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.Defs
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.Separable
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.Defs
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.Separable
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Complex.Norm

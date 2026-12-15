@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
-public import Qatlib.Foundations.CbmdAnalysis.Core.Algebra
+public import Qatlib.Concepts.Linear.Transforms.LcuPostselect.ScaledLCU.ApproximateCoefficientLCU
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.Algebra
 
 @[expose] public section
 

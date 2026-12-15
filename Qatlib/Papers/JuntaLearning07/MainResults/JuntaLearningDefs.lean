@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeDistribution
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeSliceCoupling
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.DegreeVariableDependence
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeDistribution
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeSliceCoupling
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.DegreeVariableDependence
 
 @[expose] public section
 

@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.CutRankDp.UpperBoundLaw
+public import Qatlib.Concepts.Discrete.Flows.CutRankDp.UpperBoundLaw
 
 /-!
 # Leaf storage in a binary cut decomposition

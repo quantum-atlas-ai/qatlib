@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.Basic.Complex.Basic
-import Qatlib.Concepts.CoherentSim.ResetDiscard.ObliviousAmplitudeAmplification
+import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.ObliviousAmplitudeAmplification
 import Mathlib.Tactic.NoncommRing
 
 @[expose] public section

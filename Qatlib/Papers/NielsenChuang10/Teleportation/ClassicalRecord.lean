@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.CountedBellTeleportation
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.CountedBellTeleportation
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
 

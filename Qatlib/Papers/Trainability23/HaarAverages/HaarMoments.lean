@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Trainability23.HaarAverages.HaarMeasure
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 public import Mathlib.Analysis.InnerProductSpace.Basic

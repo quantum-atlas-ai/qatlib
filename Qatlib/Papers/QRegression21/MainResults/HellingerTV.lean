@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRegression21.MainResults.Model.SourceModel
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.HellingerTransport
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.HellingerTransport
 
 @[expose] public section
 

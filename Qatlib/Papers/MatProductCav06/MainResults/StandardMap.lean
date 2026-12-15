@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MatProductCav06.MainResults.SequentialDefs
-public import Qatlib.Concepts.GramQueryCore.GramRealization.GramQueryRealization
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.GramRealization.GramQueryRealization
 
 @[expose] public section
 

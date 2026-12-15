@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.EqualityOracle
-public import Qatlib.Concepts.AdversaryBounds.LabelProgress.RelabelGram
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.EqualityOracle
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.LabelProgress.RelabelGram
 
 @[expose] public section
 

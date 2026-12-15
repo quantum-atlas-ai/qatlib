@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.ParamWord.ActualContract
-public import Qatlib.Foundations.MatrixAlgebra.ParamWord.PhysicalWord
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.ParamWord.ActualContract
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.ParamWord.PhysicalWord
 public import Qatlib.Papers.LatentPQCTran26.MainResults.NativePreserve
 public import Qatlib.Papers.LatentPQCTran26.MainResults.NativeCoverage
 

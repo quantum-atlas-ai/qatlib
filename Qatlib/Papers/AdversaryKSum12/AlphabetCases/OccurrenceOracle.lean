@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.CyclicRecovery.AlgebraicOracle
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.Oracle
-public import Qatlib.Concepts.SearchStopping.NoMarkDecision.BudgetedFind
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.CyclicRecovery.AlgebraicOracle
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.NoMarkDecision.BudgetedFind
 
 /-!
 # Finding the next occurrence using group-valued queries

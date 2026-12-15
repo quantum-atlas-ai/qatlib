@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Qubitization19.MainResults.SourceTheorem1
-public import Qatlib.Concepts.QspSimulation.Achievability.CleanSignalSimulation
+public import Qatlib.Concepts.Linear.Transforms.QspSimulation.Achievability.CleanSignalSimulation
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QGradient20.DressedUpdate.Stationary
 public import Qatlib.Papers.QGradient20.FilterBranch.Operator
-public import Qatlib.Concepts.ChannelTheory.Naimark.ContractionBorn
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.ContractionBorn
 
 @[expose] public section
 

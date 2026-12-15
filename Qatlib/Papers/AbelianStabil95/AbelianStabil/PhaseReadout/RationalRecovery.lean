@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
-public import Qatlib.Concepts.HspRecovery.KitaevReadout.EigenphaseHadamardTest
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.KitaevReadout.EigenphaseHadamardTest
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.CycleSpectra
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.PrecisionArithmetic
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.PhaseReadout.MultiscaleBisection

@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3QueryBoundSubgoal
-public import Qatlib.Concepts.SearchStopping.KnownCount.SummarySearchOptimality
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section6LowerBoundSubgoal
-public import Qatlib.Concepts.SearchStopping.KnownCount.PreparedSearch
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3QueryBoundSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.SummarySearchOptimality
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section6LowerBoundSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.PreparedSearch
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section

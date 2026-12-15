@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 public import Qatlib.Papers.AADistrib26.MainResults.DecisionTreeDerandomization
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeMvPolynomial
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeProductSliceCloseness
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeMvPolynomial
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeProductSliceCloseness
 import Mathlib.Tactic
 
 /-! # Transferring a bounded real-output estimator to a fixed-weight slice

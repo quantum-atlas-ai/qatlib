@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Concentration.ComplexMoments
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.ComplexMoments
 public import Qatlib.Papers.LinearOptics10.StockmeyerSrc.Gaussian
 public import Mathlib.Tactic.NormNum
 

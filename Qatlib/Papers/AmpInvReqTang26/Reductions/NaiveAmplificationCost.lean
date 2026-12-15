@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.NaiveAmplificationTrial
-public import Qatlib.Concepts.FairRandomBits.GeometricRetry
+public import Qatlib.Concepts.Probability.Distributions.FairRandomBits.GeometricRetry
 
 @[expose] public section
 

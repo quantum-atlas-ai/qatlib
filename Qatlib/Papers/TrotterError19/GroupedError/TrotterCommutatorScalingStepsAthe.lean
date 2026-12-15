@@ -7,7 +7,7 @@ Authors: Quantum Atlas Contributors
 module
 
 public import Qatlib.Papers.TrotterError19.GroupedError.TrotterCommutatorScalingStepsStat
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterCommutatorScalingCorrected
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterCommutatorScalingCorrected
 public import Qatlib.Papers.TrotterError19.GroupedError.TrotterCommutatorScalingSteps
 
 @[expose] public section

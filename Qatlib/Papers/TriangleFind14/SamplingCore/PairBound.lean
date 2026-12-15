@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.Concentration.PairSample
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.Concentration.PairSample
 public import Qatlib.Papers.TriangleFind14.MainResults.SourceLemma43
 
 @[expose] public section

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOASupremacy16.CircuitModel.Source
-public import Qatlib.Foundations.MatrixAlgebra.PhaseUnitary
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.PhaseUnitary
 
 @[expose] public section
 

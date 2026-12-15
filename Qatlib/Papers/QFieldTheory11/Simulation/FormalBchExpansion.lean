@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.FormalLie.BchSeries.HomogeneousBch
+public import Qatlib.Foundations.Math.Algebra.FormalLie.BchSeries.HomogeneousBch
 public import Qatlib.Papers.CommutLCHS26.MainResults.BCHWordLie
 
 /-!

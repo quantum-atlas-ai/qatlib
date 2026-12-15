@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PrimalityCerts.PrimePowerOrder.OrderCounts
-public import Qatlib.Foundations.PrimalityCerts.PrimePowerOrder.ExponentRecovery
+public import Qatlib.Foundations.Math.Arithmetic.PrimalityCerts.PrimePowerOrder.OrderCounts
+public import Qatlib.Foundations.Math.Arithmetic.PrimalityCerts.PrimePowerOrder.ExponentRecovery
 public import Qatlib.Papers.QPrimality95.MainResults.ComplexityAssembly
 
 @[expose] public section

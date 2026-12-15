@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CommutLCHS26.MainResults.MPFOAAWord
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.CoefficientLCU
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterCommutatorDuhamel
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.CoefficientLCU
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.TrotterCommutatorDuhamel
 
 @[expose] public section
 

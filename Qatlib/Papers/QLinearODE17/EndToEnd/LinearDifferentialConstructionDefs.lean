@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.PairedPrepareAccess
-public import Qatlib.Concepts.BlockEncoding.EncodingCore.SparseOverlapEncoding
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.PairedPrepareAccess
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.EncodingCore.SparseOverlapEncoding
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 public import Qatlib.Papers.QLinearODE17.TaylorAnalysis.Theorem7Quan
 public import Qatlib.Papers.QLinearODE17.Structure.Theorem9Quan
 public import Qatlib.Papers.QLinearODE17.TaylorAnalysis.Theorem5Aux2

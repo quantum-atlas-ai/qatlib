@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.ManyBodySim96.MainResults.LocalAssembly
 public import Qatlib.Papers.ManyBodySim96.MainResults.MeasurementSampling
 public import Qatlib.Papers.ManyBodySim96.MainResults.KineticLedger
-public import Qatlib.Concepts.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
 
 @[expose] public section
 

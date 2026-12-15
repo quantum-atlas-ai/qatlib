@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.TorusMoments.PhasePush
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.TorusMoments.PhasePush
 public import Qatlib.Papers.AmpInvReqTang26.BiasedFourier.Fourier
 
 @[expose] public section

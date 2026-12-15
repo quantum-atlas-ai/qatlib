@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.WalkFind.WalkSpectrum.NormalSpectralPerturbationQuan
+public import Qatlib.Concepts.Search.Finding.WalkFind.WalkSpectrum.NormalSpectralPerturbationQuan
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Tactic.NoncommRing

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Qatlib.Concepts.CoherentSim.ResetDiscard.ObliviousAmplitudeAmplification
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.ObliviousAmplitudeAmplification
 public import Qatlib.Papers.SlowHamSim26.Amplification.Definitions
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.NormNum

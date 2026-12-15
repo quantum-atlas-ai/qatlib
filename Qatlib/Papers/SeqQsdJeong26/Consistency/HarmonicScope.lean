@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.DecisionRisk.HarmonicError.TrineGeometry
+public import Qatlib.Foundations.Probability.Estimation.DecisionRisk.HarmonicError.TrineGeometry
 
 @[expose] public section
 

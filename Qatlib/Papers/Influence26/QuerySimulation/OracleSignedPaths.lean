@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Influence26.QuerySimulation.OraclePathTranscript
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
-public import Qatlib.Concepts.CircuitLang.QueryWords
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.QueryWords
 import Mathlib.Data.Fin.Tuple.Basic
 
 /-!

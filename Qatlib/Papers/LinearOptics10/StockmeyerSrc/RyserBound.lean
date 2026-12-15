@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.LinearChange.MatrixNorm
-public import Qatlib.Foundations.PureStateMath.LinearChange.ProductBound
+public import Qatlib.Foundations.Information.States.PureStateMath.LinearChange.MatrixNorm
+public import Qatlib.Foundations.Information.States.PureStateMath.LinearChange.ProductBound
 
 @[expose] public section
 

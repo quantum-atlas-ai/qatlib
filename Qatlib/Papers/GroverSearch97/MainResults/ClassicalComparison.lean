@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdaptiveInfo.NeedleSearch
-public import Qatlib.Foundations.PureStateMath.Reflection.Basic
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveInfo.NeedleSearch
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.Basic
 
 @[expose] public section
 

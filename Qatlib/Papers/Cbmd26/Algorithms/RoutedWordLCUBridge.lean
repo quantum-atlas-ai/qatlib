@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.TaylorEncoding.TaylorLCUProgram
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.TaylorEncoding.TaylorLCUProgram
 
 @[expose] public section
 

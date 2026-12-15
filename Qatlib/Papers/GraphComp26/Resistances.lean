@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.OpenGraph.OpenPaths
+public import Qatlib.Concepts.Discrete.Flows.OpenGraph.OpenPaths
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Algebra.BigOperators.Ring.Finset

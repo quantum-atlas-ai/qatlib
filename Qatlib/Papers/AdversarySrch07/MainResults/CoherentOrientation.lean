@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AdversarySrch07.MainResults.OracleSimulation
-import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceSearchBounds
+import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceSearchBounds
 
 @[expose] public section
 

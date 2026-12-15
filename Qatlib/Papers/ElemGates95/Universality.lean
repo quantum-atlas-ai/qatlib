@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ElemGates95.MultiControl.Section7.MultibitNetworks
-public import Qatlib.Concepts.GateTables.GrayUniversal.Section8GrayUniversalityElem
+public import Qatlib.Concepts.Circuit.Gates.GateTables.GrayUniversal.Section8GrayUniversalityElem
 
 @[expose] public section
 

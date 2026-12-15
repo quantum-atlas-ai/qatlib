@@ -19,12 +19,12 @@ import docs_cache
 from site_docgen import verify_state_testing_estimator_link
 
 SOURCE = Path(__file__).resolve().parents[1]
-SELECTIVE = Path("Qatlib/Concepts/AbelianDecoders/SelectiveQFT.lean")
-STOPPING = Path("Qatlib/Concepts/AEMeanReadout/LocalAEBackend/FiniteStoppingTail.lean")
+SELECTIVE = Path("Qatlib/Concepts/Algebraic/HiddenStructure/AbelianDecoders/SelectiveQFT.lean")
+STOPPING = Path("Qatlib/Concepts/Search/Amplitude/AEMeanReadout/LocalAEBackend/FiniteStoppingTail.lean")
 SELECTIVE_IMPORTS = sorted((
-    "Qatlib.Concepts.AbelianDecoders.FourierSupport.SparseFourierSupport",
-    "Qatlib.Foundations.InstrumentCore.Measurement.Basic",
-    "Qatlib.Foundations.BornMetrics.EventProbability",
+    "Qatlib.Concepts.Algebraic.HiddenStructure.AbelianDecoders.FourierSupport.SparseFourierSupport",
+    "Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic",
+    "Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability",
 ))
 
 
@@ -425,6 +425,15 @@ end Outer
         names = {d["fqn"]: d["line"] for d in module["declarations"]}
         self.assertEqual(set(names), {"Outer.label", "Outer.raw", "Outer.separator", "Outer.afterSection"})
         self.assertEqual(source.split("\n")[names["Outer.afterSection"] - 1], "def afterSection := 1")
+
+    def test_import_migration_preserves_source_keys(self):
+        owners = build_site._source_owners()
+        shared = {".".join(p.relative_to(SOURCE).with_suffix("").parts)
+                  for layer in ("Foundations", "Concepts")
+                  for p in (SOURCE / "Qatlib" / layer).rglob("*.lean")}
+        self.assertFalse(set(owners) - shared)
+        self.assertEqual(owners["Qatlib.Concepts.Linear.Access.Lcu.PrepareSelect"], "BlockEncoding")
+        self.assertEqual(owners["Qatlib.Foundations.Math.Combinatorics.FiniteProduct.Telescoping"], "FiniteProducts")
 
     def test_catalog_and_bilingual_pages_include_actual_imports_and_fqn(self):
         with tempfile.TemporaryDirectory() as directory:

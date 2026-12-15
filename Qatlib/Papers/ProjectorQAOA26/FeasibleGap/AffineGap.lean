@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.RankOneSecular.AffineSpectrum
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.RankOneSecular.AffineSpectrum
 public import Qatlib.Papers.ProjectorQAOA26.FeasibleGap.UniformSecular
 
 @[expose] public section

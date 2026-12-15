@@ -8,7 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Qatlib.Papers.AdiabEquiv04.MainResults.Model.HistoryConstruction
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
 
 @[expose] public section
 

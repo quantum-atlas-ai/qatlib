@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Qatlib.Concepts.FourierRecovery.BoundedFibres
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.BoundedFibres
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

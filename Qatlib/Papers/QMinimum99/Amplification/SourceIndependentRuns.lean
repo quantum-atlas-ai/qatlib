@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AmplitudeSearch.InterruptMin.ClockMinimumExecutor
-public import Qatlib.Concepts.AmplitudeSearch.Amplification.FinalRemarksAmplificationAqua
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.InterruptMin.ClockMinimumExecutor
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.FinalRemarksAmplificationAqua
 
 @[expose] public section
 

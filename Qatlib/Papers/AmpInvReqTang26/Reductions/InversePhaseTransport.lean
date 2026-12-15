@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.LinearAlgebra.Matrix.Kronecker

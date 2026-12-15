@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.ForwardHist.ActualPolynomial
 public import Qatlib.Papers.AmpInvReqTang26.RootLaws.Lemma23
-public import Qatlib.Foundations.MatrixAlgebra.TorusMoments.RootMoments
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.TorusMoments.RootMoments
 
 @[expose] public section
 

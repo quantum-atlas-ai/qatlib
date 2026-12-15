@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRelatedKey13.MainResults.HidingFunction.SourceHidingFunction
-public import Qatlib.Concepts.AbelianDecoders.SimonDecoding.VerifiedSimonRetry
+public import Qatlib.Concepts.Algebraic.HiddenStructure.AbelianDecoders.SimonDecoding.VerifiedSimonRetry
 
 @[expose] public section
 

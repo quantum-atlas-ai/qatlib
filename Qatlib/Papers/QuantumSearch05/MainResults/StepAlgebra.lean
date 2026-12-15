@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QuantumSearch05.MainResults.Basic
-public import Qatlib.Foundations.BornMetrics.EventProbability
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurementLaws
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurementLaws
 
 @[expose] public section
 

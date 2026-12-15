@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ChannelTheory.Stinespring.PhyslibChannels
-public import Qatlib.Foundations.PureStateMath.BornBridge.PhyslibStates
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.PhyslibChannels
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PhyslibStates
 public import QuantumInfo.Channels.Dual
 
 @[expose] public section

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.HermitianMap26.Construction.Variance
 public import Qatlib.Papers.HermitianMap26.Construction.MainResult
-public import Qatlib.Concepts.KrausCompile.Sequential
+public import Qatlib.Concepts.Dynamics.OpenSystems.KrausCompile.Sequential
 
 @[expose] public section
 

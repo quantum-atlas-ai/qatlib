@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Qatlib.Foundations.MixedFidelity.TraceNormRankBound
+public import Qatlib.Foundations.Information.States.MixedFidelity.TraceNormRankBound
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

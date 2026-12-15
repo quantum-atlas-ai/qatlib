@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.LinDynamics23.DiscreteObs.Proposition20HybridObservableEstStat
 public import Qatlib.Papers.LinDynamics23.DiscreteObs.Proposition20HybridObservableBiasQuan
-public import Qatlib.Concepts.ShadowModels.UStatBackend.FinitePairUStatistic
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.UStatBackend.FinitePairUStatistic
 
 @[expose] public section
 

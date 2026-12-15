@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.CoherentTrialBank
 public import Qatlib.Papers.AbelianStabil95.AbelianStabil.QFTAlgorithm.CyclicLabelCopyError
-public import Qatlib.Concepts.CircuitLang.WireReg
+public import Qatlib.Concepts.Circuit.Words.CircuitLang.WireReg
 
 @[expose] public section
 

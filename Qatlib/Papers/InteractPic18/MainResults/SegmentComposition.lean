@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.InteractionEvo.SegmentProduct.Corollary4CompositeErrorHami
-public import Qatlib.Concepts.InteractionEvo.SegmentProduct.Lemma6SegmentCompositeHami
-public import Qatlib.Concepts.InteractionEvo.MeanDerivGrid.InteractionPictureDefs
-public import Qatlib.Concepts.RandCompile.ChannelBudget.InteractionPicture
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.SegmentProduct.Corollary4CompositeErrorHami
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.SegmentProduct.Lemma6SegmentCompositeHami
+public import Qatlib.Concepts.Dynamics.Evolution.InteractionEvo.MeanDerivGrid.InteractionPictureDefs
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ChannelBudget.InteractionPicture
 public import Qatlib.Papers.InteractPic18.MainResults.InteractionPicture.InteractionPictureIdentities
 
 @[expose] public section

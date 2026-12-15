@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.TrotterSuzuki15.MainResults.SourceMainTheorem
-public import Qatlib.Concepts.BosonFock.BosonOperators.Basic
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.BosonOperators.Basic
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 @[expose] public section

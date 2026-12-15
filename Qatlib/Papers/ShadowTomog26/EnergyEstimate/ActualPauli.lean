@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ShadowTomog26.EnergyEstimate.OptimalBorn
-public import Qatlib.Foundations.FiniteStats.BornEstimator.JointMoments
-public import Qatlib.Concepts.ShadowModels.GraphBodies
-public import Qatlib.Foundations.ProbabilityCore.SimplexWeights
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.JointMoments
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.GraphBodies
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.SimplexWeights
 
 @[expose] public section
 

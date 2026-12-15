@@ -27,9 +27,11 @@ The `Qatlib` module tree under [`Qatlib/`](../Qatlib) is organized bottom-up int
 
 To keep namespaces predictable and minimize compilation fan-out across thousands of files, `Qatlib` follows these conventions:
 
-- **Strict `UpperCamelCase` module paths**: Every directory and `.lean` file stem uses `UpperCamelCase` (e.g., `Qatlib/Concepts/QsvtCore/`, `Qatlib/Papers/GroverSearch96/`).
+- **Strict `UpperCamelCase` module paths**: Every directory and `.lean` file stem uses `UpperCamelCase` (e.g., `Qatlib/Concepts/Linear/Transforms/QsvtCore/`, `Qatlib/Papers/GroverSearch96/`).
 - **Topic-focused splitting of definitions and proofs**: In multi-file directories, core data structures and model definitions live in `Defs.lean`, `*Defs.lean`, or `Basic.lean`, technical lemmas are split into focused topic files, and paper endpoint theorems are grouped under `MainResults/`.
 - **Targeted leaf imports**: `Qatlib.Foundations`, `Qatlib.Concepts`, and `Qatlib.Papers` serve as directory/namespace prefixes; modules should import the specific leaf modules they need (e.g., `import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence`) rather than the top-level `Qatlib` umbrella module.
+
+Shared module paths follow `Layer.Area.Topic.Object`, with further components for operations or proofs when useful. Papers keep their bibliographic key. Consult the [import migration table](module-moves.tsv) for exact leaf imports. Change import lines only. Declaration names and namespaces remain stable. A mathematical object may have several representations or span multiple source layers.
 
 ### Independent portal updates
 

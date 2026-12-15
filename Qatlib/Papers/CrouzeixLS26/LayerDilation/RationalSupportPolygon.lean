@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CrouzeixLS26.LayerDilation.PolygonSupportGauss
-public import Qatlib.Concepts.MatrixContour.ContourCalc.RationalResolventPanel
+public import Qatlib.Concepts.Operator.Functions.MatrixContour.ContourCalc.RationalResolventPanel
 
 @[expose] public section
 

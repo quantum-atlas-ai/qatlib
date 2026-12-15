@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.CommutLCHS26.MainResults.BCHCommBudget
 public import Qatlib.Papers.CommutLCHS26.MainResults.BCHWordEval
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.OrderedCommutatorAlpha
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.OrderedCommutatorAlpha
 
 @[expose] public section
 

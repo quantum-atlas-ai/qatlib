@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.AbelianSampling.OrbitFourierBasisSubgoalQuan
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.AbelianSampling.OrbitFourierBasisSubgoalQuan
 
 @[expose] public section
 

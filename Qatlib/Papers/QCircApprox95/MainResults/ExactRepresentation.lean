@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LocalCircuits.LocalGateCosts.Costs
+public import Qatlib.Concepts.Execution.Machines.LocalCircuits.LocalGateCosts.Costs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.ToLin

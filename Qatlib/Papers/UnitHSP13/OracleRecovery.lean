@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GaussianOracle.WeightedWindow
+public import Qatlib.Concepts.Query.Oracles.GaussianOracle.WeightedWindow
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Tactic.Linarith

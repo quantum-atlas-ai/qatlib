@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
 import Mathlib.Tactic.Ring
 
 @[expose] public section

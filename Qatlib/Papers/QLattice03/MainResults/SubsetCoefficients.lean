@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.FiniteCounts.SubsetMoments.SubsetSumMaskBridge
-public import Qatlib.Foundations.FiniteCounts.SubsetMoments.TargetCauchyInterpolation
+public import Qatlib.Foundations.Math.Combinatorics.FiniteCounts.SubsetMoments.SubsetSumMaskBridge
+public import Qatlib.Foundations.Math.Combinatorics.FiniteCounts.SubsetMoments.TargetCauchyInterpolation
 
 @[expose] public section
 

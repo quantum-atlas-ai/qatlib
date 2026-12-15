@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.OptionPricing21.MainResults.SourceMainResults
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Concepts.SpectralFilter.PhaseReadout.PhaseEstimation
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Concepts.Linear.Spectrum.SpectralFilter.PhaseReadout.PhaseEstimation
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.UnitaryGroup
 

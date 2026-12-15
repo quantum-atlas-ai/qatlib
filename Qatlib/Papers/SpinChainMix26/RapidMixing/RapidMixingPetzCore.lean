@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpinChainMix26.RapidMixing.RapidMixingPetzDefs
-public import Qatlib.Concepts.WalkSearch.RankOneSpectralSearch
+public import Qatlib.Concepts.Search.Walks.WalkSearch.RankOneSpectralSearch
 
 @[expose] public section
 

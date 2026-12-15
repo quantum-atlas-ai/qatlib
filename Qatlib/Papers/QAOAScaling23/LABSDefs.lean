@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.SequenceEnergy.Aperiodic
+public import Qatlib.Foundations.Math.Analysis.SequenceEnergy.Aperiodic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases

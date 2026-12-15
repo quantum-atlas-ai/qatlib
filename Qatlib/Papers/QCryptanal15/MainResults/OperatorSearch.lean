@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QCryptanal15.MainResults.SimpleDifferential.Q2Distinguisher
-public import Qatlib.Foundations.PureStateMath.Reflection.Basic
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.Basic
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

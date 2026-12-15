@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Lemma2RestrictedQuan
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Lemma3RestrictedQuan
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.Lemma2RestrictedQuan
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.Lemma3RestrictedQuan
 
 @[expose] public section
 

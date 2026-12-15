@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAdversary11.PartialCompose.AdversaryIteration.SourceLemma1
-public import Qatlib.Concepts.ConversionCore.WitnessCompile.FunctionEvaluationAdversaryAlgQuan
+public import Qatlib.Concepts.Query.Conversion.ConversionCore.WitnessCompile.FunctionEvaluationAdversaryAlgQuan
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.ParityLimit98.MainResults.IteratedFunction.ParityIterateReduction
 public import Qatlib.Papers.ParityLimit98.MainResults.LowerBound.PhysicalReadout
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.QuditTeleportationProtocol
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.QuditTeleportationProtocol
 
 @[expose] public section
 

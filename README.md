@@ -43,6 +43,8 @@
 
 如尚未安装 Lean 4 与 `elan`，请先参考 [Lean 4 官方安装指南](https://lean-lang.org/lean4/doc/quickstart.html) 或 [mathlib4 安装说明](https://leanprover-community.github.io/get_started.html)。
 
+项目版本采用 `v年.月.月内序号`，例如 `v2026.12.9` 表示 2026 年 12 月第九次发布。需要重现实验时，请锁定该版本或完整提交，并使用该版本的 `lean-toolchain`。工具链基线标签 `v4.35.0` 指向首次支持该工具链的快照。
+
 ### <a id="as-dependency"></a>作为下游依赖引入
 
 请确保下游项目的 `lean-toolchain` 与本仓库一致（当前为 `leanprover/lean4:v4.35.0`），并在 `lakefile.toml` 中添加：
@@ -54,19 +56,16 @@ git = "https://github.com/quantum-atlas-ai/qatlib.git"
 rev = "main" # 跟踪最新合入定理（推荐）；或在 lake-manifest.json 中锁定具体 Commit SHA（注：v4.35.0 tag 仅对应首发工具链基线快照，不含后续新增模块）
 ```
 
-首次引入（或后续需要同步上游最新合入定理时），依次运行以下两条命令以更新源码锁文件（`lake-manifest.json`）并拉取三层预编译缓存（`Mathlib` + `Physlib` + `Qatlib`），无需在本地从头编译 `Qatlib`：
+首次添加依赖时，在下游项目运行 `lake update Qatlib`，保存生成的锁文件。使用单个结果时，先按模块取回所需构件。Qatlib 构件缺失时命令会停止。
 
 ```bash
-lake update
-lake exe get_cache
+lake exe get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 ```
 
-> **提示**：Lake 通过 `lake-manifest.json` 锁定具体 Commit。日常开发中只要不主动运行 `lake update`，上游 `main` 分支的更新不会影响你本地的构建状态；当你运行 `lake update`（或 `lake update Qatlib`）拉取上游新定理后，请配套执行一次 `lake exe get_cache` 下载对应的预编译缓存。
-
-随后即可在 `.lean` 文件中导入总入口或按需导入具体子模块：
+在 Lean 文件中导入同一模块。
 
 ```lean
-import Qatlib
+import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 ```
 
 ### <a id="local-development"></a>本地开发与构建
@@ -75,14 +74,17 @@ import Qatlib
 git clone https://github.com/quantum-atlas-ai/qatlib.git
 cd qatlib
 
-# 1. 一键拉取 Mathlib、Physlib 与 Qatlib 预编译缓存（推荐，大幅加速首次构建）
+lake exe get_cache --plan Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+lake exe get_cache --source Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+```
+
+以上命令先列出构建范围，再复用上游依赖并编译所选 Qatlib 源码。全新克隆可验证从头构建，重复运行可续编。按需取缓存与全库验证的区别见[首次构建指南](./docs/getting-started.md#first-build)。
+
+如需全库检查，单独运行以下命令，可能耗时数小时。
+
+```bash
 lake exe get_cache
-
-# 2. 编译全库或按需编译指定模块（仅增量重编改动文件及其下游依赖）
 lake build Qatlib
-lake build Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
-
-# 3. 运行静态代码风格与导入检查（秒级）及内核公理验证
 lake lint
 lake exe audit
 ```
@@ -101,15 +103,15 @@ lake exe audit
 
 | 领域 | 涵盖主题 | 代表性子目录 |
 |---|---|---|
-| **1. 量子计算模型、执行语义与资源记账** | 量子电路模型、量子图灵机、基于测量的量子计算（MBQC）、Solovay–Kitaev 编译、量子-经典协同执行、有限精度与经典磁带代价、以及 Query / Gate / Ancilla / Depth 资源记账 | [`Qatlib/Concepts/Execution/`](./Qatlib/Concepts/Execution)<br>[`Qatlib/Concepts/ResourceBounds/`](./Qatlib/Concepts/ResourceBounds)<br>[`Qatlib/Foundations/FinitePrecision/`](./Qatlib/Foundations/FinitePrecision)<br>[`Qatlib/Concepts/MbqcFlow/`](./Qatlib/Concepts/MbqcFlow)<br>[`Qatlib/Papers/QCircuitYao93/`](./Qatlib/Papers/QCircuitYao93)<br>[`Qatlib/Papers/SolovayKitaev05/`](./Qatlib/Papers/SolovayKitaev05) |
-| **2. 量子信息论、信道、纠缠、层析与精密测量** | CPTP 量子信道、Stinespring 扩张、Choi–Kraus 表示、量子熵与相对熵、纠缠判据与 LOCC、经典影子与多观测量估计（Classical Shadows）、量子精密测量 | [`Qatlib/Concepts/ChannelTheory/`](./Qatlib/Concepts/ChannelTheory)<br>[`Qatlib/Concepts/QuantumEntropy/`](./Qatlib/Concepts/QuantumEntropy)<br>[`Qatlib/Concepts/Entanglement/`](./Qatlib/Concepts/Entanglement)<br>[`Qatlib/Concepts/ShadowModels/`](./Qatlib/Concepts/ShadowModels)<br>[`Qatlib/Papers/ClassShadows20/`](./Qatlib/Papers/ClassShadows20)<br>[`Qatlib/Papers/QuantumMetro05/`](./Qatlib/Papers/QuantumMetro05) |
-| **3. 量子搜索、量子游走与查询复杂度上下界** | Grover 搜索、振幅放大与估计、固定点搜索、Szegedy / Ambainis 离散与连续量子游走、元素互异性、多项式度数方法、对手下界（Adversary Method）与 Span Program | [`Qatlib/Concepts/AmplitudeSearch/`](./Qatlib/Concepts/AmplitudeSearch)<br>[`Qatlib/Concepts/QueryComplexity/`](./Qatlib/Concepts/QueryComplexity)<br>[`Qatlib/Concepts/AdversaryBounds/`](./Qatlib/Concepts/AdversaryBounds)<br>[`Qatlib/Concepts/WalkSearch/`](./Qatlib/Concepts/WalkSearch)<br>[`Qatlib/Papers/GroverSearch96/`](./Qatlib/Papers/GroverSearch96)<br>[`Qatlib/Papers/SpanProgram07/`](./Qatlib/Papers/SpanProgram07) |
-| **4. 代数、数论与密码分析量子算法** | QFT 与 Fourier 采样、Shor 大数分解与离散对数周期恢复、椭圆曲线离散对数（ECDLP）资源分析、阿贝尔与非阿贝尔隐藏子群问题（HSP）、Simon 解码与对称密码量子分析、格问题条件归约 | [`Qatlib/Concepts/PeriodSampling/`](./Qatlib/Concepts/PeriodSampling)<br>[`Qatlib/Concepts/CurveGroups/`](./Qatlib/Concepts/CurveGroups)<br>[`Qatlib/Concepts/HspRecovery/`](./Qatlib/Concepts/HspRecovery)<br>[`Qatlib/Concepts/AbelianDecoders/`](./Qatlib/Concepts/AbelianDecoders)<br>[`Qatlib/Papers/ECDLPResource17/`](./Qatlib/Papers/ECDLPResource17)<br>[`Qatlib/Papers/DihedralHSP04/`](./Qatlib/Papers/DihedralHSP04) |
-| **5. 量子线性代数、块编码与 QSVT / QSP** | 块编码（Block-Encoding）代数、量子信号处理（QSP）、量子奇异值变换（QSVT）、量子化（Qubitization）、线性组合酉算子（LCU）、HHL 与量子线性方程组求解、矩阵函数逼近 | [`Qatlib/Concepts/BlockEncoding/`](./Qatlib/Concepts/BlockEncoding)<br>[`Qatlib/Concepts/QsvtCore/`](./Qatlib/Concepts/QsvtCore)<br>[`Qatlib/Concepts/QsvtLinearSolve/`](./Qatlib/Concepts/QsvtLinearSolve)<br>[`Qatlib/Concepts/HhlAlgorithms/`](./Qatlib/Concepts/HhlAlgorithms)<br>[`Qatlib/Concepts/SignalPrimitive/`](./Qatlib/Concepts/SignalPrimitive)<br>[`Qatlib/Papers/QSingValue19/`](./Qatlib/Papers/QSingValue19) |
-| **6. 哈密顿量模拟、开放量子系统与科学计算** | Lie–Trotter–Suzuki 乘积公式与交换子误差界、截断泰勒级数、QSP 哈密顿量模拟、LCHS 线性微分方程模拟、qDRIFT 随机哈密顿量模拟、Lindblad 演化、量子 Gibbs 态制备与蒙特卡洛估计 | [`Qatlib/Concepts/TrotterFormula/`](./Qatlib/Concepts/TrotterFormula)<br>[`Qatlib/Concepts/QspSimulation/`](./Qatlib/Concepts/QspSimulation)<br>[`Qatlib/Concepts/LchsSimulation/`](./Qatlib/Concepts/LchsSimulation)<br>[`Qatlib/Concepts/LindbladFlow/`](./Qatlib/Concepts/LindbladFlow)<br>[`Qatlib/Concepts/QuantumGibbs/`](./Qatlib/Concepts/QuantumGibbs)<br>[`Qatlib/Papers/TrotterError19/`](./Qatlib/Papers/TrotterError19) |
-| **7. 多体物理、量子化学与张量网络** | Jordan–Wigner 与 Bravyi–Kitaev 费米子映射、玻色 Fock 空间、量子化学模拟与张量网络 | [`Qatlib/Concepts/FermionAlgebra/`](./Qatlib/Concepts/FermionAlgebra)<br>[`Qatlib/Concepts/BosonFock/`](./Qatlib/Concepts/BosonFock)<br>[`Qatlib/Concepts/TensorNetwork/`](./Qatlib/Concepts/TensorNetwork)<br>[`Qatlib/Papers/BKFermion17/`](./Qatlib/Papers/BKFermion17)<br>[`Qatlib/Papers/QChemistry14/`](./Qatlib/Papers/QChemistry14) |
-| **8. 量子优化、量子机器学习与复杂性理论** | 绝热量子计算与能隙分析、QAOA 与 Overlap Gap 性质、量子半正定规划（SDP）求解器、局域哈密顿量与 QMA 完全性、量子主成分分析（qPCA）与变分电路可训练性分析 | [`Qatlib/Concepts/SdpDuality/`](./Qatlib/Concepts/SdpDuality)<br>[`Qatlib/Concepts/SdpMmwSolver/`](./Qatlib/Concepts/SdpMmwSolver)<br>[`Qatlib/Concepts/QmaCompleteness/`](./Qatlib/Concepts/QmaCompleteness)<br>[`Qatlib/Papers/SDPBrandao16/`](./Qatlib/Papers/SDPBrandao16)<br>[`Qatlib/Papers/QAOAScaling23/`](./Qatlib/Papers/QAOAScaling23)<br>[`Qatlib/Papers/Trainability23/`](./Qatlib/Papers/Trainability23) |
-| **9. 量子纠错（QEC）** | 稳定子与 CSS 码构造、相干恢复、码参数证书、综合征提取线路与译码 | [`Qatlib/Concepts/ErrorCorrection/`](./Qatlib/Concepts/ErrorCorrection)<br>[`Qatlib/Concepts/CodeCert/`](./Qatlib/Concepts/CodeCert)<br>[`Qatlib/Concepts/CodingDecoding/`](./Qatlib/Concepts/CodingDecoding)<br>[`Qatlib/Concepts/CssGreedyDecode/`](./Qatlib/Concepts/CssGreedyDecode) |
+| **1. 量子计算模型、执行语义与资源记账** | 量子电路模型、量子图灵机、基于测量的量子计算（MBQC）、Solovay–Kitaev 编译、量子-经典协同执行、有限精度与经典磁带代价、以及 Query / Gate / Ancilla / Depth 资源记账 | [`Qatlib/Concepts/Execution/`](./Qatlib/Concepts/Execution)<br>[`Qatlib/Concepts/Execution/Cost/ResourceBounds/`](./Qatlib/Concepts/Execution/Cost/ResourceBounds)<br>[`Qatlib/Foundations/Execution/Precision/FinitePrecision/`](./Qatlib/Foundations/Execution/Precision/FinitePrecision)<br>[`Qatlib/Concepts/Circuit/Measurement/MbqcFlow/`](./Qatlib/Concepts/Circuit/Measurement/MbqcFlow)<br>[`Qatlib/Papers/QCircuitYao93/`](./Qatlib/Papers/QCircuitYao93)<br>[`Qatlib/Papers/SolovayKitaev05/`](./Qatlib/Papers/SolovayKitaev05) |
+| **2. 量子信息论、信道、纠缠、层析与精密测量** | CPTP 量子信道、Stinespring 扩张、Choi–Kraus 表示、量子熵与相对熵、纠缠判据与 LOCC、经典影子与多观测量估计（Classical Shadows）、量子精密测量 | [`Qatlib/Concepts/Information/Channels/ChannelTheory/`](./Qatlib/Concepts/Information/Channels/ChannelTheory)<br>[`Qatlib/Concepts/Information/Entropy/QuantumEntropy/`](./Qatlib/Concepts/Information/Entropy/QuantumEntropy)<br>[`Qatlib/Concepts/Information/Entropy/Entanglement/`](./Qatlib/Concepts/Information/Entropy/Entanglement)<br>[`Qatlib/Concepts/Information/Statistics/ShadowModels/`](./Qatlib/Concepts/Information/Statistics/ShadowModels)<br>[`Qatlib/Papers/ClassShadows20/`](./Qatlib/Papers/ClassShadows20)<br>[`Qatlib/Papers/QuantumMetro05/`](./Qatlib/Papers/QuantumMetro05) |
+| **3. 量子搜索、量子游走与查询复杂度上下界** | Grover 搜索、振幅放大与估计、固定点搜索、Szegedy / Ambainis 离散与连续量子游走、元素互异性、多项式度数方法、对手下界（Adversary Method）与 Span Program | [`Qatlib/Concepts/Search/Amplitude/AmplitudeSearch/`](./Qatlib/Concepts/Search/Amplitude/AmplitudeSearch)<br>[`Qatlib/Concepts/Query/LowerBounds/QueryComplexity/`](./Qatlib/Concepts/Query/LowerBounds/QueryComplexity)<br>[`Qatlib/Concepts/Query/LowerBounds/AdversaryBounds/`](./Qatlib/Concepts/Query/LowerBounds/AdversaryBounds)<br>[`Qatlib/Concepts/Search/Walks/WalkSearch/`](./Qatlib/Concepts/Search/Walks/WalkSearch)<br>[`Qatlib/Papers/GroverSearch96/`](./Qatlib/Papers/GroverSearch96)<br>[`Qatlib/Papers/SpanProgram07/`](./Qatlib/Papers/SpanProgram07) |
+| **4. 代数、数论与密码分析量子算法** | QFT 与 Fourier 采样、Shor 大数分解与离散对数周期恢复、椭圆曲线离散对数（ECDLP）资源分析、阿贝尔与非阿贝尔隐藏子群问题（HSP）、Simon 解码与对称密码量子分析、格问题条件归约 | [`Qatlib/Concepts/Algebraic/Fourier/PeriodSampling/`](./Qatlib/Concepts/Algebraic/Fourier/PeriodSampling)<br>[`Qatlib/Concepts/Math/Arithmetic/CurveGroups/`](./Qatlib/Concepts/Math/Arithmetic/CurveGroups)<br>[`Qatlib/Concepts/Algebraic/HiddenStructure/HspRecovery/`](./Qatlib/Concepts/Algebraic/HiddenStructure/HspRecovery)<br>[`Qatlib/Concepts/Algebraic/HiddenStructure/AbelianDecoders/`](./Qatlib/Concepts/Algebraic/HiddenStructure/AbelianDecoders)<br>[`Qatlib/Papers/ECDLPResource17/`](./Qatlib/Papers/ECDLPResource17)<br>[`Qatlib/Papers/DihedralHSP04/`](./Qatlib/Papers/DihedralHSP04) |
+| **5. 量子线性代数、块编码与 QSVT / QSP** | 块编码（Block-Encoding）代数、量子信号处理（QSP）、量子奇异值变换（QSVT）、量子化（Qubitization）、线性组合酉算子（LCU）、HHL 与量子线性方程组求解、矩阵函数逼近 | [`Qatlib/Concepts/Linear/Access/BlockEncoding/`](./Qatlib/Concepts/Linear/Access/BlockEncoding)<br>[`Qatlib/Concepts/Linear/Transforms/QsvtCore/`](./Qatlib/Concepts/Linear/Transforms/QsvtCore)<br>[`Qatlib/Concepts/Linear/Solvers/QsvtLinearSolve/`](./Qatlib/Concepts/Linear/Solvers/QsvtLinearSolve)<br>[`Qatlib/Concepts/Linear/Solvers/HhlAlgorithms/`](./Qatlib/Concepts/Linear/Solvers/HhlAlgorithms)<br>[`Qatlib/Concepts/Linear/Transforms/SignalPrimitive/`](./Qatlib/Concepts/Linear/Transforms/SignalPrimitive)<br>[`Qatlib/Papers/QSingValue19/`](./Qatlib/Papers/QSingValue19) |
+| **6. 哈密顿量模拟、开放量子系统与科学计算** | Lie–Trotter–Suzuki 乘积公式与交换子误差界、截断泰勒级数、QSP 哈密顿量模拟、LCHS 线性微分方程模拟、qDRIFT 随机哈密顿量模拟、Lindblad 演化、量子 Gibbs 态制备与蒙特卡洛估计 | [`Qatlib/Concepts/Dynamics/Products/TrotterFormula/`](./Qatlib/Concepts/Dynamics/Products/TrotterFormula)<br>[`Qatlib/Concepts/Linear/Transforms/QspSimulation/`](./Qatlib/Concepts/Linear/Transforms/QspSimulation)<br>[`Qatlib/Concepts/Dynamics/Evolution/LchsSimulation/`](./Qatlib/Concepts/Dynamics/Evolution/LchsSimulation)<br>[`Qatlib/Concepts/Dynamics/OpenSystems/LindbladFlow/`](./Qatlib/Concepts/Dynamics/OpenSystems/LindbladFlow)<br>[`Qatlib/Concepts/Dynamics/Thermal/QuantumGibbs/`](./Qatlib/Concepts/Dynamics/Thermal/QuantumGibbs)<br>[`Qatlib/Papers/TrotterError19/`](./Qatlib/Papers/TrotterError19) |
+| **7. 多体物理、量子化学与张量网络** | Jordan–Wigner 与 Bravyi–Kitaev 费米子映射、玻色 Fock 空间、量子化学模拟与张量网络 | [`Qatlib/Concepts/ManyBody/Particles/FermionAlgebra/`](./Qatlib/Concepts/ManyBody/Particles/FermionAlgebra)<br>[`Qatlib/Concepts/ManyBody/Particles/BosonFock/`](./Qatlib/Concepts/ManyBody/Particles/BosonFock)<br>[`Qatlib/Concepts/ManyBody/Networks/TensorNetwork/`](./Qatlib/Concepts/ManyBody/Networks/TensorNetwork)<br>[`Qatlib/Papers/BKFermion17/`](./Qatlib/Papers/BKFermion17)<br>[`Qatlib/Papers/QChemistry14/`](./Qatlib/Papers/QChemistry14) |
+| **8. 量子优化、量子机器学习与复杂性理论** | 绝热量子计算与能隙分析、QAOA 与 Overlap Gap 性质、量子半正定规划（SDP）求解器、局域哈密顿量与 QMA 完全性、量子主成分分析（qPCA）与变分电路可训练性分析 | [`Qatlib/Concepts/Optimization/Semidefinite/SdpDuality/`](./Qatlib/Concepts/Optimization/Semidefinite/SdpDuality)<br>[`Qatlib/Concepts/Optimization/Semidefinite/SdpMmwSolver/`](./Qatlib/Concepts/Optimization/Semidefinite/SdpMmwSolver)<br>[`Qatlib/Concepts/Query/Classes/QmaCompleteness/`](./Qatlib/Concepts/Query/Classes/QmaCompleteness)<br>[`Qatlib/Papers/SDPBrandao16/`](./Qatlib/Papers/SDPBrandao16)<br>[`Qatlib/Papers/QAOAScaling23/`](./Qatlib/Papers/QAOAScaling23)<br>[`Qatlib/Papers/Trainability23/`](./Qatlib/Papers/Trainability23) |
+| **9. 量子纠错（QEC）** | 稳定子与 CSS 码构造、相干恢复、码参数证书、综合征提取线路与译码 | [`Qatlib/Concepts/Coding/Codes/ErrorCorrection/`](./Qatlib/Concepts/Coding/Codes/ErrorCorrection)<br>[`Qatlib/Concepts/Coding/Codes/CodeCert/`](./Qatlib/Concepts/Coding/Codes/CodeCert)<br>[`Qatlib/Concepts/Coding/Decoding/CodingDecoding/`](./Qatlib/Concepts/Coding/Decoding/CodingDecoding)<br>[`Qatlib/Concepts/Coding/Decoding/CssGreedyDecode/`](./Qatlib/Concepts/Coding/Decoding/CssGreedyDecode) |
 
 详细模块组织与命名约定参见 [`docs/architecture.md`](./docs/architecture.md)。
 

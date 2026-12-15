@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
 @[expose] public section

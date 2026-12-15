@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MUBSixOpenAI26.CartanBridge.Definitions
-public import Qatlib.Concepts.UnbiasedBases.ExclusionCheck.MUB6GlobalTwoCliques
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ExclusionCheck.MUB6GlobalTwoCliques
 
 @[expose] public section
 

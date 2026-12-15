@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PolyTransform26.ResidualCert.ResidualCertData
-public import Qatlib.Foundations.MatrixAlgebra.ResponseAlgebra.NCResponse
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.ResponseAlgebra.NCResponse
 
 @[expose] public section
 

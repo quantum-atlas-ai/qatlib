@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.CryptoDisting99.Equivalence.Defs
 public import Qatlib.Papers.CryptoDisting99.Equivalence.Proposition2
 public import Qatlib.Papers.CryptoDisting99.Equivalence.Proposition1.HelstromAchievability
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
 
 @[expose] public section
 

@@ -14,8 +14,8 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryDegree
-public import Qatlib.Concepts.QueryComplexity.TriangleDegreeBounds.Support
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryDegree
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.TriangleDegreeBounds.Support
 
 @[expose] public section
 

@@ -7,9 +7,9 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ProductMeasures
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ProductMeasures
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 public import Qatlib.Papers.AdiabEquiv04.MainResults.ClockReadout
 public import Qatlib.Papers.AdiabEquiv04.MainResults.ClockThreeCompression
 public import Qatlib.Papers.AdiabEquiv04.MainResults.FullClockNorm

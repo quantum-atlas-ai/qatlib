@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BinaryKikuchi.SparseAccess
+public import Qatlib.Concepts.Optimization.Inference.BinaryKikuchi.SparseAccess
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

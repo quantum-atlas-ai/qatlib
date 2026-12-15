@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.RationalScan.Step2Scan.MatrixOptimizationAlgorithms
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Optimization.Semidefinite.RationalScan.Step2Scan.MatrixOptimizationAlgorithms
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 import Mathlib.Tactic
 
 @[expose] public section

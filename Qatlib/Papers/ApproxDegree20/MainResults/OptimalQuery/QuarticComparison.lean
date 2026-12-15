@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ApproxDegree20.MainResults.OptimalQuery.BlockSensitivity
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.MaxonomialDecisionTree
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.MaxonomialDecisionTree
 
 @[expose] public section
 

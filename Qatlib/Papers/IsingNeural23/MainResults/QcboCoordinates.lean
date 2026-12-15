@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.IsingNeural23.MainResults.SpaceComplexity
-public import Qatlib.Concepts.BinaryOptEncode.BitCoordinates
+public import Qatlib.Concepts.Optimization.Discrete.BinaryOptEncode.BitCoordinates
 public import Mathlib.Basic.Finite.Prod
 import Mathlib.Tactic.Ring.RingNF
 import Mathlib.Algebra.BigOperators.Fin

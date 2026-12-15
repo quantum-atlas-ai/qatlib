@@ -7,12 +7,12 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ClassShadows20.LowerBound.StatisticsDefs
-public import Qatlib.Concepts.MeasureStats.MedianOfMeans.MedianOfMeansSubgoalHuan
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.PauliQuadraticVarianceSharpSubgoalHuan
-public import Qatlib.Concepts.MeasureStats.MedianOfMeans.MedianOfMeansSubgoalStat
-public import Qatlib.Concepts.ShadowModels.ShadowVariance.PauliQuadraticVarianceSharpSubgoalStat
-public import Qatlib.Concepts.QuantumGibbs.DetailedBalance.RejectionInstrumentSubgoalQuan
-public import Qatlib.Concepts.QuantumGibbs.DetailedBalance.RejectionInstrumentSubgoalStat
+public import Qatlib.Concepts.Information.Statistics.MeasureStats.MedianOfMeans.MedianOfMeansSubgoalHuan
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.PauliQuadraticVarianceSharpSubgoalHuan
+public import Qatlib.Concepts.Information.Statistics.MeasureStats.MedianOfMeans.MedianOfMeansSubgoalStat
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowVariance.PauliQuadraticVarianceSharpSubgoalStat
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.DetailedBalance.RejectionInstrumentSubgoalQuan
+public import Qatlib.Concepts.Dynamics.Thermal.QuantumGibbs.DetailedBalance.RejectionInstrumentSubgoalStat
 public import Mathlib.NumberTheory.Real.Irrational
 
 @[expose] public section

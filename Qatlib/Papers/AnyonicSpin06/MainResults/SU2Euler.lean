@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.NoncommRing
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.EulerDecomposition
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.EulerDecomposition
 
 @[expose] public section
 

@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.CbmdAnalysis.Residue.TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
-public import Qatlib.Concepts.LaurentPolys.BoundaryCanon.BoundaryRootDeflationComp
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Residue.TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.BoundaryCanon.BoundaryRootDeflationComp
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Complex.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg

@@ -5,8 +5,8 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.GradientOracle.ReadoutWindow.FiniteFourierPeak
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Concepts.Optimization.Variational.GradientOracle.ReadoutWindow.FiniteFourierPeak
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 import Mathlib.Tactic
 
 /-!

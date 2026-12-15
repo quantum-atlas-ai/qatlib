@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FinitePrecision.ComputableInput.BitRational.Arithmetic
-public import Qatlib.Concepts.FinitePrecision.ComputableInput.BitRational.Comparison
+public import Qatlib.Concepts.Execution.Precision.FinitePrecision.ComputableInput.BitRational.Arithmetic
+public import Qatlib.Concepts.Execution.Precision.FinitePrecision.ComputableInput.BitRational.Comparison
 
 @[expose] public section
 

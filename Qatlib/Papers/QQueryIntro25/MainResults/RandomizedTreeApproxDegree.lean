@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryDegree
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryModelComparisonDefs
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeMvPolynomial
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryDegree
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryModelComparisonDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeMvPolynomial
 public import Mathlib.Topology.Basic
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Algebra.Module.FiniteDimension

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.PaidFiniteOutput
-public import Qatlib.Concepts.SpinorSampling.NativeRecords.LittleEndianEncoding
-public import Qatlib.Concepts.SpinorSampling.Retained.PrefixSupply
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.NativeRecords.LittleEndianEncoding
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.PrefixSupply
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.PaidExecutionTrace
 
 @[expose] public section

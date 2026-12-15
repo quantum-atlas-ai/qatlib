@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.HspRecovery.Distinguisher.HiddenSubgroupSampling
+public import Qatlib.Concepts.Algebraic.HiddenStructure.HspRecovery.Distinguisher.HiddenSubgroupSampling
 public import Qatlib.Papers.AbelianDecomp01.MainResults.Theorem7CyclicDecomposition
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 

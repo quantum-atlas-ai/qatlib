@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.HamLCUSim12.LCUDeferred.DeferredLCUContracts
 public import Qatlib.Papers.HamLCUSim12.Multiproduct.NearbyLCUDiagnostics
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section
 

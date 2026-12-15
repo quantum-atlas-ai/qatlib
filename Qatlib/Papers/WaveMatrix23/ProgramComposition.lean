@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.RawChannelWord.CptpWordBound.RawChannelWord
+public import Qatlib.Concepts.Information.Channels.RawChannelWord.CptpWordBound.RawChannelWord
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GramQueryCore.FilteredNorm.FunctionEvaluationNormSandwichQuan
+public import Qatlib.Concepts.Query.Conversion.GramQueryCore.FilteredNorm.FunctionEvaluationNormSandwichQuan
 
 @[expose] public section
 

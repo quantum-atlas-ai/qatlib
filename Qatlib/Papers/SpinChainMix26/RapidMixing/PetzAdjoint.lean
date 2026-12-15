@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpinChainMix26.RapidMixing.RapidMixingPetzCoreDefs
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.TensorRegisters
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.TensorRegisters
 
 @[expose] public section
 

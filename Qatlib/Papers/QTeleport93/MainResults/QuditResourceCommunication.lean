@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QTeleport93.MainResults.QuditResourceCommunicationDefs
-public import Qatlib.Concepts.QuditTeleport.QdLoccModel.QuditTeleportation
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.QdLoccModel.QuditTeleportation
 
 @[expose] public section
 

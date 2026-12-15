@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.Transform
-public import Qatlib.Concepts.UniformBqp.FiniteGateWord.FiniteThermal.FiniteThermalUniformH
-public import Qatlib.Concepts.UniformBqp.FiniteGateWord.FiniteGateDecisionConsumers
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.FiniteStoppingTail
-public import Qatlib.Concepts.WalkFind.UniformThree.FiniteAbelianState
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.Transform
+public import Qatlib.Concepts.Query.Classes.UniformBqp.FiniteGateWord.FiniteThermal.FiniteThermalUniformH
+public import Qatlib.Concepts.Query.Classes.UniformBqp.FiniteGateWord.FiniteGateDecisionConsumers
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.FiniteStoppingTail
+public import Qatlib.Concepts.Search.Finding.WalkFind.UniformThree.FiniteAbelianState
 public import Mathlib.Data.Fintype.EquivFin
 
 @[expose] public section

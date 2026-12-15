@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.GateVocabulary.FiniteGateDescription
-public import Qatlib.Concepts.LocalMachine.LocalTransport.WitnessComplexityDefs
-public import Qatlib.Concepts.LocalMachine.LocalTransport.UniformBqp
-public import Qatlib.Concepts.LocalMachine.LocalTransport.UniformBqpDefs
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.FiniteGateDescription
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.WitnessComplexityDefs
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.UniformBqp
+public import Qatlib.Concepts.Execution.Machines.LocalMachine.LocalTransport.UniformBqpDefs
 
 @[expose] public section
 

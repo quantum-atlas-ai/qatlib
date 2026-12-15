@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.ClockedLaws
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.CountedPlanSampling
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.ClockedLaws
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.CountedPlanSampling
 
 @[expose] public section
 

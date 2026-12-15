@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 public import Qatlib.Papers.Influence26.Sharpness.BooleanRows
 public import Qatlib.Papers.Influence26.CubeAveraging
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ClassicalQuery
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ClassicalQuery
 import Mathlib.Tactic
 /-! # The revealment inequality for a deterministic Boolean decision tree
 

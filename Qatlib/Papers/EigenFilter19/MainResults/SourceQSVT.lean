@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SignalPrimitive.HermitianQSVT
-public import Qatlib.Concepts.PhaseErrorBound.PhaseErrorSum.MarkovBrothers
-public import Qatlib.Concepts.BlockEncoding.Basic
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.HermitianQSVT
+public import Qatlib.Concepts.Circuit.Synthesis.PhaseErrorBound.PhaseErrorSum.MarkovBrothers
+public import Qatlib.Concepts.Linear.Access.BlockEncoding.Basic
 
 @[expose] public section
 

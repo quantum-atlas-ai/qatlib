@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.TimeVaryHybrid
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.TimeVaryHybrid
 
 @[expose] public section
 

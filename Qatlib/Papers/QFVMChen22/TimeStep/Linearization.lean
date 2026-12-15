@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.SparseCorrection
-public import Qatlib.Concepts.QRAM.SignedReadout.Tomography
+public import Qatlib.Concepts.Execution.Memory.QRAM.SignedReadout.Tomography
 
 @[expose] public section
 

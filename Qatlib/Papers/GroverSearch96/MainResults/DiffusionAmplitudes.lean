@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.KnownCount.Theorem2
-public import Qatlib.Concepts.SearchStopping.KnownCount.Corollary21Corrected
-public import Qatlib.Concepts.SearchStopping.KnownCount.Corollary22
-public import Qatlib.Concepts.SearchStopping.KnownCount.Corollary22RealRestricted
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Theorem2
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Corollary21Corrected
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Corollary22
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Corollary22RealRestricted
 
 @[expose] public section
 

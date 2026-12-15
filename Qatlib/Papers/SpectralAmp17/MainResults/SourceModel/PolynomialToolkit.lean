@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpectralAmp17.MainResults.SourceModel.PaperModel
-public import Qatlib.Concepts.QsvtCore.ApproxToolkit.EffectiveNearOptimalSignWindow
+public import Qatlib.Concepts.Linear.Transforms.QsvtCore.ApproxToolkit.EffectiveNearOptimalSignWindow
 
 @[expose] public section
 

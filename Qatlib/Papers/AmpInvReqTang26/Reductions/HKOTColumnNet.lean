@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Qatlib.Papers.DissipCTT11.MainResults.PureNets
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 
 @[expose] public section
 

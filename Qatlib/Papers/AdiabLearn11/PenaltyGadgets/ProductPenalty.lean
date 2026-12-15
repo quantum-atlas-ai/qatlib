@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Qatlib.Concepts.BinaryOptEncode.ExactGadgets.LocalGadgets
+public import Qatlib.Concepts.Optimization.Discrete.BinaryOptEncode.ExactGadgets.LocalGadgets
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic
 

@@ -7,11 +7,11 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.AmpInvReqTang26.AccessModel.ActualAccess
-public import Qatlib.Foundations.QueryWordCore.Circuit
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
 public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.AdaptiveQueryPurification
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.ObservedQueryVisits
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveQuery.AdaptiveQueryPurification
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.ObservedQueryVisits
 
 @[expose] public section
 

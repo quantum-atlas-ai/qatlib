@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.CoherentSim.TimeDependent.TimeDependentSegmentSplitSimu
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.TimeDependent.TimeDependentSegmentSplitSimu
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 
 @[expose] public section
 

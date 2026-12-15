@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.StabilizerDesign
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizerRun
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordTableauConstruction
-public import Qatlib.Concepts.PauliClifford.PauliAlgebra.CliffordStabilizer
-public import Qatlib.Concepts.CliffordTheory.TableauSim
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.StabilizerDesign
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizerRun
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordTableauConstruction
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliAlgebra.CliffordStabilizer
+public import Qatlib.Concepts.Coding.Stabilizers.CliffordTheory.TableauSim
 
 @[expose] public section
 

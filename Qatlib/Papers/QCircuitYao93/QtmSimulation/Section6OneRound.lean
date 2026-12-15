@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.StandardDefs.WindowSim.OneRoundWindowSimulationQuan
+public import Qatlib.Foundations.Execution.Machines.StandardDefs.WindowSim.OneRoundWindowSimulationQuan
 
 @[expose] public section
 

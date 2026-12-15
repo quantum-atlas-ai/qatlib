@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.KnownCount.Theorem3Corrected
-public import Qatlib.Concepts.SearchStopping.KnownCount.Section3KnownCountSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Theorem3Corrected
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.KnownCount.Section3KnownCountSubgoal
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section

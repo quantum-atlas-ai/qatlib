@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.KoopmanSim26.SpectralRep.SpectralSampling
-public import Qatlib.Concepts.KoopmanFlow.Sampling
+public import Qatlib.Concepts.Dynamics.Equations.KoopmanFlow.Sampling
 public import Qatlib.Papers.KoopmanSim26.SpectralRep.UniversalApproximation
 
 @[expose] public section

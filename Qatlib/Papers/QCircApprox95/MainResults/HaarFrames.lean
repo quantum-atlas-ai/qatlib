@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.BornMetrics.FiniteStats.MetricCore
-public import Qatlib.Foundations.FrameMeasures.HaarFrames.OuterContent
+public import Qatlib.Foundations.Information.Statistics.BornMetrics.FiniteStats.MetricCore
+public import Qatlib.Foundations.Math.Geometry.FrameMeasures.HaarFrames.OuterContent
 public import Qatlib.Papers.Trainability23.HaarAverages.HaarMeasure
 public import Mathlib.MeasureTheory.Measure.Comap
 

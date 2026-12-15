@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QMechSim97.MainResults.OneDimContinuum
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import Mathlib.LinearAlgebra.UnitaryGroup
 
 @[expose] public section

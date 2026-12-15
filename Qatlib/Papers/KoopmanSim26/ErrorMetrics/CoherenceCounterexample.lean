@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.KoopmanSim26.SpectralRep.DiagonalizedLCHS
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Algebra.Rat

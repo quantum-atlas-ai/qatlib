@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ExactDegreeFourthComparison
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ExactDegreeFourthComparison
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Algebra.BigOperators.Intervals
 

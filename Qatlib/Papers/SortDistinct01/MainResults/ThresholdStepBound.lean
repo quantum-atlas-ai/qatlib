@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SortDistinct01.MainResults.ThresholdQuery
-import Qatlib.Foundations.SpectralForms.HilbertBounds.Bilinear
+import Qatlib.Foundations.Operator.Spectrum.SpectralForms.HilbertBounds.Bilinear
 import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.Tactic
 

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.QueryLowerBound.Theorem8Corrected
-public import Qatlib.Concepts.SearchStopping.UnknownCount.SearchBudget
-public import Qatlib.Concepts.SearchStopping.UnknownCount.Theorem3SourceFamily
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.QueryLowerBound.Theorem8Corrected
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.SearchBudget
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.UnknownCount.Theorem3SourceFamily
 
 @[expose] public section
 

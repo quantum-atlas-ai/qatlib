@@ -8,10 +8,10 @@ module
 
 public import Qatlib.Papers.QCircApprox95.MainResults.QuantitativeNet
 public import Qatlib.Papers.QCircApprox95.MainResults.ProblemCounting
-public import Qatlib.Concepts.LocalCircuits.LocalGateCosts.Costs
-public import Qatlib.Foundations.OperatorErrors.OperatorError
-public import Qatlib.Foundations.PureStateMath.BornBridge.RelabelOperatorNorm
-public import Qatlib.Concepts.ReferenceError.RefTraceError.TensorOperatorNorm
+public import Qatlib.Concepts.Execution.Machines.LocalCircuits.LocalGateCosts.Costs
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RelabelOperatorNorm
+public import Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm
 import Mathlib.Tactic
 
 @[expose] public section

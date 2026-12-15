@@ -6,12 +6,12 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.RandCompile.ChannelBudget.CoherentSimulation
-public import Qatlib.Concepts.CoherentSim.FactorialTaylor.FactorialTaylorConsumers
+public import Qatlib.Concepts.Circuit.Synthesis.RandCompile.ChannelBudget.CoherentSimulation
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.FactorialTaylor.FactorialTaylorConsumers
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Data.Int.Order.Lemmas
 public import Mathlib.Data.Nat.Size
-public import Qatlib.Concepts.UniformBqp.FiniteGateWord.FiniteGatePhaseBoundary
+public import Qatlib.Concepts.Query.Classes.UniformBqp.FiniteGateWord.FiniteGatePhaseBoundary
 
 @[expose] public section
 

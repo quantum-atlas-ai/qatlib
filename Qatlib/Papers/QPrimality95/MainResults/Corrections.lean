@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.CostRecurrences.FiniteWeights
+public import Qatlib.Foundations.Execution.Cost.CostRecurrences.FiniteWeights
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic

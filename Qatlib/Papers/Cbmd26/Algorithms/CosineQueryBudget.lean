@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Cbmd26.Algorithms.UniformPropagatorApproximation
-public import Qatlib.Foundations.CbmdAnalysis.Core.CosineMassLower
+public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Core.CosineMassLower
 
 @[expose] public section
 

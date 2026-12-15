@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.QuditTeleportationProtocol
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.QuditTeleportationInstrument
-public import Qatlib.Concepts.QuditTeleport.TeleportCore.CountedQuditTeleportation
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.ObservedCircuit
-public import Qatlib.Foundations.PureStateMath.Reflection.ReflectionLaws
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.QuditTeleportationProtocol
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.QuditTeleportationInstrument
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.TeleportCore.CountedQuditTeleportation
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.ObservedCircuit
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws
 
 @[expose] public section
 

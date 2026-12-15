@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.RejectSample11.MainResults.ReweightingApplicationsEffectiveDefs
-public import Qatlib.Concepts.Waterfill.LevelFidelity.AccessReweighting
+public import Qatlib.Concepts.Search.Sampling.Waterfill.LevelFidelity.AccessReweighting
 
 @[expose] public section
 

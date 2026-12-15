@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SdpMmwSolver.MmwCore.SdpLemma7SourceCoefficientsQuan
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpMmwSolver.MmwCore.SdpLemma7SourceCoefficientsQuan
 
 @[expose] public section
 

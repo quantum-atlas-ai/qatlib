@@ -9,7 +9,7 @@ module
 public import Qatlib.Papers.UnitaryDigraph.MainResults.NoGo.Proposition2
 public import Qatlib.Papers.UnitaryDigraph.MainResults.NoGo.Proposition1
 public import Qatlib.Papers.UnitaryDigraph.MainResults.Complete
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 import Mathlib.Tactic.FinCases
 
 @[expose] public section

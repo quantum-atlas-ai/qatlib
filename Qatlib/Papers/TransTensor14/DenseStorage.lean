@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.MemoryKernel.TransferTensorSim
+public import Qatlib.Concepts.Dynamics.OpenSystems.MemoryKernel.TransferTensorSim
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Matrix.Basic

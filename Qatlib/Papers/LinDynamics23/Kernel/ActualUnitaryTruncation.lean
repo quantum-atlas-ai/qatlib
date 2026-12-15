@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LchsSimulation.Kernel.NearExponentialLchsKernel
-public import Qatlib.Concepts.LchsSimulation.TimeLchs
-public import Qatlib.Concepts.LchsSimulation.TimeOrdered.TimeOrderedConsumers
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.Kernel.NearExponentialLchsKernel
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeLchs
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeOrdered.TimeOrderedConsumers
 
 @[expose] public section
 

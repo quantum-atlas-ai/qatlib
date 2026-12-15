@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GraphIsom13.GiCost
-public import Qatlib.Concepts.TensorRegisters.RegisterModel.BinaryWords
+public import Qatlib.Concepts.Information.States.TensorRegisters.RegisterModel.BinaryWords
 
 @[expose] public section
 

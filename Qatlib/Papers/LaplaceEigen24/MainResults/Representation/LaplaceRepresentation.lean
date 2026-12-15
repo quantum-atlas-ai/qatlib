@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.LaplaceEigen24.MainResults.SourceModel
-public import Qatlib.Concepts.LchsSimulation.LchsRep.GeneralKernelContour
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.LchsRep.GeneralKernelContour
 
 @[expose] public section
 

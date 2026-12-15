@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.AEMeanReadout.LocalAEBackend.SearchBudget
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.LocalAEBackend.SearchBudget
 
 /-!
 # Expected cost of unbounded quantum search

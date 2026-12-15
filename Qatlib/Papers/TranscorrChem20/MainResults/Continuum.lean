@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ImaginaryFlow.Continuum
+public import Qatlib.Concepts.Dynamics.StateDynamics.ImaginaryFlow.Continuum
 
 @[expose] public section
 

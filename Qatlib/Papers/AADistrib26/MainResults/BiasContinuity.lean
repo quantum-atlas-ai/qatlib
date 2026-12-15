@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.CubeBiasContinuity
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeBiasContinuity
 
 @[expose] public section
 

@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DynamicProg24.MainResults.SourceModel
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement
 import Qatlib.Papers.FixedPtSearch14.FixedPoint.OptimalFixedPoint
 
 @[expose] public section

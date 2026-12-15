@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.CountedParityAlgorithm
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.CountedParityAlgorithm
 public import Qatlib.Papers.ParityLimit98.MainResults.LowerBound.PhysicalReadout
 
 @[expose] public section

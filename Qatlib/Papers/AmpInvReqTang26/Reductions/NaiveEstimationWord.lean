@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.AdaptiveForwardPadding
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.NaiveEstimation
-public import Qatlib.Concepts.QueryComplexity.Amplification.PiTensorState
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Amplification.PiTensorState
 
 @[expose] public section
 

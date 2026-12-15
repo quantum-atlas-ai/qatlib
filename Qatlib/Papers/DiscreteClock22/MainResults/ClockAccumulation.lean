@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockStep
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockWindow
-public import Qatlib.Foundations.PureStateMath.BornBridge.RepresentationBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge
 import Mathlib.Tactic.Ring
 
 @[expose] public section

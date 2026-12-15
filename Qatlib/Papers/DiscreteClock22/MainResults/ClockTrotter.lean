@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DiscreteClock22.MainResults.ClockAccumulation
-public import Qatlib.Concepts.TrotterFormula.LieStrang.CommutatorProductFormula
-public import Qatlib.Foundations.PureStateMath.BornBridge.RelabelOperatorNorm
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.CommutatorProductFormula
+public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RelabelOperatorNorm
 public import Qatlib.Papers.ManyBodySim96.MainResults.LocalEvolution
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

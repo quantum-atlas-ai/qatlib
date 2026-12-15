@@ -8,7 +8,7 @@ module
 
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
+import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

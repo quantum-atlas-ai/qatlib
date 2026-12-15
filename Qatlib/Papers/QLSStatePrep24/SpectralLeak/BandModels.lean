@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QlsReadoutSpec.WalkQSVT.ApplicationModels
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.WalkQSVT.ApplicationModels
 
 @[expose] public section
 

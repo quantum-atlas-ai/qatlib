@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.LaurentPolys.BoundaryCanon.BoundaryRootDeflationComp
+public import Qatlib.Concepts.Math.Analysis.LaurentPolys.BoundaryCanon.BoundaryRootDeflationComp
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Algebra.Polynomial.Reverse

@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SdpDuality.StrongDuality.SdpDuality
-public import Qatlib.Concepts.SdpDuality.StrongDuality.SdpDualityDefs
-public import Qatlib.Concepts.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.StrongDuality.SdpDuality
+public import Qatlib.Concepts.Optimization.Semidefinite.SdpDuality.StrongDuality.SdpDualityDefs
+public import Qatlib.Concepts.Operator.Norms.SchattenDiamond.DiamondNorm.FiniteDiamondNorm
 
 @[expose] public section
 

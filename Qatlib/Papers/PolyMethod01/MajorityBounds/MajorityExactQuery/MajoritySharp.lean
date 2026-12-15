@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.PolyMethod01.MajorityBounds.MajorityExactQuery.Basic
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.MajorityAndRestriction
-public import Qatlib.Concepts.QueryComplexity.Amplification.MajorityVote
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.MajorityAndRestriction
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Amplification.MajorityVote
 
 @[expose] public section
 

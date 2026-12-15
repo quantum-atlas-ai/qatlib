@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SCWFPrep24.Estimation.NullRisk.PaidMixture
-public import Qatlib.Concepts.SpinorSampling.FiniteExecution.MeasuredReset
-public import Qatlib.Concepts.SpinorSampling.Retained.PhysicalBell
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.FiniteExecution.MeasuredReset
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Retained.PhysicalBell
 
 @[expose] public section
 

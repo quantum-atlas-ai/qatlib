@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.FiniteLocc.LOCCProgram.Entanglement
-public import Qatlib.Concepts.MbqcFlow.FlowDecision.QuadraticTraceDistance
+public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.Entanglement
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuadraticTraceDistance
 
 @[expose] public section
 

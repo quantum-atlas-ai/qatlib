@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.PureStateMath.Qubit
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Concepts.TrotterFormula.LieStrang.TrotterFirstOrderTailSum
-public import Qatlib.Concepts.TrotterFormula.FiniteStrang.FiniteStrangCommutatorConsumers
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.TrotterFirstOrderTailSum
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.FiniteStrang.FiniteStrangCommutatorConsumers
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse

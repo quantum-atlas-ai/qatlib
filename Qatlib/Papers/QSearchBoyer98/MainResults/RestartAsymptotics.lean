@@ -6,9 +6,9 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3OptimalAngleSubgoal
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3OptimalConstantsSubgoal
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3RestartStationaritySubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3OptimalAngleSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3OptimalConstantsSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3RestartStationaritySubgoal
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds

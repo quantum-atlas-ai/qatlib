@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.TensorSupport
-public import Qatlib.Foundations.MatrixGeometry.SpectralCutoff.Compression
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.TensorSupport
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.SpectralCutoff.Compression
 
 @[expose] public section
 

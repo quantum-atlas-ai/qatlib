@@ -6,11 +6,11 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3RestartStationaritySubgoal
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3OptimalAngleSubgoal
-public import Qatlib.Concepts.SearchStopping.RestartLaw.Section3OptimalConstantsSubgoal
-public import Qatlib.Concepts.SearchStopping.PaidRestart.Section3StrictImprovementSubgoal
-public import Qatlib.Concepts.SearchStopping.PaidRestart.ActualRestartExpectedReceipt
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3RestartStationaritySubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3OptimalAngleSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.RestartLaw.Section3OptimalConstantsSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.PaidRestart.Section3StrictImprovementSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.PaidRestart.ActualRestartExpectedReceipt
 import Mathlib.Tactic
 
 @[expose] public section

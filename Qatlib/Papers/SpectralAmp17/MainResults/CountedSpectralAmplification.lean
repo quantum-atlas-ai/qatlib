@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SignalPrimitive.HermitianQSVT
+public import Qatlib.Concepts.Linear.Transforms.SignalPrimitive.HermitianQSVT
 import Mathlib.Topology.ContinuousMap.Weierstrass
 
 @[expose] public section

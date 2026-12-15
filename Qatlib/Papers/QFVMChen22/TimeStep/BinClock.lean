@@ -7,10 +7,10 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QFVMChen22.TimeStep.BinProgramReadout
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.AmplificationProductsLows
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.StoppedStageTransportLows
-public import Qatlib.Concepts.QlsReadoutSpec.Amplification.OptimizedTunableConsumerLows
-public import Qatlib.Concepts.SketchArith.GramAction.PostMeasurePerturbation
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.AmplificationProductsLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.StoppedStageTransportLows
+public import Qatlib.Concepts.Linear.Solvers.QlsReadoutSpec.Amplification.OptimizedTunableConsumerLows
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.GramAction.PostMeasurePerturbation
 
 @[expose] public section
 

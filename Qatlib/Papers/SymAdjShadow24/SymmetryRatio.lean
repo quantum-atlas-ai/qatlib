@@ -5,9 +5,9 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.QuantumChannel
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.RotatedBornRecords
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.BatchMedianConfidence
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.RotatedBornRecords
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.BatchMedianConfidence
 import Mathlib.Tactic
 
 /-!

@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QAOAScaling23.LABSDefs
-public import Qatlib.Concepts.ProbabilityCore.Concentration.CubeQueryInterfaces
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.CubeQueryInterfaces
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Fin.Rev
 import Mathlib.Tactic.FinCases

@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.BosonFock.PermAnalysis.GaussianComparison
+public import Qatlib.Concepts.ManyBody.Particles.BosonFock.PermAnalysis.GaussianComparison
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.Basic.Real.Star
 

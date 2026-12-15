@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 public import Qatlib.Papers.Influence26.QuerySimulation.ProductSplit
 public import Qatlib.Papers.Influence26.QuerySimulation.DecisionTree
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.DegreeInfluenceBounds
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.DegreeInfluenceBounds
 
 /-! # Bounded-depth decision-tree estimation under a biased product distribution
 

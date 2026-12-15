@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.SqEstimation.InnerProduct.SQInnerProductEstimation
+public import Qatlib.Concepts.Linear.Sketches.SqEstimation.InnerProduct.SQInnerProductEstimation
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 @[expose] public section

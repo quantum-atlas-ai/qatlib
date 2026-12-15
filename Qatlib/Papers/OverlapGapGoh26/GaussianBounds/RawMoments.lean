@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.OverlapGapGoh26.GaussianModel.RawInput
 public import Qatlib.Papers.OverlapGapGoh26.GaussianBounds.TensorMoments
-public import Qatlib.Foundations.ProbabilityCore.GaussPoincare.Tail
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.GaussPoincare.Tail
 
 @[expose] public section
 

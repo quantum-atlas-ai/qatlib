@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.UnbiasedBases.ThreeBasis.SolovayKitaevCount
+public import Qatlib.Concepts.Information.States.UnbiasedBases.ThreeBasis.SolovayKitaevCount
 
 @[expose] public section
 

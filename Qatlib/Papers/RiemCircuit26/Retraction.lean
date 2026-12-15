@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.MatrixAlgebra.CommutatorExp.ExponentialWord
+public import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.CommutatorExp.ExponentialWord
 public import Qatlib.Papers.RiemCircuit26.HessianGeometry.ExpTools
 
 @[expose] public section

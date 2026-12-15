@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.SpecialFuncs.KummerODE.KummerEquation
+public import Qatlib.Foundations.Math.Analysis.SpecialFuncs.KummerODE.KummerEquation
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Analysis.Calculus.Deriv.Linear
 

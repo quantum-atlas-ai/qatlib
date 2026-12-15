@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.StringAlign.Alignment
+public import Qatlib.Concepts.Discrete.Strings.StringAlign.Alignment
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Nat.Find
 

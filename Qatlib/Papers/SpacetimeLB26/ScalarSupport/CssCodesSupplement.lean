@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.SpacetimeLB26.ScalarSupport.Defs
-public import Qatlib.Concepts.CodingDecoding.CssRecovery.CodingDecoding
+public import Qatlib.Concepts.Coding.Decoding.CodingDecoding.CssRecovery.CodingDecoding
 public import Qatlib.Papers.SpacetimeLB26.ScalarSupport.CssCodes
 
 @[expose] public section

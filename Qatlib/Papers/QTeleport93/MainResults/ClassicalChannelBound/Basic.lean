@@ -6,10 +6,10 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.QuditTeleport.NoSignalCode.QuantumMessageCount
-public import Qatlib.Concepts.QuditTeleport.CommLowerBound.CommBoundRestrictedTele
-public import Qatlib.Concepts.QuditTeleport.MessagingBounds.PrearrivalMessageGuessingTele
-public import Qatlib.Concepts.QuditTeleport.MessagingBounds.RedundantCodingReliability
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.NoSignalCode.QuantumMessageCount
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.CommLowerBound.CommBoundRestrictedTele
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.MessagingBounds.PrearrivalMessageGuessingTele
+public import Qatlib.Concepts.Information.Communication.QuditTeleport.MessagingBounds.RedundantCodingReliability
 
 @[expose] public section
 

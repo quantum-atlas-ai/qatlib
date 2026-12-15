@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Influence26.QuerySimulation.HeavyAddressSearch
-public import Qatlib.Concepts.WalkSearch.MainResults.AdaptiveTapeUnionBound
+public import Qatlib.Concepts.Search.Walks.WalkSearch.MainResults.AdaptiveTapeUnionBound
 import Mathlib.Tactic
 
 /-!

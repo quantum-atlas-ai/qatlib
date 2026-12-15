@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.QCounting98.MainResults.ActualCounting.StandardProgram
 public import Qatlib.Papers.QCounting98.MainResults.ActualCounting.FoldedEstimate
-public import Qatlib.Concepts.AEMeanReadout.RankOneSubspace.Theorem6AmplitudeEstimationQuan
+public import Qatlib.Concepts.Search.Amplitude.AEMeanReadout.RankOneSubspace.Theorem6AmplitudeEstimationQuan
 
 @[expose] public section
 

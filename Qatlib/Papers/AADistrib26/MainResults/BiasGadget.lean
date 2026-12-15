@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ProbabilityCore.DistributionAA.Lemma37BiasGadgetDist
+public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.Lemma37BiasGadgetDist
 
 @[expose] public section
 

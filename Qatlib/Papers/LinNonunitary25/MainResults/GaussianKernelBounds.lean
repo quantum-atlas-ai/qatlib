@@ -14,7 +14,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
-import Qatlib.Concepts.LchsSimulation.TimeOrdered.OrderedFrozenSegment
+import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.TimeOrdered.OrderedFrozenSegment
 
 /-!
 # Gaussian LCHS kernel bounds

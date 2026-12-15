@@ -6,8 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.PureTargetEntrywiseBound
-import Qatlib.Concepts.InstrumentCore.PovmBridge.MeasurementNetwork
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.PureTargetEntrywiseBound
+import Qatlib.Concepts.Information.Instruments.InstrumentCore.PovmBridge.MeasurementNetwork
 import Mathlib.Tactic.Linarith
 
 @[expose] public section

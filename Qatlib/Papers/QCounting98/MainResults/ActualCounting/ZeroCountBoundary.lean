@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.StoppingCore.InterruptBridge.FiniteTraceQueries
+public import Qatlib.Concepts.Execution.Programs.StoppingCore.InterruptBridge.FiniteTraceQueries
 public import Qatlib.Papers.QCounting98.MainResults.ActualCounting.StandardProgram
 
 @[expose] public section

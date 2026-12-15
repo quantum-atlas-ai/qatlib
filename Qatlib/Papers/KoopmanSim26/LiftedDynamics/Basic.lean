@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.KoopmanSim26.LiftedDynamics.ResidualDynamics
-public import Qatlib.Concepts.KoopmanFlow.FlowAction
+public import Qatlib.Concepts.Dynamics.Equations.KoopmanFlow.FlowAction
 
 @[expose] public section
 

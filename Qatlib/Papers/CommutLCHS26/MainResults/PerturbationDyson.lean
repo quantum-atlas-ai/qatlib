@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.CommutLCHS26.MainResults.TimeOrderedPicard
-public import Qatlib.Concepts.TimeEvolution.DysonPropagator.PicardResidual
-public import Qatlib.Concepts.TrotterFormula.GeneralOrder.ConjugationCommutatorExpansion
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.DysonPropagator.PicardResidual
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.GeneralOrder.ConjugationCommutatorExpansion
 
 @[expose] public section
 

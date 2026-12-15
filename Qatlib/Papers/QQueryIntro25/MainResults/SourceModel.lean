@@ -6,20 +6,20 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.QueryWordCore.Circuit
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceMarkSetHybrid
-public import Qatlib.Concepts.QueryComplexity.AdversarySearch.WorkspaceQueryLowerBounds
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SensitivityDefinitions
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.QueryDegree
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.SymmetrizationAverageSubgoalBeal
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ParityPolynomialBound
-public import Qatlib.Concepts.QueryComplexity.DegreeMethod.ApproxPolynomialBlockSensitivityBeal
-public import Qatlib.Concepts.QueryComplexity.AdaptiveQuery.AdaptiveBlockSensitivityQueryBoundBeal
-public import Qatlib.Concepts.QueryComplexity.Reflections.TwoReflectionQueryAlgorithmRefl
-public import Qatlib.Concepts.QueryWordCore.QueryMachinery.NegativeAdversary
-public import Qatlib.Concepts.AdversaryBounds.AdvDuality.GeneralAdversaryCoreDefs
+public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceQueryMagnitude
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceMarkSetHybrid
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdversarySearch.WorkspaceQueryLowerBounds
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SensitivityDefinitions
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.QueryDegree
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.BooleanQueryMinimumDefs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.SymmetrizationAverageSubgoalBeal
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ParityPolynomialBound
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.DegreeMethod.ApproxPolynomialBlockSensitivityBeal
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.AdaptiveQuery.AdaptiveBlockSensitivityQueryBoundBeal
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.Reflections.TwoReflectionQueryAlgorithmRefl
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.NegativeAdversary
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversaryCoreDefs
 
 @[expose] public section
 

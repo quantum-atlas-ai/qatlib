@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Foundations.ProbabilityCore.FiniteBranch.LeafReify
+public import Qatlib.Foundations.Probability.Distributions.ProbabilityCore.FiniteBranch.LeafReify
 public import Qatlib.Papers.QAOAScaling23.BiasedProcess.WeightedVisits
 
 @[expose] public section

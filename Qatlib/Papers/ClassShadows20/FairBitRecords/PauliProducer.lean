@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.ShadowModels.ProductPOVM.PauliScoreEquality
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ProductPOVM.PauliScoreEquality
 
 @[expose] public section
 

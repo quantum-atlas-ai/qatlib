@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Qatlib.Concepts.SearchStopping.GroverSuccess.Section2HalfIterationsSubgoal
+public import Qatlib.Concepts.Search.Amplitude.SearchStopping.GroverSuccess.Section2HalfIterationsSubgoal
 
 @[expose] public section
 

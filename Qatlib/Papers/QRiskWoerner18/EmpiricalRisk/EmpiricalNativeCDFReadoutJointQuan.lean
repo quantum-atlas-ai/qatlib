@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QRiskWoerner18.EmpiricalRisk.EmpiricalNativeCDFReadoutJointStat
-public import Qatlib.Concepts.RiskEstimation.CDFEstimation.NativeCDFReadoutRestrictedQuan
+public import Qatlib.Concepts.Optimization.Learning.RiskEstimation.CDFEstimation.NativeCDFReadoutRestrictedQuan
 
 @[expose] public section
 
