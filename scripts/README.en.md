@@ -28,3 +28,21 @@ This directory contains the Lean maintenance and verification executables regist
 - **test_build_contracts.py**: independent checks for Lean Build, compiled artifacts and required-check routing, with no documentation snapshot dependency.
 
 The former build_site.py full static generator, build_docs.sh, docs_cache.py and dependency graph exporter are optional standalone legacy tools. None participates in production Pages, Build or Lint gates; the research portal neither uploads nor restores DocGen HTML snapshots.
+
+## Paper library and findings
+
+The [paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) identifies a record by its repository and Paper ID. Editions, claims, proof coverage and findings remain distinct across libraries. [Dependencies and builds](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?tab=build) shows Lake pins and cache measurements for specific CI jobs. Citations add no Lake dependencies. Reading uses pinned JSON. Readers can run the module commands in the indicated checkout.
+
+Record [findings](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?tab=errata) in `errata` in `metadata/papers/<PaperId>.json`. Use `qatlib-metadata` for the core and each domain repository for its own papers. Follow the owning repository’s v4 validation and generation process. Preserve stable `eNNN` keys, edition, location, evidence URLs, assessment basis and affected claims. Record verified propagation, source repairs and Lean evidence separately. Distinguish `confirmed` from `documented` and `no_defect`. Gaps in coverage, build failures and unreviewed reports do not establish a source error. Each paper’s report link prepares an issue in the owning repository for review.
+
+### Refresh one source
+
+Use Python 3.11 or newer. Fetch the domain’s `origin/main` and supply the pairing receipt for the Qatlib version it consumes. To update the core, use `--refresh-source Qatlib` with a Metadata checkout containing the paired commit. This example reads just the circuits checkout.
+
+```sh
+python3 scripts/build_live_portal.py --refresh-source QatlibQuantumCircuits \
+  --checkout ../QatlibQuantumCircuits --pairing metadata-pairing.json
+python3 scripts/test_live_portal.py
+```
+
+Review the generated `scripts/site/paper-sources.json` diff and publish it with the portal. It contains source pins, index digests, findings navigation and optional job measurements. Refresh checks compilation inputs, release pairing, independence and retention of finding keys. Review both locations and all evidence before retiring transferred records. Changed build inputs invalidate previous job measurements. If a new core release precedes its navigation update, detail pages use the new pair immediately and the findings filter marks the core index as pending.

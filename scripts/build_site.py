@@ -3537,6 +3537,7 @@ def build_home_body(
     bibtex_str: str,
     kpi_html: str | None = None,
     theorem_count: int | None = None,
+    release_revision: str | None = None,
 ) -> str:
     page_prefix = root_prefix + url_for(lang)
     docs_prefix = f"{root_prefix}docs/"
@@ -3545,20 +3546,33 @@ def build_home_body(
     p_dirs = f"{layers['Papers']['dir_count']:,}"
     copy_lbl = strings_for(lang)["ui"]["copy"]
 
+    example = "Qatlib.Papers.GroverSearch96.MainResults.GainConvergence"
     dep_toml = html.escape(
         '[[require]]\nname = "Qatlib"\n'
-        'git = "https://github.com/quantum-atlas-ai/qatlib.git"\nrev = "main"'
+        'git = "https://github.com/quantum-atlas-ai/qatlib.git"\n'
+        f'rev = "{release_revision or "main"}"'
     )
-    dep_sh = "lake update\nlake exe get_cache"
+    dep_sh = f"lake update Qatlib\nlake exe Qatlib/get_cache --only {example}"
+    checkout = f"git checkout --detach {release_revision}\n" if release_revision else ""
     clone_sh = (
         "git clone https://github.com/quantum-atlas-ai/qatlib.git\n"
-        "cd qatlib\n"
-        "lake exe get_cache\n"
-        "lake build Qatlib.Papers.GroverSearch96.MainResults.GainConvergence"
+        f"cd qatlib\n{checkout}"
+        f"lake exe get_cache --only {example}\n"
+        f"lake build +{example}"
     )
 
     t = strings_for(lang)["home"]
-    cta_papers = t["cta_papers"].format(count=bib_count)
+    if release_revision:
+        primary_page = "papers.html"
+        primary_label = "论文库" if lang == "zh" else "Paper library"
+        resources = (
+            f'<a href="{page_prefix}papers.html?tab=errata">{"论文勘误" if lang == "zh" else "Findings"}</a>'
+            f'<a href="{page_prefix}papers.html?tab=build">{"依赖与编译" if lang == "zh" else "Dependencies &amp; builds"}</a>'
+        )
+    else:
+        primary_page = DEPENDENCY_GRAPH_PAGE
+        primary_label = t["cta_graph"]
+        resources = f'<a href="{page_prefix}papers.html">{html.escape(t["cta_papers"].format(count=bib_count))}</a>'
     cap1 = t["cap1"].format(toolchain=toolchain_tag)
     metrics = list(zip((total_mods, p_dirs, f"{bib_count:,}", "0", toolchain_tag), t["metrics"], strict=True))
     if theorem_count is not None:
@@ -3612,12 +3626,12 @@ def build_home_body(
         <p class="hero-lead">{html.escape(t["lead"])}</p>
         <nav class="hero-ctas" aria-label="{html.escape(t['cta_nav'])}">
           <a class="btn btn-primary" href="{page_prefix}getting-started.html">{html.escape(t["cta_start"])} <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary" href="{page_prefix}{DEPENDENCY_GRAPH_PAGE}">{html.escape(t["cta_graph"])}</a>
+          <a class="btn btn-secondary" href="{page_prefix}{primary_page}">{html.escape(primary_label)}</a>
           <a class="btn btn-secondary" href="{docs_prefix}index.html">{html.escape(t["cta_api"])}</a>
         </nav>
         <nav class="hero-resources" aria-label="{html.escape(t['resources_nav'])}">
           <a href="{page_prefix}modules.html">{html.escape(t["cta_mods"])}</a>
-          <a href="{page_prefix}papers.html">{html.escape(cta_papers)}</a>
+          {resources}
           <a href="{page_prefix}changelog.html">{html.escape(strings_for(lang)["ui"]["nav_changelog"])}</a>
         </nav>
       </div>

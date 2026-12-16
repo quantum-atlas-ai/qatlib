@@ -28,3 +28,21 @@
 - **test_build_contracts.py**：Lean Build、编译产物缓存以及必需检查路由的独立回归；不依赖文档快照。
 
 旧 build_site.py 的完整静态生成入口、build_docs.sh、docs_cache.py 与依赖图导出工具仅保留为可选独立工具，不进入正式 Pages、Build 或 Lint 门禁。生产门户不上传或读取 DocGen HTML 快照。
+
+## 论文库与勘误
+
+[论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html) 按来源仓和论文 ID 区分记录。同篇论文在不同仓的原文版次、声明、证明范围和勘误各自保留。[依赖与编译](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=build) 展示实际 Lake 锁和指定运行的缓存数据。文献引用不会增加 Lake 依赖。阅读论文只请求固定提交的 JSON，构建命令由读者在对应仓库手动运行。
+
+[勘误](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=errata) 由论文所有者维护。主库数据写在 `qatlib-metadata`，领域论文写在各自仓库。用该仓的 v4 校验和生成流程更新 `metadata/papers/<PaperId>.json` 的 `errata`，保留原有 `eNNN` 键、版次、原文定位、证据地址、核查依据和受影响的声明。已证实的传播、原文修正与 Lean 证据分字段登记。`confirmed`、`documented` 和 `no_defect` 分别对应已确认、仅记录和核查无误。证明缺口、未核实的反馈和编译失败都不自动算作原文错误。详情页的反馈链接在论文所属仓预填 Issue，提交前请核对原文。
+
+### 更新一个来源
+
+使用 Python 3.11 或更新版本。刷新领域仓的 `origin/main` 后，从本地检出读取已合入的版本，提供该仓锁定的 Qatlib 发行配对回执。更新主库时使用 `--refresh-source Qatlib`，指定包含配对提交的 Metadata 检出。示例只读取量子电路仓。
+
+```sh
+python3 scripts/build_live_portal.py --refresh-source QatlibQuantumCircuits \
+  --checkout ../QatlibQuantumCircuits --pairing metadata-pairing.json
+python3 scripts/test_live_portal.py
+```
+
+审查生成的 `scripts/site/paper-sources.json` 差异并按页面更新发布。该文件只保存来源、版本、索引摘要、勘误导航和可选的运行统计。刷新会校验编译输入、配对、来源独立性及旧勘误键。若有记录迁移，请先复核新旧位置及全部证据。编译输入变化后，旧 CI 数据不再沿用。新主库发行先于导航更新时，详情仍从新配对读取，勘误筛选明确标注待刷新。

@@ -53,6 +53,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check scripts/site/metadata-live-reader.js
+      - run: node --check scripts/site/paper-library.js
       - run: python3 scripts/test_paper_explorer.py PaperExplorerTests
 
   build:

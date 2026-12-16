@@ -3,10 +3,12 @@
 (async () => {
   const root = document.querySelector('[data-live-reader]');
   if (!root) return;
-  const base = new URL(root.dataset.metadataBase, document.baseURI);
+  let base = new URL(root.dataset.metadataBase, document.baseURI);
   const locale = new URL(root.dataset.localeRoot, document.baseURI);
   const sourceBase = root.dataset.sourceBase;
-  const kind = root.dataset.liveReader, id = root.dataset.readerId;
+  const domain = root.dataset.liveReader === 'domain-paper';
+  let library, owner = 'Qatlib';
+  const kind = root.dataset.liveReader, id = domain ? new URLSearchParams(location.search).get('id') : root.dataset.readerId;
   const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
   const t = (en,cn) => zh ? cn : en;
   const cache = new Map();
@@ -30,8 +32,17 @@
     a.href = target.href; return a;
   }
   const route = (path) => new URL(path, locale).href;
-  const source = (file) => sourceBase + file.split('/').map(encodeURIComponent).join('/');
-  const paperRoute = (owner, anchor='') => route('papers/'+encodeURIComponent(owner)+'/'+(anchor?'#'+encodeURIComponent(anchor):''));
+  function source(file) {
+    const parts = file.split('/');
+    if (parts.some(p=>!p || p==='.' || p==='..')) throw Error('Invalid source path');
+    const path = parts.map(encodeURIComponent).join('/');
+    if (!domain) return sourceBase + path;
+    const spec = library.registry[owner];
+    if (parts[0] === 'Qatlib') return library.github('Qatlib')+'/blob/'+spec.qatlib+'/'+path;
+    if (parts[0] === owner) return library.github(owner)+'/blob/'+spec.code+'/'+path;
+    throw Error('Unregistered source library');
+  }
+  const paperRoute = (paper, anchor='') => domain ? library.detail(owner,paper,anchor) : route('papers/'+encodeURIComponent(paper)+'/'+(anchor?'#'+encodeURIComponent(anchor):''));
   const unitRoute = (level, owner) => route('units/'+encodeURIComponent(level)+'/'+encodeURIComponent(owner)+'/');
   const h = (text, anchor) => {const el=node('h2',text);if(anchor)el.id=anchor;return el;};
   const lines = (rows) => {const ul=node('ul');for(const row of rows){const li=node('li');li.append(row);ul.append(li);}return ul;};
@@ -213,7 +224,7 @@
       let a;
       if(localKeys.has(t))a=link(t,'#'+t);
       else if(papers[t])a=link(t,paperRoute(t));
-      else if(units[t])a=link(t,unitRoute(units[t].level,t));
+      else if(units[t])a=domain ? link(t, new URL('units/'+encodeURIComponent(units[t].level)+'/'+encodeURIComponent(t)+'.json',base)) : link(t,unitRoute(units[t].level,t));
       else if(t.includes(':')&&papers[t.split(':')[0]])a=link(t,paperRoute(...t.split(':',2)));
       else a=node('span',t);
       const d=node('span');d.append(a,document.createTextNode(' · '+r.kind+(r.note?' · '+r.note:''))); return d;
@@ -309,11 +320,110 @@
     filters.addEventListener('change',apply);
     root.replaceChildren(node('h1',isPaper?t('Papers','论文'):t('Units','单元')),filters,status,cards);apply();
   }
+  function moduleBuild(modules) {
+    const selector=node('select');
+    selector.setAttribute('aria-label',t('Lean module','选择 Lean 模块'));
+    const area=node('div',null,'pl-commands');
+    const content=node('div',null,'pl-commands');
+    for (const m of new Set(modules)) {
+      if (/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+$/.test(m) &&
+          ['Qatlib', owner].includes(m.split('.')[0])) selector.add(new Option(m,m));
+    }
+    if (!selector.length) return empty(t('No indexed build target.','暂无已索引的构建目标。'));
+    function selectModule() {
+      const m=selector.value, core=m.startsWith('Qatlib.');
+      const spec=library.registry[owner];
+      const checkout=core ? spec.qatlib : spec.code;
+      const name=core ? 'Qatlib' : owner;
+      const commands = core ? ['lake exe get_cache --plan '+m,'lake exe get_cache --only '+m] :
+        ['python3 -B scripts/check.py plan --target '+m,'python3 -B scripts/check.py cache --target '+m];
+      commands.push('lake build +'+m);
+      const cmd=commands.join('\n');
+      const pre=node('pre',null,'mr-statement');
+      pre.append(node('code',cmd));
+      const actions=node('div',null,'mr-actions');
+      actions.append(copyButton(t('Copy import','复制 import'),'import '+m),
+        copyButton(t('Copy commands','复制构建命令'),cmd),
+        link(t('Lean source','Lean 源码'),source(m.replaceAll('.','/')+'.lean')));
+      const location=node('div',null,'mr-links');
+      location.append(link(name+' · '+checkout.slice(0,10),library.github(name)+'/tree/'+checkout),
+        node('span',spec.lean.split(':').pop()+' · Qatlib '+spec.version,'mr-muted'));
+      content.replaceChildren(location,pre,actions);
+    }
+    selector.addEventListener('change',selectModule);
+    area.append(node('p',t('From the indicated checkout, inspect the import closure, fetch its cache and build the selected module.',
+      '在下方标明的仓库版本根目录，依次查看依赖闭包、取回缓存、构建选中的模块。')),selector,content);
+    selectModule();
+    return area;
+  }
+
+  function findingsSection(p, keys) {
+    const statuses=library?.statuses || {confirmed:'Confirmed',documented:'Documented',no_defect:'No defect'};
+    root.append(h(t('Findings','论文勘误'),'errata'));
+    if (library) {
+      const repo=library.metadata(owner), spec=library.registry[owner];
+      if (spec.findings) {
+        const tracked=spec.findings[p.id] || {};
+        if (p.errata.length!==Object.keys(tracked).length ||
+            p.errata.some(e=>tracked[e.id]!==e.assessment.status)) throw Error('Findings index mismatch');
+      }
+      const path='metadata/papers/'+encodeURIComponent(p.id)+'.json';
+      const file=repo+'/blob/'+spec.revision+'/'+path;
+      const issue=new URL(repo+'/issues/new');
+      issue.searchParams.set('title','Source finding · '+p.id);
+      issue.searchParams.set('body',[p.title,file,p.source.url,p.source.version || p.source.edition,
+        '', 'Affected claim and location in this edition', '', 'Observation and supporting evidence',
+        '', 'Suggested correction or boundary'].filter(x=>x!=null).join('\n'));
+      const actions=node('div',null,'mr-links');
+      actions.append(link(t('View paper metadata','查看论文 Metadata'),file),
+        link(t('Report a finding ↗','提交核查线索 ↗'),issue));
+      root.append(actions,node('p',t('Reviewed findings live in this paper’s errata field. An empty list makes no claim about correctness.',
+        '核查结果保存在该论文文件的 errata 字段中。暂无记录不代表原文无误。'),'mr-muted'));
+    }
+    if (!p.errata.length) root.append(empty(t('No findings recorded.','暂无勘误记录。')));
+    for (const e of p.errata) {
+      keys.add(e.id);
+      const card=node('article',null,'mr-item pl-evidence');
+      card.id=e.id;
+      const classification={
+        counterexample:t('Counterexample','反例'),boundary:t('Boundary','适用边界'),
+        typo:t('Typo','笔误'),superseded:t('Superseded','已被更新')
+      };
+      const head=node('div',null,'mr-meta');
+      head.append(link(e.id,'#'+e.id),node('span',classification[e.classification]||e.classification),
+        node('span',statuses[e.assessment.status], 'mr-pill '+(e.assessment.status==='confirmed'?'err':'claim')));
+      card.append(head,node('p',e.summary),titled(t('Source location','原文定位'),e.source.locator),
+        titled(t('Assessment','核查依据'),e.assessment.basis));
+      const refs=node('div',null,'mr-links');
+      for (const k of e.claims) refs.append(link(k,'#'+k,'mr-pill claim'));
+      for (const [i,url] of e.source.evidence_urls.entries()) refs.append(link(t('Evidence ','证据 ')+(i+1)+' ↗',url));
+      card.append(refs);
+      if (e.repair) card.append(titled(t('Source repair','原文修正'),
+        [e.repair.status,e.repair.target,e.repair.locator].filter(Boolean).join(' · ')));
+      for (const edge of e.propagation||[]) {
+        const item=node('div',null,'mr-links');
+        const [target,anchor]=edge.target.split(':');
+        item.append(link(edge.target,paperRoute(target,anchor)),node('span',edge.kind),
+          link(edge.locator,edge.evidence_url));
+        card.append(item);
+      }
+      if (e.lean_evidence?.length) card.append(anchors(e.lean_evidence));
+      root.append(card);
+    }
+  }
+
   async function paperPage(papers,units) {
+    if (!Object.hasOwn(papers,id) || !/^[A-Za-z0-9_]+$/.test(id)) throw Error('Unknown Paper');
     const [p,view]=await Promise.all([get('papers/'+encodeURIComponent(id)+'.json'),get('reader/papers/'+encodeURIComponent(id)+'.json')]);
     if(p.id!==id||view.id!==id)throw Error('Paper identity mismatch');
     const rows=view.theorems;
-    root.replaceChildren(link(t('Papers','论文'),route('papers.html')),node('h1',p.title),node('p',p.authors.join(', ')+' · '+p.year+(p.venue?' · '+p.venue:'')),node('p',p.summary||''));
+    document.title = p.title + ' — ' + owner;
+    const breadcrumb=node('div',null,'mr-links');
+    breadcrumb.append(link(t('Papers','论文'),route('papers.html')));
+    if(library) breadcrumb.append(node('span','/'),link(library.label(owner),route('papers.html?repo='+owner)),
+        link(t('Findings · ','勘误 · ')+p.errata.length,'#errata'),
+        link(t('Build a module','按模块编译'),'#build'));
+    root.replaceChildren(breadcrumb,node('h1',p.title),node('p',p.authors.join(', ')+' · '+p.year+(p.venue?' · '+p.venue:'')),node('p',p.summary||''));
     const refs=node('div',null,'mr-links');
     if(p.doi)refs.append(link('DOI','https://doi.org/'+p.doi));
     if(p.arxiv_id)refs.append(link('arXiv','https://arxiv.org/abs/'+p.arxiv_id));
@@ -326,10 +436,15 @@
     const keys=new Set();
     function resultSection(title,anchor,items,cls) {root.append(h(title,anchor));if(!items.length)root.append(empty('No '+title.toLowerCase()+'.'));for(const item of items){keys.add(item.id);const card=node('article',null,'mr-item');card.id=item.id;card.dataset.key=item.id;const meta=node('div',null,'mr-meta');meta.append(node('span',item.id,'mr-pill '+cls),node('span',item.locator||item.scope||'','mr-muted'));card.append(meta,node('p',item.statement),node('p',(item.aspects||[]).join(' · '),'mr-muted'));if(item.basis)card.append(node('p',typeof item.basis==='string'?item.basis:JSON.stringify(item.basis)));if(map.has(item.id))card.append(anchors(map.get(item.id)));root.append(card);}}
     resultSection('Claims','claims',p.claims,'claim');resultSection('Supplemental Results','supplemental',p.supplemental_results,'supp');
-    root.append(h('Errata','errata'));if(!p.errata.length)root.append(empty('No errata.'));
-    for(const e of p.errata){keys.add(e.id);const card=node('article',null,'mr-item');card.id=e.id;card.append(node('span',e.id+' · '+e.classification,'mr-pill err'),node('p',e.summary),node('p',[e.source.locator,e.assessment.status,e.assessment.basis].filter(Boolean).join(' · '),'mr-muted'));for(const k of e.claims||[])card.append(link(k,'#'+k));for(const url of e.source.evidence_urls||[])card.append(link(url,url));card.append(anchors(e.lean_evidence||[]));root.append(card);}
-    root.append(h('Theorems','theorems'),theoremList(rows,id),h('Relations','relations'),relations(p.relations,papers,units,keys));
-    sectionLayout({overview:t('Overview','概览'),coverage:t('Coverage','四维评分'),claims:t('Claims','Claims · 原文声明'),supplemental:t('Supplemental results','Supp Results · 补充结果'),errata:t('Errata','勘误'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
+    findingsSection(p,keys);
+    root.append(h(t('Theorems','定理'),'theorems'));
+    if (library) {
+      const title=node('h3',t('Build a module','按模块编译'));
+      title.id='build';
+      root.append(title,moduleBuild(papers[id].modules));
+    }
+    root.append(theoremList(rows,id),h(t('Relations','关联'),'relations'),relations(p.relations,papers,units,keys));
+    sectionLayout({overview:t('Overview','概览'),coverage:t('Coverage','四维评分'),claims:t('Claims','Claims · 原文声明'),supplemental:t('Supplemental results','Supp Results · 补充结果'),errata:t('Findings','论文勘误'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
   }
   async function unitPage(papers,units,domainData) {
     const idx=units[id];if(!idx)throw Error('Unknown Unit '+id);
@@ -343,13 +458,30 @@
     sectionLayout({overview:t('Overview','概览'),'related-papers':t('Related papers','关联论文'),modules:t('Modules','模块'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
   }
   try {
-    const [manifest,papers,units,domainData]=await Promise.all([get('manifest.json'),get('papers.json'),get('units.json'),get('domains.json')]);
-    if(manifest.schema_version!==4||!manifest.libraries.some(lib=>lib.namespace==='Qatlib'&&lib.commit===root.dataset.publicCommit))throw Error('Metadata and Qatlib release mismatch');
-    if(kind==='paper')await paperPage(papers,units);
+    if (root.dataset.paperSources) {
+      library = await window.paperLibrary(root, {node,link,route,t,dimensions,gradeBadge,gradeOptions,matchesGrade});
+      if (kind === 'papers') {
+        await library.catalog();
+        root.dataset.readerReady='true';
+        return;
+      }
+      if (domain) {
+        owner = library.library;
+        if (owner==='Qatlib' || !library.registry[owner].count) throw Error(t('Unknown domain paper','未知领域论文'));
+        base = new URL(library.raw(owner));
+      }
+    }
+    const [manifest,papers,units,domainData]=await Promise.all([get('manifest.json'),get('papers.json'),get('units.json'),kind==='unit'||kind==='units'?get('domains.json'):null]);
+    const spec = library?.registry[owner];
+    if (manifest.schema_version!==4 ||
+        !manifest.libraries.some(lib=>lib.namespace===owner && lib.commit===(spec?.code||root.dataset.publicCommit)) ||
+        (domain && manifest.libraries.some(lib=>lib.lean_toolchain!==spec.lean ||
+          (lib.namespace==='Qatlib' && lib.commit!==spec.qatlib)))) throw Error('Metadata and library mismatch');
+    if(kind==='paper'||domain)await paperPage(papers,units);
     else if(kind==='unit')await unitPage(papers,units,domainData);
     else {const g=await get('reader/catalog.json');catalog(papers,units,domainData,Object.fromEntries(g.papers.map(r=>[r.id,r.grades])));}
     root.dataset.readerReady='true';
-    if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)target.scrollIntoView();}
+    if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)target.scrollIntoView({behavior:"instant",block:"start"});}
   } catch(error) {
     root.replaceChildren(node('h1','Metadata could not be loaded'),node('p',error.message),link('Open pinned Metadata',base.href),node('p','Reload to retry. No data from another release is substituted.'));
     console.error(error);
