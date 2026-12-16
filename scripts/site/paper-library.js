@@ -49,7 +49,7 @@ window.paperLibrary = async function (root, ui) {
     const dest=transfers[original];
     const path='/blob/'+registry[key].revision+'/workflow/qatlib-transfer/v2026.12.10/papers/'+encodeURIComponent(original)+'.json';
     return {original, url:github(key)+path, archived:dest.archived||[], providers:dest.providers||{},
-      externalCoverage:registry[key].external_coverage?.[original]};
+      retained:dest.retained||[], externalCoverage:registry[key].external_coverage?.[original]};
   }
   const number = n => n.toLocaleString('en-US');
   const statuses = {

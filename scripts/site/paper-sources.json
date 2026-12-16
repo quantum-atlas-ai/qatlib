@@ -3288,18 +3288,19 @@
   "QatlibQuantumCircuits": {
     "en": "Quantum circuits",
     "zh": "量子电路",
-    "revision": "ea6004b2254c29ef160f9d84ce6e4047f27cf29f",
-    "code": "6359cd3fbafd0036081888ebc746ada6e22bf51f",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "db9d046f0f1b064f665cce86aa8ca1019886123c",
+    "code": "dc8f99b3ebb0800596fc2a00e2481b4e74f75ad7",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 432,
+    "tag": "v2026.12.2",
+    "count": 447,
     "indexes": {
-      "papers.json": "b5d5ac94ea7e166a0a6e6cc71ab89941a1e6dbca2336c501bee59b900f683d2f",
-      "reader/catalog.json": "a25610f07d4b1c5baa84fad521efe609629bd0ba98639b42103911341ffb9c8d"
+      "papers.json": "e2fd9097fc67e856e19885a913eecd1224eb5b9f971a0e796220ad5f47d33029",
+      "reader/catalog.json": "a20cbbcfc77a089d6d62beb12c2047fa8b37d6942d10fd6166d4b88b80f9d386"
     },
+    "transfer_receipt": "8e1a73b6272bb26c8e6cc19cd08a3c73295533f9f89b9f0895b8dae87f56a371",
     "findings": {
       "Ddmf08": {
         "e001": "confirmed"
@@ -3316,42 +3317,69 @@
       "LinearSynth11": {
         "e001": "confirmed"
       },
+      "MeasFlowDet07": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
       "MeierRb18": {
         "e001": "confirmed"
       },
       "NftSynth13": {
         "e001": "confirmed"
+      },
+      "QCircApprox95": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QCircuitYao93": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "no_defect"
+      },
+      "ResonantGates16": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented",
+        "e004": "documented"
+      },
+      "SolovayKitaev05": {
+        "e001": "documented"
+      },
+      "StabilizerSim04": {
+        "e001": "confirmed",
+        "e002": "documented"
       }
     },
     "run": {
-      "head": "ea6004b2254c29ef160f9d84ce6e4047f27cf29f",
-      "job": "49808626141/job/153459399131",
-      "duration": 628,
-      "requested": 226,
-      "fetched": 226,
+      "head": "db9d046f0f1b064f665cce86aa8ca1019886123c",
+      "job": "49832582749/job/153544267482",
+      "duration": 879,
+      "requested": 430,
+      "fetched": 430,
       "compiled": 0,
-      "metadataJob": "49808625838/job/153459399560",
-      "metadataSeconds": 12,
+      "metadataJob": "49832582758/job/153544266312",
+      "metadataSeconds": 17,
       "auditSeconds": 5,
-      "buildSeconds": 330,
-      "declarations": 2535
+      "buildSeconds": 544,
+      "declarations": 4548
     }
   },
   "QatlibQuantumEntanglement": {
     "en": "Entanglement",
     "zh": "量子纠缠",
-    "revision": "4b8c23b9736023c8c9dc8bab399cda0ea107812b",
-    "code": "14001b38052ba46d38aa5970497aca21fd42ca2c",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "f444f07d808c707525a70e12be53adb69d4adbbf",
+    "code": "3c9c98fb2b346b0b67d4e59cbca2b9d001c73205",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 318,
+    "tag": "v2026.12.2",
+    "count": 323,
     "indexes": {
-      "papers.json": "b2e0b53b49d2882f9fd6233d39923ee036290be48b040e633e78f4285a176812",
-      "reader/catalog.json": "a9924fec0059153d30ce11f502a534578c188ad2775454c3e641e05957c0dbaa"
+      "papers.json": "665addc9e8b7d580f4eaa088e75015a4d520902c6cd325ea3b40d4158ad3973b",
+      "reader/catalog.json": "e95dce301d830c6e2a942fe6f542263980334059bda51a29dfa19bdb464454d2"
     },
+    "transfer_receipt": "e2f19ba00dacf5ba936f839b223b43c118948c784807a961a226c1f570e8c2ac",
     "findings": {
       "ApproxWit24": {
         "e001": "confirmed"
@@ -3401,6 +3429,10 @@
       "OptimalWit11": {
         "e001": "confirmed"
       },
+      "PPTCompose26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
       "PhBell07": {
         "e001": "confirmed"
       },
@@ -3446,35 +3478,39 @@
       }
     },
     "run": {
-      "head": "4b8c23b9736023c8c9dc8bab399cda0ea107812b",
-      "job": "49808622950/job/153459388566",
-      "duration": 656,
-      "requested": 84,
-      "fetched": 84,
+      "head": "f444f07d808c707525a70e12be53adb69d4adbbf",
+      "job": "49832640277/job/153544472018",
+      "duration": 928,
+      "requested": 81,
+      "fetched": 81,
       "compiled": 0,
-      "metadataJob": "49808623211/job/153459390109",
-      "metadataSeconds": 10,
+      "metadataJob": "49832640244/job/153544472706",
+      "metadataSeconds": 11,
       "auditSeconds": 4,
-      "buildSeconds": 500,
-      "declarations": 4264
+      "buildSeconds": 752,
+      "declarations": 5154
     }
   },
   "QatlibQuantumMeasurement": {
     "en": "Measurement",
     "zh": "量子测量",
-    "revision": "3d81b69fb874aec9b00e193550b455e558f4e624",
-    "code": "6fbb4b58efa55337ae7a74ac532ac6f2e47cf967",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "74b4c5aa2827dda02b7f07e281592e434631b0d3",
+    "code": "0e444d63787cb4981749e25df36ba038d4c8db7b",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 317,
+    "tag": "v2026.12.2",
+    "count": 343,
     "indexes": {
-      "papers.json": "1aa82cd6f140bb468daf293695fe64d35dd8f431c58f369c8a472eace913546d",
-      "reader/catalog.json": "80a4f404a6d5a493e60aa963bb9ccf8ebe395e9c189f1299cfd321e152dd13b4"
+      "papers.json": "cf5096b901155c503fbeb40e291f022d630009119a47ec7d56672404c7602527",
+      "reader/catalog.json": "105a28deba4b5c7446e117e56c0c2418b95ebb506f33ac57bc0d220179c41169"
     },
+    "transfer_receipt": "7c3556c6f86e5bb225e55fcb9ad7465fecc3aa6211f7289acadc98e6687be269",
     "findings": {
+      "AgnProcTomo24": {
+        "e001": "confirmed"
+      },
       "AmplifiedPos18": {
         "e001": "confirmed"
       },
@@ -3508,6 +3544,14 @@
         "e001": "confirmed",
         "e002": "confirmed"
       },
+      "CryptMet17": {
+        "e001": "confirmed"
+      },
+      "CryptoDisting99": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
       "DeFinettiQST10": {
         "e001": "confirmed"
       },
@@ -3521,6 +3565,10 @@
         "e004": "confirmed"
       },
       "EigenOptQST25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ErrTolQsd26": {
         "e001": "confirmed",
         "e002": "confirmed"
       },
@@ -3552,7 +3600,8 @@
       },
       "HighEffQST10": {
         "e001": "confirmed",
-        "e002": "confirmed"
+        "e002": "confirmed",
+        "e003": "confirmed"
       },
       "HomRecursion21": {
         "e001": "confirmed"
@@ -3595,6 +3644,9 @@
         "e003": "confirmed",
         "e004": "confirmed"
       },
+      "NonRwaDisc23": {
+        "e001": "confirmed"
+      },
       "Norkin24": {
         "e001": "confirmed"
       },
@@ -3616,6 +3668,12 @@
       "PauliAlloc24": {
         "e001": "confirmed"
       },
+      "PauliBounds23": {
+        "e001": "confirmed"
+      },
+      "PauliChen21": {
+        "e001": "confirmed"
+      },
       "PauliEvol16": {
         "e001": "confirmed"
       },
@@ -3626,8 +3684,14 @@
       "PetzRuppert12": {
         "e001": "confirmed"
       },
+      "PhaseEst07": {
+        "e001": "confirmed"
+      },
       "PureEntEst07": {
         "e001": "confirmed"
+      },
+      "QClockBuzek98": {
+        "e001": "documented"
       },
       "RandUnitary09": {
         "e001": "confirmed"
@@ -3644,6 +3708,9 @@
       "SelfCalTomog12": {
         "e001": "confirmed"
       },
+      "SeqQsdJeong26": {
+        "e001": "confirmed"
+      },
       "SingleApp07": {
         "e001": "confirmed",
         "e002": "confirmed",
@@ -3656,15 +3723,35 @@
         "e001": "confirmed",
         "e002": "confirmed"
       },
+      "SteinStrong99": {
+        "e001": "confirmed"
+      },
       "StochMLE22": {
         "e001": "confirmed"
       },
       "StreamTomog24": {
         "e001": "confirmed"
       },
+      "Su11CatStats23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
       "Subcycle23": {
         "e001": "confirmed",
         "e002": "confirmed"
+      },
+      "TMatForm14": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "TemplMatch01": {
+        "e001": "documented"
+      },
+      "TopoTherm23": {
+        "e001": "confirmed"
+      },
+      "VectorSqpt12": {
+        "e001": "confirmed"
       },
       "WeakTrans17": {
         "e001": "confirmed",
@@ -3674,6 +3761,9 @@
         "e005": "confirmed"
       },
       "WilliamsLoss16": {
+        "e001": "confirmed"
+      },
+      "WmFlipTeleport": {
         "e001": "confirmed"
       },
       "Yamagata11": {
@@ -3686,37 +3776,69 @@
       }
     },
     "run": {
-      "head": "3d81b69fb874aec9b00e193550b455e558f4e624",
-      "job": "49808645642/job/153459464221",
-      "duration": 1428,
-      "requested": 169,
-      "fetched": 169,
+      "head": "74b4c5aa2827dda02b7f07e281592e434631b0d3",
+      "job": "49832601304/job/153544332098",
+      "duration": 1651,
+      "requested": 252,
+      "fetched": 252,
       "compiled": 0,
-      "metadataJob": "49808645634/job/153459463748",
-      "metadataSeconds": 19,
+      "metadataJob": "49832601414/job/153544332721",
+      "metadataSeconds": 16,
       "auditSeconds": 5,
-      "buildSeconds": 1236,
-      "declarations": 19385
+      "buildSeconds": 1437,
+      "declarations": 20917
     }
   },
   "QatlibQuantumMachineLearning": {
     "en": "Quantum machine learning",
     "zh": "量子机器学习",
-    "revision": "b7a379385040a4378521b113622cd60190dca6e5",
-    "code": "cd63223e3fc0aa5ec95c7f19c2a0c29398a04af7",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "fa71ce1267ecedf21569ceebadbff117c61f489d",
+    "code": "740f2712e85e8245b7166478fdae54ef960b529a",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 91,
+    "tag": "v2026.12.2",
+    "count": 129,
     "indexes": {
-      "papers.json": "4ad6920d0f7da2f0b6291c937a67c3f6dda3368c84f79829f1c9e225da902df2",
-      "reader/catalog.json": "1100ac1e1ae1934c5ac236011c6928d07ab1befac22b0dffb40c4b75303ee487"
+      "papers.json": "21854a6d09a49da03898c1a91749c83037a427c8ccdf10a0fc43a48a186efbc2",
+      "reader/catalog.json": "aaf21638c2345d2af1d94c7e4190820f27943b93179ea988073db4dc41398566"
     },
+    "external_coverage": {
+      "KernelPlateau25": {
+        "resource": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.ManyBodyFermi97.MainResults.SampleVariance.productWeight_sampleMean",
+            "Qatlib.Papers.ManyBodyFermi97.MainResults.SampleVariance.productWeight_sampleMean_variance",
+            "Qatlib.Papers.ManyBodyFermi97.MainResults.SampleVariance.bernoulli_variance_le_quarter"
+          ]
+        }
+      },
+      "QuantumLabs20": {
+        "circuit": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.CryptoDisting99.Equivalence.helstrom_record_zero",
+            "Qatlib.Papers.CryptoDisting99.Equivalence.helstrom_record_one"
+          ]
+        }
+      }
+    },
+    "transfer_receipt": "61d4967f290b55e9874bc6dfea9bc5f69bd272337e1cc13500e8c3caf200fa96",
     "findings": {
+      "AmpInvReqTang26": {
+        "e001": "confirmed"
+      },
+      "AnnealingDNN15": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
       "BarrenPlateau18": {
         "e001": "confirmed"
+      },
+      "BosonDispOh24": {
+        "e001": "documented"
       },
       "BosonicQNN24": {
         "e001": "confirmed"
@@ -3738,6 +3860,9 @@
       "ChaoticMapQRC26": {
         "e001": "confirmed",
         "e002": "confirmed"
+      },
+      "CircCompLiu24": {
+        "e001": "confirmed"
       },
       "ClassicalNTK25": {
         "e001": "confirmed"
@@ -3792,8 +3917,15 @@
       "GateQNNTrain19": {
         "e001": "confirmed"
       },
+      "GenCaro21": {
+        "e001": "confirmed"
+      },
       "GuptaZiaQNN02": {
         "e001": "confirmed"
+      },
+      "InductLearn16": {
+        "e001": "confirmed",
+        "e002": "confirmed"
       },
       "InitDistQGAN23": {
         "e001": "confirmed",
@@ -3806,11 +3938,27 @@
         "e001": "confirmed",
         "e002": "confirmed"
       },
+      "LatentPQCTran26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ManyBodyLearn21": {
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed",
+        "e007": "confirmed"
+      },
       "MemRestrQRC23": {
         "e001": "confirmed"
       },
       "MetastabQNN24": {
         "e001": "confirmed"
+      },
+      "MolteniIdent25": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
       },
       "MultiQubitQNN23": {
         "e001": "confirmed"
@@ -3842,6 +3990,9 @@
       "PhotonicQCNN25": {
         "e001": "confirmed"
       },
+      "PowerQnn20": {
+        "e001": "confirmed"
+      },
       "ProcessShadow23": {
         "e001": "confirmed",
         "e002": "confirmed"
@@ -3850,6 +4001,12 @@
         "e001": "confirmed",
         "e002": "confirmed",
         "e003": "confirmed"
+      },
+      "PurifyLearn24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
       },
       "QDistHard25": {
         "e001": "confirmed"
@@ -3862,6 +4019,17 @@
       },
       "QGANLoad19": {
         "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QMLBoolean13": {
+        "e001": "confirmed"
+      },
+      "QMachineLearn14": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QMatching02": {
+        "e001": "documented",
         "e002": "confirmed"
       },
       "QNNCapacity19": {
@@ -3881,15 +4049,28 @@
       "QStatePAC26": {
         "e001": "confirmed"
       },
+      "QTrainLiu24": {
+        "e001": "confirmed"
+      },
       "QWalkQNN14": {
+        "e001": "confirmed"
+      },
+      "QbmSamples23": {
         "e001": "confirmed"
       },
       "QmlDataPower20": {
         "e001": "documented"
       },
+      "QmlGeneral23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
       "QuGAN18": {
         "e001": "confirmed",
         "e002": "confirmed"
+      },
+      "QuantumRL08": {
+        "e001": "documented"
       },
       "QuantumWiener26": {
         "e001": "confirmed",
@@ -3902,6 +4083,12 @@
         "e001": "confirmed",
         "e002": "confirmed"
       },
+      "ReinfLearning16": {
+        "e001": "documented"
+      },
+      "RiemCircuit26": {
+        "e001": "documented"
+      },
       "ScramblerGrad": {
         "e001": "confirmed",
         "e002": "confirmed",
@@ -3909,6 +4096,15 @@
         "e004": "confirmed",
         "e005": "confirmed",
         "e006": "confirmed"
+      },
+      "SepGyurik23": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented",
+        "e004": "documented",
+        "e005": "documented",
+        "e006": "documented",
+        "e007": "documented"
       },
       "SoftQNN18": {
         "e001": "confirmed",
@@ -3938,39 +4134,43 @@
       "UnivAdvQML21": {
         "e001": "confirmed"
       },
+      "WeakNoisy23": {
+        "e001": "confirmed"
+      },
       "ZXWShiftQML22": {
         "e001": "confirmed"
       }
     },
     "run": {
-      "head": "b7a379385040a4378521b113622cd60190dca6e5",
-      "job": "49808644731/job/153459460024",
-      "duration": 889,
-      "requested": 170,
-      "fetched": 170,
+      "head": "fa71ce1267ecedf21569ceebadbff117c61f489d",
+      "job": "49842306123/job/153578949108",
+      "duration": 608,
+      "requested": 468,
+      "fetched": 468,
       "compiled": 0,
-      "metadataJob": "49808645117/job/153459461728",
-      "metadataSeconds": 16,
+      "metadataJob": "49845048545/job/153588630606",
+      "metadataSeconds": 12,
       "auditSeconds": 5,
-      "buildSeconds": 709,
-      "declarations": 9096
+      "buildSeconds": 6,
+      "declarations": 16197
     }
   },
   "QatlibQuantumInformation": {
     "en": "Quantum information",
     "zh": "量子信息",
-    "revision": "6d37186258a9c28bf5d15bdb51d51d901a5e46b9",
-    "code": "6394abb57f2af45398960e560b502cc57cd747fd",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "8c55caa8aa7e885a6900f714cec656648f7ce7ff",
+    "code": "b985937027e018cf5d79e21d3bab95dfb98bf34d",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 76,
+    "tag": "v2026.12.2",
+    "count": 84,
     "indexes": {
-      "papers.json": "22321dbe9d01d1236036fd1514a8d7dd2a8e17fe414cac185593fd42e5fe9294",
-      "reader/catalog.json": "1e3698119d289857d8e1a8cd5ecc617abcbaf063b8eae53257c6bb14c434db4c"
+      "papers.json": "d48f11824c047b819774d4992af9753a773cc5025b2452edd07db321ae513c0d",
+      "reader/catalog.json": "1f71883244d15d7b38c89fbe177c172b6d287a3f5bd1a3f229a439623f79343c"
     },
+    "transfer_receipt": "5e17b78e52ed226da548c8e1d18e27299c16654ff1a477c0b5f9cb310907bd6d",
     "findings": {
       "AllButOneEUR11": {
         "e001": "confirmed"
@@ -3980,6 +4180,12 @@
         "e002": "confirmed",
         "e003": "confirmed",
         "e004": "confirmed"
+      },
+      "BddNormSDP12": {
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
       },
       "BiasedEUR23": {
         "e001": "confirmed"
@@ -3996,12 +4202,18 @@
         "e001": "confirmed",
         "e002": "confirmed"
       },
+      "EntropyContr26": {
+        "e001": "confirmed"
+      },
       "FineGrainEUR12": {
         "e001": "confirmed",
         "e002": "confirmed"
       },
       "FourObsUR25": {
         "e001": "confirmed"
+      },
+      "HermitianMap26": {
+        "e001": "documented"
       },
       "ImprovedUUR22": {
         "e001": "confirmed"
@@ -4012,6 +4224,9 @@
       "JointMeasEUR15": {
         "e001": "confirmed",
         "e002": "confirmed"
+      },
+      "MUBProduct12": {
+        "e001": "documented"
       },
       "MaligrandaUR25": {
         "e001": "confirmed"
@@ -4049,354 +4264,1220 @@
       }
     },
     "run": {
-      "head": "6d37186258a9c28bf5d15bdb51d51d901a5e46b9",
-      "job": "49808638868/job/153459442358",
-      "duration": 1168,
-      "requested": 14,
-      "fetched": 14,
+      "head": "8c55caa8aa7e885a6900f714cec656648f7ce7ff",
+      "job": "49832641087/job/153544474777",
+      "duration": 1428,
+      "requested": 133,
+      "fetched": 133,
       "compiled": 0,
-      "metadataJob": "49808638848/job/153459442780",
-      "metadataSeconds": 10,
+      "metadataJob": "49832640949/job/153544483073",
+      "metadataSeconds": 13,
       "auditSeconds": 6,
-      "buildSeconds": 1013,
-      "declarations": 8860
+      "buildSeconds": 1212,
+      "declarations": 9989
     }
   },
   "QatlibClassicalShadows": {
     "en": "Classical shadows",
     "zh": "经典影子",
-    "revision": "d8af2b1ef1d5d6d32b95616cd69ff9a39302180a",
-    "code": "ca21bf754f75913b4e9c2f9465bfc812f69cfae3",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "4209fda197d404f28a20e58c3fdf3e40db996e48",
+    "code": "1b357c3469e20742f979dc03e21c41df00c91f72",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 12,
+    "tag": "v2026.12.2",
+    "count": 113,
     "indexes": {
-      "papers.json": "e536632ed9056e82ad26623dda601b94de0731bbb2c4b21f4da1b7ab3b3b8e69",
-      "reader/catalog.json": "861901af536e4d157192e44185d18082a1aabe2856df9af5d658cabb03f36fb5"
+      "papers.json": "6ce3cde12009725f4a3f8aad1b036abff719cce5bd9c4006e4046e53ca385e0f",
+      "reader/catalog.json": "0ba97c059951521d79323d8139de83f50b363a9d3885f0b51640b6bbd1cf3474"
     },
+    "external_coverage": {
+      "ExpShadowOpt20": {
+        "asymptotic": {
+          "rank": "C-",
+          "witnesses": [
+            "Qatlib.Papers.ThermalRate98.MainResults.chebyshev_sampleMean",
+            "Qatlib.Papers.ThermalRate98.MainResults.repetition_bound"
+          ]
+        },
+        "resource": {
+          "rank": "C-",
+          "witnesses": [
+            "Qatlib.Papers.ThermalRate98.MainResults.repetition_bound",
+            "Qatlib.Papers.ThermalRate98.MainResults.sampleMean_expect"
+          ]
+        }
+      },
+      "PrincipalShad24": {
+        "circuit": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.StateHSP24.MainResults.proposition3_swapTest_projective",
+            "Qatlib.Papers.StateHSP24.MainResults.swapTestState_reject_amplitude",
+            "Qatlib.Papers.StateTesting26.MainResults.Protocols.swapScheme_acceptProb"
+          ]
+        }
+      },
+      "TriplyShadow24": {
+        "resource": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.StreamlineTDA22.MainResults.median_confidence",
+            "Qatlib.Papers.ExpLearnHuang21.raw_record_count",
+            "Qatlib.Papers.ExpLearnHuang21.score_shots_spec"
+          ]
+        }
+      }
+    },
+    "transfer_receipt": "d1876343ab222288c774d242e050546c24bcf9b3eb4207e1376f61674594d973",
     "findings": {
+      "AnalogShadows23": {
+        "e001": "confirmed"
+      },
+      "AvdicExcShad24": {
+        "e001": "confirmed"
+      },
+      "BiasedEstShad24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "BoydSSE24": {
+        "e001": "confirmed"
+      },
       "BrickShad23": {
         "e001": "confirmed",
         "e002": "confirmed"
       },
+      "BrydgesRenyi19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CollectiveRM23": {
+        "e001": "confirmed"
+      },
+      "CutShadows24": {
+        "e001": "confirmed"
+      },
       "CvShadowPrec22": {
         "e001": "confirmed"
+      },
+      "CvShadowTom22": {
+        "e001": "confirmed"
+      },
+      "DuttCSHORE23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
       },
       "EquatStabSh25": {
         "e001": "confirmed"
       },
+      "ExpShadowOpt20": {
+        "e001": "confirmed"
+      },
+      "FermRDShadow22": {
+        "e001": "confirmed"
+      },
+      "FermiShadDyn25": {
+        "e002": "confirmed",
+        "e001": "confirmed",
+        "e003": "documented"
+      },
       "GenFrameShad23": {
         "e001": "confirmed"
+      },
+      "HadfieldShad20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "documented"
       },
       "HighPrecShad24": {
         "e001": "confirmed",
         "e002": "confirmed"
       },
+      "HolographShad24": {
+        "e001": "confirmed"
+      },
+      "HomodyneShad25": {
+        "e001": "documented"
+      },
       "HuHamShad21": {
         "e001": "confirmed"
+      },
+      "IcPovmShad21": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "JeronimoShad26": {
+        "e001": "documented"
+      },
+      "KokaewNeuSh24": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "LindShadExp26": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "LocalBellSh24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "MUBShadowWC23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "MetaSurfRM23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
       },
       "ModmdShadow25": {
         "e001": "confirmed",
         "e002": "confirmed"
       },
-      "ProjectedCS25": {
+      "MultiShotShad22": {
         "e001": "confirmed",
         "e002": "confirmed"
+      },
+      "NieOTOC19": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "NoisyDepthSh24": {
+        "e001": "confirmed"
+      },
+      "PhaseShadow26": {
+        "e001": "confirmed"
+      },
+      "PhotonicThom26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "PrincipalShad24": {
+        "e001": "documented"
+      },
+      "ProjectedCS25": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "QemShadows23": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "RandMeasRev23": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "RandomMeasJl25": {
+        "e001": "documented"
       },
       "RandomQFI21": {
         "e001": "confirmed",
         "e002": "confirmed",
         "e003": "confirmed"
       },
+      "RdmFewMeas23": {
+        "e001": "confirmed"
+      },
+      "RdmShadowOpt24": {
+        "e001": "documented"
+      },
+      "RealRandMeas25": {
+        "e001": "documented"
+      },
+      "RealShadows25": {
+        "e001": "confirmed"
+      },
+      "RobustShadow25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "RydPhaseCls25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "SchurShadow24": {
+        "e001": "confirmed"
+      },
+      "ShadowBoot25": {
+        "e001": "documented"
+      },
+      "ShadowChange26": {
+        "e001": "confirmed"
+      },
+      "ShadowGPT24": {
+        "e001": "confirmed"
+      },
+      "ShadowReadout23": {
+        "e001": "documented"
+      },
+      "ShadowTomog26": {
+        "e001": "documented",
+        "e002": "documented"
+      },
       "SketchTomo26": {
         "e001": "confirmed"
+      },
+      "SpacetimeShad23": {
+        "e001": "confirmed"
+      },
+      "StabAnalytic26": {
+        "e001": "confirmed"
+      },
+      "StateAuxShad25": {
+        "e001": "confirmed"
+      },
+      "SymAdjShadow24": {
+        "e001": "confirmed"
+      },
+      "ThriftyShadow22": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "TriplyShadow24": {
+        "e001": "documented"
+      },
+      "TwoCopyEval25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "VirtDistShad24": {
+        "e001": "documented"
+      },
+      "ZecsDiag24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ZhangBoundEnt23": {
+        "e001": "confirmed"
+      },
+      "ZhangExpShad21": {
+        "e001": "documented"
       }
     },
     "run": {
-      "head": "d8af2b1ef1d5d6d32b95616cd69ff9a39302180a",
-      "job": "49808623839/job/153459391779",
-      "duration": 565,
-      "requested": 112,
-      "fetched": 112,
+      "head": "4209fda197d404f28a20e58c3fdf3e40db996e48",
+      "job": "49832514563/job/153544027521",
+      "duration": 1461,
+      "requested": 415,
+      "fetched": 415,
       "compiled": 0,
-      "metadataJob": "49808623775/job/153459391268",
-      "metadataSeconds": 16,
-      "auditSeconds": 4,
-      "buildSeconds": 416,
-      "declarations": 7092
+      "metadataJob": "49832514774/job/153544028622",
+      "metadataSeconds": 17,
+      "auditSeconds": 6,
+      "buildSeconds": 1101,
+      "declarations": 12638
     }
   },
   "QatlibQuantumAlgorithms": {
     "en": "Quantum algorithms",
     "zh": "量子算法",
-    "revision": "9feea2f95547c6ea323860419188da3258da996b",
-    "code": "33e6db71572c80fbefd0b3d95cf93939f82f6b69",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "4bfc6410c457fc0a39441baba1670b9f262cc69f",
+    "code": "12825eb476454c80152dff9cb5a56551f9639b1f",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 2,
+    "tag": "v2026.12.2",
+    "count": 132,
     "indexes": {
-      "papers.json": "bf8516cb5ae3a1dc1b45fd5dc7753a321d557b2674a33de178aa037a0a13df0e",
-      "reader/catalog.json": "765a5e70fa6a187cac5a14d252bd3221e1e5d438cd93f00e34fb4b56f56cd66c"
+      "papers.json": "77260beaa4b1ea7f3fcf701e6f3e1865e4b8282616d5a0f09394430c08d534e3",
+      "reader/catalog.json": "5c5d226afa00634d62c2817cf93bd79a0b27e66748795926eff9ebca7f7db66a"
     },
+    "external_coverage": {
+      "ExtForrel26": {
+        "circuit": {
+          "rank": "C-",
+          "witnesses": [
+            "Qatlib.Papers.Forrelation14.MainResults.branch_overlap_eq_forrelation",
+            "Qatlib.Papers.Forrelation14.MainResults.two_function_plus_probability"
+          ]
+        }
+      },
+      "OrderedSearch25": {
+        "asymptotic": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.OrderedInsert99.MainResults.refineInsertion_correct"
+          ]
+        }
+      },
+      "QMAExpGap16": {
+        "math": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.UnitarySpace16.MainResults.mixed_witness_acceptance_eq_mean",
+            "Qatlib.Papers.UnitarySpace16.MainResults.mixed_witness_thresholds"
+          ]
+        }
+      },
+      "QuantumAlgRev15": {
+        "asymptotic": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.GroverSearch97.MainResults.SearchQueryBound.section1_sqrtQueryBound",
+            "Qatlib.Papers.ShorFactoring97.QftCircuit.source_qft_quadratic",
+            "Qatlib.Papers.LinearSystems09.Runtime.source_sectionII_runtime_ledger"
+          ]
+        },
+        "math": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.GroverSearch97.MainResults.SearchQueryBound.section1_sqrtQueryBound",
+            "Qatlib.Papers.QSearchSurvey05.MainResults.fact2_quarter_density_exact"
+          ]
+        }
+      }
+    },
+    "transfer_receipt": "8506c6b6832874e698d8521ee5fe0a15e855f43a37e55056a06ea0ccb35b28e1",
     "findings": {
+      "AbelianStabil95": {
+        "e002": "confirmed",
+        "e001": "documented"
+      },
+      "AdaptiveTest26": {
+        "e001": "confirmed"
+      },
+      "AdiabaticQLS23": {
+        "e001": "confirmed"
+      },
+      "AdversaryHam11": {
+        "e003": "documented",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "AlgebraicProb08": {
+        "e001": "confirmed"
+      },
       "AmpOps21": {
         "e001": "confirmed",
         "e002": "confirmed"
+      },
+      "AnalogDigital96": {
+        "e001": "no_defect"
+      },
+      "ArthurMerlin05": {
+        "e001": "confirmed"
+      },
+      "ArxivCs0506068": {
+        "e001": "confirmed"
+      },
+      "CarlemanError17": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CarlemanLB24": {
+        "e001": "confirmed"
+      },
+      "CarlemanLin24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "CirculantPrec18": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CollisionLB26": {
+        "e001": "confirmed"
+      },
+      "CrouzeixLS26": {
+        "e001": "documented"
+      },
+      "DQIQuadOpt25": {
+        "e001": "documented"
+      },
+      "DecisionTrees97": {
+        "e001": "documented"
+      },
+      "DerivPricing26": {
+        "e001": "documented"
+      },
+      "DiracSearch04": {
+        "e001": "documented"
+      },
+      "DiscreteSim08": {
+        "e001": "documented"
+      },
+      "DissipDESolve25": {
+        "e001": "confirmed"
+      },
+      "ExactSimon97": {
+        "e001": "confirmed"
+      },
+      "ExtForrel26": {
+        "e001": "confirmed"
+      },
+      "FluidDynamics26": {
+        "e001": "confirmed"
+      },
+      "GateEffSim12": {
+        "e001": "confirmed"
+      },
+      "HamGrover03": {
+        "e001": "confirmed"
+      },
+      "HamJacobi25": {
+        "e001": "confirmed"
+      },
+      "HittingTimes08": {
+        "e001": "confirmed"
+      },
+      "KoopmanSim26": {
+        "e001": "confirmed"
+      },
+      "NegWeights06": {
+        "e001": "confirmed"
+      },
+      "NonlinearSDE26": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed"
+      },
+      "NonrevMarkov25": {
+        "e001": "confirmed"
+      },
+      "NormalHSP03": {
+        "e001": "confirmed",
+        "e002": "documented",
+        "e003": "no_defect"
+      },
+      "OrderedSearch25": {
+        "e001": "confirmed"
+      },
+      "ParabolicPDE24": {
+        "e001": "confirmed"
+      },
+      "ParityLimit98": {
+        "e001": "documented"
+      },
+      "PauliPrecond26": {
+        "e001": "confirmed"
+      },
+      "QAlgorithms97": {
+        "e001": "confirmed"
+      },
+      "QDirectProd11": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QGeomMethods10": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "QLSVerify20": {
+        "e001": "confirmed"
+      },
+      "QLinearSolver18": {
+        "e001": "confirmed"
+      },
+      "QLinearSolver24": {
+        "e001": "confirmed",
+        "e003": "confirmed"
+      },
+      "QLowerBound00": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QMA2Sep26": {
+        "e001": "confirmed"
+      },
+      "QMAAmplify09": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "QMAExpGap16": {
+        "e001": "confirmed"
+      },
+      "QMAvsQCMA25": {
+        "e001": "confirmed"
+      },
+      "QRiskWoerner18": {
+        "e001": "documented"
+      },
+      "QWalkConnect98": {
+        "e001": "documented"
+      },
+      "QWalkSearch02": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "QuantumPCPs25": {
+        "e001": "confirmed"
+      },
+      "RydbergMaxCut26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "SCWFPrep24": {
+        "e001": "confirmed"
+      },
+      "Schrodinger25": {
+        "e001": "confirmed"
+      },
+      "SemidirectHSP26": {
+        "e001": "confirmed"
+      },
+      "StateConvLee10": {
+        "e001": "documented"
+      },
+      "StateHSP24": {
+        "e001": "confirmed"
+      },
+      "Superposition02": {
+        "e001": "confirmed"
+      },
+      "SymmetryAdv10": {
+        "e001": "confirmed"
+      },
+      "TimeMarch22": {
+        "e001": "confirmed"
+      },
+      "VarTimeSearch23": {
+        "e001": "documented"
+      },
+      "WeldedTree26": {
+        "e001": "documented"
       }
     },
     "run": {
-      "head": "9feea2f95547c6ea323860419188da3258da996b",
-      "job": "49808624058/job/153459404047",
-      "duration": 150,
-      "requested": 25,
-      "fetched": 25,
+      "head": "4bfc6410c457fc0a39441baba1670b9f262cc69f",
+      "job": "49832536581/job/153544105297",
+      "duration": 3908,
+      "requested": 1719,
+      "fetched": 1719,
       "compiled": 0,
-      "metadataJob": "49808623608/job/153459392379",
-      "metadataSeconds": 10,
-      "auditSeconds": 5,
-      "buildSeconds": 27,
-      "declarations": 236
+      "metadataJob": "49847493797/job/153597355309",
+      "metadataSeconds": 13,
+      "auditSeconds": 10,
+      "buildSeconds": 2951,
+      "declarations": 27677
     }
   },
   "QatlibQuantumErrorCorrection": {
     "en": "Error correction",
     "zh": "量子纠错",
-    "revision": "6b949cf5573e298bd0d090c12d03e22978476e87",
-    "code": "ce1e820f26873574d8cc8734debd2e756634a84b",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "aadeb4fa55fc1813c00196a0ec48808ba4f4229f",
+    "code": "69877ef66b64689287090d36875f0e7a614324dc",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 2,
+    "tag": "v2026.12.2",
+    "count": 49,
     "indexes": {
-      "papers.json": "44340a96b5881870dcb0c0edbf3d819fe1bee25fb829272efd55b3b7a492182b",
-      "reader/catalog.json": "55cc0ea7641397a31d8b86d7e76e67698b7b38ecdc13db5f0de7bac82e64fdbe"
+      "papers.json": "35d06a73a2b0d06dcd4935c9a88508466813215bbbc5723b4cf961a43b42587a",
+      "reader/catalog.json": "0294aec30dcd4d8eddbb5aeacd7d6d5493cad6b368ee74aeab5fe4b053aa5b5d"
     },
+    "transfer_receipt": "2f74a7381569043451ce968fbb1bd88f84d3404bf591d980db81720450240adf",
     "findings": {
+      "AnalogSimCode24": {
+        "e001": "confirmed"
+      },
       "ConcatCss21": {
         "e001": "confirmed"
+      },
+      "HyperbolicSS20": {
+        "e001": "confirmed"
+      },
+      "KnillLaflam96": {
+        "e001": "confirmed"
+      },
+      "PerfectQEC96": {
+        "e001": "no_defect"
+      },
+      "QldpcMemory23": {
+        "e001": "confirmed"
+      },
+      "SingleShotAdv18": {
+        "e001": "documented"
+      },
+      "SpacetimeLB26": {
+        "e001": "documented"
+      },
+      "StabMeasLim21": {
+        "e001": "confirmed"
+      },
+      "TannerDecode22": {
+        "e001": "confirmed"
+      },
+      "TopolMemory01": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "UnifiedQec05": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented"
       }
     },
     "run": {
-      "head": "6b949cf5573e298bd0d090c12d03e22978476e87",
-      "job": "49808624409/job/153459394308",
-      "duration": 111,
-      "requested": 5,
-      "fetched": 5,
+      "head": "aadeb4fa55fc1813c00196a0ec48808ba4f4229f",
+      "job": "49832579441/job/153544258685",
+      "duration": 495,
+      "requested": 147,
+      "fetched": 147,
       "compiled": 0,
-      "metadataJob": "49808624537/job/153459394391",
-      "metadataSeconds": 10,
-      "auditSeconds": 3,
-      "buildSeconds": 15,
-      "declarations": 70
+      "metadataJob": "49832579347/job/153544257566",
+      "metadataSeconds": 15,
+      "auditSeconds": 4,
+      "buildSeconds": 305,
+      "declarations": 3296
     }
   },
   "QatlibQuantumSimulation": {
     "en": "Quantum simulation",
     "zh": "量子模拟",
-    "revision": "b8fcd45d1c379ee6cd84855ea7e7418a572e09e8",
-    "code": "6e0f40c8f9e808d87e09a9aff67a9e7e8f47c590",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "cc743dd1f9c6623de4a73a311a0d4619cb0c2755",
+    "code": "ed5d786fd8b90329e938c6dc33dfe8295bcb1ea0",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 2,
+    "tag": "v2026.12.2",
+    "count": 97,
     "indexes": {
-      "papers.json": "7be46ae84945a3e8dd1de5ce53d6091fd4c541ec9ce0cef0338e135bfb5c88a9",
-      "reader/catalog.json": "5746951b62dff706b977021023ba3513e6850c0b2059a0ba02bc0208c6d77bc8"
+      "papers.json": "7b5aac81487aa884d188fe2756e8efac57af9305c96d63bb79d6560933d69bbd",
+      "reader/catalog.json": "8148aa28c3ac239ab7235d778dabdaa13987e30f808102140e6292bbb8333fcf"
     },
-    "findings": {},
+    "external_coverage": {
+      "LindbladHO22": {
+        "math": {
+          "rank": "C-",
+          "witnesses": [
+            "Qatlib.Papers.LinNonlinDE22.MainResults.norm_exp_sub_taylor_step_le"
+          ]
+        }
+      },
+      "LowEnergyPF25": {
+        "circuit": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.LowEnergyProd24.CenterTransport.physical_stage_exp",
+            "Qatlib.Papers.LowEnergyProd24.stepWord_semantics"
+          ]
+        },
+        "math": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.LowEnergyProd24.RetainedBound.Physical.repeated_error",
+            "Qatlib.Papers.LowEnergyProd24.RetainedError.Physical.original_nested_leakage"
+          ]
+        }
+      },
+      "Oscillatory23": {
+        "circuit": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.QAOAScaling23.PhaseCircuit.rzz_eq_exp"
+          ]
+        },
+        "math": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.GWSpeedupYuan25.MainResults.pauliExpand_opNorm_le_pauliL1"
+          ]
+        }
+      },
+      "PermDyson21": {
+        "math": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.TimeDepHamSim19.MainResults.ContinuousPerturbation.source_lemma_one_continuous"
+          ]
+        }
+      },
+      "PowerLawTran19": {
+        "math": {
+          "rank": "C",
+          "witnesses": [
+            "Qatlib.Papers.TimeDepHamSim19.MainResults.ContinuousPerturbation.source_lemma_one_continuous"
+          ]
+        }
+      }
+    },
+    "transfer_receipt": "d56996731e027defbaa81cfaa40cf760502834f8de5c5a1b9bd1638d0801fbca",
+    "findings": {
+      "AltQAOAHad19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "BlockEncMatPw18": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "CommutLCHS26": {
+        "e001": "confirmed"
+      },
+      "CompQSPBernt25": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "ContourQET26": {
+        "e001": "documented"
+      },
+      "ContourSim25": {
+        "e001": "confirmed"
+      },
+      "GroundState08": {
+        "e001": "documented"
+      },
+      "HamEfficiency10": {
+        "e001": "confirmed"
+      },
+      "HybridPic21": {
+        "e001": "confirmed"
+      },
+      "HybridQdrift23": {
+        "e001": "confirmed"
+      },
+      "InfiniteQSP26": {
+        "e001": "documented"
+      },
+      "InterfTrott19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "LinNonunitary25": {
+        "e001": "confirmed"
+      },
+      "LindbladBM24": {
+        "e001": "confirmed"
+      },
+      "LindbladHO22": {
+        "e001": "documented"
+      },
+      "NonAutonSim23": {
+        "e001": "confirmed"
+      },
+      "OrderedOpExp08": {
+        "e001": "confirmed"
+      },
+      "OverlapGapGoh26": {
+        "e001": "confirmed"
+      },
+      "PermDyson21": {
+        "e001": "confirmed"
+      },
+      "PowerLawTran19": {
+        "e001": "confirmed"
+      },
+      "ProjectorQAOA26": {
+        "e001": "documented"
+      },
+      "QAOAWeighted24": {
+        "e001": "confirmed"
+      },
+      "QChemSim10": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QChemistry14": {
+        "e003": "documented",
+        "e004": "documented",
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QDynamics10": {
+        "e001": "no_defect"
+      },
+      "QuadHamilton24": {
+        "e001": "confirmed"
+      },
+      "RandCompiler19": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "RandDepth24": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "RandLindblad24": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "confirmed"
+      },
+      "RandMPF21": {
+        "e001": "documented"
+      },
+      "RealSpace22": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "SpectralAmp17": {
+        "e001": "confirmed"
+      },
+      "StarDecompSim10": {
+        "e001": "confirmed"
+      },
+      "StochUnitar24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "TensorHyper20": {
+        "e001": "documented",
+        "e003": "confirmed",
+        "e002": "confirmed"
+      },
+      "TranscorrChem20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "TrotterError19": {
+        "e001": "documented"
+      },
+      "TrotterSuzuki14": {
+        "e002": "documented",
+        "e001": "confirmed"
+      },
+      "UnifiedTDS24": {
+        "e001": "confirmed"
+      }
+    },
     "run": {
-      "head": "b8fcd45d1c379ee6cd84855ea7e7418a572e09e8",
-      "job": "49808647099/job/153459469633",
-      "duration": 164,
-      "requested": 62,
-      "fetched": 62,
+      "head": "cc743dd1f9c6623de4a73a311a0d4619cb0c2755",
+      "job": "49832523587/job/153544065263",
+      "duration": 2671,
+      "requested": 911,
+      "fetched": 911,
       "compiled": 0,
-      "metadataJob": "49808646918/job/153459468728",
-      "metadataSeconds": 13,
-      "auditSeconds": 4,
-      "buildSeconds": 22,
-      "declarations": 100
+      "metadataJob": "49843169246/job/153581947920",
+      "metadataSeconds": 12,
+      "auditSeconds": 7,
+      "buildSeconds": 2030,
+      "declarations": 14958
     }
   },
   "QatlibQuantumCommunication": {
     "en": "Communication",
     "zh": "量子通信",
-    "revision": "1af96bded6b11a0952bc17ac6c83ade1a3ea1327",
-    "code": "b472f7e8ece89ce02805a1369ca42cae6da045ac",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "f40e50c1283d9c7aa160879bca602a8cb943bf14",
+    "code": "6ba3fab7063b68b5b50d50dda6ab4aaddd1ea626",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 1,
+    "tag": "v2026.12.2",
+    "count": 5,
     "indexes": {
-      "papers.json": "49f2bfa77c0589f03c25eb5586a911c5a4eb1b08154fc1260674245f749439bc",
-      "reader/catalog.json": "720d41080bbeb111691f2ffa8b06d030e754b69fab901e57bd625f376533feb5"
+      "papers.json": "041163049ac25a09d562da04f42ed4cb3d5fbfe065459f911f6c3c02abef40bf",
+      "reader/catalog.json": "9cb5c129066343439fdaa3e5dd4ab31fb7c8aaa88882fc9c04546e4d44bba1d5"
     },
+    "transfer_receipt": "da2d2d201d5f12886f7333187f4d63280efdd62b01440bc3d6171b588d9e38a6",
     "findings": {
       "CtrlTeleport04": {
         "e001": "confirmed"
-      }
-    },
-    "run": {
-      "head": "1af96bded6b11a0952bc17ac6c83ade1a3ea1327",
-      "job": "49809855386/job/153463711123",
-      "duration": 69,
-      "requested": 0,
-      "fetched": 0,
-      "compiled": 0,
-      "metadataJob": "49809855401/job/153463712801",
-      "metadataSeconds": 11,
-      "auditSeconds": 2,
-      "buildSeconds": 2,
-      "declarations": 13
-    }
-  },
-  "QatlibQuantumComputationalModels": {
-    "en": "Computational models",
-    "zh": "量子计算模型",
-    "revision": "52f89463c6807c1e1444f74eae46597bb295e7b1",
-    "code": "af0a91ec0fa00468b3895ed8056bcf907afc9127",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
-    "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 1,
-    "indexes": {
-      "papers.json": "f37783752d725ace207af2ed28e8b5ff77be11aab8780efbe7a7fe7aed67a2a9",
-      "reader/catalog.json": "ab8056ef437a32e5c2fe3317fb5fad6489100277669efb0de93a9e7587ff10ff"
-    },
-    "findings": {
-      "CycleMix07": {
+      },
+      "LiftingWu25": {
         "e001": "confirmed"
-      }
-    },
-    "run": {
-      "head": "52f89463c6807c1e1444f74eae46597bb295e7b1",
-      "job": "49809854931/job/153463709841",
-      "duration": 79,
-      "requested": 0,
-      "fetched": 0,
-      "compiled": 0,
-      "metadataJob": "49809854970/job/153463710119",
-      "metadataSeconds": 10,
-      "auditSeconds": 1,
-      "buildSeconds": 3,
-      "declarations": 19
-    }
-  },
-  "QatlibQuantumDynamics": {
-    "en": "Dynamics",
-    "zh": "量子动力学",
-    "revision": "aba23af8021cde9b117c62fe18988fd9abec068d",
-    "code": "1f8de4daee171cd0c8befa490c21e3db303b4dd5",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
-    "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 1,
-    "indexes": {
-      "papers.json": "667ef59bbb6b3999d36825fbf13d771c8f9e14ebd502f00c5ceb84ac43eae2c5",
-      "reader/catalog.json": "8d0da336068f5e825a25effd5c29aba21517eef5b2c7469cbf5997e9ff83c6ee"
-    },
-    "findings": {
-      "NoisyTunnel22": {
-        "e001": "confirmed"
-      }
-    },
-    "run": {
-      "head": "aba23af8021cde9b117c62fe18988fd9abec068d",
-      "job": "49809855936/job/153463713126",
-      "duration": 114,
-      "requested": 0,
-      "fetched": 0,
-      "compiled": 0,
-      "metadataJob": "49809855882/job/153463714776",
-      "metadataSeconds": 14,
-      "auditSeconds": 4,
-      "buildSeconds": 7,
-      "declarations": 49
-    }
-  },
-  "QatlibQuantumManyBody": {
-    "en": "Many-body physics",
-    "zh": "量子多体",
-    "revision": "b766bb263f08807206098f40710296c8114d3f91",
-    "code": "91e2a5ed1947345ba3112db5559cd8dbd1f1c4a7",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
-    "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 1,
-    "indexes": {
-      "papers.json": "7b516d96afdd422321012d94fd38a6708a69100a2605c17e926a69a164e10869",
-      "reader/catalog.json": "3f7b49457450f76bf2fdce6a8d3daf63006203f1360d3299a176b05b8d0827d1"
-    },
-    "findings": {
-      "OscDmrError14": {
+      },
+      "QTeleport93": {
+        "e001": "documented"
+      },
+      "RandCertLiu25": {
         "e001": "confirmed",
         "e002": "confirmed"
       }
     },
     "run": {
-      "head": "b766bb263f08807206098f40710296c8114d3f91",
-      "job": "49809858433/job/153463721358",
-      "duration": 93,
-      "requested": 0,
-      "fetched": 0,
+      "head": "f40e50c1283d9c7aa160879bca602a8cb943bf14",
+      "job": "49832641884/job/153544477326",
+      "duration": 281,
+      "requested": 145,
+      "fetched": 145,
       "compiled": 0,
-      "metadataJob": "49809857910/job/153463719709",
-      "metadataSeconds": 10,
+      "metadataJob": "49832641656/job/153544478912",
+      "metadataSeconds": 13,
       "auditSeconds": 3,
-      "buildSeconds": 6,
-      "declarations": 21
+      "buildSeconds": 99,
+      "declarations": 515
+    }
+  },
+  "QatlibQuantumComputationalModels": {
+    "en": "Computational models",
+    "zh": "量子计算模型",
+    "revision": "ce6957c0420da2ed514e9beda673f2c13ec55bea",
+    "code": "6017472c5acd4379e72ac416e89c9c75551351c7",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
+    "lean": "leanprover/lean4:v4.35.0",
+    "tag": "v2026.12.2",
+    "count": 17,
+    "indexes": {
+      "papers.json": "173fc514bb36147621759399744a906cf064b018e3c2fa36babbb47385844643",
+      "reader/catalog.json": "3e75af9565bfa53c2186eb7c07d93f801479d77266504f92dcc44baa033ba912"
+    },
+    "transfer_receipt": "904c4612237442a0fa0930c6fed185f2a4e78a991cb5aff538527f3820b8980d",
+    "findings": {
+      "CellularAuto96": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ContDiscWalk08": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "CycleMix07": {
+        "e001": "confirmed"
+      },
+      "FermLinOpt04": {
+        "e001": "documented"
+      },
+      "FermionicComp00": {
+        "e001": "no_defect"
+      },
+      "QCellAutomata96": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented"
+      },
+      "QWalkConnect06": {
+        "e001": "documented"
+      },
+      "QWalkDiff01": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QWalkLine00": {
+        "e001": "confirmed"
+      },
+      "UnitaryDigraph": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed"
+      }
+    },
+    "run": {
+      "head": "ce6957c0420da2ed514e9beda673f2c13ec55bea",
+      "job": "49832575963/job/153544244906",
+      "duration": 601,
+      "requested": 74,
+      "fetched": 74,
+      "compiled": 0,
+      "metadataJob": "49836048689/job/153556637117",
+      "metadataSeconds": 15,
+      "auditSeconds": 5,
+      "buildSeconds": 419,
+      "declarations": 4818
+    }
+  },
+  "QatlibQuantumDynamics": {
+    "en": "Dynamics",
+    "zh": "量子动力学",
+    "revision": "7c991ca48ba7cda892c40502c9f92a97481fc0e4",
+    "code": "d6cdece68b8c12aed2dcd0e55765828da0ad9669",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
+    "lean": "leanprover/lean4:v4.35.0",
+    "tag": "v2026.12.2",
+    "count": 16,
+    "indexes": {
+      "papers.json": "715ca8d2019747acf1297b5047bf728781a6351ad8bf949d7f39a5a093aabf4e",
+      "reader/catalog.json": "2cadeec7143b0c4c7fa46248f4bdf65f0b8b51758d6fddba7217f6918c247aa7"
+    },
+    "transfer_receipt": "499f0089ee5212dc1719f375c766bd5d5a37f25685d0e56e5179f5147372133f",
+    "findings": {
+      "CoherentReset26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DmiNoiseBatt25": {
+        "e001": "confirmed"
+      },
+      "ErgotropicGap16": {
+        "e001": "confirmed"
+      },
+      "IonInfoFt18": {
+        "e001": "confirmed"
+      },
+      "KnotLight13": {
+        "e001": "confirmed"
+      },
+      "KnottedLight08": {
+        "e001": "confirmed"
+      },
+      "MixedStartQsl18": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "NoisyTunnel22": {
+        "e001": "confirmed"
+      },
+      "QuatLift26": {
+        "e001": "confirmed"
+      },
+      "RandomLayers26": {
+        "e001": "documented"
+      },
+      "SoftCutoffDD12": {
+        "e001": "confirmed"
+      },
+      "XXZExact18": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented"
+      }
+    },
+    "run": {
+      "head": "7c991ca48ba7cda892c40502c9f92a97481fc0e4",
+      "job": "49832509136/job/153544009482",
+      "duration": 774,
+      "requested": 159,
+      "fetched": 159,
+      "compiled": 0,
+      "metadataJob": "49836172102/job/153557066824",
+      "metadataSeconds": 15,
+      "auditSeconds": 5,
+      "buildSeconds": 552,
+      "declarations": 5609
+    }
+  },
+  "QatlibQuantumManyBody": {
+    "en": "Many-body physics",
+    "zh": "量子多体",
+    "revision": "c2f2fd0ddf31058f172110c99f1ab8341a259648",
+    "code": "17debf304f91296ede752f3332cc1fdedbcd27d2",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
+    "lean": "leanprover/lean4:v4.35.0",
+    "tag": "v2026.12.2",
+    "count": 19,
+    "indexes": {
+      "papers.json": "b2378adda0e95472f22ad9fa0a03bd8579d2c58aa0eff832233bd63d37454b87",
+      "reader/catalog.json": "3df36c7d41d19f2f8445fadb7ee1e4fe284803feae93d9a05d6d4cc7b3e89d77"
+    },
+    "transfer_receipt": "877e7938f107439af497b347034d1749c93b64868807c3125b20eb91d1570b73",
+    "findings": {
+      "AdiabaticTop06": {
+        "e001": "confirmed"
+      },
+      "BracketFlow22": {
+        "e001": "confirmed"
+      },
+      "ChargeProtect13": {
+        "e001": "confirmed"
+      },
+      "DivergChaos12": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "FastHermitian06": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "HarmMultiOtoc19": {
+        "e001": "confirmed"
+      },
+      "NonHermitian20": {
+        "e001": "confirmed"
+      },
+      "OscDmrError14": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "PerezCan09": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "RandomFermEth15": {
+        "e001": "documented"
+      },
+      "RenormAlg04": {
+        "e001": "confirmed"
+      },
+      "StateTransfer03": {
+        "e001": "confirmed"
+      },
+      "ThreeSatTn12": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ZetaDqpt25": {
+        "e001": "documented"
+      }
+    },
+    "run": {
+      "head": "c2f2fd0ddf31058f172110c99f1ab8341a259648",
+      "job": "49832587600/job/153544283278",
+      "duration": 371,
+      "requested": 117,
+      "fetched": 117,
+      "compiled": 0,
+      "metadataJob": "49832587681/job/153544283607",
+      "metadataSeconds": 17,
+      "auditSeconds": 4,
+      "buildSeconds": 192,
+      "declarations": 2885
     }
   },
   "QatlibQuantumOptics": {
     "en": "Quantum optics",
     "zh": "量子光学",
-    "revision": "54bed42543760b2efbd747b6e66a23ec3cfcad16",
-    "code": "d7bef4af8a7821a661812609d2ca938ad1f23bb7",
-    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
-    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
-    "version": "v2026.12.10",
+    "revision": "252f1cd013efcc125849bb8198dbd16ed8e5abc9",
+    "code": "590bcc1c17597ca45f8b829210c11d1b73ee6e4f",
+    "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
+    "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
+    "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.1",
-    "count": 1,
+    "tag": "v2026.12.2",
+    "count": 2,
     "indexes": {
-      "papers.json": "fc8306f4f9c33f0260c64e5f08ec581442aca369b58585a413a6c21caf7a0f61",
-      "reader/catalog.json": "a15b7d0dfcb49203f035e295b74d9af9c0660f02ddb99df9bea02fc857cf8506"
+      "papers.json": "ffe6bfa8fd485dbbb7a6038772187f27d4555f5cf2957bfd9374697e780380a2",
+      "reader/catalog.json": "88b0f008e52263a2649cd88d56d4fa58cb521ab59eae52bc5c00febd1014e812"
     },
+    "transfer_receipt": "fb233db7ab18250609a46e130e1397cf4872645e0fd791f52be55c4268e1bd33",
     "findings": {
       "GaussBargmann25": {
+        "e001": "confirmed"
+      },
+      "TwoModeCat14": {
         "e001": "confirmed"
       }
     },
     "run": {
-      "head": "54bed42543760b2efbd747b6e66a23ec3cfcad16",
-      "job": "49809857177/job/153463717749",
-      "duration": 87,
+      "head": "252f1cd013efcc125849bb8198dbd16ed8e5abc9",
+      "job": "49832644810/job/153544488194",
+      "duration": 101,
       "requested": 0,
       "fetched": 0,
       "compiled": 0,
-      "metadataJob": "49809857282/job/153463717271",
-      "metadataSeconds": 15,
-      "auditSeconds": 4,
-      "buildSeconds": 6,
-      "declarations": 57
+      "metadataJob": "49832645014/job/153544487574",
+      "metadataSeconds": 14,
+      "auditSeconds": 3,
+      "buildSeconds": 8,
+      "declarations": 73
     }
   }
 }

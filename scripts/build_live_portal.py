@@ -302,7 +302,26 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
     return name, rev, row["count"], len(findings)
 
 
-def publish_sources(pairing, count, assets, papers=None):
+def attach_retained_modules(routes, transfers):
+    """Some compatibility imports have no declarations to index in the receiving library."""
+    if not transfers:
+        return
+    if routes.keys() != transfers.keys():
+        raise ValueError("Portal routes and paired transfer inventory differ")
+    for key, record in transfers.items():
+        route = routes[key]
+        if (record["repository"] != "quantum-atlas-ai/" + route["repository"]
+                or record["paper"] != route["paper"]):
+            raise ValueError(f"Incorrect paired destination for {key}")
+        modules = sorted(record["retained_modules"])
+        for module in modules:
+            if not re.fullmatch(r"Qatlib\.Papers\." + re.escape(key) + r"(?:\.[A-Za-z0-9_]+)+", module):
+                raise ValueError(f"Unexpected retained module for {key}")
+        if modules:
+            route["retained"] = modules
+
+
+def publish_sources(pairing, count, assets, papers=None, transfers=None):
     """Version navigation alongside the portal. A new core pair never inherits stale findings."""
     sources = json.loads(SOURCE_INDEX.read_text())
     core = sources["Qatlib"]
@@ -324,6 +343,7 @@ def publish_sources(pairing, count, assets, papers=None):
             raise ValueError("Invalid paper source")
     if papers is not None:
         routes = resolve_transfers(sources, papers, transfer_table())
+        attach_retained_modules(routes, transfers)
         if routes:
             core["transfers"] = routes
         else:
@@ -533,7 +553,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     theorem_count=index["theorems.json"].get("count",len(index["theorems.json"]))
     if output.exists():raise FileExistsError(f"Expected new output directory: {output}")
     assets=output/"assets";assets.mkdir(parents=True)
-    navigation = publish_sources(pairing, len(papers), assets, papers)
+    navigation = publish_sources(pairing, len(papers), assets, papers, index["manifest.json"].get("domain_transfers"))
     published = json.loads((output/navigation).read_text(encoding="utf-8"))
     transfers = published["Qatlib"].get("transfers", {})
     (output/".nojekyll").write_text("")

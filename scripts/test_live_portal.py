@@ -26,6 +26,20 @@ class LivePortalTests(unittest.TestCase):
                          {"math": {"rank": "C-", "witnesses": ["Other.result"]}})
         self.assertEqual(external_coverage(source, local, {}), {})
 
+    def test_compatibility_imports_require_the_paired_destination(self):
+        from build_live_portal import attach_retained_modules
+        routes = {"PaperA": dict(repository="QatlibExample", paper="A")}
+        pin = dict(repository="quantum-atlas-ai/QatlibExample", paper="A",
+                   retained_modules={"Qatlib.Papers.PaperA.Bridge": "b"*64})
+        attach_retained_modules(routes, {"PaperA": pin})
+        self.assertEqual(routes["PaperA"]["retained"], ["Qatlib.Papers.PaperA.Bridge"])
+        for invalid in (dict(pin, paper="B"), dict(pin, repository="other/QatlibExample"),
+                        dict(pin, retained_modules={"Qatlib.Papers.PaperB.Bridge": "c"*64})):
+            with self.assertRaises(ValueError):
+                attach_retained_modules(routes, {"PaperA": invalid})
+        with self.assertRaises(ValueError):
+            attach_retained_modules({}, {"PaperA": pin})
+
     def test_refresh_binds_transfer_to_committed_archive(self):
         from build_live_portal import refresh_source, resolve_transfers
         from unittest.mock import patch
@@ -405,6 +419,7 @@ class CoverageBrowserTests(unittest.TestCase):
             self.assertIn("/qatlib/blob/c/",page.locator(".pl-commands a").last.get_attribute("href"))
             self.assertIn("lake build +Qatlib.Papers.P.Result",page.locator(".pl-commands pre").inner_text())
             core["transfers"] = {"Old": {"repository":"QatlibExample", "paper":"P", "anchors":{"e002":"e001"}}}
+            core["transfers"]["Old"]["retained"] = ["Qatlib.Papers.Old.Compatibility"]
             core["groups"]["domain"] = []
             data["papers/P.json"]["relations"] = [
                 dict(kind="cites", target="external:quantum-atlas-ai/Qatlib/P"),
@@ -426,6 +441,10 @@ class CoverageBrowserTests(unittest.TestCase):
             page.goto("about:blank")
             open_route("paper.html?repo=QatlibExample&id=P#module-Qatlib.Papers.P.Shared")
             self.assertEqual(page.locator(".pl-commands select").input_value(),"Qatlib.Papers.P.Shared")
+            page.goto("about:blank")
+            open_route("paper.html?repo=QatlibExample&id=P#module-Qatlib.Papers.Old.Compatibility")
+            self.assertEqual(page.locator(".pl-commands select").input_value(),"Qatlib.Papers.Old.Compatibility")
+            self.assertIn("Qatlib.Papers.Old.Compatibility", page.locator(".pl-commands pre").inner_text())
             self.assertTrue(page.url.endswith("#build"))
             open_route("papers.html?tab=build")
             self.assertFalse(requests)

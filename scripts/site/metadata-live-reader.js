@@ -611,7 +611,7 @@
     }
     if (!selector.length) return empty(t('No indexed build target.','暂无已索引的构建目标。'));
     // A pre-transfer fragment can name a domain module or a retained core leaf.
-    // Rewrite only to a module actually listed in this tagged paper.
+    // Resolve only verified targets from this paper and the paired core manifest.
     if (location.hash.startsWith('#module-')) {
       const old=decodeURIComponent(location.hash.slice(8));
       const transfer=library.provenance(owner,id);
@@ -750,7 +750,8 @@
     if (library) {
       const title=node('h3',t('Build a module','按模块编译'));
       title.id='build';
-      root.append(title,moduleBuild(papers[id].modules,rows));
+      const targets = [...papers[id].modules, ...(transfer?.retained || [])];
+      root.append(title,moduleBuild(targets,rows));
     }
     if (transfer && Object.keys(transfer.providers).length) {
       const refs=node('details',null,'mr-item');
