@@ -559,7 +559,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     (output/".nojekyll").write_text("")
     for name,data in (("style.css",site.SITE_CSS),("theme-init.js",site.THEME_INIT_JS),("site.js",site.SITE_JS)):
         (assets/name).write_text(data,encoding="utf-8")
-    for name in ("i18n.js","research-tree.css","metadata-reader.css","metadata-live-reader.js","paper-library.js","paper-library.css"):
+    for name in ("i18n.js","research-tree.css","metadata-reader.css","metadata-live-reader.js","object-browser.js","paper-library.js","paper-library.css"):
         shutil.copy2(site.SITE_ASSETS/name, assets/name)
     for name in ("qatlib-wordmark.svg","qatlib-wordmark.png","qatlib-wordmark-dark.svg",site.SOCIAL_IMAGE):
         path=repo/site.BRAND_ASSETS/name
@@ -579,6 +579,12 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     site.NAV_PAGES["units.html"]="nav_modules"
     site.NAV_PAGES.pop("modules.html",None)
 
+    companion = json.loads((site.SITE_ASSETS / "object-source.json").read_bytes())
+    has_objects = (companion["code"] == revision and companion["metadata"] == pairing["metadata_commit"])
+    if has_objects and not (re.fullmatch(r"[0-9a-f]{40}", companion["revision"]) and
+                            re.fullmatch(r"[0-9a-f]{64}", companion["sha256"])):
+        raise ValueError("Invalid object companion pin")
+
     def page(lang,relative,title,body,live_kind=None,ident=""):
         locale=site.LOCALES[lang]["prefix"]
         target=output/locale/relative;target.parent.mkdir(parents=True,exist_ok=True)
@@ -591,6 +597,10 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
                 attrs.update({"data-paper-sources": pref + navigation,
                               "data-core-metadata": pairing["metadata_commit"],
                               "data-metadata-repository": metadata_repository})
+            if has_objects and live_kind in ("unit", "units", "paper"):
+                attrs.update({"data-object-commit": companion["revision"],
+                              "data-object-digest": companion["sha256"],
+                              "data-core-metadata": pairing["metadata_commit"]})
             if live_kind == "units":
                 attrs["data-theorem-digest"] = pairing["files"]["metadata/theorems.json"]
                 attrs["data-release-tag"] = metadata_tag
@@ -603,6 +613,9 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
             doc = doc.replace("</head>", f'<link rel="stylesheet" href="{pref}assets/paper-library.css"></head>')
             marker = f'<script src="{pref}assets/metadata-live-reader.js"'
             doc = doc.replace(marker, f'<script src="{pref}assets/paper-library.js" defer></script>' + marker)
+        if has_objects and live_kind in ("unit", "units", "paper"):
+            marker = f'<script src="{pref}assets/metadata-live-reader.js"'
+            doc = doc.replace(marker, f'<script src="{pref}assets/object-browser.js" defer></script>' + marker)
         if live_kind or relative == "index.html":
             doc = doc.replace("</head>", f'<link rel="stylesheet" href="{pref}assets/research-tree.css"></head>')
         target.write_text(doc,encoding="utf-8")

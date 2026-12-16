@@ -338,6 +338,64 @@ class CoverageBrowserTests(unittest.TestCase):
                 page.wait_for_url(base+"papers/Provider/#Third.f",timeout=4000)
             browser.close()
 
+    def test_compiled_object_is_pinned_and_navigable(self):
+        import gzip
+        from playwright.sync_api import sync_playwright
+        script = Path(__file__).parent / "site" / "object-browser.js"
+        code, meta, rev = "a"*40, "b"*40, "c"*40
+        name, square = "Qatlib.M.phaseS", "Qatlib.M.phaseS_square"
+        owner = "unit/G"
+        row = dict(fqn=name, kind="def", module="Qatlib.Real.Address", line=1, last=1,
+                   fields=[], constructors=[], note="Phase <em>gate</em>", type="Matrix Bool Bool",
+                   used_by={"type_refs":[square]}, proof_refs=None, value_refs=[], type_refs=[])
+        data = json.dumps(dict(owner=owner, code=code, metadata=meta,
+            declarations=[row, dict(row, fqn=square, kind="theorem", type_refs=[name], proof_refs=[])]))
+        index = json.dumps(dict(format="qatlib.objects.v1", namespace="Qatlib", code=code, metadata=meta,
+            owners={owner:dict(sha256=hashlib.sha256(data.encode()).hexdigest(), declarations=2, definitions=1)}))
+        digest = hashlib.sha256(index.encode()).hexdigest()
+        def route(req):
+            url = req.request.url
+            if url.startswith("https://example.test/"):
+                return req.fulfill(content_type="text/html",body='<main></main><span id="count"></span><div id="holder"></div>')
+            if "/qatlib/" in url:
+                self.assertTrue(url.endswith(code+"/Qatlib/Real/Address.lean"))
+                content = b"def phaseS := diagonal"
+            else:
+                self.assertIn(rev+"/object-index/",url)
+                content = index.encode() if url.endswith("index.json") else gzip.compress(data.encode())
+            req.fulfill(body=content,headers={"Access-Control-Allow-Origin":"*"})
+        with sync_playwright() as p:
+            browser=p.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE"))
+            page=browser.new_page()
+            page.route("**/*",route)
+            page.set_default_timeout(5000)
+            for pin,checksum,ok in [(code,digest,True),(code,"f"*64,False),("e"*40,digest,False)]:
+                page.goto("https://example.test/")
+                page.add_script_tag(path=script)
+                page.evaluate("""([code,meta,rev,digest])=>{
+                  const root=document.querySelector('main');
+                  Object.assign(root.dataset,{publicCommit:code,coreMetadata:meta,objectCommit:rev,objectDigest:digest});
+                  const node=(tag,text,cls)=>{const e=document.createElement(tag);
+                    e.className=cls||'';e.textContent=text||'';return e;};
+                  const api=window.qatlibObjects(root,{node,link:t=>node('a',t),source:x=>x,
+                    unitRoute:()=>'',copyButton:(t,x)=>node('button',x),t:x=>x,units:{G:{level:'Concepts'}}});
+                  api.mount('unit/G',document.getElementById('holder'),document.getElementById('count'));
+                }""",[pin,meta,rev,checksum])
+                if not ok:
+                    page.get_by_text("Retry",exact=True).wait_for()
+                    self.assertFalse(page.locator(".qo-card").count())
+                    continue
+                page.locator(".qo-card > summary").click()
+                self.assertEqual(page.locator("#count").inner_text(),"1")
+                self.assertFalse(page.locator("em").count())
+                self.assertIn("import Qatlib.Real.Address",page.locator("#holder").inner_text())
+                page.get_by_text("Show definition",exact=True).click()
+                page.locator(".qo-source").wait_for()
+                self.assertIn("def phaseS",page.locator(".qo-source").inner_text())
+                page.locator(".qo-links summary").click()
+                page.get_by_text("phaseS_square", exact=True).wait_for()
+            browser.close()
+
     def test_independent_paper_libraries(self):
         from playwright.sync_api import sync_playwright
         assets = Path(__file__).parent / "site"
