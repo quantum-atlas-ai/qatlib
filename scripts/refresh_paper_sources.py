@@ -75,7 +75,10 @@ def snapshot(name, sha, directory):
 def fetch(repo, name, sha):
     if not SHA.fullmatch(sha):
         raise ValueError(f"{name}: invalid commit")
-    git("-C", str(repo), "fetch", "--quiet", "--depth=1", "--no-tags", remote(name), sha)
+    # A second fetch for the reviewed code can trigger background repacking.
+    # The scratch repository is discarded immediately after reading the snapshot.
+    git("-C", str(repo), "fetch", "--no-auto-maintenance", "--quiet",
+        "--depth=1", "--no-tags", remote(name), sha)
     if git("-C", str(repo), "rev-parse", "FETCH_HEAD^{commit}") != sha:
         raise ValueError(f"{name}: snapshot mismatch")
 
