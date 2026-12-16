@@ -32,6 +32,12 @@
 
 It formalizes mathematical foundations, reusable algorithmic primitives, and theorems and resource bounds from the literature.
 
+### Choosing a repository
+
+- **Qatlib** provides basic definitions and lemmas in Foundations, reusable models and algorithm interfaces in Concepts, and paper results in Papers. We are reviewing the scope of Papers against the [Quantum Algorithm Zoo bibliography](https://quantumalgorithmzoo.org/#references). Results from any source can contribute reusable mathematics.
+- **Domain libraries** (`Qatlib<PaperDomain>`) maintain paper proofs, consumer examples and coverage records. Each builds independently with the same pinned Qatlib as its only direct dependency. Follow citations through Metadata and import shared mathematical interfaces from Qatlib.
+- **[Computational certificates](https://github.com/quantum-atlas-ai/qatlib-certificates)** provide optional finite computations, pinned external sources and manual verification jobs. Download the corresponding archive when needed.
+
 ### <a id="status-provenance"></a>Status, Scope & Provenance
 
 - **Kernel soundness guarantee**: Every merged `Qatlib` module passes Lean 4 kernel-environment auditing ([`lake exe audit`](./scripts/audit.lean)), ensuring its transitive axiom closure lies strictly within Lean's three standard axioms `{propext, Classical.choice, Quot.sound}` (`0 sorryAx`, no `native_decide`, no custom axioms), complemented by static source-fidelity checks ([`scripts/lint.lean`](./scripts/lint.lean)).
@@ -43,7 +49,9 @@ It formalizes mathematical foundations, reusable algorithmic primitives, and the
 
 If you do not have Lean 4 and `elan` installed yet, follow the [official Lean 4 quickstart](https://lean-lang.org/lean4/doc/quickstart.html) or the [mathlib4 installation guide](https://leanprover-community.github.io/get_started.html).
 
-Library tags follow `vYEAR.MONTH.RELEASE`. For example, `v2026.12.9` denotes the ninth snapshot of December 2026. Pin a snapshot or its full commit and use its `lean-toolchain` file for reproducible builds. The toolchain tag `v4.35.0` identifies the first release for that toolchain.
+Pin a snapshot or its full commit and use its `lean-toolchain` file for reproducible builds. The toolchain tag `v4.35.0` identifies the first release for that toolchain.
+
+**Selecting a release.** Immutable `vYYYY.M.N` tags count snapshots from 1 in each UTC month. See the [changelog](CHANGELOG.md) for import changes and migrations. New paired releases use the same version for Qatlib and [Metadata](https://github.com/quantum-atlas-ai/qatlib-metadata), retaining schema v4. The earlier Qatlib `v2026.12.9` pairs with Metadata `v4.0.6`. Check the Metadata `qatlib-<full public commit SHA>` tag and manifest for the exact source identity. Commit the downstream `lake-manifest.json`.
 
 ### <a id="as-dependency"></a>Using `Qatlib` as a Dependency
 
@@ -53,8 +61,10 @@ Ensure your project's `lean-toolchain` matches this repository (`leanprover/lean
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "main" # Track the latest theorems (recommended); or lock a specific commit SHA in lake-manifest.json (note: tag "v4.35.0" marks only the initial toolchain snapshot)
+rev = "v2026.12.10"
 ```
+
+Use the `rev` above once Qatlib and Metadata have both published their paired `v2026.12.10` tags. Until then, keep the most recent stable revision with a verified Metadata pairing.
 
 When first adding the dependency, run `lake update Qatlib` in the downstream project. Commit the resulting lock file. For a single result, ask Lake to prepare just its dependencies. This command stops on a missing Qatlib artifact.
 

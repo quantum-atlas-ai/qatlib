@@ -12,6 +12,7 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
+public import Qatlib.Foundations.Information.Channels.ChannelTheory.BitFlip
 
 /-!
 # Diagonal bit flips with a fixed, unit-gap battery Hamiltonian
@@ -31,16 +32,9 @@ set_option warningAsError true
 
 namespace Qatlib.Papers.DmiNoiseBatt25.MainResults.BitFlipLedger
 
-/-- The Pauli X gate acts in the excited-first energy basis. -/
-def flipGate : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
-
 /-- Embed the two physical populations into a complex density matrix. -/
 def populations (excited ground : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![(excited : ℂ), 0; 0, (ground : ℂ)]
-
-/-- Evaluate the source's random-unitary bit-flip channel at a no-flip probability. -/
-def bitFlip (noFlip : ℝ) (state : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  (noFlip : ℂ) • state + ((1 - noFlip : ℝ) : ℂ) • (flipGate * state * flipGateᴴ)
 
 /-- The Pauli X branch is unitary. -/
 theorem flip_gate_unitary : flipGateᴴ * flipGate = 1 := by

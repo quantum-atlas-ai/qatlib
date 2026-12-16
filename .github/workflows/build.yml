@@ -673,8 +673,37 @@ jobs:
                 exit 1
               fi
               plan="$evidence/render-batches.json"
-              "$venv/bin/python" -m qatlib_metadata.render_plan --root .lake/ci-metadata-registry \
-                --modules "$evidence/modules.txt" --out "$plan" --batch-size 64
+              "$venv/bin/python" - "$evidence/modules.txt" "$plan" <<'PY_RENDER'
+          import hashlib, json, sys
+          from pathlib import Path
+          from qatlib_metadata.declarations import read_module_list
+          from qatlib_metadata.navigation import source
+          from qatlib_metadata.render_plan import partition
+          from qatlib_metadata.store import MetadataStore
+
+          # The renderer uses historical notation hints, not historical statement
+          # text, to choose batches. The exporter still reads every current file.
+          paths = read_module_list(Path(sys.argv[1]))
+          current = set(paths)
+          hints = MetadataStore.open(Path(".lake/ci-metadata-registry")).theorems_index()
+          owners = {name: source(r.get("next_module", r["module"])) for name, r in hints.items()}
+          omitted = sorted((name, f) for name, f in owners.items() if f not in current)
+          if omitted:
+              # Custody manifest in qatlib-certificates, metadata/GibbsSampl26/declarations.csv.
+              fingerprint = hashlib.sha256(json.dumps(omitted, separators=(",", ":")).encode()).hexdigest()
+              prefix = "Qatlib/Papers/GibbsSampl26/FiniteModels/"
+              if (fingerprint != "41ed8704acb76c0c889045f25f7ba43435c7167a89b3c074018711878ccb417e"
+                      or any(f.startswith(prefix) for f in current)):
+                  raise SystemExit("Unrecognized change in the historical notation inventory")
+              hints = {name: r for name, r in hints.items() if owners[name] in current}
+              print(f"Matched {len(omitted)} historical Gibbs certificate notation hints")
+          groups = partition(paths, hints, 64)
+          if sorted(f for group in groups for f in group) != sorted(paths):
+              raise SystemExit("Rendering plan does not cover every current module exactly once")
+          with Path(sys.argv[2]).open("x", encoding="utf-8") as out:
+              json.dump(groups, out, ensure_ascii=False, indent=2)
+              out.write("\n")
+          PY_RENDER
               previous_args+=(--render-batches "$plan" --batch-size 64 --timeout 14400)
             elif [[ "${{ steps.previous_registry.outputs.reuse }}" == true ]]; then
               previous_args+=(--previous-registry "$RUNNER_TEMP/previous-registry-artifact-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/declarations.jsonl")

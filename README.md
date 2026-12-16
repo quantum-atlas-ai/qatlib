@@ -32,6 +32,12 @@
 
 库中涵盖数学基础、可复用的算法原语，以及文献中的定理与资源复杂度界。
 
+### 选择合适的仓库
+
+- **Qatlib** 提供 Foundations 通用定义与引理、Concepts 可复用模型与算法接口，以及 Papers 中的论文结果。Papers 正按 [Quantum Algorithm Zoo 的参考文献](https://quantumalgorithmzoo.org/#references)复核收录范围。任何来源的论文都可以贡献通用数学接口。
+- **领域论文仓**（`Qatlib<PaperDomain>`）维护各领域的论文证明、普通调用示例和覆盖记录。各仓只直接依赖统一版本的 Qatlib，独立构建。文献互引通过 Metadata 查询，跨领域共享的数学接口由主库提供。
+- **[计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)** 提供可选的有限计算、外部固定版本引用和手动验证任务。需要时再领取对应归档。
+
 ### <a id="status-provenance"></a>项目现状、覆盖边界与来源说明（Status & Provenance）
 
 - **内核健全性保证**：本仓所有合入 `Qatlib` 模块均通过 Lean 4 内核级环境审计（[`lake exe audit`](./scripts/audit.lean)），确保传递公理闭包严格落于三条标准公理 `{propext, Classical.choice, Quot.sound}` 之内（零 `sorryAx`、零 `native_decide`、零自定义公理），并配合静态语义与卫生门禁（[`scripts/lint.lean`](./scripts/lint.lean)）。
@@ -43,7 +49,9 @@
 
 如尚未安装 Lean 4 与 `elan`，请先参考 [Lean 4 官方安装指南](https://lean-lang.org/lean4/doc/quickstart.html) 或 [mathlib4 安装说明](https://leanprover-community.github.io/get_started.html)。
 
-项目版本采用 `v年.月.月内序号`，例如 `v2026.12.9` 表示 2026 年 12 月第九次发布。需要重现实验时，请锁定该版本或完整提交，并使用该版本的 `lean-toolchain`。工具链基线标签 `v4.35.0` 指向首次支持该工具链的快照。
+使用发行标签或完整提交固定数学版本，并以该版本的 `lean-toolchain` 选择 Lean。工具链基线标签 `v4.35.0` 指向首次支持该工具链的快照。
+
+**如何选择版本。** 数学内容使用不可变的 `vYYYY.M.N` 标签，按 UTC 月份从 1 开始计数。以 [CHANGELOG](CHANGELOG.md) 核对迁移范围、导入路径和配套数据。新配对采用相同的主库与 [Metadata](https://github.com/quantum-atlas-ai/qatlib-metadata) 发行号，数据格式仍为 v4。旧版 `v2026.12.9` 对应 Metadata `v4.0.6`。精确复现时，检查 Metadata 的 `qatlib-<完整公开提交 SHA>` 标签及 manifest，再保存下游的 `lake-manifest.json`。
 
 ### <a id="as-dependency"></a>作为下游依赖引入
 
@@ -53,8 +61,10 @@
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "main" # 跟踪最新合入定理（推荐）；或在 lake-manifest.json 中锁定具体 Commit SHA（注：v4.35.0 tag 仅对应首发工具链基线快照，不含后续新增模块）
+rev = "v2026.12.10"
 ```
+
+待 Qatlib 与 Metadata 的 `v2026.12.10` 正式标签配对发布后，再使用上面的 `rev`。发布前请沿用最近已配对的稳定版。
 
 首次添加依赖时，在下游项目运行 `lake update Qatlib`，保存生成的锁文件。使用单个结果时，先按模块取回所需构件。Qatlib 构件缺失时命令会停止。
 

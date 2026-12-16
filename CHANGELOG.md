@@ -10,15 +10,40 @@ All notable changes to **Qatlib** are documented in this file.
   year, month and one-based release number within that month. For example,
   `v2026.12.9` is the ninth release in December 2026. Snapshot tags are
   immutable. See `lean-toolchain` for the Lean version of each snapshot.
-* **Rolling releases (`main`)**: Every commit published on `main` is a complete,
-  self-contained public release dated in UTC (with `.2`, `.3`, … suffixes when
-  multiple releases land on the same UTC date), accompanied by precompiled Lake
-  caches (`lake update Qatlib` followed by
-  `lake exe get_cache`).
+* **Metadata pairing.** New library snapshots and their Metadata releases
+  use the same calendar version. The Metadata schema stays at v4. Check
+  the Metadata `qatlib-<full public commit SHA>` tag and manifest to resolve
+  the exact pair. Existing releases keep their original tags.
+
+* **Release history.** Entries use the UTC release date. A suffix such as
+  `.2` distinguishes entries on the same day. The last number in a snapshot
+  tag counts releases across the month. After selecting a version run
+  `lake update Qatlib`, then `lake exe get_cache --only` with a module name.
+
+## [2026-12-16] — Shared bit-flip channel and optional Gibbs certificates
+
+### Changed
+
+* **Bit-flip channel.** The single-qubit mixture and Pauli X matrix now live
+  in `Qatlib.Foundations.Information.Channels.ChannelTheory.BitFlip`.
+  Import that module for `bitFlip` and `flipGate`. Both fully qualified names
+  remain unchanged. The battery-specific `BitFlipLedger` module continues to
+  export them.
+* **Gibbs finite models.** The 213 modules under
+  `Qatlib.Papers.GibbsSampl26.FiniteModels` moved to
+  [Qatlib certificates](https://github.com/quantum-atlas-ai/qatlib-certificates).
+  Their module names and declaration names are preserved there. For the
+  signed outputs, select `gibbs` in the manual workflow. Select `gibbs-source`
+  for an explicit source rebuild. The three main result modules and their
+  shared mathematics remain in Qatlib.
+* **Paired releases.** Qatlib and Metadata share the calendar version
+  `v2026.12.10` for this snapshot. Metadata keeps schema v4.
 
 ---
 
 ## [2026-12-15] — Mathematical module paths and exact imports
+
+[Qatlib v2026.12.9](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.9) pairs with [Metadata v4.0.6](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v4.0.6).
 
 ### Added
 
