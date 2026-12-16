@@ -35,14 +35,17 @@
 
 [勘误](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=errata) 由论文所有者维护。主库数据写在 `qatlib-metadata`，领域论文写在各自仓库。用该仓的 v4 校验和生成流程更新 `metadata/papers/<PaperId>.json` 的 `errata`，保留原有 `eNNN` 键、版次、原文定位、证据地址、核查依据和受影响的声明。已证实的传播、原文修正与 Lean 证据分字段登记。`confirmed`、`documented` 和 `no_defect` 分别对应已确认、仅记录和核查无误。证明缺口、未核实的反馈和编译失败都不自动算作原文错误。详情页的反馈链接在论文所属仓预填 Issue，提交前请核对原文。
 
-### 更新一个来源
+### 版本索引如何更新
 
-使用 Python 3.11 或更新版本。刷新领域仓的 `origin/main` 后，从本地检出读取已合入的版本，提供该仓锁定的 Qatlib 发行配对回执。更新主库时使用 `--refresh-source Qatlib`，指定包含配对提交的 Metadata 检出。示例只读取量子电路仓。
+[模块树](https://quantum-atlas-ai.github.io/qatlib/units.html)按共享层、主题、单元和模块路径展开。输入完整 Lean 名称可按需读取对应声明分片。在[论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html)选择仓、论文、定理或勘误。Quantum Algorithm Zoo 分组采用已核对的文献清册。新增原文或版次变化时，先归入待核。
+
+每个领域仓独立发布 `vYYYY.M.N` 正式标签。Pages 每小时第 17 分钟、部署时及手动刷新时，按数字比较各仓的正式标签并解析到精确提交。页面显示该仓实际使用的 Qatlib 与 Metadata 配对。遇到标签移动或新版本数据无效时更新失败，已部署页面保持可用。定时检查若没有新版本，直接跳过部署。
+
+新仓在 `scripts/site/paper-sources.json` 登记中英文名称和首个受测快照。离线检查需 Python 3.11 或更新版本、已取回标签的本地检出及该仓使用的 Qatlib 配对回执。刷新主库时用 `--refresh-source Qatlib`，指定包含配对提交的 Metadata 检出。
 
 ```sh
 python3 scripts/build_live_portal.py --refresh-source QatlibQuantumCircuits \
-  --checkout ../QatlibQuantumCircuits --pairing metadata-pairing.json
+  --checkout ../QatlibQuantumCircuits --tag v2026.12.1 --pairing metadata-pairing.json
 python3 scripts/test_live_portal.py
+python3 scripts/test_refresh_paper_sources.py
 ```
-
-审查生成的 `scripts/site/paper-sources.json` 差异并按页面更新发布。该文件只保存来源、版本、索引摘要、勘误导航和可选的运行统计。刷新会校验编译输入、配对、来源独立性及旧勘误键。若有记录迁移，请先复核新旧位置及全部证据。编译输入变化后，旧 CI 数据不再沿用。新主库发行先于导航更新时，详情仍从新配对读取，勘误筛选明确标注待刷新。

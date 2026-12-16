@@ -14,6 +14,19 @@ from build_live_portal import read_pinned_indexes, rewrite_docgen_links, source_
 
 
 class LivePortalTests(unittest.TestCase):
+    def test_home_topics_use_metadata_layer_and_source_release(self):
+        from build_live_portal import home_branches
+        units = {"U": {"level": "Foundations", "topic": "Information.Channels"},
+                 "V": {"level": "Concepts", "topic": "Information.Channels"}}
+        sources = {"Qatlib": {"en": "Core", "version": "v1", "count": 2},
+                   "QatlibExample": {"en": "A & B", "version": "v1", "count": 1, "tag": "v2"}}
+        tree = home_branches(units, sources, "en")
+        self.assertIn('units.html?level=Foundations&amp;topic=Information.Channels', tree["foundations"])
+        self.assertIn('units.html?level=Concepts&amp;topic=Information.Channels', tree["concepts"])
+        self.assertIn('papers.html?repo=QatlibExample', tree["papers"])
+        self.assertIn('A &amp; B', tree["papers"])
+        self.assertIn('<small>v2</small>', tree["papers"])
+
     def test_refresh_guards_history_and_build_inputs(self):
         from build_live_portal import check_finding_keys, check_domain_lock
         previous = {"A": {"e001": "documented"}}
@@ -194,6 +207,8 @@ class CoverageBrowserTests(unittest.TestCase):
         core = dict(en="Core", zh="主库", revision="m", code="c", qatlib="c", reference="m", count=1,
                     version="v1", lean="tc", indexes=digest, findings={"P":{"e001":"no_defect"}})
         domain = dict(core, en="Domain", revision="r", code="l", findings={"P":{"e001":"confirmed"}})
+        core["groups"] = {"zoo":["P"],"domain":[],"review":[]}
+        domain["tag"] = "v2026.12.1"
         registry = dict(Qatlib=core, QatlibExample=domain, QatlibEmpty=dict(domain, count=0, findings={}),
                         QatlibBroken=dict(domain, indexes={"papers.json":"x", "reader/catalog.json":"x"}))
         data.update({
@@ -237,6 +252,19 @@ class CoverageBrowserTests(unittest.TestCase):
             self.assertEqual(page.locator(".pl-alert p").count(),1)
             self.assertFalse(page.locator(".pl-row h3 b").count())
             self.assertEqual(len(requests),6)
+            open_route("papers.html?repo=Qatlib&group=zoo")
+            self.assertEqual(page.locator("[data-reader-item=P]").count(), 1)
+            self.assertIn("group=zoo", page.locator(".pl-tabs a[href*='errata']").get_attribute("href"))
+            open_route("papers.html?repo=Qatlib&group=review")
+            self.assertEqual(page.locator("[data-reader-item]").count(), 0)
+            open_route("papers.html?repo=QatlibExample")
+            self.assertEqual(len(requests), 2)
+            self.assertIn("/QatlibExample/tree/v2026.12.1", page.locator(".qt-snapshot .qt-tag").get_attribute("href"))
+            paper = page.locator("[data-paper-node=P]")
+            paper.locator("summary").click()
+            self.assertTrue(paper.locator("a[href*='#e001']").is_visible())
+            self.assertIn("repo=QatlibExample", paper.locator("a[href*='#theorems']").get_attribute("href"))
+            self.assertEqual(len(requests), 2)
             open_route("papers.html?tab=errata&status=confirmed")
             href=page.locator("[data-reader-item]").get_attribute("href")
             self.assertTrue(href.endswith("paper.html?repo=QatlibExample&id=P#errata"))
@@ -252,6 +280,54 @@ class CoverageBrowserTests(unittest.TestCase):
             self.assertFalse(requests)
             browser.close()
 
+
+    def test_topic_filter_and_exact_fqn_read_only_the_matching_shard(self):
+        from playwright.sync_api import sync_playwright
+        assets = Path(__file__).parent / "site"
+        unit = {"level":"Foundations", "topic":"Information.Channels", "domains":[], "title":"Channels"}
+        other = dict(unit, level="Concepts")
+        fqn = "Qatlib.Channel.sample"
+        prefix = hashlib.sha256(fqn.encode()).hexdigest()[0]
+        path = "theorems/"+prefix+".json"
+        shard = {fqn: {"unit_id":"Channel", "module":"Qatlib.Concepts.Information.Channels.Channel.Example",
+                       "file":"Qatlib/Concepts/Information/Channels/Channel/Example.lean", "statement":"example"}}
+        digest = lambda obj: hashlib.sha256(json.dumps(obj).encode()).hexdigest()
+        index = {"format":"qatlib-theorem-shards-v1", "schema_version":4, "count":1,
+                 "shards":[dict(file=path, prefix=prefix, count=1, sha256=digest(shard))]}
+        data = {"manifest.json": {"schema_version":4, "libraries":[dict(namespace="Qatlib",commit="c")]},
+                "units.json": {"Channel":unit, "Other":other}, "domains.json": {},
+                "theorems.json":index, path:shard}
+        requests = []
+        def serve(route):
+            name = urlsplit(route.request.url).path[1:]
+            if name == "units.html":
+                return route.fulfill(content_type="text/html",body=(
+                    '<html lang="en"><main data-live-reader="units" data-locale-root="./" '
+                    f'data-theorem-digest="{digest(index)}" data-metadata-base="./" '
+                    'data-source-base="https://example.test/source/" data-public-commit="c"></main></html>'))
+            requests.append(name)
+            route.fulfill(body=json.dumps(data[name]))
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE"))
+            page = browser.new_page()
+            page.route("https://example.test/**",serve)
+            page.goto("https://example.test/units.html?level=Foundations&topic=Information.Channels")
+            page.add_script_tag(path=assets/"metadata-live-reader.js")
+            page.locator("[data-reader-ready]").wait_for(timeout=5000)
+            self.assertEqual(page.locator("[data-reader-item]").get_attribute("data-reader-item"),"Channel")
+            self.assertCountEqual(requests, ["manifest.json", "units.json", "domains.json"])
+            page.locator(".qt-lookup summary").click()
+            page.locator(".qt-lookup input").fill("#check "+fqn)
+            page.locator(".qt-lookup form button").click()
+            page.locator("[data-theorem-fqn]").wait_for(timeout=5000)
+            self.assertEqual(requests[-2:], ["theorems.json", path])
+            self.assertTrue(page.locator(".qt-lookup .mr-links a").get_attribute("href").endswith(
+                "units/Foundations/Channel/#"+fqn))
+            self.assertEqual(page.locator(".qt-lookup code").inner_text(), "example")
+            page.locator("[data-reader-filter=level]").select_option("Concepts")
+            self.assertEqual(page.locator("[data-reader-item]").get_attribute("data-reader-item"),"Other")
+            self.assertNotIn("topic=",page.url)
+            browser.close()
 
     def test_bilingual_catalog_filters_and_evidence(self):
         from playwright.sync_api import sync_playwright

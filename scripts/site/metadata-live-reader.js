@@ -49,7 +49,7 @@
   const empty = text => node('p',text,'mr-empty');
   const copyButton = (label,value) => {
     const b=node('button',label);b.type='button';b.dataset.copy=value;
-    b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(value);b.textContent='Copied';setTimeout(()=>b.textContent=label,1200);}catch{b.textContent='Copy failed';}});
+    b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(value);b.textContent=t('Copied','已复制');setTimeout(()=>b.textContent=label,1200);}catch{b.textContent=t('Copy failed','复制失败');}});
     return b;
   };
   const stat = (count,label) => {const d=node('div',null,'mr-stat');d.append(node('strong',count),document.createTextNode(label));return d;};
@@ -124,6 +124,7 @@
       event.preventDefault();
       const key=tab.dataset.sectionTarget;
       if(location.hash!=='#'+key)history.pushState(null,'','#'+key);
+      keepLanguageLinks();
       document.getElementById(key).scrollIntoView({behavior:'instant',block:'start'});
       active(key);requestUpdate();
     });
@@ -193,11 +194,11 @@
     details.id=row.fqn;details.dataset.theoremFqn=row.fqn;
     const summary=node('summary');summary.append(node('span',row.fqn,'mr-theorem-name'));
     const note=row.note||row.statement, noteType=row.note_source||'formal_statement';
-    const label=noteType==='curated_note'?'Note · curated description':noteType==='formal_statement'?'Note · formal statement':'Note';
+    const label=noteType==='curated_note'?t('Note · curated description','整理说明'):noteType==='formal_statement'?t('Note · formal statement','形式化陈述'):t('Note','说明');
     const n=node('span',null,'mr-theorem-note');n.dataset.theoremNoteSource=noteType;
     n.append(node('strong',label+': '),document.createTextNode(note.length>280?note.slice(0,280).trimEnd()+'…':note));
     summary.append(n);
-    const refs=node('span',null,'mr-theorem-relations');refs.append(node('strong','Related: '));
+    const refs=node('span',null,'mr-theorem-relations');refs.append(node('strong',t('Related: ','关联 ')));
     for(const rel of row.paper_links||[]) {
       const keys=[...(rel.claims||[]).map(k=>[k,'Claim','claim']),...(rel.supplemental?[[rel.supplemental,'Supplemental Result','supp']]:[])];
       for(const [key,label,cls] of keys) {
@@ -205,13 +206,13 @@
         a.dataset.theoremRelation=cls;refs.append(a);
       }
     }
-    if(refs.children.length===1)refs.append(node('span','No linked Paper Claim or Supplemental Result','mr-muted'));
+    if(refs.children.length===1)refs.append(node('span',t('No linked Paper Claim or Supplemental Result','暂无关联的原文声明或补充结果'),'mr-muted'));
     summary.append(refs);details.append(summary);
     const target=node('div');target.dataset.theoremDetail='';details.append(target);
     details.addEventListener('toggle',()=>{
       if(!details.open||target.childNodes.length)return;
       target.append(node('p',row.module+' · '+row.file,'mr-muted'));
-      const actions=node('div',null,'mr-actions');actions.append(copyButton('Copy import','import '+row.module),copyButton('Copy #check','#check '+row.fqn),copyButton('Copy statement',row.statement),link('Lean source',source(row.file)));
+      const actions=node('div',null,'mr-actions');actions.append(copyButton(t('Copy import','复制 import'),'import '+row.module),copyButton(t('Copy #check','复制 #check'),'#check '+row.fqn),copyButton(t('Copy statement','复制陈述'),row.statement),link(t('Lean source','Lean 源码'),source(row.file)));
       target.append(actions);
       if(note.length>280){const full=node('div',null,'mr-theorem-note');full.append(node('strong','Full Note: '),document.createTextNode(note));target.append(full);}
       const pre=node('pre',null,'mr-statement');pre.append(node('code',row.statement));target.append(pre);
@@ -231,12 +232,275 @@
     }));
   }
   function theoremList(rows,owner) {
-    const d=node('div');if(!rows.length){d.append(empty('No indexed theorems.'));return d;}
-    const search=node('input');search.type='search';search.placeholder='Filter theorems by name or Note';search.setAttribute('aria-label','Filter theorems');
-    const result=node('p',rows.length+' theorems','mr-muted');const content=node('div');
-    const cards=rows.map(row=>theoremCard(row,owner));content.append(...cards);
-    search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let n=0;for(let i=0;i<rows.length;i++){cards[i].hidden=!(rows[i].fqn+' '+rows[i].note).toLowerCase().includes(q);if(!cards[i].hidden)n++;}result.textContent=n+' / '+rows.length;});
-    d.append(search,result,content);return d;
+    const section=node('div',null,'qt-theorems');
+    if (!rows.length) {section.append(empty(t('No indexed theorems.','暂无已索引定理。')));return section;}
+    const search=node('input');
+    search.type='search';
+    search.placeholder=t('Filter by module, theorem name or note','按模块、定理名或说明筛选');
+    search.setAttribute('aria-label',search.placeholder);
+    const status=node('p',null,'mr-muted qt-status');
+    status.setAttribute('role','status');
+    const tree=node('div',null,'qt-module-tree');
+    const groups=new Map();
+    for (const row of rows) {
+      const key=row.module||t('Other declarations','其他声明');
+      if (!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(row);
+    }
+    const branches=[];
+    for (const [module,items] of [...groups].sort(([a],[b])=>a.localeCompare(b))) {
+      const folder=node('details',null,'qt-module');
+      const head=node('summary'), total=node('small');
+      head.append(node('code',module),total);
+      folder.append(head);
+      folder.id='module-'+module;
+      folder.dataset.modulePath=module;
+      folder.open=groups.size===1;
+      const leaves=items.map(row=>{
+        const card=theoremCard(row,owner);
+        folder.append(card);
+        return {card,text:[row.module,row.fqn,row.note].join(' ').toLowerCase()};
+      });
+      tree.append(folder);
+      branches.push({folder,total,leaves});
+    }
+    const filter=()=>{
+      const q=search.value.trim().toLowerCase();
+      let count=0,modules=0;
+      for (const {folder,total,leaves} of branches) {
+        let n=0;
+        for (const {card,text} of leaves) {
+          card.hidden=!text.includes(q);
+          if(!card.hidden)n++;
+        }
+        total.textContent=n;
+        folder.hidden=n===0;
+        if (n) modules++;
+        if (q) folder.open=n>0;
+        count+=n;
+      }
+      status.textContent=modules+t(' modules',' 个模块')+' · '+count+' / '+rows.length+t(' theorems',' 条定理');
+    };
+    search.oninput=filter;filter();
+    const reveal=()=>{
+      if (!location.hash) return;
+      const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!target || !tree.contains(target)) return;
+      if (target.hidden || target.closest('.qt-module').hidden) { search.value='';filter(); }
+      target.closest('.qt-module').open=true;
+      target.open=true;
+      target.scrollIntoView({behavior:'instant',block:'start'});
+    };
+    window.addEventListener('hashchange',reveal);
+    section.append(search,status,tree);
+    return section;
+  }
+  // Follow the pinned v4 SHA-256 partition only on explicit exact-name lookup.
+  function exactLookup(units) {
+    const pane=node('details',null,'qt-lookup');
+    const form=node('form'), field=node('input'), submit=node('button',t('Find theorem','查找定理'));
+    const summary=node('summary',t('Know the full Lean name?','按完整 Lean 名称查找定理'));
+    const output=node('div');
+    output.setAttribute('role','status');
+    field.type='search'; field.required=true; field.spellcheck=false;
+    field.name='fqn'; field.placeholder=t('Fully qualified theorem name (FQN)','定理的完整限定名（FQN）');
+    field.setAttribute('aria-label',field.placeholder);
+    form.append(field,submit);
+    pane.append(summary,form,output);
+    const fingerprint=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),
+      b=>b.toString(16).padStart(2,'0')).join('');
+    async function read(path,expected) {
+      const r=await fetch(new URL(path,base),{signal:AbortSignal.timeout(30000)});
+      if (!r.ok) throw Error('HTTP '+r.status);
+      const bytes=await r.arrayBuffer();
+      if (await fingerprint(bytes)!==expected) throw Error(t('Index digest mismatch','索引摘要不符'));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+    let descriptor, last;
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const name=field.value.trim().replace(/^#check\s+/,'');
+      if (!name || submit.disabled) return;
+      submit.disabled=true;
+      output.replaceChildren(node('p',t('Looking up the declaration…','正在检索声明…'),'mr-muted'));
+      try {
+        descriptor ??= await read('theorems.json',root.dataset.theoremDigest);
+        let entries=descriptor;
+        if (descriptor.format==='qatlib-theorem-shards-v1') {
+          const prefix=(await fingerprint(new TextEncoder().encode(name)))[0];
+          const shard=descriptor.shards.find(s=>s.prefix===prefix);
+          if (descriptor.schema_version!==4 || shard?.file!=='theorems/'+prefix+'.json') throw Error('Invalid index');
+          if (last?.path!==shard.file) last={path:shard.file,entries:await read(shard.file,shard.sha256)};
+          entries=last.entries;
+        }
+        if (!Object.hasOwn(entries,name)) {
+          output.replaceChildren(empty(t('No exact match in this Qatlib release.','本版 Qatlib 主库中没有完全匹配的声明。')));
+          return;
+        }
+        const hit=entries[name], actions=node('div',null,'mr-links');
+        const anchor='#'+encodeURIComponent(name);
+        if (Object.hasOwn(units,hit.unit_id)) actions.append(link(hit.unit_id,unitRoute(units[hit.unit_id].level,hit.unit_id)+anchor));
+        for (const id of new Set((hit.paper_links||[]).map(x=>x.paper_id))) {
+          actions.append(link(id,paperRoute(id,name)));
+        }
+        const card=theoremCard({...hit,fqn:name},null);
+        card.open=true;
+        output.replaceChildren(actions,card);
+      } catch (error) {
+        output.replaceChildren(empty(t('Lookup unavailable. Retry. ','检索失败，请重试。')+error.message));
+      } finally {
+        submit.disabled=false;
+      }
+    });
+    return pane;
+  }
+  function topicLink(level,topic='') {
+    const params=new URLSearchParams({level});
+    if (topic) params.set('topic',topic);
+    return route('units.html?'+params);
+  }
+  function topicTrail(level,topic) {
+    const trail=node('nav',null,'qt-trail');
+    trail.setAttribute('aria-label',t('Module path','模块路径'));
+    trail.append(link(level,topicLink(level)));
+    const path=(topic||'').split('.').filter(Boolean);
+    path.forEach((part,i)=>trail.append(link(part,topicLink(level,path.slice(0,i+1).join('.')))));
+    return trail;
+  }
+  function unitsCatalog(units,domainData) {
+    const query=new URLSearchParams(location.search);
+    const levels=['Foundations','Concepts'];
+    const entries=Object.entries(units).map(([id,row])=>({
+      id, row, topic:row.topic||'', level:row.level,
+      text:[id,row.title,row.topic,...row.domains,['Qatlib',row.level,row.topic,id].join('.')].join(' ').toLowerCase()
+    })).sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level)
+      || a.topic.localeCompare(b.topic) || a.id.localeCompare(b.id));
+    const branches=new Map(levels.map(level=>[level,new Map()]));
+    for (const {level,topic} of entries) {
+      if (!topic) continue;
+      const family=topic.split('.')[0];
+      if (!branches.get(level).has(family)) branches.get(level).set(family,new Set());
+      branches.get(level).get(family).add(topic);
+    }
+    const header=node('header',null,'qt-header'), text=node('div');
+    text.append(node('span','QATLIB  /  '+(root.dataset.releaseTag||root.dataset.publicCommit.slice(0,8)),'qt-kicker'),
+      node('h1',t('Module tree','模块树')));
+    header.append(text,link(t('Paper library →','论文库 →'),route('papers.html'),'qt-jump'));
+    const layout=node('div',null,'qt-layout'), sidebar=node('nav',null,'qt-side');
+    sidebar.setAttribute('aria-label',t('Subject tree','学科分类树'));
+    const drawer=node('details',null,'qt-drawer'), nav=node('div',null,'qt-menu');
+    drawer.open=!matchMedia('(max-width:800px)').matches;
+    drawer.append(node('summary',t('Browse subjects','浏览学科分类')),nav);
+    sidebar.append(drawer);
+    const results=node('section',null,'qt-results'), filters=node('div',null,'mr-filter');
+    const status=node('p',null,'mr-muted qt-status'), cards=node('div',null,'qt-results-list');
+    status.setAttribute('role','status');
+    function field(key,label,options) {
+      const holder=node('label',label), input=node(options?'select':'input');
+      input.dataset.readerFilter=key;
+      if (options) {
+        for (const [value,title] of options) input.add(new Option(title,value));
+        if (options.some(([v])=>v===query.get(key))) input.value=query.get(key);
+      } else {
+        input.type='search';
+        input.value=query.get('q')||'';
+        input.placeholder=t('Topic, title or unit ID','主题、标题或单元 ID');
+      }
+      holder.append(input); filters.append(holder);
+      return input;
+    }
+    const search=field('search',t('Search modules','搜索模块'));
+    const level=field('level',t('Layer','层级'),[['',t('All layers','全部层级')],...levels.map(k=>[k,k])]);
+    const domain=field('domain',t('Domain','领域'),[['',t('All domains','全部领域')],
+      ...(domainData.domains||[]).map(d=>[d.id,d.title])]);
+    const initial=query.get('topic')||'';
+    let selected=entries.some(r=>r.level===level.value && (r.topic===initial || r.topic.startsWith(initial+'.'))) ? initial : '';
+    const paths=[], layers=new Map();
+    const choose=(key,topic='')=>{
+      const params=new URLSearchParams();
+      if (key) params.set('level',key);
+      if (topic) params.set('topic',topic);
+      if (domain.value) params.set('domain',domain.value);
+      if (search.value) params.set('q',search.value);
+      return route('units.html'+(params.size?'?'+params:''));
+    };
+    function branch(holder,label,key='',topic='') {
+      const a=link('',choose(key,topic),'qt-path');
+      const badge=node('span');
+      a.append(node('span',label),badge);
+      a.dataset.topicPath=[key,topic].filter(Boolean).join('.');
+      a.onclick=event=>{
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();level.value=key;selected=topic;
+        if (matchMedia('(max-width:800px)').matches) drawer.open=false;
+        render();
+        results.scrollIntoView({block:'start'});
+      };
+      holder.append(a);
+      paths.push({key,topic,a,badge});
+    }
+    branch(nav,t('All units','全部单元'));
+    for (const [key,families] of branches) {
+      const section=node('div',null,'qt-layer');
+      branch(section,key,key);
+      const group=node('div',null,'qt-children');
+      for (const [family,topics] of families) {
+        const folder=node('details'), title=node('summary',family);
+        const children=node('div',null,'qt-children');
+        folder.append(title,children);
+        branch(children,t('All ','全部 ')+family,key,family);
+        for (const topic of topics) if (topic!==family) branch(children,topic.slice(family.length+1),key,topic);
+        group.append(folder);
+      }
+      section.append(group);nav.append(section);
+      layers.set(key,group);
+    }
+    nav.append(link('Papers →',route('papers.html'),'qt-path qt-papers'));
+    function render() {
+      const term=search.value.trim().toLowerCase();
+      const filtered=entries.filter(e=>e.text.includes(term) && (!domain.value || e.row.domains.includes(domain.value)));
+      const matches=(e,key,topic)=>(!key||e.level===key)&&(!topic||e.topic===topic||e.topic.startsWith(topic+'.'));
+      for (const [key,group] of layers) group.hidden=!!level.value && key!==level.value;
+      for (const {a,badge,key,topic} of paths) {
+        const count=filtered.filter(e=>matches(e,key,topic)).length;
+        badge.textContent=count;
+        a.href=choose(key,topic);
+        if (key===level.value && topic===selected) {
+          a.setAttribute('aria-current','page');
+          if (topic) a.closest('details').open=true;
+        } else a.removeAttribute('aria-current');
+        if (topic && !topic.includes('.')) a.closest('details').hidden=!count;
+      }
+      const rows=filtered.filter(e=>matches(e,level.value,selected));
+      const groups=new Map();
+      cards.replaceChildren();
+      for (const {id,row} of rows) {
+        const path=row.level+'.'+(row.topic||'');
+        if (!groups.has(path)) {
+          const grid=node('div',null,'qt-units');
+          cards.append(topicTrail(row.level,row.topic),grid);
+          groups.set(path,grid);
+        }
+        const a=link('',unitRoute(row.level,id),'qt-unit');
+        a.dataset.readerItem=id;
+        a.append(node('code',id),node('span',row.title));
+        groups.get(path).append(a);
+      }
+      if (!rows.length) cards.append(empty(t('No matching units.','没有匹配的单元。')));
+      status.textContent=rows.length+' / '+entries.length+t(' units',' 个单元')
+        + (level.value?'  ·  '+[level.value,selected].filter(Boolean).join('.'):'');
+      history.replaceState(null,'',choose(level.value,selected));
+      keepLanguageLinks();
+    }
+    search.oninput=domain.onchange=render;
+    level.onchange=()=>{selected='';render();};
+    results.append(filters);
+    if (root.dataset.theoremDigest) results.append(exactLookup(units));
+    results.append(status,cards);
+    layout.append(sidebar,results);
+    root.classList.add('qt-browser');
+    root.replaceChildren(header,layout);
+    render();
   }
   function catalogCoverage(grades) {
     const list=node('dl',null,'mr-catalog-grades');
@@ -266,8 +530,16 @@
       return grade.startsWith('band:') ? rank[0]===grade.slice(5) : rank===grade;
     });
   }
-  function catalog(papers,units,domainData,grades) {
-    const isPaper=kind==='papers', rows=isPaper?papers:units;
+  function keepLanguageLinks() {
+    for (const link of document.querySelectorAll('.lang-options a')) {
+      const url=new URL(link.href);
+      url.search=location.search;
+      url.hash=location.hash;
+      link.href=url;
+    }
+  }
+  function catalog(papers,grades) {
+    const rows=papers;
     const filters=node('div',null,'mr-filter'), cards=node('div',null,'mr-catalog'), status=node('p',null,'mr-muted');
     function input(name,label,options) {
       const holder=node('label',label), control=node(options?'select':'input');
@@ -280,30 +552,18 @@
     const search=input('search',t('Search','搜索'));
     const query=new URL(location.href).searchParams;
     search.value=query.get('q')||'';
-    let matches;
-    if(isPaper) {
-      const dimension=input('dimension',t('Coverage dimension','覆盖维度'),[['',t('Any dimension','任一维度')],...dimensions]);
-      const grade=input('grade',t('Coverage grade','覆盖等级'),gradeOptions());
-      matches=key=>matchesGrade(grades[key],dimension.value,grade.value);
-    } else {
-      const level=input('level',t('Level','层级'),[['',t('All levels','全部层级')],['Concepts','Concepts'],['Foundations','Foundations']]);
-      const domain=input('domain',t('Domain','领域'),[['',t('All domains','全部领域')],...(domainData.domains||[]).map(d=>[d.id,d.title])]);
-      if(['Concepts','Foundations'].includes(query.get('level')))level.value=query.get('level');
-      matches=key=>(!level.value||rows[key].level===level.value)&&(!domain.value||rows[key].domains.includes(domain.value));
-    }
+    const dimension=input('dimension',t('Coverage dimension','覆盖维度'),[['',t('Any dimension','任一维度')],...dimensions]);
+    const grade=input('grade',t('Coverage grade','覆盖等级'),gradeOptions());
+    const matches=key=>matchesGrade(grades[key],dimension.value,grade.value);
     const all=Object.entries(rows).sort(([a],[b])=>a.localeCompare(b)).map(([key,row])=>{
-      const a=link('',isPaper?paperRoute(key):unitRoute(row.level,key));a.dataset.readerItem='';
-      const info=isPaper
-        ? [row.year,row.claims+t(' claims',' 条原文声明'),row.theorems+t(' theorems',' 条定理'),row.supplemental_results+t(' supplemental',' 项补充结果')]
-        : [row.level,row.domains.length+t(' domains',' 个领域')];
+      const a=link('',paperRoute(key));a.dataset.readerItem='';
+      const info=[row.year,row.claims+t(' claims',' 条原文声明'),row.theorems+t(' theorems',' 条定理'),row.supplemental_results+t(' supplemental',' 项补充结果')];
       const summary=node('p',null,'mr-muted mr-catalog-summary');
       for(const part of info)summary.append(node('span',part));
       a.append(node('span',key,'mr-pill'),node('h3',row.title),summary);
       const terms=[key,row.title,...(row.authors||[]),row.year];
-      if(isPaper) {
-        a.append(catalogCoverage(grades[key]));
-        terms.push(...dimensions.map(([dim])=>gradeLabel(grades[key][dim])));
-      }
+      a.append(catalogCoverage(grades[key]));
+      terms.push(...dimensions.map(([dim])=>gradeLabel(grades[key][dim])));
       cards.append(a);return {a,key,text:terms.join(' ').toLowerCase()};
     });
     const apply=()=>{
@@ -318,7 +578,7 @@
     status.setAttribute('role','status');
     search.addEventListener('input',apply);
     filters.addEventListener('change',apply);
-    root.replaceChildren(node('h1',isPaper?t('Papers','论文'):t('Units','单元')),filters,status,cards);apply();
+    root.replaceChildren(node('h1',t('Papers','论文')),filters,status,cards);apply();
   }
   function moduleBuild(modules) {
     const selector=node('select');
@@ -424,18 +684,19 @@
         link(t('Findings · ','勘误 · ')+p.errata.length,'#errata'),
         link(t('Build a module','按模块编译'),'#build'));
     root.replaceChildren(breadcrumb,node('h1',p.title),node('p',p.authors.join(', ')+' · '+p.year+(p.venue?' · '+p.venue:'')),node('p',p.summary||''));
+    if (library) root.append(library.snapshot(owner));
     const refs=node('div',null,'mr-links');
     if(p.doi)refs.append(link('DOI','https://doi.org/'+p.doi));
     if(p.arxiv_id)refs.append(link('arXiv','https://arxiv.org/abs/'+p.arxiv_id));
-    if(p.source.url)refs.append(link('Pinned source',p.source.url));
+    if(p.source.url)refs.append(link(t('Pinned source','固定版原文'),p.source.url));
     for(const s of p.source.supplements||[])refs.append(link(s.title||'Supplement',s.url));
     root.append(refs,node('p',[p.source.kind,p.source.version,p.source.edition,p.source.commit,p.source.sha256].filter(Boolean).join(' · '),'mr-muted mr-source'));
     const map=new Map();for(const b of p.theorem_bindings){for(const k of [...b.claims,...(b.supplemental?[b.supplemental]:[])]){if(!map.has(k))map.set(k,[]);map.get(k).push({fqn:b.fqn});}}
     root.append(stats([[p.claims.length,t('Claims','原文声明')],[p.claims.filter(c=>map.has(c.id)).length,t('Linked claims','已关联声明')],[rows.length,t('Theorems','定理')],[p.supplemental_results.length,t('Supplemental','补充结果')]]));
     root.append(h(t('Coverage','四维评分'),'coverage'),coverageCards(p.coverage_claims,rows));
     const keys=new Set();
-    function resultSection(title,anchor,items,cls) {root.append(h(title,anchor));if(!items.length)root.append(empty('No '+title.toLowerCase()+'.'));for(const item of items){keys.add(item.id);const card=node('article',null,'mr-item');card.id=item.id;card.dataset.key=item.id;const meta=node('div',null,'mr-meta');meta.append(node('span',item.id,'mr-pill '+cls),node('span',item.locator||item.scope||'','mr-muted'));card.append(meta,node('p',item.statement),node('p',(item.aspects||[]).join(' · '),'mr-muted'));if(item.basis)card.append(node('p',typeof item.basis==='string'?item.basis:JSON.stringify(item.basis)));if(map.has(item.id))card.append(anchors(map.get(item.id)));root.append(card);}}
-    resultSection('Claims','claims',p.claims,'claim');resultSection('Supplemental Results','supplemental',p.supplemental_results,'supp');
+    function resultSection(title,anchor,items,cls) {root.append(h(title,anchor));if(!items.length)root.append(empty(t('No '+title.toLowerCase()+'.','暂无'+title+'。')));for(const item of items){keys.add(item.id);const card=node('article',null,'mr-item');card.id=item.id;card.dataset.key=item.id;const meta=node('div',null,'mr-meta');meta.append(node('span',item.id,'mr-pill '+cls),node('span',item.locator||item.scope||'','mr-muted'));card.append(meta,node('p',item.statement),node('p',(item.aspects||[]).join(' · '),'mr-muted'));if(item.basis)card.append(node('p',typeof item.basis==='string'?item.basis:JSON.stringify(item.basis)));if(map.has(item.id))card.append(anchors(map.get(item.id)));root.append(card);}}
+    resultSection(t('Claims','原文声明'),'claims',p.claims,'claim');resultSection(t('Supplemental Results','补充结果'),'supplemental',p.supplemental_results,'supp');
     findingsSection(p,keys);
     root.append(h(t('Theorems','定理'),'theorems'));
     if (library) {
@@ -451,10 +712,20 @@
     const [u,view]=await Promise.all([get('units/'+idx.level+'/'+encodeURIComponent(id)+'.json'),get('reader/units/'+encodeURIComponent(id)+'.json')]);
     if(u.id!==id||view.id!==id)throw Error('Unit identity mismatch');
     const rows=view.theorems, related=Array.from(new Set(rows.flatMap(r=>(r.paper_links||[]).map(x=>x.paper_id)))).sort();
-    root.replaceChildren(link('Units',route('units.html')),node('h1',u.title),node('p',u.summary||''),node('p',u.domains.map(d=>(domainData.domains||[]).find(x=>x.id===d)?.title||d).join(' · '),'mr-muted'));
-    root.append(stats([[u.modules.length,'Modules'],[rows.length,'Theorems'],[u.domains.length,'Domains'],[related.length,'Related papers']]),h('Related papers','related-papers'),lines(related.filter(k=>papers[k]).map(k=>link(papers[k].title,paperRoute(k)))),h('Modules','modules'));
-    for(const m of u.modules){const card=node('article',null,'mr-item');card.append(node('h3',m.module),node('p',m.file,'mr-muted'),node('p',m.summary||''),copyButton('Copy import','import '+m.module),link('Lean source',source(m.file)));root.append(card);}
-    root.append(h('Theorems','theorems'),theoremList(rows,null),h('Relations','relations'),relations(u.relations,papers,units,new Set()));
+    const path=topicTrail(idx.level,idx.topic||u.topic);
+    path.prepend(link(t('Module tree','模块树'),route('units.html')));
+    path.append(node('code',id));
+    root.replaceChildren(path,node('h1',u.title),node('p',u.summary||''),node('p',u.domains.map(d=>(domainData.domains||[]).find(x=>x.id===d)?.title||d).join(' · '),'mr-muted'));
+    root.append(stats([[u.modules.length,t('Modules','模块')],[rows.length,t('Theorems','定理')],[u.domains.length,t('Domains','领域')],[related.length,t('Related papers','关联论文')]]),h(t('Related papers','关联论文'),'related-papers'),lines(related.filter(k=>papers[k]).map(k=>link(papers[k].title,paperRoute(k)))),h(t('Modules','模块'),'modules'));
+    const moduleNames=new Set(rows.map(r=>r.module));
+    for (const m of u.modules) {
+      const card=node('article',null,'mr-item'), actions=node('div',null,'mr-actions');
+      actions.append(copyButton(t('Copy import','复制 import'),'import '+m.module),link(t('Lean source','Lean 源码'),source(m.file)));
+      if (moduleNames.has(m.module)) actions.append(link(t('Theorems ↓','定理 ↓'),'#module-'+encodeURIComponent(m.module)));
+      card.append(node('h3',m.module),node('p',m.file,'mr-muted'),node('p',m.summary||''),actions);
+      root.append(card);
+    }
+    root.append(h(t('Theorems','定理'),'theorems'),theoremList(rows,null),h(t('Relations','关联'),'relations'),relations(u.relations,papers,units,new Set()));
     sectionLayout({overview:t('Overview','概览'),'related-papers':t('Related papers','关联论文'),modules:t('Modules','模块'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
   }
   try {
@@ -471,7 +742,11 @@
         base = new URL(library.raw(owner));
       }
     }
-    const [manifest,papers,units,domainData]=await Promise.all([get('manifest.json'),get('papers.json'),get('units.json'),kind==='unit'||kind==='units'?get('domains.json'):null]);
+    if (!library) {
+      keepLanguageLinks();
+      window.addEventListener('hashchange',keepLanguageLinks);
+    }
+    const [manifest,papers,units,domainData]=await Promise.all([get('manifest.json'),kind==='units'?null:get('papers.json'),get('units.json'),kind==='unit'||kind==='units'?get('domains.json'):null]);
     const spec = library?.registry[owner];
     if (manifest.schema_version!==4 ||
         !manifest.libraries.some(lib=>lib.namespace===owner && lib.commit===(spec?.code||root.dataset.publicCommit)) ||
@@ -479,9 +754,14 @@
           (lib.namespace==='Qatlib' && lib.commit!==spec.qatlib)))) throw Error('Metadata and library mismatch');
     if(kind==='paper'||domain)await paperPage(papers,units);
     else if(kind==='unit')await unitPage(papers,units,domainData);
-    else {const g=await get('reader/catalog.json');catalog(papers,units,domainData,Object.fromEntries(g.papers.map(r=>[r.id,r.grades])));}
+    else if(kind==='units') unitsCatalog(units,domainData);
+    else {const g=await get('reader/catalog.json');catalog(papers,Object.fromEntries(g.papers.map(r=>[r.id,r.grades])));}
     root.dataset.readerReady='true';
-    if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)target.scrollIntoView({behavior:"instant",block:"start"});}
+    if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target) {
+      const module=target.closest('.qt-module');
+      if (module) { module.open=true; target.open=true; }
+      target.scrollIntoView({behavior:"instant",block:"start"});
+    }}
   } catch(error) {
     root.replaceChildren(node('h1','Metadata could not be loaded'),node('p',error.message),link('Open pinned Metadata',base.href),node('p','Reload to retry. No data from another release is substituted.'));
     console.error(error);

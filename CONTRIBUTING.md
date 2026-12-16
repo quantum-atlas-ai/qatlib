@@ -23,9 +23,17 @@ lake exe get_cache
 lake build Qatlib.Foundations.Information.Channels.ChannelTheory.ChoiKraus
 ```
 
+## 维护者如何集成与发布
+
+在独立的私有预发仓，维护者可把内部改动直接快进推送到 `main`，也可直接合入内部 PR，无需先等预发 PR 的 CI。公开仓的 `main` 仍通过受保护的 PR 更新，外部贡献继续走审阅流程。
+
+调试时先检查受影响的模块和调用方，复用已验证的构建产物。可以把连续修复合在一次推送中。预发主线出现失败时，在后续提交中修复，保留上一个可用版本。
+
+准备发行时，固定一个提交及其 Git 文件树，集中完成适用的构建、lint、公理审计、数据与缓存检查。仅通过验收的同一棵文件树可进入公开发布流程。调试缓存与正式签名产物分开管理。候选内容改变时，重新验证受影响的结果。
+
 ## 维护者候选缓存验证
 
-如需为尚未合入 `main` 的 `next/*` 分支生成精确缓存，请在 `main` 上手动运行 `Build` workflow，并同时填写 `candidate_ref` 与 40 位十六进制的 `candidate_sha`。Build 会使用 `main` 上的 workflow 代码，校验同仓分支与 SHA 对齐后 checkout 该精确提交，并完整执行现有编译与 `lake exe test` 审计。
+如需为尚未合入 `main` 的 `next/*` 分支生成精确缓存，请在 `main` 上手动运行 `Build` workflow，并同时填写 `candidate_ref` 与 40 位十六进制的 `candidate_sha`。Build 会使用 `main` 上的 workflow 代码，校验同仓分支与 SHA 对齐后 checkout 该精确提交，并完整执行现有编译与 `lake exe audit` 审计。
 
 Cache workflow 只接受同仓 `main` 上成功的 Build run。发布前会校验 producer workflow SHA、真实 target SHA/tree、input-tree digest 与 outputs digest；缺少 `LAKE_CACHE_KEY` 时严格失败。三个映射对象均执行 PUT 后 GET 并逐字节比较。
 

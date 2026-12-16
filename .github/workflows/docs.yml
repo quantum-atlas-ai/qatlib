@@ -11,11 +11,15 @@ on:
       - 'docs/**'
       - 'scripts/portal_revisions.py'
       - 'scripts/build_live_portal.py'
+      - 'scripts/refresh_paper_sources.py'
+      - 'scripts/test_refresh_paper_sources.py'
       - 'scripts/build_site.py'
       - 'scripts/README*'
       - 'scripts/site/**'
       - '.github/assets/**'
       - '.github/workflows/docs.yml'
+  schedule:
+    - cron: '17 * * * *'
   repository_dispatch:
     types: [metadata-pair-finalized]
   workflow_dispatch:
@@ -23,6 +27,8 @@ on:
     paths:
       - 'scripts/portal_revisions.py'
       - 'scripts/build_live_portal.py'
+      - 'scripts/refresh_paper_sources.py'
+      - 'scripts/test_refresh_paper_sources.py'
       - 'scripts/test_live_portal.py'
       - 'scripts/build_site.py'
       - 'scripts/README*'
@@ -42,6 +48,7 @@ concurrency:
 jobs:
   check:
     name: Metadata reader contracts
+    if: github.event_name != 'schedule' || github.repository == 'quantum-atlas-ai/qatlib'
     runs-on: ${{ fromJSON(vars.QATLIB_LIGHT_RUNNERS || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +56,7 @@ jobs:
           persist-credentials: false
           ssh-key: ${{ secrets.GH_CHECKOUT_DEPLOY_KEY }}
       - run: python3 scripts/test_live_portal.py
+      - run: python3 scripts/test_refresh_paper_sources.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -65,7 +73,7 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     outputs:
-      ready: ${{ steps.pair.outputs.ready }}
+      ready: ${{ steps.sources.outputs.ready }}
       manifest: ${{ steps.portal.outputs.manifest }}
     steps:
       - uses: actions/checkout@v4
@@ -94,7 +102,7 @@ jobs:
             exit 0
           fi
           if [[ -z "$TARGET" ]]; then
-            if [[ "$EVENT" == push ]]; then
+            if [[ "$EVENT" == push || "$EVENT" == schedule ]]; then
               echo "ready=false" >> "$GITHUB_OUTPUT"
               echo "Waiting for the exact companion Metadata release." >> "$GITHUB_STEP_SUMMARY"
               exit 0
@@ -112,14 +120,25 @@ jobs:
           git ls-remote "https://github.com/$METADATA_REPOSITORY.git" "refs/tags/qatlib-$TARGET" "refs/tags/qatlib-$TARGET^{}" | cut -f1 | grep -Fx "$meta"
           echo "Portal revision: $HEAD_REV; mathematical revision: $TARGET" >> "$GITHUB_STEP_SUMMARY"
           echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Resolve stable domain releases and verify their Metadata
+        id: sources
+        if: steps.pair.outputs.ready == 'true'
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          options=()
+          if [[ "$EVENT" == schedule ]]; then options+=(--scheduled); fi
+          python3 scripts/refresh_paper_sources.py --pairing "$RUNNER_TEMP/metadata-pairing.json" \
+            --output "$GITHUB_OUTPUT" "${options[@]}"
       - name: Generate only page shells and verify routes
         id: portal
-        if: steps.pair.outputs.ready == 'true'
+        if: steps.sources.outputs.ready == 'true'
         run: |
           python3 scripts/build_live_portal.py --repo-root . --out-dir _site --pairing "$RUNNER_TEMP/metadata-pairing.json" --metadata-repository "$METADATA_REPOSITORY"
           printf 'manifest=%s\n' "$(sha256sum _site/site-release.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
-        if: steps.pair.outputs.ready == 'true'
+        if: steps.sources.outputs.ready == 'true'
         with:
           path: _site
 

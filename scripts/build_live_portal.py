@@ -52,7 +52,7 @@ def check_domain_lock(name, baseline, lake, lock, toolchain, pairing):
         raise ValueError("Expected an independent domain with only the locked Qatlib dependency")
 
 
-def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_INDEX):
+def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_INDEX, *, tag=None, revision=None):
     """Offline maintenance only. Read committed JSON via Git, never the working copy."""
     import io
     import tarfile
@@ -65,7 +65,14 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
     def git(*args):
         return subprocess.check_output(["git", "-C", str(checkout), *args])
 
-    rev = pairing["metadata_commit"] if core else git("rev-parse", "origin/main").decode().strip()
+    if core:
+        rev = pairing["metadata_commit"]
+    else:
+        if not tag or not re.fullmatch(r"v[1-9][0-9]{3}\.(?:[1-9]|1[0-2])\.[1-9][0-9]*", tag):
+            raise ValueError("Specify a stable vYYYY.M.N domain tag")
+        rev = revision or git("rev-parse", f"refs/tags/{tag}^{{commit}}").decode().strip()
+    if not re.fullmatch("[0-9a-f]{40}", rev):
+        raise ValueError("Invalid immutable source revision")
 
     def read(path):
         return git("show", f"{rev}:{path}")
@@ -88,17 +95,21 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
     row.update(revision=rev, code=code, qatlib=public, reference=pairing["metadata_commit"],
                version="v" + pairing["package"]["version"], lean=pairing["lean_toolchain"])
     if not core:
+        row["tag"] = tag
         check_domain_lock(name, read_json("workflow/baseline.json"),
                           tomllib.loads(read("lakefile.toml").decode()), read_json("lake-manifest.json"),
                           read("lean-toolchain").decode().strip(), pairing)
-        if git("diff", "--name-only", code, rev, "--", "*.lean", "lakefile.*", "lean-toolchain", "lake-manifest.json"):
+        if git("diff", "--name-only", code, rev, "--", name, name + ".lean", "lakefile.*", "lean-toolchain", "lake-manifest.json"):
             raise ValueError("Domain compilation inputs changed since its Metadata review")
         run = old.get("run")
-        if run and not git("diff", "--name-only", run["head"], rev, "--", ".", ":!*.md"):
+        if run and run["head"] == rev:
             row["run"] = run
 
     paths = set(git("ls-tree", "-r", "--name-only", rev, "--", "metadata").decode().splitlines())
     findings = {}
+    if core:
+        classified = json.loads((site.SITE_ASSETS / "paper-classification.json").read_bytes())
+        row["groups"] = {key: [] for key in ("zoo", "domain", "review")}
     if paths == {"metadata/manifest.json"} and not core:
         row["count"] = 0
     else:
@@ -111,6 +122,8 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
                        {prefix + key + ".json" for key in keys}
                        for prefix in ("metadata/papers/", "metadata/reader/papers/"))):
             raise ValueError("Paper files and reader projections disagree")
+        if not core and (not keys or not any(v.get("theorems", 0) for v in papers.values())):
+            raise ValueError("A domain release needs at least one formalized paper")
         row["count"] = len(keys)
         row["indexes"] = {path: hashlib.sha256(read("metadata/" + path)).hexdigest()
                           for path in ("papers.json", "reader/catalog.json")}
@@ -130,6 +143,10 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
                 if key not in keys or member.name != f"metadata/papers/{key}.json":
                     raise ValueError("Paper identity mismatch")
                 seen.add(key)
+                if core:
+                    group, digest = classified.get(key, ("review", None))
+                    category = group if digest == paper["source"]["sha256"] else "review"
+                    row["groups"][category].append(key)
                 entries = {e["id"]: e["assessment"]["status"] for e in paper["errata"]}
                 if len(entries) != len(paper["errata"]) or set(entries.values()) - ASSESSMENTS:
                     raise ValueError(f"Invalid errata in {key}")
@@ -137,7 +154,10 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
                     findings[key] = entries
             if seen != keys:
                 raise ValueError("Incomplete Paper archive")
-    check_finding_keys(old.get("findings", {}), findings)
+    if core:
+        for ids in row["groups"].values():
+            ids.sort()
+    check_finding_keys(old.get("findings") or {}, findings)
     row["findings"] = dict(sorted(findings.items()))
     sources[name] = row
     registry.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n")
@@ -149,6 +169,7 @@ def publish_sources(pairing, count, assets):
     sources = json.loads(SOURCE_INDEX.read_text())
     core = sources["Qatlib"]
     if core["revision"] != pairing["metadata_commit"]:
+        core.pop("groups", None)
         core.update(revision=pairing["metadata_commit"], code=pairing["public_commit"],
                     qatlib=pairing["public_commit"], reference=pairing["metadata_commit"],
                     version=("v" + pairing["package"]["version"] if "package" in pairing else pairing["public_commit"][:8]),
@@ -215,6 +236,41 @@ def source_inventory(repo: Path, revision: str) -> dict:
               for layer in site.PANEL_LAYERS}
     return {"layers": layers, "total_modules": sum(sizes.values()),
             "total_dirs": sum(len(directories[layer]) for layer in site.PANEL_LAYERS)}
+
+
+def home_branches(units, sources, lang):
+    """Link into the same topic filters and immutable sources as the two live readers."""
+    def leaf(path, title, count, version=""):
+        tag = f'<small>{html.escape(version)}</small>' if version else ""
+        return (f'<a href="{html.escape(path, quote=True)}"><span>{html.escape(title)}</span>'
+                f'{tag}<b>{count:,}</b></a>')
+
+    def branch(label, count, entries):
+        return (f'<details><summary>{html.escape(label)}<b>{count:,}</b></summary>'
+                f'<div>{"".join(entries)}</div></details>')
+
+    def navigation(title, number, contents):
+        return (f'<nav class="qt-branches" aria-label="{title}">'
+                f'<div class="qt-caption"><span>{title}</span><span>{number}</span></div>{contents}</nav>')
+
+    result = {}
+    for layer in ("Foundations", "Concepts"):
+        counts = Counter(row["topic"] for row in units.values() if row["level"] == layer and row.get("topic"))
+        families = defaultdict(list)
+        for topic, count in sorted(counts.items()):
+            first, _, rest = topic.partition(".")
+            path = f"units.html?level={layer}&topic={quote(topic, safe='')}"
+            families[first].append((count, leaf(path, rest or first, count)))
+        contents = "".join(branch(label, sum(n for n, _ in items), (row for _, row in items))
+                           for label, items in families.items())
+        result[layer.lower()] = navigation("主题" if lang == "zh" else "Topic",
+                                           "单元数" if lang == "zh" else "Units", contents)
+    links = (leaf("papers.html?repo="+quote(name, safe=""), row[lang], row["count"],
+                  row.get("tag") or (row["version"] if name == "Qatlib" else ""))
+             for name, row in sources.items())
+    result["papers"] = navigation("来源" if lang == "zh" else "Library",
+                                  "论文数" if lang == "zh" else "Records", "".join(links))
+    return result
 
 
 def live_kpi_panel(tree: dict, papers: dict, units: dict, theorem_count: int, lang: str) -> str:
@@ -285,7 +341,7 @@ def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str
             else:
                 dest=f"{source}/tree/{revision}/Qatlib"
             return f'{attr}="{html.escape(dest,quote=True)}"'
-        if re.fullmatch(r"(?:\./|\.\./)*(?:en/)?dependencies\.html(?:#.*)?",route):
+        if re.fullmatch(r"(?:\./|\.\./)*(?:en/)?(?:dependencies\.html(?:#.*)?|modules\.html)",route):
             return f'{attr}="{site_prefix}units.html"'
         layer = re.fullmatch(r"(?:\./|\.\./)*(?:en/)?modules\.html#layer=(Foundations|Concepts|Papers)",route)
         if layer:
@@ -304,6 +360,7 @@ def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str
     labels=site.strings_for("zh" if zh else "en")
     replace_labels={
         labels["home"]["cta_api"]:source_label,
+        labels["home"]["cta_mods"]:"模块树" if zh else "Module tree",
         labels["ui"]["nav_api"]:source_label,
         labels["ui"]["footer_api"]:source_label,
         labels["ui"]["api_group_heading"]:"源码与书目" if zh else "Source & bibliography",
@@ -333,10 +390,11 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     if output.exists():raise FileExistsError(f"Expected new output directory: {output}")
     assets=output/"assets";assets.mkdir(parents=True)
     navigation = publish_sources(pairing, len(papers), assets)
+    published = json.loads((output/navigation).read_text(encoding="utf-8"))
     (output/".nojekyll").write_text("")
     for name,data in (("style.css",site.SITE_CSS),("theme-init.js",site.THEME_INIT_JS),("site.js",site.SITE_JS)):
         (assets/name).write_text(data,encoding="utf-8")
-    for name in ("i18n.js","metadata-reader.css","metadata-live-reader.js","paper-library.js","paper-library.css"):
+    for name in ("i18n.js","research-tree.css","metadata-reader.css","metadata-live-reader.js","paper-library.js","paper-library.css"):
         shutil.copy2(site.SITE_ASSETS/name, assets/name)
     for name in ("qatlib-wordmark.svg","qatlib-wordmark.png","qatlib-wordmark-dark.svg",site.SOCIAL_IMAGE):
         path=repo/site.BRAND_ASSETS/name
@@ -368,6 +426,9 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
                 attrs.update({"data-paper-sources": pref + navigation,
                               "data-core-metadata": pairing["metadata_commit"],
                               "data-metadata-repository": metadata_repository})
+            if live_kind == "units":
+                attrs["data-theorem-digest"] = pairing["files"]["metadata/theorems.json"]
+                attrs["data-release-tag"] = metadata_tag
             body="<main "+ " ".join(f'{k}="{html.escape(v,quote=True)}"' for k,v in attrs.items())+'><p role="status">Loading pinned Metadata…</p><noscript>This reader requires JavaScript. <a href="'+html.escape(f"https://github.com/{metadata_repository}/tree/{pairing['metadata_commit']}/metadata")+'">View Metadata</a>.</noscript></main>'
         doc=site.render_page_shell(title=title,lang=lang,page_slug=relative,root_prefix=pref,toolchain_tag=tag,wordmark_nav=site.render_wordmark(pref,"nav-wordmark"),body_html=body)
         doc=rewrite_docgen_links(doc,prefix=pref,locale=locale,repository=source_repository,revision=revision)
@@ -377,6 +438,8 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
             doc = doc.replace("</head>", f'<link rel="stylesheet" href="{pref}assets/paper-library.css"></head>')
             marker = f'<script src="{pref}assets/metadata-live-reader.js"'
             doc = doc.replace(marker, f'<script src="{pref}assets/paper-library.js" defer></script>' + marker)
+        if live_kind or relative == "index.html":
+            doc = doc.replace("</head>", f'<link rel="stylesheet" href="{pref}assets/research-tree.css"></head>')
         target.write_text(doc,encoding="utf-8")
 
     def redirect(target: Path, destination: str):
@@ -389,7 +452,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
             loc=info["prefix"];suffix=info["md_suffix"];readme=repo/f"README{suffix}.md"
             areas,bibtex=site.parse_readme_areas_and_bibtex(readme)
             pref=site.root_relative(loc+"index.html")
-            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=len(bib),areas=areas,bibtex_str=bibtex,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang), theorem_count=theorem_count, release_revision=revision)
+            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=len(bib),areas=areas,bibtex_str=bibtex,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang), theorem_count=theorem_count, release_revision=revision, branches=home_branches(units,published,lang))
             page(lang,"index.html","Qatlib",home)
             for slug,source_file in (("getting-started.html",f"docs/getting-started{suffix}.md"),("architecture.html",f"docs/architecture{suffix}.md"),("contributing.html",f"CONTRIBUTING{suffix}.md"),("changelog.html","CHANGELOG.md")):
                 title,prose,toc=site.process_markdown_guide(repo/source_file,repo,lang,pref)
@@ -402,7 +465,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
                 page(lang,slug,title,body)
             page(lang,"papers.html","论文库" if lang=="zh" else "Paper library","",live_kind="papers")
             page(lang,"paper.html","领域论文" if lang=="zh" else "Domain paper","",live_kind="domain-paper")
-            page(lang,"units.html","Units","",live_kind="units")
+            page(lang,"units.html","模块树" if lang=="zh" else "Module tree","",live_kind="units")
             redirect(output/loc/"modules.html","units.html")
             redirect(output/loc/"dependencies.html","units.html")
             for key,row in sorted(papers.items()):
@@ -445,6 +508,7 @@ def main():
     p.add_argument("--repo-root",type=Path,default=Path("."))
     p.add_argument("--out-dir",type=Path)
     p.add_argument("--refresh-source", help="Refresh one registered library from a local Git checkout")
+    p.add_argument("--tag", help="Stable domain tag for offline refresh")
     p.add_argument("--checkout", type=Path, help="Metadata or domain checkout for offline refresh")
     p.add_argument("--pairing",type=Path,required=True)
     p.add_argument("--metadata-repository",default="quantum-atlas-ai/qatlib-metadata")
@@ -454,7 +518,7 @@ def main():
     if args.refresh_source:
         if not args.checkout:
             p.error("--refresh-source requires --checkout")
-        print(refresh_source(args.refresh_source, args.checkout, json.loads(args.pairing.read_text())))
+        print(refresh_source(args.refresh_source, args.checkout, json.loads(args.pairing.read_text()), tag=args.tag))
         return
     if not args.out_dir:
         p.error("--out-dir is required to build the portal")

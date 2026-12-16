@@ -23,9 +23,17 @@ lake exe get_cache
 lake build Qatlib.Foundations.Information.Channels.ChannelTheory.ChoiKraus
 ```
 
+## Integration and releases
+
+In the separate private staging repository, maintainers may push internal changes directly to `main` by fast-forward or merge an internal pull request without waiting for its staging CI. The public repository still requires a protected pull request. External contributions retain their review process.
+
+During development, check affected modules and consumers and reuse verified build outputs. Group related fixes in one push when practical. If staging fails, fix it in a follow-up commit and keep the last working release available.
+
+For a release, pin one commit and its Git tree. Run the applicable build, lint, axiom audit, metadata and cache checks together. Only the exact tree that passes these checks is eligible for public release. Keep development caches separate from signed release artifacts. If the candidate changes, revalidate the affected results.
+
 ## Maintainer candidate cache verification
 
-To generate an exact cache for a `next/*` branch that has not yet reached `main`, manually run the `Build` workflow on `main` with both `candidate_ref` and a 40-character hexadecimal `candidate_sha`. Build uses the workflow code from `main`, verifies that the same-repository branch resolves to that SHA, checks out the exact commit, and runs the existing compilation and `lake exe test` audit.
+To generate an exact cache for a `next/*` branch that has not yet reached `main`, manually run the `Build` workflow on `main` with both `candidate_ref` and a 40-character hexadecimal `candidate_sha`. Build uses the workflow code from `main`, verifies that the same-repository branch resolves to that SHA, checks out the exact commit, and runs the existing compilation and `lake exe audit` audit.
 
 The Cache workflow accepts only successful Build runs from same-repository `main`. Before publication it validates the producer workflow SHA, actual target SHA/tree, input-tree digest, and outputs digest; a missing `LAKE_CACHE_KEY` fails strictly. All three mapping objects are PUT, GET, and byte-compared.
 
