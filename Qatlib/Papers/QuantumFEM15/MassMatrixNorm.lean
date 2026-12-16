@@ -6,7 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.NonSparseHam09.MainResults.NormChain
+public import Qatlib.Foundations.Operator.Norms.OperatorBounds.HermitianNormChain
 
 @[expose] public section
 

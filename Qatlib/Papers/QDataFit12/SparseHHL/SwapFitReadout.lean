@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout.BranchWeights
 public import Qatlib.Papers.QDataFit12.SparseHHL.SourceClaims.SourceCostModel
-public import Qatlib.Papers.StateHSP24.MainResults.SourceSwapTest
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout.CircuitState
 
 @[expose] public section
 

@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 
-public import Qatlib.Papers.AnalogDigital96.MainResults.AnalogSearch
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.AnalogOverlap
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!

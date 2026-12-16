@@ -20,6 +20,34 @@ All notable changes to **Qatlib** are documented in this file.
   tag counts releases across the month. After selecting a version run
   `lake update Qatlib`, then `lake exe get_cache --only` with a module name.
 
+## [2026-12-16.2] — Shared mathematical interfaces across paper libraries
+
+### Added
+
+* **Foundations — operators and finite registers.** Import the unitary
+  compactness, spectral decomposition, matrix exponential and SWAP readout
+  results directly from the corresponding mathematical topic.
+* **Concepts — query and simulation methods.** Reusable modules cover
+  adaptive response trees, Fourier sampling, fixed-point amplitude
+  amplification, spin-chain couplings and matrix logarithm estimates.
+* **Papers — Hamming distance.** A separate compactness argument establishes
+  attainment for the finite readout problem.
+
+### Changed
+
+* **Imports.** Twenty-six cross-paper imports now use shared results.
+  Existing declaration names and compatibility imports are preserved.
+  The 35 new shared modules belong to 13 mathematical units.
+* **Metadata.** The companion catalogue uses the same `v2026.12.11`
+  version and retains schema v4. The library uses Lean 4.35.0.
+
+### Fixed
+
+* **Phase-oracle proofs.** The gradient construction now opens the
+  measurement namespace explicitly after narrowing its imports.
+
+---
+
 ## [2026-12-16] — Shared bit-flip channel and optional Gibbs certificates
 
 ### Changed

@@ -7,7 +7,7 @@ module
 
 public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ShadowEstimator
 public import Qatlib.Papers.Connectivity14.MainResults.TwoLevel
-public import Qatlib.Papers.StateTransfer03.MainResults.Source.EngineeredChain
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.ChainCoupling
 import Mathlib.Tactic
 
 /-!

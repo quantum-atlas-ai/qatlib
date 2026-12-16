@@ -6,6 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
+public import Qatlib.Foundations.Operator.Norms.OperatorBounds.FiniteMatrixNorms
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Field.Defs
@@ -87,27 +88,6 @@ open scoped Matrix.Norms.L2Operator BigOperators
 namespace Qatlib.Papers.NonSparseHam09.MainResults
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-/-- The maximum absolute value of an entry of a complex matrix on a finite nonempty index type. -/
-def maxNorm [Nonempty ι] (H : Matrix ι ι ℂ) : ℝ :=
-  Finset.univ.sup' Finset.univ_nonempty fun i : ι =>
-    Finset.univ.sup' Finset.univ_nonempty fun j : ι => ‖H i j‖
-
-/-- The maximum Euclidean column norm of a complex matrix on a finite nonempty index type. -/
-def mcnNorm [Nonempty ι] (H : Matrix ι ι ℂ) : ℝ :=
-  Finset.univ.sup' Finset.univ_nonempty fun j : ι => Real.sqrt (∑ i : ι, ‖H i j‖ ^ 2)
-
-/-- The maximum column sum of entry norms for a complex matrix on a finite nonempty index type. -/
-def l1Norm [Nonempty ι] (H : Matrix ι ι ℂ) : ℝ :=
-  Finset.univ.sup' Finset.univ_nonempty fun j : ι => ∑ i : ι, ‖H i j‖
-
-/-- The real matrix of entrywise complex norms. -/
-def absMatrix (H : Matrix ι ι ℂ) : Matrix ι ι ℝ := fun i j => ‖H i j‖
-
-/-- The Euclidean operator norm of a finite real or complex matrix. -/
-def specNorm {𝕜 : Type*} [RCLike 𝕜] (H : Matrix ι ι 𝕜) : ℝ := by
-  letI := Matrix.instL2OpNormedAddCommGroup (m := ι) (n := ι) (𝕜 := 𝕜)
-  exact ‖H‖
 
 /-- The matrix exponential `exp(-i * t * H)` defining Hamiltonian time evolution. -/
 def timeEvolution (H : Matrix ι ι ℂ) (t : ℝ) : Matrix ι ι ℂ :=

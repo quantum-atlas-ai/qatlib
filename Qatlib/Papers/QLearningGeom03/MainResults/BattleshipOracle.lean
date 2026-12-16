@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.QLearningGeom03.MainResults.Battleship
-public import Qatlib.Papers.QAlgorithms97.MainResults.OracleInterfaces
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.OutputOracle
 
 @[expose] public section
 

@@ -43,7 +43,7 @@ open scoped Classical BigOperators Matrix.Norms.L2Operator ComplexOrder RealInne
 open Qatlib.Foundations.PureStateMath
 open Qatlib.Concepts.BlockEncoding.LCU Qatlib.Foundations.PureStateMath.BornBridge Qatlib.Concepts.CopyEvolution.Discriminate
 open Qatlib.Concepts.SpectralFilter.PhaseReadout
-open Qatlib.Concepts.SpectralReadout.PhaseReadout Qatlib.Foundations.InstrumentCore.Measurement
+open Qatlib.Foundations.InstrumentCore.Measurement
 open Qatlib.Concepts.SpectralReadout.OffGridPhaseReadout
 open Qatlib.Foundations.QueryWordCore.Circuit
 open Qatlib.Concepts.LocalMachine.LocalTransport

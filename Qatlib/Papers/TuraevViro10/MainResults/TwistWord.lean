@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Matrix.Block
 public import Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit
-public import Qatlib.Papers.Trainability23.HaarAverages.HaarInfrastructure
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.UnitaryEntries
 public import Qatlib.Papers.TuraevViro10.MainResults.WrtBridge
 
 @[expose] public section

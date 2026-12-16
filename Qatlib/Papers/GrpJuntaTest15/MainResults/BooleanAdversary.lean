@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.GrpJuntaTest15.MainResults.BlockOracle
-public import Qatlib.Papers.NegWeights06.MainResults.QueryLowerBound.Theorem2
+public import Qatlib.Concepts.Query.LowerBounds.AdversaryBounds.AdvDuality.GeneralAdversaryPhaseOracle
 
 @[expose] public section
 
@@ -85,7 +85,7 @@ theorem boolean_block_query_lower_bound (n : ℕ) (X W : Type)
     rw [← boolean_response_oracle_eq_phase (bits x)]
     convert hsolve x using 1
     norm_num
-  exact Qatlib.Papers.NegWeights06.MainResults.QueryLowerBound.theorem2_boolean
-    2 n X W Bool bits yes Γ C ψ out (1 / 3) hΓ hz hrun (by decide)
+  exact (stageA_general_adversary_clause16_full_endpoint_v2
+    2 n X W Bool bits yes Γ C ψ out (1 / 3) hΓ hz hrun).2.2 (by decide)
 
 end Qatlib.Papers.GrpJuntaTest15.MainResults

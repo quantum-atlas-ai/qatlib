@@ -6,6 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHHalfBudget
 public import Qatlib.Papers.CommutLCHS26.MainResults.BCHBalancedVisits
 public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.RecursiveSuzuki.Basic
 
@@ -162,15 +163,6 @@ theorem norm_frozen_half_log_le (xs : List (Matrix I I ℂ)) (n : ℕ) (hn : 0 <
   rw [frozen_half_profile_eq] at h
   exact h
 
-/-- The first logarithm coefficient of the symmetric half step equals the sum of the original
-matrices. -/
-theorem frozen_half_log_one (xs : List (Matrix I I ℂ)) :
-    BCHFormal.logCoefficient
-      (SubdivisionPolynomial.wordSeries (recursiveSuzukiGenerators xs 0)) 1 = xs.sum := by
-  rw [BCHFormal.logCoefficient_one, SubdivisionPolynomial.wordSeries, PowerSeries.coeff_mk]
-  simpa only [Nat.factorial_one, Nat.cast_one, inv_one, pow_one, one_smul] using!
-    recursive_suzuki_all_even_order_coefficients I xs 0 1 (by decide)
-
 /-- At positive degree `n`, the symmetric half step formed from `-Complex.I` times the matrices
 has logarithm coefficient norm at most the original commutator profile divided by `n^2`. -/
 theorem norm_unitary_half_log_le (xs : List (Matrix I I ℂ)) (n : ℕ) (hn : 0 < n) :
@@ -180,36 +172,6 @@ theorem norm_unitary_half_log_le (xs : List (Matrix I I ℂ)) (n : ℕ) (hn : 0 
   have h := norm_frozen_half_log_le (xs.map (fun A => (-Complex.I) • A)) n hn
   rw [frozen_profile_neg_I] at h
   exact h
-
-/-- All even logarithm coefficients of the symmetric half step vanish. -/
-theorem frozen_half_log_even (xs : List (Matrix I I ℂ)) (n : ℕ) (hn : Even n) :
-    BCHFormal.logCoefficient
-      (SubdivisionPolynomial.wordSeries (recursiveSuzukiGenerators xs 0)) n = 0 :=
-  BCHFormal.symmetric_logCoefficient_even _ (recursiveSuzukiGenerators_reverse xs 0) n hn
-
-/-- The logarithm coefficients of the symmetric half step are skew Hermitian when the input
-matrices are skew Hermitian. -/
-theorem frozen_half_log_skew (xs : List (Matrix I I ℂ))
-    (hxs : ∀ A ∈ xs, Aᴴ = -A) (n : ℕ) :
-    (BCHFormal.logCoefficient
-      (SubdivisionPolynomial.wordSeries (recursiveSuzukiGenerators xs 0)) n)ᴴ =
-        -BCHFormal.logCoefficient
-          (SubdivisionPolynomial.wordSeries (recursiveSuzukiGenerators xs 0)) n :=
-  BCHFormal.symmetric_logCoefficient_skew _ (recursiveSuzukiGenerators_reverse xs 0)
-    (recursiveSuzukiGenerators_antiHermitian xs 0 hxs) n
-
-/-- For Hermitian input matrices, all logarithm coefficients of the symmetric half step formed
-after multiplication by `-Complex.I` are skew Hermitian. -/
-theorem unitary_half_log_skew (xs : List (Matrix I I ℂ))
-    (hxs : ∀ A ∈ xs, Aᴴ = A) (n : ℕ) :
-    (BCHFormal.logCoefficient (SubdivisionPolynomial.wordSeries
-      (recursiveSuzukiGenerators (xs.map (fun A => (-Complex.I) • A)) 0)) n)ᴴ =
-        -BCHFormal.logCoefficient (SubdivisionPolynomial.wordSeries
-          (recursiveSuzukiGenerators (xs.map (fun A => (-Complex.I) • A)) 0)) n := by
-  apply frozen_half_log_skew
-  intro A hA
-  obtain ⟨H, hH, rfl⟩ := List.mem_map.mp hA
-  simp [Matrix.conjTranspose_smul, hxs H hH]
 
 end Matrix
 

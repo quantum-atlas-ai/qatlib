@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Concepts.Coding.Stabilizers.StabilizerAlg.NearUniformGen.NearUniformGenerationSubgoalQuan
-public import Qatlib.Papers.ExactSimon97.MainResults.GeneralSampler
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.CosetSampler
 
 @[expose] public section
 

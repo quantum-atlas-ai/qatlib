@@ -6,6 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.CyclicCharacter
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -172,46 +173,6 @@ def Generates {n k : ℕ} (v : Fin k → BoolVec n) (V : Submodule (ZMod 2) (Boo
 def FulfillsPromise {n : ℕ} {R : Type} (ρ : BoolVec n → R)
     (H0 : Submodule (ZMod 2) (BoolVec n)) : Prop :=
   ∀ x y, ρ x = ρ y ↔ x - y ∈ H0
-
-/-- The product of cyclic groups `ZMod (m i)` indexed by `Fin n`. -/
-abbrev AbGroup (n : ℕ) (m : Fin n → ℕ) : Type := (i : Fin n) → ZMod (m i)
-
-/-- The product of standard additive character values on the coordinate products of two group
-elements. -/
-noncomputable def charPair {n : ℕ} {m : Fin n → ℕ} [hnz : ∀ i, NeZero (m i)]
-    (g h : AbGroup n m) : ℂ :=
-  ∏ i, @ZMod.stdAddChar (m i) (hnz i) (g i * h i)
-
-/-- The character pairing turns addition in its first argument into multiplication. -/
-lemma charPair_add_left {n : ℕ} {m : Fin n → ℕ} [hnz : ∀ i, NeZero (m i)]
-    (g g' h : AbGroup n m) :
-    charPair (m := m) (g + g') h = charPair (m := m) g h * charPair (m := m) g' h := by
-  simp only [charPair, Pi.add_apply, add_mul, AddChar.map_add_eq_mul,
-    Finset.prod_mul_distrib]
-
-/-- The character pairing turns addition in its second argument into multiplication. -/
-lemma charPair_add_right {n : ℕ} {m : Fin n → ℕ} [hnz : ∀ i, NeZero (m i)]
-    (g h h' : AbGroup n m) :
-    charPair (m := m) g (h + h') = charPair (m := m) g h * charPair (m := m) g h' := by
-  simp only [charPair, Pi.add_apply, mul_add, AddChar.map_add_eq_mul,
-    Finset.prod_mul_distrib]
-
-/-- Negating the second argument inverts the character pairing. -/
-lemma charPair_neg_right {n : ℕ} {m : Fin n → ℕ} [hnz : ∀ i, NeZero (m i)]
-    (g h : AbGroup n m) :
-    charPair (m := m) g (-h) = (charPair (m := m) g h)⁻¹ := by
-  simp only [charPair, Pi.neg_apply, mul_neg, AddChar.map_neg_eq_inv, Finset.prod_inv_distrib]
-
-/-- The character pairing is symmetric in its two arguments. -/
-lemma charPair_comm {n : ℕ} {m : Fin n → ℕ} [hnz : ∀ i, NeZero (m i)]
-    (g h : AbGroup n m) : charPair (m := m) g h = charPair (m := m) h g := by
-  simp only [charPair, mul_comm]
-
-/-- The normalized Fourier transform defined by summing against the character pairing. -/
-noncomputable def FG {n : ℕ} {m : Fin n → ℕ} [hnz : ∀ i, NeZero (m i)]
-    (f : AbGroup n m → ℂ) : AbGroup n m → ℂ :=
-  fun g => ((Real.sqrt (Fintype.card (AbGroup n m) : ℝ) : ℂ))⁻¹ *
-    ∑ h, charPair (m := m) g h * f h
 
 /-- The translation operator sending `f` to the function `g ↦ f (g - t)`. -/
 def tau {n : ℕ} {m : Fin n → ℕ} (t : AbGroup n m) (f : AbGroup n m → ℂ) :

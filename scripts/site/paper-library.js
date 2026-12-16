@@ -62,12 +62,12 @@ window.paperLibrary = async function (root, ui) {
       'Each domain requires Qatlib directly. References to other papers add no Lake packages. Reading metadata runs no Lean builds.',
       '各领域仓直接依赖 Qatlib，彼此之间没有 Lake 依赖。引用论文不会引入新包，浏览本站不会编译 Lean。')));
     const note = node('p', t(
-      'Choose a paper to plan its exact module build. The table links to recorded CI runs. Cache figures show fetched / requested Qatlib modules. Times cover the whole job, including checks.',
-      '打开论文可查看单个模块的构建命令。表中缓存为实际取回 / 请求的 Qatlib 模块数，用时包含检查等整项 CI 工作。'), 'mr-muted');
+      'Choose a paper to plan its exact module build. The table links to recorded CI runs. Cache figures show fetched / requested Qatlib modules. The two independent jobs can run in parallel. Lean time includes dependency setup, compilation and the axiom audit.',
+      '打开论文可查看单个模块的构建命令。缓存列给出实际取回 / 请求的 Qatlib 模块数。Metadata 和 Lean 可并行，Lean 作业时间包括取件、编译和公理审计。'), 'mr-muted');
     area.append(note);
     const table = node('table'), head = table.createTHead().insertRow(), body = table.createTBody();
     for (const text of [t('Domain','领域仓'), t('Lean / Qatlib','Lean / Qatlib'), 'Metadata',
-      t('Cache','缓存'), t('Qatlib compiled','重编主库模块'), t('CI run','整项 CI')]) head.append(node('th', text));
+      t('Cache','缓存'), t('Qatlib compiled','重编主库模块'), t('Verification','验证作业')]) head.append(node('th', text));
     for (const key of repos.filter(k => k !== core)) {
       const r = registry[key], tr = body.insertRow();
       const col = (...children) => {
@@ -86,10 +86,19 @@ window.paperLibrary = async function (root, ui) {
         tr.cells[1].append(node('small', t('Different release', '与主站版本不同'), 'pl-alert'));
       }
       const run = r.run;
+      const workflow = (file, caption) => link(caption, github(key) + '/actions/workflows/' + file);
+      const job = (id, caption) => link(caption + ' ↗', github(key) + '/actions/runs/' + id);
+      const elapsed = sec => sec < 60 ? sec + 's' : Math.floor(sec/60) + 'm ' + sec%60 + 's';
       col(run ? run.fetched + ' / ' + run.requested : '—');
       col(run ? String(run.compiled) : '—');
-      col(run ? link(Math.floor(run.duration / 60) + 'm ' + run.duration % 60 + 's ↗',
-        github(key) + '/actions/runs/' + run.job) : r.count ? '—' : t('Empty','暂无论文'));
+      const data = run?.metadataJob ? job(run.metadataJob, 'Metadata ' + elapsed(run.metadataSeconds)) :
+        workflow('verify.yml', 'Metadata ↗');
+      const lean = run ? job(run.job, 'Lean ' + elapsed(run.duration)) : workflow('lean.yml', 'Lean ↗');
+      col(data, document.createElement('br'), lean);
+      if (run?.declarations) {
+        tr.cells[5].append(node('small', t('Axioms checked for ', '公理审计覆盖 ') + number(run.declarations) +
+          t(' declarations', ' 个声明')));
+      }
     }
     area.append(table, link(t('Targeted builds and caches →','查看按模块构建和缓存指南 →'),route('getting-started.html')));
     return area;

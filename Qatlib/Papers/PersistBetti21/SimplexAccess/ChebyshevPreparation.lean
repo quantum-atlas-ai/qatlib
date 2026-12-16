@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.Linear.Spectrum.SimplicialOps.SimplexState.CoherentFiltering
-public import Qatlib.Papers.FixedPtSearch14.FixedPoint.OptimalFixedPoint
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalFixedPoint
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity

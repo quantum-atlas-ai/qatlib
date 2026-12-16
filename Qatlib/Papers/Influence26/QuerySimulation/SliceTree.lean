@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Qatlib Contributors
 -/
 module
-public import Qatlib.Papers.AADistrib26.MainResults.DecisionTreeDerandomization
+public import Qatlib.Concepts.Query.Oracles.AdaptiveQuery.ResponseTree
 public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeMvPolynomial
 public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.DistributionAA.CubeProductSliceCloseness
 import Mathlib.Tactic

@@ -3322,6 +3322,19 @@
       "NftSynth13": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "ea6004b2254c29ef160f9d84ce6e4047f27cf29f",
+      "job": "49808626141/job/153459399131",
+      "duration": 628,
+      "requested": 226,
+      "fetched": 226,
+      "compiled": 0,
+      "metadataJob": "49808625838/job/153459399560",
+      "metadataSeconds": 12,
+      "auditSeconds": 5,
+      "buildSeconds": 330,
+      "declarations": 2535
     }
   },
   "QatlibQuantumEntanglement": {
@@ -3431,6 +3444,19 @@
       "XYWitness22": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "4b8c23b9736023c8c9dc8bab399cda0ea107812b",
+      "job": "49808622950/job/153459388566",
+      "duration": 656,
+      "requested": 84,
+      "fetched": 84,
+      "compiled": 0,
+      "metadataJob": "49808623211/job/153459390109",
+      "metadataSeconds": 10,
+      "auditSeconds": 4,
+      "buildSeconds": 500,
+      "declarations": 4264
     }
   },
   "QatlibQuantumMeasurement": {
@@ -3658,6 +3684,19 @@
         "e002": "confirmed",
         "e003": "confirmed"
       }
+    },
+    "run": {
+      "head": "3d81b69fb874aec9b00e193550b455e558f4e624",
+      "job": "49808645642/job/153459464221",
+      "duration": 1428,
+      "requested": 169,
+      "fetched": 169,
+      "compiled": 0,
+      "metadataJob": "49808645634/job/153459463748",
+      "metadataSeconds": 19,
+      "auditSeconds": 5,
+      "buildSeconds": 1236,
+      "declarations": 19385
     }
   },
   "QatlibQuantumMachineLearning": {
@@ -3902,6 +3941,19 @@
       "ZXWShiftQML22": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "b7a379385040a4378521b113622cd60190dca6e5",
+      "job": "49808644731/job/153459460024",
+      "duration": 889,
+      "requested": 170,
+      "fetched": 170,
+      "compiled": 0,
+      "metadataJob": "49808645117/job/153459461728",
+      "metadataSeconds": 16,
+      "auditSeconds": 5,
+      "buildSeconds": 709,
+      "declarations": 9096
     }
   },
   "QatlibQuantumInformation": {
@@ -3995,6 +4047,19 @@
       "WYDInfoUR09": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "6d37186258a9c28bf5d15bdb51d51d901a5e46b9",
+      "job": "49808638868/job/153459442358",
+      "duration": 1168,
+      "requested": 14,
+      "fetched": 14,
+      "compiled": 0,
+      "metadataJob": "49808638848/job/153459442780",
+      "metadataSeconds": 10,
+      "auditSeconds": 6,
+      "buildSeconds": 1013,
+      "declarations": 8860
     }
   },
   "QatlibClassicalShadows": {
@@ -4049,6 +4114,19 @@
       "SketchTomo26": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "d8af2b1ef1d5d6d32b95616cd69ff9a39302180a",
+      "job": "49808623839/job/153459391779",
+      "duration": 565,
+      "requested": 112,
+      "fetched": 112,
+      "compiled": 0,
+      "metadataJob": "49808623775/job/153459391268",
+      "metadataSeconds": 16,
+      "auditSeconds": 4,
+      "buildSeconds": 416,
+      "declarations": 7092
     }
   },
   "QatlibQuantumAlgorithms": {
@@ -4071,6 +4149,19 @@
         "e001": "confirmed",
         "e002": "confirmed"
       }
+    },
+    "run": {
+      "head": "9feea2f95547c6ea323860419188da3258da996b",
+      "job": "49808624058/job/153459404047",
+      "duration": 150,
+      "requested": 25,
+      "fetched": 25,
+      "compiled": 0,
+      "metadataJob": "49808623608/job/153459392379",
+      "metadataSeconds": 10,
+      "auditSeconds": 5,
+      "buildSeconds": 27,
+      "declarations": 236
     }
   },
   "QatlibQuantumErrorCorrection": {
@@ -4092,6 +4183,19 @@
       "ConcatCss21": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "6b949cf5573e298bd0d090c12d03e22978476e87",
+      "job": "49808624409/job/153459394308",
+      "duration": 111,
+      "requested": 5,
+      "fetched": 5,
+      "compiled": 0,
+      "metadataJob": "49808624537/job/153459394391",
+      "metadataSeconds": 10,
+      "auditSeconds": 3,
+      "buildSeconds": 15,
+      "declarations": 70
     }
   },
   "QatlibQuantumSimulation": {
@@ -4109,7 +4213,20 @@
       "papers.json": "7be46ae84945a3e8dd1de5ce53d6091fd4c541ec9ce0cef0338e135bfb5c88a9",
       "reader/catalog.json": "5746951b62dff706b977021023ba3513e6850c0b2059a0ba02bc0208c6d77bc8"
     },
-    "findings": {}
+    "findings": {},
+    "run": {
+      "head": "b8fcd45d1c379ee6cd84855ea7e7418a572e09e8",
+      "job": "49808647099/job/153459469633",
+      "duration": 164,
+      "requested": 62,
+      "fetched": 62,
+      "compiled": 0,
+      "metadataJob": "49808646918/job/153459468728",
+      "metadataSeconds": 13,
+      "auditSeconds": 4,
+      "buildSeconds": 22,
+      "declarations": 100
+    }
   },
   "QatlibQuantumCommunication": {
     "en": "Communication",
@@ -4130,6 +4247,19 @@
       "CtrlTeleport04": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "1af96bded6b11a0952bc17ac6c83ade1a3ea1327",
+      "job": "49809855386/job/153463711123",
+      "duration": 69,
+      "requested": 0,
+      "fetched": 0,
+      "compiled": 0,
+      "metadataJob": "49809855401/job/153463712801",
+      "metadataSeconds": 11,
+      "auditSeconds": 2,
+      "buildSeconds": 2,
+      "declarations": 13
     }
   },
   "QatlibQuantumComputationalModels": {
@@ -4151,6 +4281,19 @@
       "CycleMix07": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "52f89463c6807c1e1444f74eae46597bb295e7b1",
+      "job": "49809854931/job/153463709841",
+      "duration": 79,
+      "requested": 0,
+      "fetched": 0,
+      "compiled": 0,
+      "metadataJob": "49809854970/job/153463710119",
+      "metadataSeconds": 10,
+      "auditSeconds": 1,
+      "buildSeconds": 3,
+      "declarations": 19
     }
   },
   "QatlibQuantumDynamics": {
@@ -4172,6 +4315,19 @@
       "NoisyTunnel22": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "aba23af8021cde9b117c62fe18988fd9abec068d",
+      "job": "49809855936/job/153463713126",
+      "duration": 114,
+      "requested": 0,
+      "fetched": 0,
+      "compiled": 0,
+      "metadataJob": "49809855882/job/153463714776",
+      "metadataSeconds": 14,
+      "auditSeconds": 4,
+      "buildSeconds": 7,
+      "declarations": 49
     }
   },
   "QatlibQuantumManyBody": {
@@ -4194,6 +4350,19 @@
         "e001": "confirmed",
         "e002": "confirmed"
       }
+    },
+    "run": {
+      "head": "b766bb263f08807206098f40710296c8114d3f91",
+      "job": "49809858433/job/153463721358",
+      "duration": 93,
+      "requested": 0,
+      "fetched": 0,
+      "compiled": 0,
+      "metadataJob": "49809857910/job/153463719709",
+      "metadataSeconds": 10,
+      "auditSeconds": 3,
+      "buildSeconds": 6,
+      "declarations": 21
     }
   },
   "QatlibQuantumOptics": {
@@ -4215,6 +4384,19 @@
       "GaussBargmann25": {
         "e001": "confirmed"
       }
+    },
+    "run": {
+      "head": "54bed42543760b2efbd747b6e66a23ec3cfcad16",
+      "job": "49809857177/job/153463717749",
+      "duration": 87,
+      "requested": 0,
+      "fetched": 0,
+      "compiled": 0,
+      "metadataJob": "49809857282/job/153463717271",
+      "metadataSeconds": 15,
+      "auditSeconds": 4,
+      "buildSeconds": 6,
+      "declarations": 57
     }
   }
 }
