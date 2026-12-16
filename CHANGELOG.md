@@ -20,6 +20,36 @@ All notable changes to **Qatlib** are documented in this file.
   tag counts releases across the month. After selecting a version run
   `lake update Qatlib`, then `lake exe get_cache --only` with a module name.
 
+## [2026-12-16.3] — Move specialist papers to domain libraries
+
+### Added
+
+* **Catalogue.** Previous paper links resolve to the domain library and its
+  tagged record, including renamed claims, findings and theorem references.
+  The catalogue preserves prior reviews and distinguishes historical sources.
+
+### Changed
+
+* **Papers.** Fourteen independent libraries take responsibility for 548
+  records, including 29 with an existing domain entry. The core catalogue
+  retains 545 matches to the Quantum Algorithm Zoo bibliography and flags
+  13 unresolved identities separately. Shared mathematics remains open to
+  contributions from any source.
+* **Build scope.** The aggregate drops 3,791 paper modules and now covers
+  10,947 leaves. Fifty-four paper modules remain at their previous paths
+  because other proofs or published evidence depend on them.
+* **Version pairing.** Qatlib and Metadata share the tag `v2026.12.12` on Lean
+  4.35.0. See the [transfer map](scripts/site/paper-transfers.json) for
+  repository and paper IDs. Select a single domain package when required.
+
+### Fixed
+
+* **Navigation.** Former core citations retain their destination across
+  libraries, including two paper IDs renamed at the destination.
+* **CI.** Bound checkout time separately from the Lean build and audit.
+  Direct downloads reuse TLS connections across signed cache archives.
+  The verifier still checks every archive against its approved digest.
+
 ## [2026-12-16.2] — Shared mathematical interfaces across paper libraries
 
 ### Added

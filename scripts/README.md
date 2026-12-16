@@ -49,3 +49,9 @@ python3 scripts/build_live_portal.py --refresh-source QatlibQuantumCircuits \
 python3 scripts/test_live_portal.py
 python3 scripts/test_refresh_paper_sources.py
 ```
+
+### 论文移交与旧链接
+
+[移交目录](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=Qatlib&group=domain)按接收仓的正式标签读取论文。旧版的目录、短链接和中英文地址会转到目标论文，并按需要转换声明、定理和勘误锚点。阅读名称相同的结果时，核对来源仓和标签。详情页的原始记录链接保留移交前的证明范围和勘误，跨库引用可直接跳到提供证明的论文。
+
+在 `scripts/site/paper-transfers.json` 记录源 Paper ID、接收仓、目标 ID、固定原件和历史记录的摘要，以及变更的锚点。移交前保留主库原有入口。移交发布时先更新接收仓标签，再更新主库配对。Pages 会检查目标记录、历史记录与勘误键，验证通过后统一切换。使用 `site-release.json` 中的 `paperTransfers` 核对已生效的移交数。

@@ -83,6 +83,7 @@ jobs:
       build: ${{ steps.select.outputs.build }}
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           clean: false
           fetch-depth: 0
@@ -174,6 +175,7 @@ jobs:
           printf 'LEAN_NUM_THREADS=%s\n' "$THREADS"
 
       - uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           clean: false
           fetch-depth: 0
@@ -617,9 +619,10 @@ jobs:
       - name: Mount the exact shared Metadata declaration exporter
         if: github.repository == 'quantum-atlas-ai/qatlib-staging' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.export_registry && steps.pin_target.outputs.target_sha == github.sha
         uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           repository: quantum-atlas-ai/qatlib-metadata
-          ref: ${{ inputs.previous_binding_sha256 && '70e4f4457af747dea3a98e1124448f4d9338e638' || 'fe4db0d75041d644bf2568fbde9dfa5c2650cdfb' }}
+          ref: ${{ inputs.previous_binding_sha256 && '70e4f4457af747dea3a98e1124448f4d9338e638' || inputs.preserve_notation && '77a13b883d7a5329a11a906976db8cecde80c339' || 'fe4db0d75041d644bf2568fbde9dfa5c2650cdfb' }}
           path: .lake/ci-metadata-registry
           sparse-checkout: |
             python
@@ -640,6 +643,7 @@ jobs:
           evidence="$RUNNER_TEMP/qatlib-verified-registry"
           venv="$RUNNER_TEMP/qatlib-registry-venv"
           expected='fe4db0d75041d644bf2568fbde9dfa5c2650cdfb'
+          if [[ "${{ inputs.preserve_notation }}" == true ]]; then expected='77a13b883d7a5329a11a906976db8cecde80c339'; fi
           if [[ -n "$PREVIOUS_BINDING_SHA256" ]]; then expected='70e4f4457af747dea3a98e1124448f4d9338e638'; fi
           test "$(git -C .lake/ci-metadata-registry rev-parse HEAD)" = "$expected"
           python3 -m venv "$venv"
@@ -674,29 +678,66 @@ jobs:
               fi
               plan="$evidence/render-batches.json"
               "$venv/bin/python" - "$evidence/modules.txt" "$plan" <<'PY_RENDER'
-          import hashlib, json, sys
+          import hashlib, json, subprocess, sys
           from pathlib import Path
           from qatlib_metadata.declarations import read_module_list
           from qatlib_metadata.navigation import source
           from qatlib_metadata.render_plan import partition
           from qatlib_metadata.store import MetadataStore
 
-          # The renderer uses historical notation hints, not historical statement
-          # text, to choose batches. The exporter still reads every current file.
+          # Compare complete Git inventories, including modules without a theorem.
+          def leaves(tree):
+              raw = subprocess.check_output(["git", "ls-tree", "-rz", tree])
+              files = {}
+              for row in raw.split(b"\0"):
+                  if not row.endswith(b".lean"):
+                      continue
+                  header, path = row.decode().split("\t", 1)
+                  mode, kind, oid = header.split()
+                  if mode != "100644" or kind != "blob":
+                      raise SystemExit("Expected regular Lean files")
+                  files["Qatlib/" + path] = oid
+              return files
+
+          def validate_cut(paths, owners, previous, current, expected):
+              if (sorted(paths) != sorted(current) or not current.keys() <= previous.keys()
+                      or any(previous[path] != oid for path, oid in current.items())
+                      or not set(owners.values()) <= previous.keys()):
+                  raise SystemExit("Notation transfer requires the exact deletion-only source tree")
+              removed = previous.keys() - current.keys()
+              if not all(path.startswith("Qatlib/Papers/") for path in removed):
+                  raise SystemExit("Only paper leaves may leave the notation plan")
+              # InfoLearnHKP21 has one shared leaf and no deleted files.
+              moved = {path.split("/")[2] for path in removed} | {"InfoLearnHKP21"}
+              shared = {p for p in current if p.startswith("Qatlib/Papers/") and p.split("/")[2] in moved}
+              inventory = {
+                  "removed": removed,
+                  "remaining_blobs": current.items(),
+                  "shared": shared,
+                  "omitted_hints": [(n, f) for n, f in owners.items() if f in removed],
+                  "remaining_hints": [(n, f) for n, f in owners.items() if f in current],
+              }
+              for label, rows in inventory.items():
+                  digest = hashlib.sha256(json.dumps(sorted(rows), separators=(",", ":")).encode()).hexdigest()
+                  if (len(rows), digest) != expected[label]:
+                      raise SystemExit(f"Unrecognized notation transfer inventory: {label}")
+
+          # v2026.12.11 notation guides grouping only. Each remaining declaration
+          # comes from the current compiled artifacts, including the 54 shared leaves.
           paths = read_module_list(Path(sys.argv[1]))
-          current = set(paths)
           hints = MetadataStore.open(Path(".lake/ci-metadata-registry")).theorems_index()
           owners = {name: source(r.get("next_module", r["module"])) for name, r in hints.items()}
-          omitted = sorted((name, f) for name, f in owners.items() if f not in current)
-          if omitted:
-              # Custody manifest in qatlib-certificates, metadata/GibbsSampl26/declarations.csv.
-              fingerprint = hashlib.sha256(json.dumps(omitted, separators=(",", ":")).encode()).hexdigest()
-              prefix = "Qatlib/Papers/GibbsSampl26/FiniteModels/"
-              if (fingerprint != "41ed8704acb76c0c889045f25f7ba43435c7167a89b3c074018711878ccb417e"
-                      or any(f.startswith(prefix) for f in current)):
-                  raise SystemExit("Unrecognized change in the historical notation inventory")
-              hints = {name: r for name, r in hints.items() if owners[name] in current}
-              print(f"Matched {len(omitted)} historical Gibbs certificate notation hints")
+          current = leaves("HEAD:Qatlib")
+          previous = leaves("c255c65d613312627702cf2ea27710edf0df469c")
+          validate_cut(paths, owners, previous, current, {
+              "removed": (3791, "42bd7e1df85d2481050cca6a5a8e0024bdd77ae990d119f11a78908913c8a2d8"),
+              "remaining_blobs": (10947, "72decd3376fd46a1cd1d92fed08099b211da346f8d6c49e3727e8cdcdcee3a30"),
+              "shared": (54, "55f4ac91f452f6c00e7b29ee741f1d7dbbadd246514cec92a284e1fd402670ee"),
+              "omitted_hints": (23205, "393310e54ff1a735be2562a8226596453359f245db531edf8e2059019e8649e3"),
+              "remaining_hints": (90236, "846bbbed032ad5a9ebb9de6c8468af92703377ec309f8e800f80a84e77a7c558"),
+          })
+          hints = {name: r for name, r in hints.items() if owners[name] in current}
+          print(f"Verified {len(paths)} current modules and {len(hints)} notation hints")
           groups = partition(paths, hints, 64)
           if sorted(f for group in groups for f in group) != sorted(paths):
               raise SystemExit("Rendering plan does not cover every current module exactly once")

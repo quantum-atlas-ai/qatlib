@@ -49,3 +49,9 @@ python3 scripts/build_live_portal.py --refresh-source QatlibQuantumCircuits \
 python3 scripts/test_live_portal.py
 python3 scripts/test_refresh_paper_sources.py
 ```
+
+### Paper transfers and historical links
+
+The [transfer directory](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?repo=Qatlib&group=domain) reads each receiving library at its published tag. Historical paper URLs retain their language and point to the corresponding claim, theorem or finding when an anchor changed. Paper pages link to the archived review and to proofs supplied by other libraries.
+
+Record transfers in `scripts/site/paper-transfers.json` by original Paper ID. Include the target library and Paper ID, source and archive digests, and any anchor changes. Keep the original routes active until the core changes. Publish receiving tags first, then the new core pair. Pages verifies target records, archives and finding keys before switching routes together. Consult `paperTransfers` in `site-release.json` for the number of active transfers.

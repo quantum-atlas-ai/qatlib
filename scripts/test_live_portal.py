@@ -14,6 +14,111 @@ from build_live_portal import read_pinned_indexes, rewrite_docgen_links, source_
 
 
 class LivePortalTests(unittest.TestCase):
+    def test_only_historical_external_coverage_with_no_local_evidence(self):
+        from build_live_portal import external_coverage
+        providers = {"Other.result": ["QatlibOther", "Other", "Other.result"]}
+        old = {"rank": "C-", "covered_by": [{"fqn": "Other.result"}]}
+        partial = {"rank": "C", "covered_by": [*old["covered_by"], {"fqn": "Here.result"}]}
+        source = {"coverage_claims": {"math": old, "resource": partial, "circuit": old, "asymptotic": old}}
+        local = {"math": {"rank": "D"}, "resource": {"rank": "D"},
+                 "circuit": {"rank": "C"}, "asymptotic": {"rank": "D", "covered_by": [{"fqn": "Here.result"}]}}
+        self.assertEqual(external_coverage(source, local, providers),
+                         {"math": {"rank": "C-", "witnesses": ["Other.result"]}})
+        self.assertEqual(external_coverage(source, local, {}), {})
+
+    def test_refresh_binds_transfer_to_committed_archive(self):
+        from build_live_portal import refresh_source, resolve_transfers
+        from unittest.mock import patch
+        name = "QatlibExample"
+        public, metadata = "1"*40, "2"*40
+        pair = dict(public_commit=public, metadata_commit=metadata, lean_toolchain="tc", package={"version":"1"})
+        url = "https://github.com/quantum-atlas-ai/qatlib.git"
+        old = b'{"id":"Before"}'
+        digest = hashlib.sha256(old).hexdigest()
+        table = {"Before": dict(repository=name, paper="After", claims=["c001"], supplemental_results=[],
+                                errata=["e001"], source_sha256="a"*64, archive_sha256=digest)}
+        with tempfile.TemporaryDirectory() as folder, patch("build_live_portal.transfer_table",return_value=table):
+            repo = Path(folder)
+            registry = repo/"registry.json"
+            registry.write_text(json.dumps({name:dict(en="Example",zh="示例")}))
+            def git(*args):
+                return subprocess.check_output(["git","-C",repo,*args],text=True).strip()
+            def save(path, obj):
+                file = repo/path
+                file.parent.mkdir(exist_ok=True,parents=True)
+                file.write_text(json.dumps(obj))
+            def commit():
+                git("add","metadata","workflow","lean-toolchain","lakefile.toml","lake-manifest.json")
+                git("-c","user.name=Tester","-c","user.email=test@example.org","commit","-qm","data")
+                return git("rev-parse","HEAD")
+            git("init","-q")
+            (repo/"lean-toolchain").write_text("tc")
+            (repo/"lakefile.toml").write_text(f'name = "{name}"\n[[require]]\nname = "Qatlib"\ngit = "{url}"\nrev = "{public}"')
+            save("lake-manifest.json",dict(name=name,packages=[dict(inherited=False,url=url,rev=public,name="Qatlib")]))
+            save("workflow/baseline.json",dict(qatlib=public,reference_metadata=dict(
+                commit=metadata, tag="v1",repository="quantum-atlas-ai/qatlib-metadata")))
+            save("metadata/papers.json",{"After":dict(theorems=1)})
+            save("metadata/reader/catalog.json",dict(schema_version=4,papers=[dict(id="After")]))
+            save("metadata/reader/papers/After.json",dict(id="After"))
+            save("metadata/papers/After.json",dict(id="After", source={"sha256":"a"*64},
+                 claims=[{"id":"c001"}],supplemental_results=[],theorem_bindings=[],
+                 errata=[dict(id="e001",assessment={"status":"documented"})]))
+            archive = repo/"workflow/qatlib-transfer/v2026.12.10/papers/Before.json"
+            archive.parent.mkdir(parents=True)
+            archive.write_bytes(old)
+            code = commit()
+            save("metadata/manifest.json",dict(schema_version=4,libraries=[
+                dict(namespace=name,commit=code,repository="quantum-atlas-ai/"+name,lean_toolchain="tc")]))
+            refresh_source(name,repo,pair,registry,tag="v2026.12.1",revision=commit())
+            candidate = registry.read_bytes()
+            self.assertEqual(resolve_transfers(json.loads(candidate), [], table)["Before"]["paper"], "After")
+            archive.write_bytes(old+b" ")
+            with self.assertRaisesRegex(ValueError, "original record"):
+                refresh_source(name,repo,pair,registry,tag="v2026.12.2",revision=commit())
+            self.assertEqual(registry.read_bytes(),candidate)
+
+    def test_transfer_plan_has_one_destination_per_historical_record(self):
+        from build_live_portal import transfer_table, incoming_transfers, transfer_receipt, resolve_transfers, SOURCE_INDEX
+        plan = transfer_table()
+        sources = json.loads(SOURCE_INDEX.read_bytes())
+        self.assertTrue(plan)
+        self.assertEqual(resolve_transfers(sources, plan, plan), {})
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            resolve_transfers(sources, [next(iter(plan))], plan)
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            resolve_transfers({"Qatlib": sources["Qatlib"]}, [], plan)
+        for repo in {x["repository"] for x in plan.values()}:
+            row = sources[repo]
+            row["tag"] = "v2026.12.2"
+            incoming = incoming_transfers(repo, plan)
+            row["transfer_receipt"] = transfer_receipt(row, incoming)
+            for key, t in incoming.items():
+                aliases = t.get("anchors", {})
+                row["findings"][t["paper"]] = {aliases.get(e,e): "documented" for e in t["errata"]}
+        routes = resolve_transfers(sources, [], plan)
+        self.assertEqual(routes.keys(), plan.keys())
+        missing = next(t for t in plan.values() if t["errata"])
+        record = sources[missing["repository"]]
+        del record["findings"][missing["paper"]]
+        with self.assertRaisesRegex(ValueError, "finding"):
+            resolve_transfers(sources, [], plan)
+        record["revision"] = "0"*40
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            resolve_transfers(sources, [], plan)
+
+    def test_transfer_requires_original_edition_and_all_renumbered_evidence(self):
+        from build_live_portal import check_received
+        target = dict(paper="New", source_sha256="a"*64, claims=["c001"], errata=["e001"],
+                      supplemental_results=["s001"], anchors={"c001":"c009", "e001":"e002", "Old.f":"New.f"})
+        paper = dict(id="New", source={"sha256":"a"*64}, claims=[{"id":"c009"}], errata=[{"id":"e002"}],
+                     supplemental_results=[{"id":"s001"}], theorem_bindings=[{"fqn":"New.f"}])
+        check_received("Old", target, paper)
+        for field in ("claims","errata","supplemental_results","theorem_bindings"):
+            with self.assertRaises(ValueError):
+                check_received("Old", target, dict(paper, **{field: []}))
+        with self.assertRaisesRegex(ValueError, "identity"):
+            check_received("Old", target, dict(paper, source={"sha256":"b"*64}))
+
     def test_home_topics_use_metadata_layer_and_source_release(self):
         from build_live_portal import home_branches
         units = {"U": {"level": "Foundations", "topic": "Information.Channels"},
@@ -194,6 +299,31 @@ class LivePortalTests(unittest.TestCase):
 class CoverageBrowserTests(unittest.TestCase):
     """Run the live reader offline with different key orders in the two projections."""
 
+    def test_historical_paper_routes_preserve_locale_and_translate_anchors(self):
+        from build_live_portal import transferred_page
+        from playwright.sync_api import sync_playwright
+        row = {"repository":"QatlibExample","paper":"New",
+               "anchors":{"e001":"e003","A.f":"B.f"},
+               "providers":{"Third.f":["Qatlib","Provider","Third.f"]}}
+        def serve(route):
+            url = urlsplit(route.request.url)
+            suffix = url.path.split("/papers/")[-1]
+            if suffix in ("Old/", "Old.html"):
+                return route.fulfill(content_type="text/html",body=transferred_page("Old",row,2 if suffix=="Old/" else 1))
+            route.fulfill(body="<html>OK</html>",content_type="text/html")
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE"))
+            page = browser.new_page()
+            page.route("https://example.test/**",serve)
+            for language in ("", "en/"):
+                base = "https://example.test/qatlib/"+language
+                for old, new in (("e001","e003"),("A.f","B.f"),("c017","c017")):
+                    page.goto(base+"papers/Old/#"+old)
+                    page.wait_for_url(base+"paper.html?repo=QatlibExample&id=New#"+new,timeout=4000)
+                page.goto(base+"papers/Old.html#Third.f")
+                page.wait_for_url(base+"papers/Provider/#Third.f",timeout=4000)
+            browser.close()
+
     def test_independent_paper_libraries(self):
         from playwright.sync_api import sync_playwright
         assets = Path(__file__).parent / "site"
@@ -274,6 +404,29 @@ class CoverageBrowserTests(unittest.TestCase):
                           page.locator("#errata+div a").first.get_attribute("href"))
             self.assertIn("/qatlib/blob/c/",page.locator(".pl-commands a").last.get_attribute("href"))
             self.assertIn("lake build +Qatlib.Papers.P.Result",page.locator(".pl-commands pre").inner_text())
+            core["transfers"] = {"Old": {"repository":"QatlibExample", "paper":"P", "anchors":{"e002":"e001"}}}
+            core["groups"]["domain"] = []
+            data["papers/P.json"]["relations"] = [
+                dict(kind="cites", target="external:quantum-atlas-ai/Qatlib/P"),
+                dict(kind="cites", target="Old:e002"),
+            ]
+            open_route("papers.html?repo=Qatlib&group=domain&q=Old")
+            self.assertEqual(page.locator("[data-reader-item]").count(),1)
+            open_route("paper.html?repo=QatlibExample&id=P")
+            refs=page.locator("#relations+ul a").evaluate_all("xs=>xs.map(x=>x.href)")
+            self.assertTrue(refs[0].endswith("papers/P/"))
+            self.assertTrue(refs[1].endswith("paper.html?repo=QatlibExample&id=P#e001"))
+            module = "QatlibExample.Papers.P.Result"
+            data["papers.json"]["P"]["modules"] = ["Qatlib.Papers.P.Shared",module]
+            data["reader/papers/P.json"]["theorems"] = [dict(fqn="P.f", module=module, statement="Example")]
+            page.goto("about:blank")
+            open_route("paper.html?repo=QatlibExample&id=P#module-Qatlib.Papers.Old.Result")
+            self.assertEqual(page.locator(".pl-commands select").input_value(), module)
+            self.assertTrue(page.url.endswith("#module-"+module))
+            page.goto("about:blank")
+            open_route("paper.html?repo=QatlibExample&id=P#module-Qatlib.Papers.P.Shared")
+            self.assertEqual(page.locator(".pl-commands select").input_value(),"Qatlib.Papers.P.Shared")
+            self.assertTrue(page.url.endswith("#build"))
             open_route("papers.html?tab=build")
             self.assertFalse(requests)
             open_route("papers.html?repo=QatlibEmpty")

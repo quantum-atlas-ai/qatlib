@@ -25,6 +25,113 @@ SOURCE_INDEX = site.SITE_ASSETS / "paper-sources.json"
 ASSESSMENTS = {"confirmed", "documented", "no_defect"}
 
 
+def transfer_table():
+    """Historical core identities, with aliases only where a destination key changed."""
+    rows = json.loads((site.SITE_ASSETS / "paper-transfers.json").read_bytes())
+    targets = set()
+    for key, target in rows.items():
+        name, paper = target["repository"], target["paper"]
+        if (not re.fullmatch("Qatlib[A-Za-z]+", name)
+                or not all(re.fullmatch("[A-Za-z0-9_]+", k) for k in (key, paper))
+                or any(not re.fullmatch("[0-9a-f]{64}", target[k]) for k in ("source_sha256", "archive_sha256"))
+                or (name, paper) in targets):
+            raise ValueError(f"Invalid or duplicate paper destination for {key}")
+        for provider, owner, _ in target.get("providers", {}).values():
+            if not re.fullmatch("Qatlib[A-Za-z]*", provider) or not re.fullmatch("[A-Za-z0-9_]+", owner):
+                raise ValueError(f"Invalid theorem provider for {key}")
+        targets.add((name, paper))
+    return rows
+
+
+def incoming_transfers(name, rows):
+    return {k: t for k, t in rows.items() if t["repository"] == name}
+
+
+def transfer_receipt(row, incoming):
+    """Attach the review to one tag, one commit and one exact transfer plan."""
+    data = [row.get("tag"), row["revision"], incoming, row.get("external_coverage", {})]
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def external_coverage(original, current, providers):
+    """Show a historical grade only when every old witness lives in a different repository."""
+    evidence = {}
+    for dim, record in original.get("coverage_claims", {}).items():
+        local = current.get(dim, {})
+        links = list(dict.fromkeys(r["fqn"] for r in record.get("covered_by", [])))
+        if (local.get("rank") == "D" and not local.get("covered_by")
+                and record["rank"] in {"C", "C-"} and links and all(f in providers for f in links)):
+            evidence[dim] = {"rank": record["rank"], "witnesses": links}
+    return evidence
+
+
+def check_received(key, target, paper):
+    """Require the original edition and all public claim, supplement and erratum anchors."""
+    if paper["id"] != target["paper"] or paper["source"]["sha256"] != target["source_sha256"]:
+        raise ValueError(f"Paper identity changed while receiving {key}")
+    aliases = target.get("anchors", {})
+    for field in ("claims", "supplemental_results", "errata"):
+        keys = {item["id"] for item in paper[field]}
+        expected = [aliases.get(old, old) for old in target[field]]
+        if len(set(expected)) != len(expected) or set(expected) - keys:
+            raise ValueError(f"Missing or ambiguous {field} while receiving {key}")
+    anchors = {item["id"] for field in ("claims", "supplemental_results", "errata") for item in paper[field]}
+    anchors.update(b["fqn"] for b in paper["theorem_bindings"])
+    anchors.update(b["fqn"] for e in paper["errata"] for b in e.get("lean_evidence", []))
+    if set(aliases.values()) - anchors:
+        raise ValueError(f"Unresolved alias while receiving {key}")
+
+
+def resolve_transfers(sources, current, table):
+    """Activate routes only after the core cutover and independently validated target tags."""
+    departed = table.keys() - set(current)
+    if not departed:
+        return {}
+    if len(departed) != len(table):
+        raise ValueError("Incomplete paper cutover between core and domain libraries")
+    for name in sorted({t["repository"] for t in table.values()}):
+        row = sources.get(name)
+        if (not row or not row.get("tag")
+                or row.get("transfer_receipt") != transfer_receipt(row, incoming_transfers(name, table))):
+            raise ValueError(f"Missing verified paper transfer receipt for {name}")
+    result = {}
+    for key, target in table.items():
+        row = sources[target["repository"]]
+        aliases = target.get("anchors", {})
+        findings = row["findings"].get(target["paper"], {})
+        if any(aliases.get(e, e) not in findings for e in target["errata"]):
+            raise ValueError(f"Unresolved transferred finding for {key}")
+        result[key] = {k: target[k] for k in ("repository", "paper", "anchors", "archived", "providers") if k in target}
+    return result
+
+
+def transferred_page(key, target, depth):
+    """Keep short URLs, language and deep links at every historic paper route."""
+    params = f'repo={target["repository"]}&id={target["paper"]}'
+    href = html.escape("../" * depth + "paper.html?" + params, quote=True)
+    aliases = html.escape(json.dumps(target.get("anchors", {}), ensure_ascii=False), quote=True)
+    providers = {}
+    for fqn, (name, paper, anchor) in target.get("providers", {}).items():
+        path = f"papers/{paper}/" if name == "Qatlib" else f"paper.html?repo={name}&id={paper}"
+        providers[fqn] = "../" * depth + path + "#" + quote(anchor, safe="")
+    providers = html.escape(json.dumps(providers, ensure_ascii=False), quote=True)
+    return f'''<!doctype html><meta charset="utf-8">
+<link rel="canonical" href="{href}">
+<noscript><meta http-equiv="refresh" content="0;url={href}"></noscript>
+<a href="{href}" data-anchors="{aliases}" data-providers="{providers}">{html.escape(key)}</a>
+<script>
+const link = document.querySelector('a');
+const dest = new URL(link.href);
+const aliases = JSON.parse(link.dataset.anchors);
+const providers = JSON.parse(link.dataset.providers);
+let anchor = location.hash.slice(1);
+try {{ anchor = decodeURIComponent(anchor); }} catch {{}}
+dest.hash = encodeURIComponent(Object.hasOwn(aliases, anchor) ? aliases[anchor] : anchor);
+location.replace(Object.hasOwn(providers, anchor) ? providers[anchor] : dest.href);
+</script>
+'''
+
+
 def check_finding_keys(previous, current):
     """Require an explicit review of removals, including whole retired records."""
     for key, entries in previous.items():
@@ -107,6 +214,8 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
 
     paths = set(git("ls-tree", "-r", "--name-only", rev, "--", "metadata").decode().splitlines())
     findings = {}
+    transfers = transfer_table()
+    incoming = incoming_transfers(name, transfers)
     if core:
         classified = json.loads((site.SITE_ASSETS / "paper-classification.json").read_bytes())
         row["groups"] = {key: [] for key in ("zoo", "domain", "review")}
@@ -116,6 +225,9 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
         papers = read_json("metadata/papers.json")
         catalog = read_json("metadata/reader/catalog.json")
         keys = set(papers)
+        receiving = {target["paper"]: key for key, target in incoming.items()}
+        verify_incoming = bool(receiving) and receiving.keys() <= keys
+        current_coverage = {}
         if (catalog["schema_version"] != 4 or len(catalog["papers"]) != len(keys)
                 or {item["id"] for item in catalog["papers"]} != keys
                 or any({key for key in paths if key.startswith(prefix)} !=
@@ -143,6 +255,11 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
                 if key not in keys or member.name != f"metadata/papers/{key}.json":
                     raise ValueError("Paper identity mismatch")
                 seen.add(key)
+                if verify_incoming and key in receiving:
+                    old_id = receiving[key]
+                    check_received(old_id, incoming[old_id], paper)
+                    if incoming[old_id].get("providers"):
+                        current_coverage[old_id] = paper["coverage_claims"]
                 if core:
                     group, digest = classified.get(key, ("review", None))
                     category = group if digest == paper["source"]["sha256"] else "review"
@@ -154,17 +271,38 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
                     findings[key] = entries
             if seen != keys:
                 raise ValueError("Incomplete Paper archive")
+        if verify_incoming:
+            base = "workflow/qatlib-transfer/v2026.12.10/papers/"
+            archive = git("archive", rev, base)
+            with tarfile.open(fileobj=io.BytesIO(archive)) as files:
+                for key, target in incoming.items():
+                    path = f"{base}{key}.json"
+                    entry = files.getmember(path)
+                    raw = files.extractfile(entry).read() if entry.isfile() else None
+                    if not raw or hashlib.sha256(raw).hexdigest() != target["archive_sha256"]:
+                        raise ValueError(f"Missing original record for {key}")
+                    if key in current_coverage:
+                        evidence = external_coverage(json.loads(raw), current_coverage[key], target["providers"])
+                        if evidence:
+                            row.setdefault("external_coverage", {})[key] = evidence
+            row["transfer_receipt"] = transfer_receipt(row, incoming)
+    previous = dict(old.get("findings") or {})
     if core:
+        # Only a recorded handover may relinquish a finding. Destination tags are
+        # checked together in resolve_transfers before publication.
+        for key in transfers.keys() - keys:
+            if not set(previous.get(key, {})) - set(transfers[key]["errata"]):
+                previous.pop(key, None)
         for ids in row["groups"].values():
             ids.sort()
-    check_finding_keys(old.get("findings") or {}, findings)
+    check_finding_keys(previous, findings)
     row["findings"] = dict(sorted(findings.items()))
     sources[name] = row
     registry.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n")
     return name, rev, row["count"], len(findings)
 
 
-def publish_sources(pairing, count, assets):
+def publish_sources(pairing, count, assets, papers=None):
     """Version navigation alongside the portal. A new core pair never inherits stale findings."""
     sources = json.loads(SOURCE_INDEX.read_text())
     core = sources["Qatlib"]
@@ -184,6 +322,12 @@ def publish_sources(pairing, count, assets):
                 or any(not re.fullmatch("[0-9a-f]{40}", row[k])
                        for k in ("revision", "code", "qatlib", "reference"))):
             raise ValueError("Invalid paper source")
+    if papers is not None:
+        routes = resolve_transfers(sources, papers, transfer_table())
+        if routes:
+            core["transfers"] = routes
+        else:
+            core.pop("transfers", None)
     raw = json.dumps(sources, ensure_ascii=False, separators=(",", ":")).encode()
     filename = "paper-sources-" + hashlib.sha256(raw).hexdigest()[:16] + ".json"
     (assets / filename).write_bytes(raw)
@@ -389,8 +533,9 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     theorem_count=index["theorems.json"].get("count",len(index["theorems.json"]))
     if output.exists():raise FileExistsError(f"Expected new output directory: {output}")
     assets=output/"assets";assets.mkdir(parents=True)
-    navigation = publish_sources(pairing, len(papers), assets)
+    navigation = publish_sources(pairing, len(papers), assets, papers)
     published = json.loads((output/navigation).read_text(encoding="utf-8"))
+    transfers = published["Qatlib"].get("transfers", {})
     (output/".nojekyll").write_text("")
     for name,data in (("style.css",site.SITE_CSS),("theme-init.js",site.THEME_INIT_JS),("site.js",site.SITE_JS)):
         (assets/name).write_text(data,encoding="utf-8")
@@ -422,7 +567,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
             attrs={"id":"main-content","class":"metadata-reader","data-live-reader":live_kind,"data-reader-id":ident,
                    "data-metadata-base":base,"data-locale-root":pref+locale or "./",
                    "data-public-commit":revision,"data-source-base":f"https://github.com/{source_repository}/blob/{revision}/"}
-            if live_kind in ("papers", "paper", "domain-paper"):
+            if live_kind in ("papers", "paper", "domain-paper") or (live_kind == "unit" and transfers):
                 attrs.update({"data-paper-sources": pref + navigation,
                               "data-core-metadata": pairing["metadata_commit"],
                               "data-metadata-repository": metadata_repository})
@@ -434,7 +579,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
         doc=rewrite_docgen_links(doc,prefix=pref,locale=locale,repository=source_repository,revision=revision)
         if live_kind:
             doc=doc.replace("</head>",f'<link rel="stylesheet" href="{pref}assets/metadata-reader.css"></head>').replace("</body>",f'<script src="{pref}assets/metadata-live-reader.js" defer></script></body>')
-        if live_kind in ("papers", "paper", "domain-paper"):
+        if live_kind in ("papers", "paper", "domain-paper") or (live_kind == "unit" and transfers):
             doc = doc.replace("</head>", f'<link rel="stylesheet" href="{pref}assets/paper-library.css"></head>')
             marker = f'<script src="{pref}assets/metadata-live-reader.js"'
             doc = doc.replace(marker, f'<script src="{pref}assets/paper-library.js" defer></script>' + marker)
@@ -471,6 +616,11 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
             for key,row in sorted(papers.items()):
                 page(lang,f"papers/{key}/index.html","Paper · "+row["title"],"",live_kind="paper",ident=key)
                 redirect(output/loc/f"papers/{key}.html",key+"/")
+            for key, destination in sorted(transfers.items()):
+                for name, depth in ((key+"/index.html", 2), (key+".html", 1)):
+                    alias = output / loc / "papers" / name
+                    alias.parent.mkdir(parents=True, exist_ok=True)
+                    alias.write_text(transferred_page(key, destination, depth), encoding="utf-8")
             for key,row in sorted(units.items()):
                 level=row["level"]
                 page(lang,f"units/{level}/{key}/index.html","Unit · "+row["title"],"",live_kind="unit",ident=key)
@@ -481,7 +631,12 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     # Old locale aliases and API root preserve useful routes without publishing DocGen.
     for p in (output/"en").rglob("*.html"):
         rel=p.relative_to(output/"en");alias=output/"zh"/rel
-        redirect(alias, "../"*len(rel.parts)+rel.as_posix())
+        old = rel.parts[1].removesuffix(".html") if rel.parts[0]=="papers" else ""
+        if old in transfers:
+            alias.parent.mkdir(parents=True, exist_ok=True)
+            alias.write_text(transferred_page(old, transfers[old], len(rel.parts)), encoding="utf-8")
+        else:
+            redirect(alias, "../"*len(rel.parts)+rel.as_posix())
     redirect(output/"docs/index.html",f"https://github.com/{source_repository}/tree/{revision}/Qatlib")
     # A legacy deep API URL falls back to the corresponding source file, not a missing DocGen page.
     (output/"404.html").write_text(r'''<!doctype html><meta charset="utf-8"><title>Qatlib</title><p>Page moved. <a href="./">Open Qatlib</a>.</p><script>const m=location.pathname.match(/\/docs\/(Qatlib\/.*?)\.html$/);if(m)location.replace('''+json.dumps(f"https://github.com/{source_repository}/blob/{revision}/")+'''+m[1]+'.lean');</script>''')
@@ -490,11 +645,12 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     for p in pages:digest.update(p.relative_to(output).as_posix().encode()+b"\0"+hashlib.sha256(p.read_bytes()).digest())
     release={"revision":revision,"portal_revision":portal_revision,"toolchain":toolchain,"metadata":{"tag":metadata_tag,"revision":pairing["metadata_commit"],"sha256":pairing["tree_sha256"],"base":base},"metadataV4":{"papers":len(papers),"units":len(units),"theorems":theorem_count},"readerHtml":{"pages":len(pages),"sha256":digest.hexdigest()},"mode":"live-metadata","api":None}
     release["paperSources"] = navigation
+    release["paperTransfers"] = len(transfers)
     (output/"site-release.json").write_text(json.dumps(release,indent=2)+"\n")
     if check:
         for lang,info in site.LOCALES.items():
             root=output/info["prefix"]
-            assert {p.parent.name for p in (root/"papers").glob("*/index.html")}==set(papers)
+            assert {p.parent.name for p in (root/"papers").glob("*/index.html")}==set(papers) | set(transfers)
             assert {p.parent.name for p in (root/"units").glob("*/*/index.html")}==set(units)
         assert not (output/"metadata-v4").exists()
         assert len(list((output/"docs").rglob("*.html")))==1

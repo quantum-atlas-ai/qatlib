@@ -100,6 +100,49 @@ class PublicReceiptTest(unittest.TestCase):
                 self.verify(allow_download=True)
         self.assertFalse(source.exists())
 
+    def test_reuses_tls_but_still_checks_every_archive(self):
+        class Response(io.BytesIO):
+            status = 200
+
+        payload = {"module_evidence": [
+            {"archive": f"{n:016x}.ltar", "archive_sha256": hashlib.sha256(raw).hexdigest()}
+            for n, raw in enumerate([b"one",b"two",b"three"])]}
+        folder = self.fixture.root/"cold"
+        with patch.object(p,"use_direct_connections",return_value=True), \
+             patch.object(p.http.client,"HTTPSConnection") as factory:
+            connection = factory.return_value
+            connection.getresponse.side_effect = [Response(b"one"),Response(b"two"),Response(b"corrupt")]
+            with self.assertRaisesRegex(ValueError,"signed SHA256"):
+                p.fetch_missing_archives(payload,folder,workers=1)
+            factory.assert_called_once()
+            self.assertEqual(connection.request.call_count,3)
+            self.assertEqual(len(list(folder.iterdir())),2)
+            self.assertFalse((folder/"0000000000000002.ltar").exists())
+            connection.close.assert_called()
+
+    def test_uses_standard_opener_for_configured_proxy(self):
+        with patch.object(p.urllib.request,"getproxies",return_value={"https":"http://proxy.invalid"}), \
+             patch.object(p.urllib.request,"proxy_bypass",return_value=False):
+            self.assertFalse(p.use_direct_connections())
+
+    def test_persistent_connection_rejects_redirects_and_closes_on_error(self):
+        class Redirect(io.BytesIO):
+            status, reason, headers = 302, "Found", {"Location":"https://other.invalid"}
+
+        with patch.object(p.http.client, "HTTPSConnection") as factory, p.ArchiveConnections() as connections:
+            connection = factory.return_value
+            connection.getresponse.return_value = Redirect(b"")
+            with self.assertRaises(p.urllib.error.HTTPError) as raised:
+                with connections.open(p.urllib.request.Request(p.ARTIFACT_BASE+"/abc.art"),timeout=30):
+                    self.fail("followed an archive redirect")
+            self.assertEqual(raised.exception.code,302)
+            connection.close.assert_called()
+            connection.request.assert_called_once()
+            with self.assertRaisesRegex(ValueError,"origin"):
+                with connections.open(p.urllib.request.Request("https://other.invalid"),timeout=30):
+                    self.fail("unexpected origin")
+            connection.request.assert_called_once()
+
     def test_workflow_keeps_every_gate_on_receipt_miss(self):
         workflow = (Path(__file__).resolve().parents[1]/".github/workflows/build.yml").read_text()
         def step(name):
