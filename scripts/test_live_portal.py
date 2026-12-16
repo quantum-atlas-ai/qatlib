@@ -367,13 +367,14 @@ class CoverageBrowserTests(unittest.TestCase):
                              source=dict(locator="p. 12",evidence_urls=["https://example.test/"]))]),
             "reader/papers/P.json": {"id":"P","theorems":[]}
         })
+        language = "en"
         requests = []
         def serve(route):
             url = urlsplit(route.request.url)
             if url.path in ("/papers.html","/paper.html"):
                 kind = "papers" if url.path == "/papers.html" else "domain-paper"
                 return route.fulfill(content_type="text/html", body=(
-                    f'<html lang="en"><main data-live-reader="{kind}" data-locale-root="./" '
+                    f'<html lang="{language}"><main data-live-reader="{kind}" data-locale-root="./" '
                     'data-paper-sources="/nav.json" data-metadata-base="https://example.test/metadata/" '
                     'data-core-metadata="m" data-public-commit="c"></main></html>'))
             if url.path == "/nav.json":
@@ -396,6 +397,24 @@ class CoverageBrowserTests(unittest.TestCase):
             self.assertEqual(page.locator(".pl-alert p").count(),1)
             self.assertFalse(page.locator(".pl-row h3 b").count())
             self.assertEqual(len(requests),6)
+            badge = page.locator(".pl-row .pl-confirmed")
+            self.assertEqual(badge.all_text_contents(), ["Confirmed 1"])
+            language = "zh-CN"
+            page.set_viewport_size({"width": 390, "height": 844})
+            open_route("papers.html?repo=QatlibExample")
+            self.assertEqual(badge.all_text_contents(), ["已确认 1 论文勘误"])
+            domain["findings"]["P"].update(e002="confirmed", e003="documented", e004="no_defect")
+            open_route("papers.html?repo=QatlibExample&tab=errata")
+            self.assertEqual(badge.all_text_contents(), ["已确认 2 论文勘误"])
+            self.assertIn("已确认 2 论文勘误", page.locator(".pl-status").inner_text())
+            self.assertEqual(page.locator(".pl-row .pl-documented").inner_text(), "仅记录 1")
+            self.assertEqual(page.locator(".pl-row .pl-no_defect").inner_text(), "核查无误 1")
+            self.assertEqual(page.locator('option[value="confirmed"]').inner_text(), "已确认")
+            domain["findings"]["P"] = {"e001":"confirmed"}
+            open_route("papers.html?repo=Qatlib")
+            self.assertFalse(badge.count())
+            page.set_viewport_size({"width": 1280, "height": 900})
+            language = "en"
             open_route("papers.html?repo=Qatlib&group=zoo")
             self.assertEqual(page.locator("[data-reader-item=P]").count(), 1)
             self.assertIn("group=zoo", page.locator(".pl-tabs a[href*='errata']").get_attribute("href"))

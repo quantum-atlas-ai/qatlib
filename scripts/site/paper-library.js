@@ -55,6 +55,10 @@ window.paperLibrary = async function (root, ui) {
   const statuses = {
     confirmed:t('Confirmed','已确认'), documented:t('Documented','仅记录'), no_defect:t('No defect','核查无误')
   };
+  function findingCount(code, count) {
+    const value = statuses[code]+' '+number(count);
+    return zh && code === 'confirmed' ? value+' 论文勘误' : value;
+  }
   const setLanguageLinks = () => {
     for (const a of document.querySelectorAll('.lang-options a')) {
       const dest = new URL(a.href);
@@ -362,9 +366,9 @@ window.paperLibrary = async function (root, ui) {
         badges.append(pair);
       }
       bottom.append(badges,node('span', p.theorems+t(' theorems',' 条定理')));
-      for (const [code,text] of Object.entries(statuses)) {
+      for (const code of Object.keys(statuses)) {
         const n = issues.filter(s=>s===code).length;
-        if (n) bottom.append(node('span', text+' '+n,'pl-finding pl-'+code));
+        if (n) bottom.append(node('span', findingCount(code,n),'pl-finding pl-'+code));
       }
       a.append(bottom);
       return a;
@@ -414,7 +418,7 @@ window.paperLibrary = async function (root, ui) {
       let note = number(matches.length) + t(' records',' 条记录');
       if (findings) {
         const values = matches.flatMap(r=>r.issues);
-        note += '   ·   ' + Object.entries(statuses).map(([k,v])=>v+' '+number(values.filter(s=>s===k).length)).join('   /   ');
+        note += '   ·   ' + Object.keys(statuses).map(k=>findingCount(k,values.filter(s=>s===k).length)).join('   /   ');
       } else note += t('   ·   Counted separately per library','   ·   同篇跨仓分别计数');
       if (remaining) note += t('   ·   Loading…','   ·   正在读取…');
       status.textContent = note;
