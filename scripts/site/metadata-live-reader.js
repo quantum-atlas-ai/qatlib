@@ -7,6 +7,7 @@
   const locale = new URL(root.dataset.localeRoot, document.baseURI);
   const sourceBase = root.dataset.sourceBase;
   const domain = root.dataset.liveReader === 'domain-paper';
+  let objects;
   let library, owner = 'Qatlib';
   const kind = root.dataset.liveReader, id = domain ? new URLSearchParams(location.search).get('id') : root.dataset.readerId;
   const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
@@ -208,6 +209,15 @@
     }
     return grades;
   }
+  function objectSection(scope) {
+    if(!objects)return;
+    const heading=h(t('Definitions','定义'),'definitions');
+    const count=node('span','…','qo-total');
+    heading.append(count);
+    const holder=node('div',null,'qo-objects');
+    root.append(heading,holder);
+    objects.mount(scope+'/'+id,holder,count);
+  }
   function theoremCard(row, owner) {
     const details=node('details',null,'mr-item mr-theorem');
     details.id=row.fqn;details.dataset.theoremFqn=row.fqn;
@@ -235,6 +245,7 @@
       target.append(actions);
       if(note.length>280){const full=node('div',null,'mr-theorem-note');full.append(node('strong','Full Note: '),document.createTextNode(note));target.append(full);}
       const pre=node('pre',null,'mr-statement');pre.append(node('code',row.statement));target.append(pre);
+      objects?.theorem(row.fqn,target);
     });
     return details;
   }
@@ -515,6 +526,7 @@
     search.oninput=domain.onchange=render;
     level.onchange=()=>{selected='';render();};
     results.append(filters);
+    if (objects) results.append(objects.lookup());
     if (root.dataset.theoremDigest) results.append(exactLookup(units));
     results.append(status,cards);
     layout.append(sidebar,results);
@@ -746,6 +758,7 @@
       root.append(archived);
     }
     findingsSection(p,keys);
+    objectSection('paper');
     root.append(h(t('Theorems','定理'),'theorems'));
     if (library) {
       const title=node('h3',t('Build a module','按模块编译'));
@@ -761,7 +774,7 @@
       root.append(refs);
     }
     root.append(theoremList(rows,id),h(t('Relations','关联'),'relations'),relations(p.relations,papers,units,keys));
-    sectionLayout({overview:t('Overview','概览'),coverage:t('Coverage','四维评分'),claims:t('Claims','Claims · 原文声明'),supplemental:t('Supplemental results','Supp Results · 补充结果'),errata:t('Findings','论文勘误'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
+    sectionLayout({overview:t('Overview','概览'),coverage:t('Coverage','四维评分'),claims:t('Claims','Claims · 原文声明'),supplemental:t('Supplemental results','Supp Results · 补充结果'),errata:t('Findings','论文勘误'),definitions:t('Definitions','定义'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
   }
   async function unitPage(papers,units,domainData) {
     const idx=units[id];if(!idx)throw Error('Unknown Unit '+id);
@@ -772,7 +785,9 @@
     path.prepend(link(t('Module tree','模块树'),route('units.html')));
     path.append(node('code',id));
     root.replaceChildren(path,node('h1',u.title),node('p',u.summary||''),node('p',u.domains.map(d=>(domainData.domains||[]).find(x=>x.id===d)?.title||d).join(' · '),'mr-muted'));
-    root.append(stats([[u.modules.length,t('Modules','模块')],[rows.length,t('Theorems','定理')],[u.domains.length,t('Domains','领域')],[related.length,t('Related papers','关联论文')]]),h(t('Related papers','关联论文'),'related-papers'),lines(related.filter(k=>papers[k]).map(k=>link(papers[k].title,paperRoute(k)))),h(t('Modules','模块'),'modules'));
+    root.append(stats([[u.modules.length,t('Modules','模块')],[rows.length,t('Theorems','定理')],[u.domains.length,t('Domains','领域')],[related.length,t('Related papers','关联论文')]]));
+    objectSection('unit');
+    root.append(h(t('Related papers','关联论文'),'related-papers'),lines(related.filter(k=>papers[k]).map(k=>link(papers[k].title,paperRoute(k)))),h(t('Modules','模块'),'modules'));
     const moduleNames=new Set(rows.map(r=>r.module));
     for (const m of u.modules) {
       const card=node('article',null,'mr-item'), actions=node('div',null,'mr-actions');
@@ -782,7 +797,7 @@
       root.append(card);
     }
     root.append(h(t('Theorems','定理'),'theorems'),theoremList(rows,null),h(t('Relations','关联'),'relations'),relations(u.relations,papers,units,new Set()));
-    sectionLayout({overview:t('Overview','概览'),'related-papers':t('Related papers','关联论文'),modules:t('Modules','模块'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
+    sectionLayout({overview:t('Overview','概览'),definitions:t('Definitions','定义'),'related-papers':t('Related papers','关联论文'),modules:t('Modules','模块'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
   }
   try {
     if (root.dataset.paperSources) {
@@ -808,6 +823,9 @@
         !manifest.libraries.some(lib=>lib.namespace===owner && lib.commit===(spec?.code||root.dataset.publicCommit)) ||
         (domain && manifest.libraries.some(lib=>lib.lean_toolchain!==spec.lean ||
           (lib.namespace==='Qatlib' && lib.commit!==spec.qatlib)))) throw Error('Metadata and library mismatch');
+    if (!domain && root.dataset.objectCommit && window.qatlibObjects) {
+      objects=window.qatlibObjects(root,{node,link,copyButton,source,unitRoute,paperRoute,t,units});
+    }
     if(kind==='paper'||domain)await paperPage(papers,units);
     else if(kind==='unit')await unitPage(papers,units,domainData);
     else if(kind==='units') unitsCatalog(units,domainData);
