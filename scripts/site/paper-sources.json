@@ -3288,22 +3288,40 @@
   "QatlibQuantumCircuits": {
     "en": "Quantum circuits",
     "zh": "量子电路",
-    "revision": "db9d046f0f1b064f665cce86aa8ca1019886123c",
-    "code": "dc8f99b3ebb0800596fc2a00e2481b4e74f75ad7",
+    "revision": "05c3973e9e12d646b1eb3181e99af241123134da",
+    "code": "248b3ac9662d12e220d176227f185c36202968d0",
     "qatlib": "4a3384dd3613871b84221339a872183e20db77c6",
     "reference": "77a13b883d7a5329a11a906976db8cecde80c339",
     "version": "v2026.12.11",
     "lean": "leanprover/lean4:v4.35.0",
-    "tag": "v2026.12.2",
+    "tag": "v2026.12.3",
+    "run": {
+      "head": "05c3973e9e12d646b1eb3181e99af241123134da",
+      "job": "49869223656/job/153674628940",
+      "duration": 284,
+      "requested": 430,
+      "fetched": 430,
+      "compiled": 0,
+      "metadataJob": "49869224116/job/153674632236",
+      "metadataSeconds": 16,
+      "auditSeconds": 5,
+      "buildSeconds": 8,
+      "declarations": 4611
+    },
     "count": 447,
     "indexes": {
-      "papers.json": "e2fd9097fc67e856e19885a913eecd1224eb5b9f971a0e796220ad5f47d33029",
-      "reader/catalog.json": "a20cbbcfc77a089d6d62beb12c2047fa8b37d6942d10fd6166d4b88b80f9d386"
+      "papers.json": "af147c3fcbeb4b8da0553f3a7c115dadb40fe933d072b75253ff06898683671b",
+      "reader/catalog.json": "49988864cb82b06e37f65d110859d10b301642ce9f6722849d5d3f12dbac9228"
     },
-    "transfer_receipt": "8e1a73b6272bb26c8e6cc19cd08a3c73295533f9f89b9f0895b8dae87f56a371",
+    "transfer_receipt": "f526a7f7c0137a6a279159403cd0c565631fd225b2990a4964a5e1225ac79b5c",
     "findings": {
       "Ddmf08": {
         "e001": "confirmed"
+      },
+      "DepthOpt12": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
       },
       "GaugeRb17": {
         "e001": "confirmed"
@@ -3349,19 +3367,6 @@
         "e001": "confirmed",
         "e002": "documented"
       }
-    },
-    "run": {
-      "head": "db9d046f0f1b064f665cce86aa8ca1019886123c",
-      "job": "49832582749/job/153544267482",
-      "duration": 879,
-      "requested": 430,
-      "fetched": 430,
-      "compiled": 0,
-      "metadataJob": "49832582758/job/153544266312",
-      "metadataSeconds": 17,
-      "auditSeconds": 5,
-      "buildSeconds": 544,
-      "declarations": 4548
     }
   },
   "QatlibQuantumEntanglement": {

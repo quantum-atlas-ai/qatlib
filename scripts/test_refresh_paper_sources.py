@@ -9,6 +9,14 @@ import refresh_paper_sources as refresh
 
 
 class Tags(unittest.TestCase):
+    def test_scratch_fetch_never_starts_background_maintenance(self):
+        with patch.object(refresh, "git", side_effect=["", "a"*40, "", "b"*40]) as git:
+            for commit in ("a"*40, "b"*40):
+                refresh.fetch(Path("bare"), "QatlibDemo", commit)
+        fetches = [call.args for call in git.call_args_list if "fetch" in call.args]
+        self.assertEqual(len(fetches), 2)
+        self.assertTrue(all("--no-auto-maintenance" in args for args in fetches))
+
     def test_order_and_peeling(self):
         a, b = "a"*40, "b"*40
         refs = refresh.stable_tags("\n".join([
