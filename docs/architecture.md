@@ -38,3 +38,7 @@
 仅修改 README、页面模板、阅读器或其他明确列入允许清单的文档资源时，可以单独部署 GitHub Pages，不进行数学库发版，也不产生新的 Lean 缓存、Metadata 配对或标签。线上 `site-release.json` 分别记录数学库提交 `revision` 和页面提交 `portal_revision`。页面从最近可用且仅隔着页面提交的数学库版本读取固定 Metadata；Lean 文件、工具链、Lake 配置/锁、审计流程和未分类的文件修改仍需按正式发版流程处理。
 
 Lean 源码目录不再携带自动生成的 README；论文、Unit、定理声明及关联的阅读与检索由固定 Metadata 和 GitHub Pages 提供。保留独立维护的项目文档、数学源码及许可文件。
+
+## 独立的领域定理库
+
+[论文记录](https://quantum-atlas-ai.github.io/qatlib/papers.html)以仓库、版本和论文 ID 定位。点击仓库标签可追溯源码及依赖锁。领域之间的文献引用不增加 Lake 依赖。编译与传递公理审计共用构建产物，Metadata 格式与阅读索引独立验证，无需 Lean。主线持续迭代时，页面展示已发布的稳定快照。

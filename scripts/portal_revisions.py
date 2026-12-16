@@ -15,6 +15,7 @@ import subprocess
 PORTAL_FILES = frozenset({
     "README.md", "README.en.md", "CONTRIBUTING.md", "CONTRIBUTING.en.md",
     "CHANGELOG.md", "scripts/README.md", "scripts/README.en.md",
+    "scripts/refresh_paper_sources.py", "scripts/test_refresh_paper_sources.py",
     "scripts/build_live_portal.py", "scripts/build_site.py", "scripts/portal_revisions.py",
     "scripts/test_live_portal.py", "scripts/test_site_source.py",
     "scripts/test_paper_explorer.py", ".github/workflows/docs.yml",

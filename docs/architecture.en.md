@@ -38,3 +38,7 @@ Shared module paths follow `Layer.Area.Topic.Object`, with further components fo
 Changes restricted to the explicit allowlist of README, page templates, readers and documentation assets may deploy GitHub Pages independently, without a mathematical library release, a new Lean cache, Metadata pairing, or tag. The deployed `site-release.json` records the mathematical revision as `revision` and the page revision as `portal_revision`. The portal uses the most recent paired mathematical revision separated only by portal commits. Changes to Lean files, toolchain, Lake configuration/locks, audit workflows or unclassified paths still require the formal release process.
 
 Generated per-directory READMEs are retired from the Lean source tree. The pinned Metadata repository and GitHub Pages provide paper, unit, theorem and relation browsing. Project documentation, mathematical source and license files remain.
+
+## Independent paper libraries
+
+A [paper record](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) belongs to one repository at a specific version. Follow its tag to inspect the source and its own dependency lock. A citation between domains creates no Lake dependency. The compiler and transitive axiom audit use the same build outputs. Schema and reader validation runs separately, without Lean. The browser reads the stable snapshot while development continues on the main branch.

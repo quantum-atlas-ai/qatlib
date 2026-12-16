@@ -35,14 +35,17 @@ The [paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) id
 
 Record [findings](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?tab=errata) in `errata` in `metadata/papers/<PaperId>.json`. Use `qatlib-metadata` for the core and each domain repository for its own papers. Follow the owning repository’s v4 validation and generation process. Preserve stable `eNNN` keys, edition, location, evidence URLs, assessment basis and affected claims. Record verified propagation, source repairs and Lean evidence separately. Distinguish `confirmed` from `documented` and `no_defect`. Gaps in coverage, build failures and unreviewed reports do not establish a source error. Each paper’s report link prepares an issue in the owning repository for review.
 
-### Refresh one source
+### How the browser follows releases
 
-Use Python 3.11 or newer. Fetch the domain’s `origin/main` and supply the pairing receipt for the Qatlib version it consumes. To update the core, use `--refresh-source Qatlib` with a Metadata checkout containing the paired commit. This example reads just the circuits checkout.
+The [module tree](https://quantum-atlas-ai.github.io/qatlib/en/units.html) follows the shared layers, topics, units and module paths. Search for a fully qualified Lean name to load its declaration shard. In the [paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) select a repository, then a paper and its findings or declarations. The Quantum Algorithm Zoo grouping refers to the indexed edition of the bibliography. A new or changed source edition stays under review until reconciled.
+
+Each domain publishes independent stable tags in the form `vYYYY.M.N`. Pages checks registered repositories at 17 minutes past each hour, on deployment and on manual dispatch. It compares numeric components, resolves annotated tags to commits and keeps each repository's own Qatlib and Metadata pair. A broken or moved tag fails the refresh and leaves the last deployed site available. With unchanged releases a scheduled check skips deployment.
+
+To register a new library, include its bilingual name and first verified snapshot in `scripts/site/paper-sources.json`. For an offline inspection use Python 3.11+, a checkout with the tag and the library's matching Qatlib pairing receipt. Use `--refresh-source Qatlib` with a Metadata checkout for the core.
 
 ```sh
 python3 scripts/build_live_portal.py --refresh-source QatlibQuantumCircuits \
-  --checkout ../QatlibQuantumCircuits --pairing metadata-pairing.json
+  --checkout ../QatlibQuantumCircuits --tag v2026.12.1 --pairing metadata-pairing.json
 python3 scripts/test_live_portal.py
+python3 scripts/test_refresh_paper_sources.py
 ```
-
-Review the generated `scripts/site/paper-sources.json` diff and publish it with the portal. It contains source pins, index digests, findings navigation and optional job measurements. Refresh checks compilation inputs, release pairing, independence and retention of finding keys. Review both locations and all evidence before retiring transferred records. Changed build inputs invalidate previous job measurements. If a new core release precedes its navigation update, detail pages use the new pair immediately and the findings filter marks the core index as pending.

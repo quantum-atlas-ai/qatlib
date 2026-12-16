@@ -3536,6 +3536,7 @@ def build_home_body(
     areas: list[dict[str, Any]],
     bibtex_str: str,
     kpi_html: str | None = None,
+    branches: dict[str, str] | None = None,
     theorem_count: int | None = None,
     release_revision: str | None = None,
 ) -> str:
@@ -3573,6 +3574,10 @@ def build_home_body(
         primary_page = DEPENDENCY_GRAPH_PAGE
         primary_label = t["cta_graph"]
         resources = f'<a href="{page_prefix}papers.html">{html.escape(t["cta_papers"].format(count=bib_count))}</a>'
+    module_cta = f'<a href="{page_prefix}modules.html">{html.escape(t["cta_mods"])}</a>'
+    source_cta = f'<a href="{docs_prefix}index.html">{html.escape(t["cta_api"])}</a>'
+    button, resource = (module_cta, source_cta) if branches else (source_cta, module_cta)
+    button = button.replace("<a ", '<a class="btn btn-secondary" ')
     cap1 = t["cap1"].format(toolchain=toolchain_tag)
     metrics = list(zip((total_mods, p_dirs, f"{bib_count:,}", "0", toolchain_tag), t["metrics"], strict=True))
     if theorem_count is not None:
@@ -3598,6 +3603,7 @@ def build_home_body(
         f'<div class="layer-badge"><span>{path_lbl}</span><span>{cnt_lbl}</span></div>'
         f"<h3>{html.escape(title_lbl)}</h3>"
         f"<p>{html.escape(desc_lbl)}</p>"
+        f'{(branches or {}).get(cls, "")}'
         f'<div class="layer-card-footer"><a href="{href}">{cta_lbl}</a>'
         f'<a href="{docs_prefix}{path_lbl}/index.html">API ↗</a></div></div>'
         for cls, path_lbl, cnt_lbl, title_lbl, desc_lbl, href, cta_lbl in layer_cards
@@ -3627,10 +3633,10 @@ def build_home_body(
         <nav class="hero-ctas" aria-label="{html.escape(t['cta_nav'])}">
           <a class="btn btn-primary" href="{page_prefix}getting-started.html">{html.escape(t["cta_start"])} <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary" href="{page_prefix}{primary_page}">{html.escape(primary_label)}</a>
-          <a class="btn btn-secondary" href="{docs_prefix}index.html">{html.escape(t["cta_api"])}</a>
+          {button}
         </nav>
         <nav class="hero-resources" aria-label="{html.escape(t['resources_nav'])}">
-          <a href="{page_prefix}modules.html">{html.escape(t["cta_mods"])}</a>
+          {resource}
           {resources}
           <a href="{page_prefix}changelog.html">{html.escape(strings_for(lang)["ui"]["nav_changelog"])}</a>
         </nav>
