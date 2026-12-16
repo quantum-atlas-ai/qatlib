@@ -1,0 +1,3118 @@
+{
+  "Qatlib": {
+    "en": "Qatlib core",
+    "zh": "Qatlib 主库",
+    "revision": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "code": "45bde4085356ecb88785aa20a26862a49f091875",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "count": 1106,
+    "indexes": {
+      "papers.json": "587b42f9eed7a1f30dc0ee09d1274faf1f8f9c37bdaf74ac9ac623db89e60c9c",
+      "reader/catalog.json": "66400aba3947ec4dce68680694bbca310f89ff6108a00f8c25a370d60c5c865c"
+    },
+    "findings": {
+      "AbelianDecomp01": {
+        "e001": "documented"
+      },
+      "AbelianStabil95": {
+        "e002": "confirmed",
+        "e001": "documented"
+      },
+      "AdaptiveTest26": {
+        "e001": "confirmed"
+      },
+      "AdiabBounds06": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "AdiabClass08": {
+        "e001": "documented"
+      },
+      "AdiabEquiv04": {
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed",
+        "e007": "confirmed",
+        "e008": "confirmed",
+        "e009": "confirmed"
+      },
+      "AdiabGaps09": {
+        "e001": "documented"
+      },
+      "AdiabHypergph12": {
+        "e001": "confirmed"
+      },
+      "AdiabLearn11": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed",
+        "e007": "confirmed"
+      },
+      "AdiabLimit07": {
+        "e001": "documented"
+      },
+      "AdiabNoLocMin14": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "AdiabNoSign20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "AdiabPEPS15": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "AdiabPageRank12": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "AdiabPower02": {
+        "e001": "documented"
+      },
+      "AdiabStateGen03": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "AdiabVsAnn02": {
+        "e001": "documented"
+      },
+      "AdiabaticEvol00": {
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "AdiabaticFail05": {
+        "e001": "confirmed"
+      },
+      "AdiabaticPath02": {
+        "e001": "confirmed"
+      },
+      "AdiabaticQLS23": {
+        "e001": "confirmed"
+      },
+      "AdiabaticTop06": {
+        "e001": "confirmed"
+      },
+      "AdversaryHam11": {
+        "e003": "documented",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "AdversaryKSum12": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "AdversarySrch07": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed"
+      },
+      "AffineHSP02": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "AgnProcTomo24": {
+        "e001": "confirmed"
+      },
+      "AlgGeomCode25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "AlgebraicProb08": {
+        "e001": "confirmed"
+      },
+      "AltQAOAHad19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "AltTMatrix14": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "AmpEstBrass00": {
+        "e001": "confirmed"
+      },
+      "AmpInvReqTang26": {
+        "e001": "confirmed"
+      },
+      "AmpTransform14": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "AnalogDigital96": {
+        "e001": "no_defect"
+      },
+      "AnalogShadows23": {
+        "e001": "confirmed"
+      },
+      "AnalogSimCode24": {
+        "e001": "confirmed"
+      },
+      "AndersonLoc09": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "AnnealingDNN15": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "AnyCircuit08": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "AnyonicSpin06": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ApproxDegree20": {
+        "e001": "confirmed"
+      },
+      "ApproxMatch24": {
+        "e001": "documented"
+      },
+      "ApproxSpan15": {
+        "e002": "confirmed",
+        "e001": "confirmed"
+      },
+      "ArthurMerlin05": {
+        "e001": "confirmed"
+      },
+      "ArxivCs0506068": {
+        "e001": "confirmed"
+      },
+      "AvdicExcShad24": {
+        "e001": "confirmed"
+      },
+      "BKFermion17": {
+        "e001": "confirmed"
+      },
+      "BQPJonesPoly06": {
+        "e002": "confirmed"
+      },
+      "BQPMixSparse06": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "BarrenPlateau18": {
+        "e001": "confirmed"
+      },
+      "BayesDeepNet18": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "BddDegreeCSP15": {
+        "e001": "confirmed"
+      },
+      "BddNormSDP12": {
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "BeyondCircuit08": {
+        "e001": "confirmed"
+      },
+      "BiasedEstShad24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "BivarHidPoly13": {
+        "e001": "confirmed"
+      },
+      "BlockEncMatPw18": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "BndErrSearch03": {
+        "e001": "documented"
+      },
+      "BoolEvalTree11": {
+        "e001": "confirmed"
+      },
+      "BoolHidShift11": {
+        "e001": "confirmed"
+      },
+      "BoolMatMult11": {
+        "e001": "confirmed"
+      },
+      "BosonDispOh24": {
+        "e001": "documented"
+      },
+      "BoundedEdit23": {
+        "e001": "documented"
+      },
+      "BoundedLearn24": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "BoydSSE24": {
+        "e001": "confirmed"
+      },
+      "BracketFlow22": {
+        "e001": "confirmed"
+      },
+      "BrydgesRenyi19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CarlemanError17": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CarlemanLB24": {
+        "e001": "confirmed"
+      },
+      "CarlemanLin24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "CellularAuto96": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ChargeProtect13": {
+        "e001": "confirmed"
+      },
+      "CircCompLiu24": {
+        "e001": "confirmed"
+      },
+      "CirculantPrec18": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ClawFinding07": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "CoherentReset26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CollectiveRM23": {
+        "e001": "confirmed"
+      },
+      "CollisionLB26": {
+        "e001": "confirmed"
+      },
+      "CollisionProb97": {
+        "e001": "documented"
+      },
+      "CommutLCHS26": {
+        "e001": "confirmed"
+      },
+      "CommuteTest05": {
+        "e001": "confirmed"
+      },
+      "CommutingLLL13": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CompQSPBernt25": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "CompTree25": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "Completion26": {
+        "e001": "documented"
+      },
+      "ContDiscWalk08": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "ContourQET26": {
+        "e001": "documented"
+      },
+      "ContourSim25": {
+        "e001": "confirmed"
+      },
+      "CorrWalkSim16": {
+        "e001": "confirmed"
+      },
+      "CostPlateau20": {
+        "e001": "confirmed"
+      },
+      "CrouzeixLS26": {
+        "e001": "documented"
+      },
+      "CryptMet17": {
+        "e001": "confirmed"
+      },
+      "CryptoDisting99": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "CutShadows24": {
+        "e001": "confirmed"
+      },
+      "CvShadowTom22": {
+        "e001": "confirmed"
+      },
+      "CyclicQFT00": {
+        "e001": "confirmed"
+      },
+      "DQIAdvantage25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DQIQuadOpt25": {
+        "e001": "documented"
+      },
+      "DecisionTrees97": {
+        "e001": "documented"
+      },
+      "DenseSTCut24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DerivPricing26": {
+        "e001": "documented"
+      },
+      "DetQuery09": {
+        "e001": "documented"
+      },
+      "DiagPowerBQP06": {
+        "e001": "documented"
+      },
+      "DigitDissip21": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DihHSPSieve03": {
+        "e001": "confirmed"
+      },
+      "DiracLatGas13": {
+        "e001": "confirmed"
+      },
+      "DiracSearch04": {
+        "e001": "documented"
+      },
+      "DiscreteSim08": {
+        "e001": "documented"
+      },
+      "DissipDESolve25": {
+        "e001": "confirmed"
+      },
+      "DissipNonlin20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "Dissipative15": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DistTesting09": {
+        "e001": "confirmed"
+      },
+      "DistribTest19": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "documented"
+      },
+      "DivergChaos12": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DmiNoiseBatt25": {
+        "e001": "confirmed"
+      },
+      "DoubleBracket25": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "DuttCSHORE23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "ElemDistinct17": {
+        "e001": "confirmed"
+      },
+      "EnergySpec09": {
+        "e001": "no_defect"
+      },
+      "EntropyContr26": {
+        "e001": "confirmed"
+      },
+      "ErgotropicGap16": {
+        "e001": "confirmed"
+      },
+      "ErrTolQsd26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "EttingerHSP04": {
+        "e001": "confirmed"
+      },
+      "ExactSat15": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ExactSimon97": {
+        "e001": "confirmed"
+      },
+      "ExpCongruence08": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ExpShadowOpt20": {
+        "e001": "confirmed"
+      },
+      "ExtForrel26": {
+        "e001": "confirmed"
+      },
+      "FastGradEst04": {
+        "e001": "confirmed"
+      },
+      "FastHermitian06": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "FastPoisson19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "FasterTensor26": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "FeistelDist10": {
+        "e001": "confirmed",
+        "e002": "documented",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "FermLinOpt04": {
+        "e001": "documented"
+      },
+      "FermRDShadow22": {
+        "e001": "confirmed"
+      },
+      "FermiShadDyn25": {
+        "e002": "confirmed",
+        "e001": "confirmed",
+        "e003": "documented"
+      },
+      "FermionicComp00": {
+        "e001": "no_defect"
+      },
+      "FermionicSim00": {
+        "e001": "confirmed"
+      },
+      "FidSuscQFI14": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "FineString22": {
+        "e001": "documented"
+      },
+      "FiniteRing09": {
+        "e001": "confirmed"
+      },
+      "FixedPntSrch05": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "FluidDynamics26": {
+        "e001": "confirmed"
+      },
+      "GateEffSim12": {
+        "e001": "confirmed"
+      },
+      "GaussBargmann25": {
+        "e001": "confirmed"
+      },
+      "GaussBosonic24": {
+        "e001": "documented"
+      },
+      "GaussSumEst02": {
+        "e001": "confirmed"
+      },
+      "GenCaro21": {
+        "e001": "confirmed"
+      },
+      "GenFrameShad23": {
+        "e001": "confirmed"
+      },
+      "GenGraphWalk25": {
+        "e001": "documented"
+      },
+      "GenHidShift05": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "GndStatePrep20": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "GradNoSpeedup20": {
+        "e001": "confirmed"
+      },
+      "GraphCollis12": {
+        "e001": "confirmed"
+      },
+      "GraphCollis13": {
+        "e001": "confirmed"
+      },
+      "GraphComp26": {
+        "e001": "documented"
+      },
+      "GraphConnect03": {
+        "e001": "confirmed"
+      },
+      "GraphQLS26": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "GridWalk16": {
+        "e001": "confirmed"
+      },
+      "GroundDBrak24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "GroundState08": {
+        "e001": "documented"
+      },
+      "GroupExtTest13": {
+        "e001": "confirmed"
+      },
+      "GroupIsom10": {
+        "e001": "confirmed"
+      },
+      "GroverAES15": {
+        "e001": "confirmed"
+      },
+      "GroverArbAmp98": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "GroverSearch96": {
+        "e001": "confirmed"
+      },
+      "GroverSearch97": {
+        "e001": "confirmed"
+      },
+      "GrpCommTest05": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "HHLManyBody22": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "HadamardAnn19": {
+        "e001": "confirmed"
+      },
+      "HadfieldShad20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "documented"
+      },
+      "HamDecodedQI25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "HamEfficiency10": {
+        "e001": "confirmed"
+      },
+      "HamGrover03": {
+        "e001": "confirmed"
+      },
+      "HamJacobi25": {
+        "e001": "confirmed"
+      },
+      "HamLCUSim12": {
+        "e001": "confirmed"
+      },
+      "HamNANDTree07": {
+        "e001": "no_defect"
+      },
+      "HamSimOptimal15": {
+        "e001": "confirmed"
+      },
+      "HamSimQSP17": {
+        "e001": "confirmed"
+      },
+      "HammingDist09": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "HarmMultiOtoc19": {
+        "e001": "confirmed"
+      },
+      "HermitianMap26": {
+        "e001": "documented"
+      },
+      "HiddenLearn21": {
+        "e001": "documented"
+      },
+      "HiddenLinear02": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "documented",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "HiddenLinear95": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "documented",
+        "e004": "documented",
+        "e005": "confirmed",
+        "e006": "confirmed"
+      },
+      "HiddenNonlin07": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "HiddenPoly07": {
+        "e001": "confirmed"
+      },
+      "HiddenShift02": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "HiddenSubgrp04": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "HiddenTransl02": {
+        "e001": "confirmed"
+      },
+      "HighOrderODE10": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "HittingTimes08": {
+        "e001": "confirmed"
+      },
+      "HolographShad24": {
+        "e001": "confirmed"
+      },
+      "HomodyneShad25": {
+        "e001": "documented"
+      },
+      "HunzikerMeyer02": {
+        "e001": "confirmed"
+      },
+      "HybridPic21": {
+        "e001": "confirmed"
+      },
+      "HybridQdrift23": {
+        "e001": "confirmed"
+      },
+      "HyperSpar25": {
+        "e001": "confirmed"
+      },
+      "HyperbolicSS20": {
+        "e001": "confirmed"
+      },
+      "IcPovmShad21": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ImagDBrak24": {
+        "e001": "confirmed"
+      },
+      "InductLearn16": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "InfiniteQSP26": {
+        "e001": "documented"
+      },
+      "Instantaneous08": {
+        "e001": "confirmed"
+      },
+      "InteractPic18": {
+        "e001": "confirmed"
+      },
+      "InterfTrott19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "IonInfoFt18": {
+        "e001": "confirmed"
+      },
+      "IsingAnneal22": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "IsingPart03": {
+        "e001": "confirmed"
+      },
+      "IsingPartit08": {
+        "e001": "confirmed"
+      },
+      "JeronimoShad26": {
+        "e001": "documented"
+      },
+      "JohnsonWalk16": {
+        "e001": "confirmed"
+      },
+      "JonesPolyShor07": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed",
+        "e007": "confirmed"
+      },
+      "KayeLafMos07": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed",
+        "e007": "documented",
+        "e008": "confirmed"
+      },
+      "KernelPlateau25": {
+        "e001": "confirmed"
+      },
+      "KhovanovHom25": {
+        "e001": "confirmed"
+      },
+      "KnillLaflam96": {
+        "e001": "confirmed"
+      },
+      "KnotLight13": {
+        "e001": "confirmed"
+      },
+      "KnottedLight08": {
+        "e001": "confirmed"
+      },
+      "KokaewNeuSh24": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "KoopmanSim26": {
+        "e001": "confirmed"
+      },
+      "LatentPQCTran26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "LatticeFilter21": {
+        "e001": "confirmed"
+      },
+      "LatticeProd19": {
+        "e001": "documented"
+      },
+      "LatticeSieve21": {
+        "e001": "confirmed"
+      },
+      "LiftingWu25": {
+        "e001": "confirmed"
+      },
+      "LightConeBos22": {
+        "e001": "confirmed"
+      },
+      "LinFuncSubset18": {
+        "e001": "confirmed"
+      },
+      "LinNonunitary25": {
+        "e001": "confirmed"
+      },
+      "LindShadExp26": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "LindbladBM24": {
+        "e001": "confirmed"
+      },
+      "LindbladHO22": {
+        "e001": "documented"
+      },
+      "LindbladSim16": {
+        "e001": "confirmed"
+      },
+      "LinearSystems09": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "LinearSystems15": {
+        "e001": "confirmed"
+      },
+      "LinkInvQFT12": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "LocAdiabSrch01": {
+        "e001": "no_defect"
+      },
+      "LocalBellSh24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "LowEnergyProd24": {
+        "e001": "confirmed"
+      },
+      "LowQubitNfs17": {
+        "e001": "documented"
+      },
+      "LowRankMatrix19": {
+        "e001": "confirmed"
+      },
+      "MUBProduct12": {
+        "e001": "documented"
+      },
+      "MUBShadowWC23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "MacaulayHHL21": {
+        "e001": "confirmed"
+      },
+      "ManifoldInv07": {
+        "e001": "documented"
+      },
+      "ManyBodyFermi97": {
+        "e001": "confirmed"
+      },
+      "ManyBodyLearn21": {
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed",
+        "e007": "confirmed"
+      },
+      "ManyBodySim96": {
+        "e001": "confirmed"
+      },
+      "MatProdVerify04": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "MeasFlowDet07": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "MetaSurfRM23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "MinMaxTree07": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "MinRotate23": {
+        "e001": "documented"
+      },
+      "MixedStartQsl18": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "MixingXu18": {
+        "e001": "documented"
+      },
+      "ModularFunct00": {
+        "e001": "confirmed"
+      },
+      "MolEnergySim06": {
+        "e001": "documented"
+      },
+      "MolteniIdent25": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "MolteniObs24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "documented"
+      },
+      "MonteCarloInt20": {
+        "e001": "confirmed"
+      },
+      "MoscaCount98": {
+        "e001": "confirmed"
+      },
+      "MoscaThesis99": {
+        "e001": "documented"
+      },
+      "MultiMIT08": {
+        "e001": "confirmed"
+      },
+      "MultiShotShad22": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "MultiWalk24": {
+        "e001": "documented"
+      },
+      "NearHamilton04": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "NearString21": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "NegWeights06": {
+        "e001": "confirmed"
+      },
+      "NestedQWalk12": {
+        "e001": "confirmed"
+      },
+      "NieOTOC19": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "NielsenChuang10": {
+        "e001": "confirmed"
+      },
+      "NilpotentHSP07": {
+        "e002": "confirmed",
+        "e001": "documented"
+      },
+      "NoGlobalSym14": {
+        "e001": "confirmed"
+      },
+      "NoisyDepthSh24": {
+        "e001": "confirmed"
+      },
+      "NoisyTunnel22": {
+        "e001": "confirmed"
+      },
+      "NonAutonSim23": {
+        "e001": "confirmed"
+      },
+      "NonHermitian20": {
+        "e001": "confirmed"
+      },
+      "NonMarkov23": {
+        "e001": "documented"
+      },
+      "NonRwaDisc23": {
+        "e001": "confirmed"
+      },
+      "NonabelianHSP98": {
+        "e001": "confirmed"
+      },
+      "NoncommHSP98": {
+        "e001": "confirmed"
+      },
+      "NonlinODE08": {
+        "e001": "documented"
+      },
+      "NonlinearDE20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "NonlinearSDE26": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed"
+      },
+      "NonrevMarkov25": {
+        "e001": "confirmed"
+      },
+      "NormalHSP03": {
+        "e001": "confirmed",
+        "e002": "documented",
+        "e003": "no_defect"
+      },
+      "OrderedList07": {
+        "e001": "confirmed"
+      },
+      "OrderedOpExp08": {
+        "e001": "confirmed"
+      },
+      "OrderedSearch06": {
+        "e001": "documented"
+      },
+      "OrderedSearch25": {
+        "e001": "confirmed"
+      },
+      "OscDmrError14": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "OutBoolMult12": {
+        "e001": "confirmed"
+      },
+      "OverlapGapGoh26": {
+        "e001": "confirmed"
+      },
+      "PPTCompose26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "PSL2ConjStab08": {
+        "e001": "confirmed"
+      },
+      "PairingModel01": {
+        "e001": "confirmed"
+      },
+      "ParabolicPDE24": {
+        "e001": "confirmed"
+      },
+      "ParityLimit98": {
+        "e001": "documented"
+      },
+      "PathIntegral24": {
+        "e001": "confirmed"
+      },
+      "PauliBounds23": {
+        "e001": "confirmed"
+      },
+      "PauliChen21": {
+        "e001": "confirmed"
+      },
+      "PauliPrecond26": {
+        "e001": "confirmed"
+      },
+      "PerezCan09": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "PerfectQEC96": {
+        "e001": "no_defect"
+      },
+      "PermDyson21": {
+        "e001": "confirmed"
+      },
+      "PersistBetti21": {
+        "e001": "confirmed"
+      },
+      "PhaseEst07": {
+        "e001": "confirmed"
+      },
+      "PhaseShadow26": {
+        "e001": "confirmed"
+      },
+      "PhotonicThom26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "PoissonEq12": {
+        "e001": "confirmed"
+      },
+      "PolyMethod01": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "PolySysCrypto18": {
+        "e001": "confirmed"
+      },
+      "PostQuantumRSA": {
+        "e001": "confirmed"
+      },
+      "PottsPartEval07": {
+        "e001": "confirmed"
+      },
+      "PottsTutte07": {
+        "e001": "documented"
+      },
+      "PowerInterp15": {
+        "e001": "documented"
+      },
+      "PowerLawTran19": {
+        "e001": "confirmed"
+      },
+      "PowerQnn20": {
+        "e001": "confirmed"
+      },
+      "PrecondQLSA13": {
+        "e001": "confirmed"
+      },
+      "PrimalityOrd17": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "PrincIdeal09": {
+        "e001": "documented"
+      },
+      "PrincipalShad24": {
+        "e001": "documented"
+      },
+      "ProjectedCS25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ProjectorQAOA26": {
+        "e001": "documented"
+      },
+      "PurifyLearn24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "QAOACSP16": {
+        "e001": "confirmed"
+      },
+      "QAOADepthCut22": {
+        "e001": "confirmed"
+      },
+      "QAOAScaling23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QAOAWeighted24": {
+        "e001": "confirmed"
+      },
+      "QActiveLearn14": {
+        "e001": "confirmed"
+      },
+      "QAdversary11": {
+        "e001": "documented"
+      },
+      "QAlgorithms97": {
+        "e001": "confirmed"
+      },
+      "QAnnealing07": {
+        "e001": "documented"
+      },
+      "QAnnealing08": {
+        "e001": "documented"
+      },
+      "QBoltzmann16": {
+        "e001": "documented"
+      },
+      "QCellAutomata96": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented"
+      },
+      "QChemSim10": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QChemistry14": {
+        "e003": "documented",
+        "e004": "documented",
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QCircApprox95": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QCircuitYao93": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "no_defect"
+      },
+      "QClockBuzek98": {
+        "e001": "documented"
+      },
+      "QCombine25": {
+        "e001": "documented"
+      },
+      "QComplexity97": {
+        "e001": "confirmed"
+      },
+      "QCounting98": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QDataFit12": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QDecoding23": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QDecoding25": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QDeepLearn14": {
+        "e001": "confirmed"
+      },
+      "QDirectProd11": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QDynamicProg18": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QDynamics10": {
+        "e001": "no_defect"
+      },
+      "QFieldTheory11": {
+        "e001": "no_defect",
+        "e002": "confirmed"
+      },
+      "QFinanceMC18": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QGaussProc15": {
+        "e001": "confirmed"
+      },
+      "QGeomMethods10": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "QGradient20": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QHamDescent23": {
+        "e001": "confirmed"
+      },
+      "QIntegration00": {
+        "e001": "documented"
+      },
+      "QLSAScatter15": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "QLSBeyondCond25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QLSVerify20": {
+        "e001": "confirmed"
+      },
+      "QLattice03": {
+        "e001": "confirmed"
+      },
+      "QLearningGeom03": {
+        "e001": "no_defect",
+        "e002": "confirmed"
+      },
+      "QLinearODE17": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "QLinearSolver18": {
+        "e001": "confirmed"
+      },
+      "QLinearSolver19": {
+        "e001": "confirmed"
+      },
+      "QLinearSolver24": {
+        "e001": "confirmed",
+        "e003": "confirmed"
+      },
+      "QLowerBound00": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QMA2Sep26": {
+        "e001": "confirmed"
+      },
+      "QMAAmplify09": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "QMAExpGap16": {
+        "e001": "confirmed"
+      },
+      "QMAvsQCMA25": {
+        "e001": "confirmed"
+      },
+      "QMLBoolean13": {
+        "e001": "confirmed"
+      },
+      "QMachineLearn14": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QMatching02": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QMatchingFlow05": {
+        "e001": "confirmed"
+      },
+      "QMechSim97": {
+        "e001": "documented"
+      },
+      "QMedianStats98": {
+        "e001": "confirmed"
+      },
+      "QMetropolis11": {
+        "e001": "confirmed"
+      },
+      "QMinimum99": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QPCAAssume18": {
+        "e001": "documented"
+      },
+      "QPerceptron16": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QPowerSimon97": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "QPreimage16": {
+        "e002": "documented",
+        "e001": "documented"
+      },
+      "QPrimality95": {
+        "e001": "confirmed"
+      },
+      "QQueryGraph04": {
+        "e001": "documented"
+      },
+      "QRegression16": {
+        "e001": "confirmed"
+      },
+      "QRegression21": {
+        "e001": "confirmed"
+      },
+      "QRiskWoerner18": {
+        "e001": "documented"
+      },
+      "QSDPBinOpt19": {
+        "e001": "confirmed"
+      },
+      "QSLWEISIS25": {
+        "e001": "confirmed"
+      },
+      "QSearchAdvice09": {
+        "e001": "confirmed"
+      },
+      "QSearchBoyer96": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QSearchBoyer98": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QSearchSurvey05": {
+        "e001": "confirmed"
+      },
+      "QSingValue19": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "QSpectralHess24": {
+        "e001": "confirmed"
+      },
+      "QSystemSim96": {
+        "e001": "confirmed"
+      },
+      "QTeleport93": {
+        "e001": "documented"
+      },
+      "QTrainLiu24": {
+        "e001": "confirmed"
+      },
+      "QTriangle03": {
+        "e001": "documented",
+        "e003": "confirmed",
+        "e002": "confirmed"
+      },
+      "QWalkAmbainis03": {
+        "e001": "confirmed"
+      },
+      "QWalkAmbainis04": {
+        "e001": "confirmed"
+      },
+      "QWalkCollide22": {
+        "e001": "documented"
+      },
+      "QWalkConnect06": {
+        "e001": "documented"
+      },
+      "QWalkConnect98": {
+        "e001": "documented"
+      },
+      "QWalkDiff01": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QWalkLine00": {
+        "e001": "confirmed"
+      },
+      "QWalkSearch02": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "QWalkSpectra04": {
+        "e001": "documented"
+      },
+      "QWeakness97": {
+        "e001": "confirmed"
+      },
+      "QbmSamples23": {
+        "e001": "confirmed"
+      },
+      "QemShadows23": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QldpcMemory23": {
+        "e001": "confirmed"
+      },
+      "QmlCompAdv23": {
+        "e001": "documented"
+      },
+      "QmlDataPower20": {
+        "e001": "confirmed"
+      },
+      "QmlGeneral23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QndCavityTomo11": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QuadChar00": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QuadHamilton24": {
+        "e001": "confirmed"
+      },
+      "QuantWalkSpec04": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "QuantumAnneal94": {
+        "e001": "documented"
+      },
+      "QuantumClust07": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QuantumDC22": {
+        "e001": "confirmed"
+      },
+      "QuantumDC23": {
+        "e001": "documented"
+      },
+      "QuantumFEM15": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QuantumMatch21": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "QuantumMincut21": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QuantumMinima23": {
+        "e001": "documented"
+      },
+      "QuantumPCA14": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QuantumPCPs25": {
+        "e001": "confirmed"
+      },
+      "QuantumPDE20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "QuantumProp02": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "QuantumRL08": {
+        "e001": "documented"
+      },
+      "QuantumSVM13": {
+        "e001": "confirmed"
+      },
+      "QuantumSearch05": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "QuarticQuery26": {
+        "e001": "documented"
+      },
+      "QuarticSBM25": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "QuatLift26": {
+        "e001": "confirmed"
+      },
+      "RamseyAdiab11": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "RandCertLiu25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "RandCompiler19": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "RandDepth24": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "RandLindblad24": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "confirmed"
+      },
+      "RandMPF21": {
+        "e001": "documented"
+      },
+      "RandMeasRev23": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "RandomFermEth15": {
+        "e001": "documented"
+      },
+      "RandomLayers26": {
+        "e001": "documented"
+      },
+      "RandomMeasJl25": {
+        "e001": "documented"
+      },
+      "RdmFewMeas23": {
+        "e001": "confirmed"
+      },
+      "RdmShadowOpt24": {
+        "e001": "documented"
+      },
+      "RealRandMeas25": {
+        "e001": "documented"
+      },
+      "RealShadows25": {
+        "e001": "confirmed"
+      },
+      "RealSpace22": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "RecurGrover00": {
+        "e002": "confirmed",
+        "e001": "documented"
+      },
+      "ReflectQuery10": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ReinfLearning16": {
+        "e001": "documented"
+      },
+      "RenormAlg04": {
+        "e001": "confirmed"
+      },
+      "RepeatedLind23": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "documented"
+      },
+      "ResonantGates16": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented",
+        "e004": "documented"
+      },
+      "RieffelPolak14": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "RiemCircuit26": {
+        "e001": "documented"
+      },
+      "RobustShadow25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "RydPhaseCls25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "RydbergMaxCut26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "SCWFPrep24": {
+        "e001": "confirmed"
+      },
+      "SampleComplex16": {
+        "e001": "confirmed"
+      },
+      "ScatteringQFT11": {
+        "e001": "confirmed"
+      },
+      "SchmidtV05": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "Schrodinger25": {
+        "e001": "confirmed"
+      },
+      "SchurShadow24": {
+        "e001": "confirmed"
+      },
+      "SchurTrans06": {
+        "e001": "documented"
+      },
+      "SemiDirectHSP04": {
+        "e001": "documented",
+        "e002": "no_defect"
+      },
+      "SemiDirectHSP06": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "SemidirectHSP26": {
+        "e001": "confirmed"
+      },
+      "SemigroupLog13": {
+        "e001": "confirmed",
+        "e002": "documented",
+        "e003": "documented",
+        "e004": "documented"
+      },
+      "SepGyurik23": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented",
+        "e004": "documented",
+        "e005": "documented",
+        "e006": "documented",
+        "e007": "documented"
+      },
+      "SeqQsdJeong26": {
+        "e001": "confirmed"
+      },
+      "ShadowBoot25": {
+        "e001": "documented"
+      },
+      "ShadowChange26": {
+        "e001": "confirmed"
+      },
+      "ShadowGPT24": {
+        "e001": "confirmed"
+      },
+      "ShadowReadout23": {
+        "e001": "documented"
+      },
+      "ShadowTomog26": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "ShorFactoring97": {
+        "e001": "documented"
+      },
+      "ShortDlog17": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ShortLogPost20": {
+        "e001": "documented"
+      },
+      "ShortPathOpt18": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "SignedWtEnum99": {
+        "e001": "documented"
+      },
+      "SimonSymKey16": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "SimplexDec98": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "SingleQuery97": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "documented"
+      },
+      "SingleShotAdv18": {
+        "e001": "documented"
+      },
+      "SmoothTensor25": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented",
+        "e004": "documented",
+        "e005": "documented"
+      },
+      "SoftCutoffDD12": {
+        "e001": "confirmed"
+      },
+      "SoftDecoder24": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "SolovayKitaev05": {
+        "e001": "documented"
+      },
+      "SortDistinct01": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "SpacetimeLB26": {
+        "e001": "documented"
+      },
+      "SpacetimeShad23": {
+        "e001": "confirmed"
+      },
+      "SpanProgReich09": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "SparseMarkov16": {
+        "e001": "confirmed"
+      },
+      "SpatialSearch03": {
+        "e001": "documented"
+      },
+      "SpectralAmp17": {
+        "e001": "confirmed"
+      },
+      "SpectralDE19": {
+        "e001": "confirmed"
+      },
+      "SpectralGap11": {
+        "e001": "confirmed"
+      },
+      "SpectralMeas17": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "SpeedupStruct14": {
+        "e001": "documented"
+      },
+      "SpinBosonQAOA26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "SpinFreeSim13": {
+        "e005": "confirmed",
+        "e002": "documented",
+        "e003": "documented",
+        "e004": "documented",
+        "e001": "documented"
+      },
+      "StabAnalytic26": {
+        "e001": "confirmed"
+      },
+      "StabMeasLim21": {
+        "e001": "confirmed"
+      },
+      "StabilizerSim04": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "StarCut22": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "StarDecompSim10": {
+        "e001": "confirmed"
+      },
+      "StateAuxShad25": {
+        "e001": "confirmed"
+      },
+      "StateConvLee10": {
+        "e001": "documented"
+      },
+      "StateHSP24": {
+        "e001": "confirmed"
+      },
+      "StateTransfer03": {
+        "e001": "confirmed"
+      },
+      "SteinStrong99": {
+        "e001": "confirmed"
+      },
+      "StochUnitar24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "StreamlineTDA22": {
+        "e002": "documented",
+        "e001": "confirmed"
+      },
+      "StringRewrite07": {
+        "e001": "documented"
+      },
+      "Su11CatStats23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "SublinearEnt21": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "SuperGrover22": {
+        "e001": "documented"
+      },
+      "Superposition02": {
+        "e001": "confirmed"
+      },
+      "SupervisedML13": {
+        "e001": "confirmed"
+      },
+      "SwitchAdiab12": {
+        "e001": "confirmed"
+      },
+      "SymAdjShadow24": {
+        "e001": "confirmed"
+      },
+      "SymmetryAdv10": {
+        "e001": "confirmed"
+      },
+      "SyncSets22": {
+        "e001": "documented"
+      },
+      "TITCMTReport98": {
+        "e001": "confirmed"
+      },
+      "TannerDecode22": {
+        "e001": "confirmed"
+      },
+      "TemplMatch01": {
+        "e001": "documented"
+      },
+      "TensorE2E25": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "TensorHyper20": {
+        "e001": "documented",
+        "e003": "confirmed",
+        "e002": "confirmed"
+      },
+      "ThermalRate98": {
+        "e001": "confirmed"
+      },
+      "ThermalState23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ThreeSatTn12": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ThriftyShadow22": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "TimeDepHamSim19": {
+        "e001": "documented"
+      },
+      "TimeMarch22": {
+        "e001": "confirmed"
+      },
+      "TimePeriodic22": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "TimeSpaceDet16": {
+        "e001": "documented"
+      },
+      "ToeplitzSys16": {
+        "e002": "confirmed",
+        "e001": "documented"
+      },
+      "TopoAdvantage22": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "TopoTherm23": {
+        "e001": "confirmed"
+      },
+      "TopolMemory01": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "TranscorrChem20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "TriangleFind12": {
+        "e001": "confirmed"
+      },
+      "TriangleFind14": {
+        "e001": "documented"
+      },
+      "TriangleFind16": {
+        "e001": "confirmed"
+      },
+      "TriangleSpar26": {
+        "e001": "documented",
+        "e002": "documented"
+      },
+      "TriplyShadow24": {
+        "e001": "documented"
+      },
+      "TrotterError19": {
+        "e001": "documented"
+      },
+      "TrotterSuzuki14": {
+        "e002": "documented",
+        "e001": "confirmed"
+      },
+      "TurbReactive19": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "confirmed"
+      },
+      "TutteEmbed23": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "TwoCopyEval25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "TwoModeCat14": {
+        "e001": "confirmed"
+      },
+      "UnambigMeas25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "UnifiedQec05": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented"
+      },
+      "UnifiedTDS24": {
+        "e001": "confirmed"
+      },
+      "UnitaryDigraph": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed"
+      },
+      "VarTimeAmpAmp10": {
+        "e001": "documented"
+      },
+      "VarTimeSearch23": {
+        "e001": "documented"
+      },
+      "VectorSqpt12": {
+        "e001": "confirmed"
+      },
+      "VirtDistShad24": {
+        "e001": "documented"
+      },
+      "ViterbiDecode14": {
+        "e001": "documented",
+        "e002": "confirmed",
+        "e003": "documented",
+        "e004": "documented"
+      },
+      "WalkBacktrack15": {
+        "e001": "documented"
+      },
+      "WalkSearch06": {
+        "e001": "documented"
+      },
+      "WaveEquation17": {
+        "e001": "confirmed",
+        "e002": "documented"
+      },
+      "WaveLindblad23": {
+        "e001": "documented"
+      },
+      "WaveMatrix23": {
+        "e001": "documented",
+        "e002": "confirmed"
+      },
+      "WeakNoisy23": {
+        "e001": "confirmed"
+      },
+      "WeightEnum07": {
+        "e001": "documented",
+        "e004": "documented",
+        "e002": "confirmed",
+        "e003": "documented"
+      },
+      "WeldedTree26": {
+        "e001": "documented"
+      },
+      "WmFlipTeleport": {
+        "e001": "confirmed"
+      },
+      "WongMultimark16": {
+        "e002": "confirmed"
+      },
+      "XXZExact18": {
+        "e001": "documented",
+        "e002": "documented",
+        "e003": "documented"
+      },
+      "YepezCovariant": {
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "ZecsDiag24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ZeroSumGames19": {
+        "e001": "confirmed"
+      },
+      "ZeroSumGibbs23": {
+        "e001": "confirmed",
+        "e002": "documented",
+        "e003": "confirmed"
+      },
+      "ZetaCurve04": {
+        "e001": "confirmed"
+      },
+      "ZetaCurves04": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ZetaDqpt25": {
+        "e001": "documented"
+      },
+      "ZhangBoundEnt23": {
+        "e001": "confirmed"
+      },
+      "ZhangExpShad21": {
+        "e001": "documented"
+      }
+    }
+  },
+  "QatlibQuantumCircuits": {
+    "en": "Quantum circuits",
+    "zh": "量子电路",
+    "revision": "192e07eb6fec78ef25c1d9b0f5a277607b3635ba",
+    "code": "6359cd3fbafd0036081888ebc746ada6e22bf51f",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "2be08f1feae655590470fe5089cf74cc80e89212",
+      "job": "49754566323/job/153274056674",
+      "requested": 231,
+      "fetched": 231,
+      "compiled": 0,
+      "duration": 795
+    },
+    "count": 432,
+    "indexes": {
+      "papers.json": "b5d5ac94ea7e166a0a6e6cc71ab89941a1e6dbca2336c501bee59b900f683d2f",
+      "reader/catalog.json": "a25610f07d4b1c5baa84fad521efe609629bd0ba98639b42103911341ffb9c8d"
+    },
+    "findings": {
+      "Ddmf08": {
+        "e001": "confirmed"
+      },
+      "GaugeRb17": {
+        "e001": "confirmed"
+      },
+      "HeteroQram25": {
+        "e001": "confirmed"
+      },
+      "IteratedRb15": {
+        "e001": "confirmed"
+      },
+      "LinearSynth11": {
+        "e001": "confirmed"
+      },
+      "MeierRb18": {
+        "e001": "confirmed"
+      },
+      "NftSynth13": {
+        "e001": "confirmed"
+      }
+    }
+  },
+  "QatlibQuantumEntanglement": {
+    "en": "Entanglement",
+    "zh": "量子纠缠",
+    "revision": "365919d86f3def888df710cefa2aa264093c8fb6",
+    "code": "14001b38052ba46d38aa5970497aca21fd42ca2c",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "5e947bce9a230074d25ff701a2f6f202df8bb75e",
+      "job": "49757011113/job/153282223264",
+      "requested": 84,
+      "fetched": 84,
+      "compiled": 0,
+      "duration": 1137
+    },
+    "count": 318,
+    "indexes": {
+      "papers.json": "b2e0b53b49d2882f9fd6233d39923ee036290be48b040e633e78f4285a176812",
+      "reader/catalog.json": "a9924fec0059153d30ce11f502a534578c188ad2775454c3e641e05957c0dbaa"
+    },
+    "findings": {
+      "ApproxWit24": {
+        "e001": "confirmed"
+      },
+      "BellDiag21": {
+        "e001": "confirmed"
+      },
+      "BlindGraph23": {
+        "e001": "confirmed"
+      },
+      "BoundWit24": {
+        "e001": "confirmed"
+      },
+      "CausalSep20": {
+        "e001": "confirmed"
+      },
+      "CpDistance25": {
+        "e001": "confirmed"
+      },
+      "ElegantBound24": {
+        "e001": "confirmed"
+      },
+      "ExpActBound11": {
+        "e001": "confirmed"
+      },
+      "ExpRobust18": {
+        "e001": "confirmed"
+      },
+      "FullNetExp23": {
+        "e001": "confirmed"
+      },
+      "GhzDeath08": {
+        "e001": "confirmed"
+      },
+      "GhzMeasure21": {
+        "e001": "confirmed"
+      },
+      "LimitedPauli19": {
+        "e001": "confirmed"
+      },
+      "LocalOrder24": {
+        "e001": "confirmed"
+      },
+      "MirrorOptimal22": {
+        "e001": "confirmed"
+      },
+      "OptimalWit11": {
+        "e001": "confirmed"
+      },
+      "PhBell07": {
+        "e001": "confirmed"
+      },
+      "PhotonChsh22": {
+        "e001": "confirmed"
+      },
+      "RealignMom22": {
+        "e001": "confirmed"
+      },
+      "RobustSvet24": {
+        "e001": "confirmed"
+      },
+      "SepBiloc22": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "SicWitness20": {
+        "e001": "confirmed"
+      },
+      "SimpleQudit26": {
+        "e001": "confirmed"
+      },
+      "SpinMoments23": {
+        "e001": "confirmed"
+      },
+      "SpreadNet19": {
+        "e001": "confirmed"
+      },
+      "SymWit09": {
+        "e001": "confirmed"
+      },
+      "TensorWit14": {
+        "e001": "confirmed"
+      },
+      "TriPhoton24": {
+        "e001": "confirmed"
+      },
+      "WitSurvey14": {
+        "e001": "confirmed"
+      },
+      "XYWitness22": {
+        "e001": "confirmed"
+      }
+    }
+  },
+  "QatlibQuantumMeasurement": {
+    "en": "Measurement",
+    "zh": "量子测量",
+    "revision": "7c9713c93f5843a9af3efed371fc24692544462b",
+    "code": "2f2f190249e9d041b3bffbebd713d9e00f46c34d",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "7c9713c93f5843a9af3efed371fc24692544462b",
+      "job": "49762907583/job/153302022197",
+      "requested": 168,
+      "fetched": 168,
+      "compiled": 0,
+      "duration": 2134
+    },
+    "count": 315,
+    "indexes": {
+      "papers.json": "550b226f5d87a090e544eb6583259c81f1b2a08fedc2b5f94966e25ca1129133",
+      "reader/catalog.json": "265438f67b8be7a75b409da9f0df296bba9540f33f484104efbff3338ef818e5"
+    },
+    "findings": {
+      "AmplifiedPos18": {
+        "e001": "confirmed"
+      },
+      "AuxSystem25": {
+        "e001": "confirmed"
+      },
+      "BaganMixed03": {
+        "e001": "confirmed"
+      },
+      "BifurcTomog14": {
+        "e001": "confirmed"
+      },
+      "BlumeKohout10": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CSQST10": {
+        "e001": "confirmed"
+      },
+      "CVCompSens11": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CavityDecay16": {
+        "e001": "confirmed"
+      },
+      "ChrRenner12": {
+        "e001": "confirmed"
+      },
+      "CramerMPS10": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DeFinettiQST10": {
+        "e001": "confirmed"
+      },
+      "DerkaFinite97": {
+        "e001": "confirmed"
+      },
+      "DistPLS26": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "EigenOptQST25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ErrorProb10": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "FerrieMLE18": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "FirstOrder10": {
+        "e001": "confirmed"
+      },
+      "GHZUnique25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "GaussPNR20": {
+        "e001": "confirmed"
+      },
+      "GaussianDyn26": {
+        "e001": "confirmed"
+      },
+      "HighEffQST10": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "HomRecursion21": {
+        "e001": "confirmed"
+      },
+      "InlinePhoton18": {
+        "e001": "confirmed"
+      },
+      "IterState07": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "JamesQubit01": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "LocalMLE11": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "LocalProj09": {
+        "e001": "confirmed"
+      },
+      "LocalSICTomo24": {
+        "e001": "confirmed"
+      },
+      "MeanKing05": {
+        "e001": "confirmed"
+      },
+      "MolFourier21": {
+        "e001": "confirmed"
+      },
+      "MpoTomog24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "NgEnglert12": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "Norkin24": {
+        "e001": "confirmed"
+      },
+      "Nunn09": {
+        "e001": "confirmed"
+      },
+      "Optomech14": {
+        "e001": "confirmed"
+      },
+      "ParamQST24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "PartialMUB08": {
+        "e001": "confirmed"
+      },
+      "PauliAlloc24": {
+        "e001": "confirmed"
+      },
+      "PauliEvol16": {
+        "e001": "confirmed"
+      },
+      "PauliPureOpt26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "PetzRuppert12": {
+        "e001": "confirmed"
+      },
+      "PureEntEst07": {
+        "e001": "confirmed"
+      },
+      "RandUnitary09": {
+        "e001": "confirmed"
+      },
+      "ReliableQST06": {
+        "e001": "confirmed"
+      },
+      "RootInv03": {
+        "e001": "confirmed"
+      },
+      "SchattenConv07": {
+        "e001": "confirmed"
+      },
+      "SelfCalTomog12": {
+        "e001": "confirmed"
+      },
+      "SingleApp07": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "SingleCopy09": {
+        "e001": "confirmed"
+      },
+      "SparseCircuit24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "StochMLE22": {
+        "e001": "confirmed"
+      },
+      "StreamTomog24": {
+        "e001": "confirmed"
+      },
+      "Subcycle23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "WeakTrans17": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed"
+      },
+      "WilliamsLoss16": {
+        "e001": "confirmed"
+      },
+      "Yamagata11": {
+        "e001": "confirmed"
+      },
+      "Zapatrin04": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      }
+    }
+  },
+  "QatlibQuantumMachineLearning": {
+    "en": "Quantum machine learning",
+    "zh": "量子机器学习",
+    "revision": "b7b6031c82c3d248cf8e6d51026a5008a2dceb37",
+    "code": "cd63223e3fc0aa5ec95c7f19c2a0c29398a04af7",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "cdf8dca3bb0fe1b0c7992184f7f084b3fa9dc52e",
+      "job": "49759235688/job/153289682088",
+      "requested": 173,
+      "fetched": 173,
+      "compiled": 0,
+      "duration": 1678
+    },
+    "count": 91,
+    "indexes": {
+      "papers.json": "4ad6920d0f7da2f0b6291c937a67c3f6dda3368c84f79829f1c9e225da902df2",
+      "reader/catalog.json": "1100ac1e1ae1934c5ac236011c6928d07ab1befac22b0dffb40c4b75303ee487"
+    },
+    "findings": {
+      "BarrenPlateau18": {
+        "e001": "confirmed"
+      },
+      "BosonicQNN24": {
+        "e001": "confirmed"
+      },
+      "BranchQCNN20": {
+        "e001": "confirmed"
+      },
+      "CVQNN18": {
+        "e001": "confirmed"
+      },
+      "CaroBoolLin19": {
+        "e001": "confirmed"
+      },
+      "CertRobustQNN23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "ChaoticMapQRC26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ClassicalNTK25": {
+        "e001": "confirmed"
+      },
+      "CompVQC22": {
+        "e001": "confirmed"
+      },
+      "CongQCNN19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CostPlateau20": {
+        "e001": "confirmed"
+      },
+      "CovertQLearn25": {
+        "e001": "confirmed"
+      },
+      "DQNN19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DataReupload19": {
+        "e001": "confirmed"
+      },
+      "DeepReup25": {
+        "e001": "confirmed"
+      },
+      "DistQNN22": {
+        "e001": "confirmed"
+      },
+      "EQCNNEmbed24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ExactTNN23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "ExtDQNN25": {
+        "e001": "confirmed"
+      },
+      "FarhiNevenQNN18": {
+        "e001": "confirmed"
+      },
+      "FeedbackRQNN25": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "GateQNNTrain19": {
+        "e001": "confirmed"
+      },
+      "GuptaZiaQNN02": {
+        "e001": "confirmed"
+      },
+      "InitDistQGAN23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "KernelPlateau25": {
+        "e001": "confirmed"
+      },
+      "LWEQuantum17": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "MemRestrQRC23": {
+        "e001": "confirmed"
+      },
+      "MetastabQNN24": {
+        "e001": "confirmed"
+      },
+      "MultiQubitQNN23": {
+        "e001": "confirmed"
+      },
+      "NeuralQK25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "NoisyQKernel24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "NonUnitalBP24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "NonlinQRC21": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "OracleQPAC23": {
+        "e001": "confirmed"
+      },
+      "PermEQCNN24": {
+        "e001": "confirmed"
+      },
+      "PhotonicQCNN25": {
+        "e001": "confirmed"
+      },
+      "ProcessShadow23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ProperQPAC24": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "QDistHard25": {
+        "e001": "confirmed"
+      },
+      "QEnsemble17": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "QGANLoad19": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QNNCapacity19": {
+        "e001": "confirmed"
+      },
+      "QNNDynTrans24": {
+        "e001": "confirmed"
+      },
+      "QStatQuery20": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "QStateClass25": {
+        "e001": "confirmed"
+      },
+      "QStatePAC26": {
+        "e001": "confirmed"
+      },
+      "QWalkQNN14": {
+        "e001": "confirmed"
+      },
+      "QmlDataPower20": {
+        "e001": "documented"
+      },
+      "QuGAN18": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QuantumWiener26": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QuditClass19": {
+        "e001": "confirmed"
+      },
+      "RFReservoir24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ScramblerGrad": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed",
+        "e005": "confirmed",
+        "e006": "confirmed"
+      },
+      "SoftQNN18": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "SubsampleQKA24": {
+        "e001": "confirmed"
+      },
+      "SupercondDQNN22": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "TailorKernel20": {
+        "e001": "confirmed"
+      },
+      "ThermalQClass20": {
+        "e001": "confirmed"
+      },
+      "TraceQKernel23": {
+        "e001": "confirmed"
+      },
+      "UnitaryQSQ23": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "UnivAdvQML21": {
+        "e001": "confirmed"
+      },
+      "ZXWShiftQML22": {
+        "e001": "confirmed"
+      }
+    }
+  },
+  "QatlibQuantumInformation": {
+    "en": "Quantum information",
+    "zh": "量子信息",
+    "revision": "10534213e5000a4340abb59bcb8ed2489cd8bdcf",
+    "code": "6394abb57f2af45398960e560b502cc57cd747fd",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "1031a7a17cf55162698256f080f769992f36c98c",
+      "job": "49757646646/job/153284358879",
+      "requested": 14,
+      "fetched": 14,
+      "compiled": 0,
+      "duration": 915
+    },
+    "count": 76,
+    "indexes": {
+      "papers.json": "22321dbe9d01d1236036fd1514a8d7dd2a8e17fe414cac185593fd42e5fe9294",
+      "reader/catalog.json": "1e3698119d289857d8e1a8cd5ecc617abcbaf063b8eae53257c6bb14c434db4c"
+    },
+    "findings": {
+      "AllButOneEUR11": {
+        "e001": "confirmed"
+      },
+      "AxisymClone10": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed",
+        "e004": "confirmed"
+      },
+      "BiasedEUR23": {
+        "e001": "confirmed"
+      },
+      "CuriositiesUR20": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DFTUncert08": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "DiscordUpper12": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "FineGrainEUR12": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "FourObsUR25": {
+        "e001": "confirmed"
+      },
+      "ImprovedUUR22": {
+        "e001": "confirmed"
+      },
+      "InferredVarUR22": {
+        "e001": "confirmed"
+      },
+      "JointMeasEUR15": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "MaligrandaUR25": {
+        "e001": "confirmed"
+      },
+      "MultiQMAEUR23": {
+        "e001": "confirmed"
+      },
+      "NetIncompat25": {
+        "e001": "confirmed"
+      },
+      "NumRadiusUR16": {
+        "e001": "confirmed"
+      },
+      "PseudoHermUR24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "QFIVariance22": {
+        "e001": "confirmed"
+      },
+      "SRsu2Ent07": {
+        "e001": "confirmed"
+      },
+      "SkewInfoUR24": {
+        "e001": "confirmed"
+      },
+      "TripartEUR20": {
+        "e001": "confirmed"
+      },
+      "UnitaryUR18": {
+        "e001": "confirmed"
+      },
+      "WYDInfoUR09": {
+        "e001": "confirmed"
+      }
+    }
+  },
+  "QatlibClassicalShadows": {
+    "en": "Classical shadows",
+    "zh": "经典影子",
+    "revision": "0d322eebe0f0b5b58fc208592eda3893175f2a62",
+    "code": "ca21bf754f75913b4e9c2f9465bfc812f69cfae3",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "f55f49ef73a46076617ff1cdd464b93ac9bd49b2",
+      "job": "49755459943/job/153277044395",
+      "requested": 112,
+      "fetched": 112,
+      "compiled": 0,
+      "duration": 756
+    },
+    "count": 12,
+    "indexes": {
+      "papers.json": "e536632ed9056e82ad26623dda601b94de0731bbb2c4b21f4da1b7ab3b3b8e69",
+      "reader/catalog.json": "861901af536e4d157192e44185d18082a1aabe2856df9af5d658cabb03f36fb5"
+    },
+    "findings": {
+      "BrickShad23": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "CvShadowPrec22": {
+        "e001": "confirmed"
+      },
+      "EquatStabSh25": {
+        "e001": "confirmed"
+      },
+      "GenFrameShad23": {
+        "e001": "confirmed"
+      },
+      "HighPrecShad24": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "HuHamShad21": {
+        "e001": "confirmed"
+      },
+      "ModmdShadow25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "ProjectedCS25": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      },
+      "RandomQFI21": {
+        "e001": "confirmed",
+        "e002": "confirmed",
+        "e003": "confirmed"
+      },
+      "SketchTomo26": {
+        "e001": "confirmed"
+      }
+    }
+  },
+  "QatlibQuantumAlgorithms": {
+    "en": "Quantum algorithms",
+    "zh": "量子算法",
+    "revision": "946056b6a7c67c99372dd2552fb702012146c6da",
+    "code": "33e6db71572c80fbefd0b3d95cf93939f82f6b69",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "347585c6218bc744964364c41f98a8bd433a35cf",
+      "job": "49754678268/job/153274432784",
+      "requested": 25,
+      "fetched": 25,
+      "compiled": 0,
+      "duration": 134
+    },
+    "count": 2,
+    "indexes": {
+      "papers.json": "bf8516cb5ae3a1dc1b45fd5dc7753a321d557b2674a33de178aa037a0a13df0e",
+      "reader/catalog.json": "765a5e70fa6a187cac5a14d252bd3221e1e5d438cd93f00e34fb4b56f56cd66c"
+    },
+    "findings": {
+      "AmpOps21": {
+        "e001": "confirmed",
+        "e002": "confirmed"
+      }
+    }
+  },
+  "QatlibQuantumErrorCorrection": {
+    "en": "Error correction",
+    "zh": "量子纠错",
+    "revision": "4607fb810f48370b73a9a3b550d828928f59a03b",
+    "code": "ce1e820f26873574d8cc8734debd2e756634a84b",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "837ed5604b6cb096eb37166df3f9187123995297",
+      "job": "49754750442/job/153274673216",
+      "requested": 5,
+      "fetched": 5,
+      "compiled": 0,
+      "duration": 127
+    },
+    "count": 2,
+    "indexes": {
+      "papers.json": "44340a96b5881870dcb0c0edbf3d819fe1bee25fb829272efd55b3b7a492182b",
+      "reader/catalog.json": "55cc0ea7641397a31d8b86d7e76e67698b7b38ecdc13db5f0de7bac82e64fdbe"
+    },
+    "findings": {
+      "ConcatCss21": {
+        "e001": "confirmed"
+      }
+    }
+  },
+  "QatlibQuantumSimulation": {
+    "en": "Quantum simulation",
+    "zh": "量子模拟",
+    "revision": "45e5e5b9e8b2c7eab0559c3588d93aac08138581",
+    "code": "6e0f40c8f9e808d87e09a9aff67a9e7e8f47c590",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "run": {
+      "head": "ca1e7c6003788e29d9cf7e95b2abca4670431084",
+      "job": "49754846116/job/153274989117",
+      "requested": 62,
+      "fetched": 62,
+      "compiled": 0,
+      "duration": 157
+    },
+    "count": 2,
+    "indexes": {
+      "papers.json": "7be46ae84945a3e8dd1de5ce53d6091fd4c541ec9ce0cef0338e135bfb5c88a9",
+      "reader/catalog.json": "5746951b62dff706b977021023ba3513e6850c0b2059a0ba02bc0208c6d77bc8"
+    },
+    "findings": {}
+  },
+  "QatlibQuantumCommunication": {
+    "en": "Communication",
+    "zh": "量子通信",
+    "revision": "367116a4dd55791cde31ae627841ea8b64e783f5",
+    "code": "7426786c12d5d87e53ffb796f416fe2c42412a9e",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "count": 0,
+    "findings": {}
+  },
+  "QatlibQuantumComputationalModels": {
+    "en": "Computational models",
+    "zh": "量子计算模型",
+    "revision": "694cb7b23b5caebd3c8442fcf2333201b24e368e",
+    "code": "2be1d513d6582d48e0e2507fdc339afdbf397be6",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "count": 0,
+    "findings": {}
+  },
+  "QatlibQuantumDynamics": {
+    "en": "Dynamics",
+    "zh": "量子动力学",
+    "revision": "077beee76b2e64997a525f48a846f3384e2d5578",
+    "code": "83ffdc4c7da790b0c51a6b8e0861bf048acb8d2b",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "count": 0,
+    "findings": {}
+  },
+  "QatlibQuantumManyBody": {
+    "en": "Many-body physics",
+    "zh": "量子多体",
+    "revision": "a922dc71d95538c6da915c4f35f9a790a57c821d",
+    "code": "5973f873805072d126f39de2fb16ed1963b29d13",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "count": 0,
+    "findings": {}
+  },
+  "QatlibQuantumOptics": {
+    "en": "Quantum optics",
+    "zh": "量子光学",
+    "revision": "c42b39956f755bd9d2844816b03bb738515fb41e",
+    "code": "ba30d3c05005e76fa8d6ded6a691a14ba730adfe",
+    "qatlib": "45bde4085356ecb88785aa20a26862a49f091875",
+    "reference": "4709aa5d37669c7c8e576c5c52600793329d10d6",
+    "version": "v2026.12.10",
+    "lean": "leanprover/lean4:v4.35.0",
+    "count": 0,
+    "findings": {}
+  }
+}

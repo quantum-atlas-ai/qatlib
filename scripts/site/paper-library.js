@@ -1,0 +1,297 @@
+// Shared navigation for immutable, independently owned Metadata v4 snapshots.
+window.paperLibrary = async function (root, ui) {
+  const {node, link, route, t, dimensions, gradeBadge, gradeOptions, matchesGrade} = ui;
+  const zh = document.documentElement.lang.startsWith('zh');
+  const core = 'Qatlib';
+  const response = await fetch(root.dataset.paperSources);
+  if (!response.ok) throw Error('Paper navigation HTTP ' + response.status);
+  const registry = await response.json();
+  if (registry[core].code !== root.dataset.publicCommit ||
+      registry[core].revision !== root.dataset.coreMetadata) throw Error('Paper navigation version mismatch');
+  const query = new URLSearchParams(location.search);
+  const requested = root.dataset.liveReader === 'paper' ? null : query.get('repo');
+  if (requested && !Object.hasOwn(registry, requested)) throw Error(t('Unknown library', '未知论文仓'));
+  const library = requested || core;
+  const repos = Object.keys(registry);
+  const label = key => registry[key][zh ? 'zh' : 'en'];
+  const github = key => 'https://github.com/quantum-atlas-ai/' + (key === core ? 'qatlib' : key);
+  const metadata = key => key === core ? 'https://github.com/' + root.dataset.metadataRepository : github(key);
+  const raw = key => key === core ? root.dataset.metadataBase :
+    'https://raw.githubusercontent.com/quantum-atlas-ai/' + key + '/' + registry[key].revision + '/metadata/';
+  const detail = (key, id, hash = '') => route((key === core ? 'papers/' + encodeURIComponent(id) + '/' :
+    'paper.html?' + new URLSearchParams({repo:key, id})) + (hash ? '#' + encodeURIComponent(hash) : ''));
+  const number = n => n.toLocaleString('en-US');
+  const statuses = {
+    confirmed:t('Confirmed','已确认'), documented:t('Documented','仅记录'), no_defect:t('No defect','核查无误')
+  };
+  const setLanguageLinks = () => {
+    for (const a of document.querySelectorAll('.lang-options a')) {
+      const dest = new URL(a.href);
+      dest.search = location.search;
+      dest.hash = location.hash;
+      a.href = dest;
+    }
+  };
+  setLanguageLinks();
+  window.addEventListener('hashchange', setLanguageLinks);
+  document.querySelector('.lang-options')?.addEventListener('click', setLanguageLinks, true);
+
+  function buildPanel() {
+    const area = node('section', null, 'pl-build');
+    const row = registry[core];
+    const chain = node('div', null, 'pl-chain');
+    chain.append(node('strong', 'Mathlib · Physlib'), node('span','→'),
+      link('Qatlib ' + row.version, github(core) + '/blob/' + row.code + '/lakefile.toml'), node('span','→'),
+      node('strong', t('One domain library', '单个领域仓')));
+    area.append(chain, node('p', t(
+      'Each domain requires Qatlib directly. References to other papers add no Lake packages. Reading metadata runs no Lean builds.',
+      '各领域仓直接依赖 Qatlib，彼此之间没有 Lake 依赖。引用论文不会引入新包，浏览本站不会编译 Lean。')));
+    const note = node('p', t(
+      'Choose a paper to plan its exact module build. The table links to recorded CI runs. Cache figures show fetched / requested Qatlib modules. Times cover the whole job, including checks.',
+      '打开论文可查看单个模块的构建命令。表中缓存为实际取回 / 请求的 Qatlib 模块数，用时包含检查等整项 CI 工作。'), 'mr-muted');
+    area.append(note);
+    const table = node('table'), head = table.createTHead().insertRow(), body = table.createTBody();
+    for (const text of [t('Domain','领域仓'), t('Lean / Qatlib','Lean / Qatlib'), 'Metadata',
+      t('Cache','缓存'), t('Qatlib compiled','重编主库模块'), t('CI run','整项 CI')]) head.append(node('th', text));
+    for (const key of repos.filter(k => k !== core)) {
+      const r = registry[key], tr = body.insertRow();
+      const col = (...children) => {
+        const td = tr.insertCell();
+        td.dataset.heading = head.cells[td.cellIndex].textContent;
+        td.append(...children);
+      };
+      col(link(label(key), 'papers.html?repo=' + key), node('small', key));
+      col(link(r.lean.split(':').pop() + ' / ' + r.version,
+          github(key) + '/blob/' + r.revision + '/lake-manifest.json'),
+        link('Qatlib · ' + r.qatlib.slice(0,8), github(core) + '/commit/' + r.qatlib, 'pl-pin'));
+      col(link(r.revision.slice(0,8), metadata(key) + '/tree/' + r.revision + '/metadata'),
+        link(t('Reference ', '配对 ') + r.reference.slice(0,8),
+          metadata(core) + '/commit/' + r.reference, 'pl-pin'));
+      if (r.qatlib !== row.code || r.reference !== row.revision || r.lean !== row.lean) {
+        tr.cells[1].append(node('small', t('Different release', '与主站版本不同'), 'pl-alert'));
+      }
+      const run = r.run;
+      col(run ? run.fetched + ' / ' + run.requested : '—');
+      col(run ? String(run.compiled) : '—');
+      col(run ? link(Math.floor(run.duration / 60) + 'm ' + run.duration % 60 + 's ↗',
+        github(key) + '/actions/runs/' + run.job) : r.count ? '—' : t('Empty','暂无论文'));
+    }
+    area.append(table, link(t('Targeted builds and caches →','查看按模块构建和缓存指南 →'),route('getting-started.html')));
+    return area;
+  }
+
+  async function catalog() {
+    const tab = ['build','errata'].includes(query.get('tab')) ? query.get('tab') : '';
+    const findings = tab === 'errata';
+    const total = repos.reduce((n,k) => n + registry[k].count, 0);
+    const hero = node('header', null, 'pl-hero');
+    const name = node('div');
+    name.append(node('span', 'QATLIB  /  ' + registry[core].version, 'pl-kicker'),
+      node('h1', t('Paper library','论文库')));
+    hero.append(name);
+    const summary = node('div', null, 'pl-summary');
+    for (const [n, title] of [[total, t('Records','论文记录')], [repos.length-1, t('Domain libraries','领域仓')],
+      [repos.filter(k=>k!==core && registry[k].count).length,t('With papers','已收录论文的领域仓')]]) {
+      const stat = node('div');
+      stat.append(node('strong',number(n)), node('span',title));
+      summary.append(stat);
+    }
+    hero.append(summary);
+    const tabs = node('nav', null, 'pl-tabs');
+    tabs.setAttribute('aria-label', t('Paper views','论文视图'));
+    for (const [key,title] of [['', t('Papers','全部论文')],['errata',t('Findings','论文勘误')],['build',t('Dependencies & builds','依赖与编译')]]) {
+      const params = new URLSearchParams();
+      if (key) params.set('tab',key);
+      if (key !== 'build' && requested) params.set('repo',requested);
+      const a = link(title,'papers.html' + (params.size ? '?' + params : ''));
+      if ((tab || '') === key) a.setAttribute('aria-current','page');
+      tabs.append(a);
+    }
+    root.classList.add('pl-library');
+    root.replaceChildren(hero,tabs);
+    if (tab === 'build') {
+      root.append(buildPanel());
+      return;
+    }
+
+    const layout = node('div',null,'pl-layout');
+    const sidebar = node('nav',null,'pl-sidebar');
+    sidebar.setAttribute('aria-label', t('Libraries','选择论文仓'));
+    const results = node('section',null,'pl-results');
+    const filters = node('div',null,'mr-filter');
+    const status = node('p',null,'pl-status');
+    status.setAttribute('role','status');
+    const errorBox = node('div',null,'pl-alert');
+    const list = node('div',null,'pl-list');
+    const pager = node('div',null,'pl-pager');
+    function field(key,title,options) {
+      const holder = node('label',title);
+      const control = node(options ? 'select' : 'input');
+      control.dataset.readerFilter = key;
+      if (options) {
+        for (const [value,text] of options) control.add(new Option(text,value));
+        if (options.some(([v])=>v===query.get(key))) control.value=query.get(key);
+      } else {
+        control.type = 'search';
+        control.id = 'explorer-search';
+        control.placeholder = t('Title, author, DOI, arXiv, ID or module','标题、作者、DOI、arXiv、ID 或模块名');
+        control.value = query.get('q') || new URLSearchParams(location.hash.slice(1)).get('q') || '';
+      }
+      holder.append(control);
+      filters.append(holder);
+      return control;
+    }
+    const search = field('search',t('Search papers','搜索论文'));
+    const dim = field('dimension',t('Coverage','覆盖维度'),[['',t('Any dimension','任一维度')], ...dimensions]);
+    const grade = field('grade',t('Grade','覆盖等级'),gradeOptions());
+    const assessment = findings && field('status',t('Assessment','核查结论'),[['',t('All assessments','全部结论')], ...Object.entries(statuses)]);
+    if (findings) {
+      filters.classList.add('pl-four');
+      results.append(node('p', t('Each finding belongs to one fixed source edition. Only confirmed assessments count as confirmed findings.',
+        '勘误对应论文的固定版次。“仅记录”和“核查无误”均不计入已确认。'), 'pl-notice'));
+    }
+    for (const key of ['', ...repos]) {
+      const params = new URLSearchParams(location.search);
+      params.delete('page');
+      if (key) params.set('repo',key); else params.delete('repo');
+      const a = link('', 'papers.html?' + params, 'pl-option');
+      a.dataset.library = key;
+      if (key === (requested || '')) a.setAttribute('aria-current','true');
+      const count = r => findings ? (r.findings ? Object.keys(r.findings).length : '—') : r.count;
+      const n = key ? count(registry[key]) : repos.reduce((sum,k)=>sum+(Number(count(registry[k]))||0),0);
+      a.append(node('span',key ? label(key) : t('All libraries','全部来源')),node('span',n === '—' ? n : number(n)));
+      sidebar.append(a);
+    }
+    layout.append(sidebar,results);
+    root.append(layout);
+    if (requested && matchMedia('(max-width:800px)').matches) {
+      const active = sidebar.querySelector('[aria-current]');
+      sidebar.scrollLeft = active.offsetLeft - sidebar.offsetLeft - 10;
+    }
+    results.append(filters,errorBox,status,list,pager);
+    const selected = requested ? [requested] : repos;
+    const pending = selected.filter(k=>registry[k].count && (!findings || registry[k].findings));
+    for (const key of selected) {
+      if (findings && !registry[key].findings) {
+        errorBox.append(node('p', label(key)+t(' · Findings index pending. Check individual papers.',' · 勘误索引待更新，可在单篇记录中查看。')));
+      }
+    }
+    const entries = [];
+    let remaining = pending.length;
+    let page = Math.max(1,Number.parseInt(query.get('page'),10) || 1);
+    const limit = 20;
+    function card({key,id,p,grades,issues}) {
+      const a = link('',detail(key,id,findings?'errata':''),'pl-row');
+      a.dataset.readerItem = id;
+      const top = node('div',null,'pl-meta');
+      top.append(node('span', label(key),'pl-domain'), node('span',p.year),node('code',id));
+      const authors = p.authors || [];
+      a.append(top, node('h3',p.title),node('p', authors.slice(0,4).join(', ') + (authors.length>4?' et al.':''),'pl-authors'));
+      const bottom = node('div',null,'pl-bottom');
+      const badges = node('div',null,'pl-grades');
+      for (const [i,[k,title]] of dimensions.entries()) {
+        const pair = node('span');
+        pair.dataset.dimension = k;
+        pair.title = title;
+        pair.append(node('span', (zh?['数学','渐近','电路','资源']:['Math','Asympt.','Circuit','Resources'])[i]),gradeBadge(grades[k]));
+        badges.append(pair);
+      }
+      bottom.append(badges,node('span', p.theorems+t(' theorems',' 条定理')));
+      for (const [code,text] of Object.entries(statuses)) {
+        const n = issues.filter(s=>s===code).length;
+        if (n) bottom.append(node('span', text+' '+n,'pl-finding pl-'+code));
+      }
+      a.append(bottom);
+      return a;
+    }
+    function sync() {
+      const params = new URLSearchParams();
+      if (requested) params.set('repo',requested);
+      if (findings) params.set('tab','errata');
+      for (const [key,val] of [['q',search.value],['dimension',dim.value],['grade',grade.value],
+        ['status',assessment?.value],['page',page>1?page:'']]) if (val) params.set(key,val);
+      history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
+      setLanguageLinks();
+      params.delete('page');
+      for (const a of sidebar.children) {
+        if (a.dataset.library) params.set('repo',a.dataset.library); else params.delete('repo');
+        a.href = 'papers.html?' + params;
+      }
+    }
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const matches = entries.filter(r=>r.text.includes(q) && matchesGrade(r.grades, dim.value, grade.value)
+        && (!findings || (r.issues.length && (!assessment.value || r.issues.includes(assessment.value)))));
+      const pages = Math.ceil(matches.length/limit) || 1;
+      if (!remaining) page = Math.min(pages,page);
+      let note = number(matches.length) + t(' records',' 条记录');
+      if (findings) {
+        const values = matches.flatMap(r=>r.issues);
+        note += '   ·   ' + Object.entries(statuses).map(([k,v])=>v+' '+number(values.filter(s=>s===k).length)).join('   /   ');
+      } else note += t('   ·   Counted separately per library','   ·   同篇跨仓分别计数');
+      if (remaining) note += t('   ·   Loading…','   ·   正在读取…');
+      status.textContent = note;
+      list.replaceChildren(...matches.slice((page-1)*limit,page*limit).map(card));
+      if (!matches.length && !remaining) {
+        list.append(node('p', requested && !registry[requested].count ? t('This library has no paper records yet.','此仓尚无论文记录。') :
+          t('No matching records in the loaded indexes.','已加载的索引中没有匹配的记录。'),'mr-empty'));
+      }
+      pager.replaceChildren();
+      if (pages > 1) {
+        const move = (text,offset) => {
+          const b = node('button',text);
+          b.disabled = page+offset<1 || page+offset>pages || !!remaining;
+          b.onclick = ()=>{page+=offset;sync();render();filters.scrollIntoView({block:'start'});};
+          return b;
+        };
+        pager.append(move(t('Previous','上一页'),-1),node('span',page+' / '+pages),move(t('Next','下一页'),1));
+      }
+    }
+    const change = ()=>{page=1;sync();render();};
+    search.addEventListener('input',change);
+    filters.addEventListener('change',change);
+    async function load(key) {
+      const spec = registry[key];
+      const read = async path => {
+        const r = await fetch(new URL(path,raw(key)),{signal:AbortSignal.timeout(20000)});
+        if (!r.ok) throw Error('HTTP ' + r.status);
+        const bytes = await r.arrayBuffer();
+        const digest = await crypto.subtle.digest('SHA-256',bytes);
+        const hex = Array.from(new Uint8Array(digest), b=>b.toString(16).padStart(2,'0')).join('');
+        if (hex !== spec.indexes[path]) throw Error(t('Index digest mismatch','索引摘要不符'));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      };
+      const [papers,grades] = await Promise.all([read('papers.json'),read('reader/catalog.json')]);
+      const byID = new Map(grades.papers.map(r=>[r.id,r.grades]));
+      if (grades.schema_version !== 4 || byID.size !== spec.count || Object.keys(papers).length !== spec.count)
+        throw Error('Index mismatch');
+      const next = Object.entries(papers).map(([id,p])=>{
+        const g = byID.get(id);
+        if (!dimensions.every(([k])=>typeof g?.[k] === 'string') || !Array.isArray(p.modules)) throw Error('Incomplete record');
+        const issues = Object.values(spec.findings?.[id]||{});
+        const text = [key,label(key),id,p.title,...(p.authors||[]),p.year,p.doi,p.arxiv_id,...p.modules,...Object.values(g)].join(' ').toLowerCase();
+        return {key,id,p,grades:g,issues,text};
+      });
+      entries.push(...next);
+      entries.sort((a,b)=>Number(b.p.year)-Number(a.p.year)||a.id.localeCompare(b.id)||a.key.localeCompare(b.key));
+    }
+    async function worker() {
+      while (pending.length) {
+        const key = pending.shift();
+        try { await load(key); }
+        catch (e) {
+          const warning = node('p',label(key)+t(' · Unavailable · ',' · 暂时无法读取 · ')+e.message+'  ');
+          warning.append(link(t('Retry','重试'),location.href));
+          errorBox.append(warning);
+        }
+        remaining--;
+        render();
+      }
+    }
+    if (location.hash.startsWith('#q=')) sync();
+    render();
+    await Promise.all(Array.from({length:3},worker));
+  }
+
+  return {catalog, registry, library, label, raw, detail, github, metadata, statuses};
+};

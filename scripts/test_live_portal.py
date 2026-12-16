@@ -14,6 +14,58 @@ from build_live_portal import read_pinned_indexes, rewrite_docgen_links, source_
 
 
 class LivePortalTests(unittest.TestCase):
+    def test_refresh_guards_history_and_build_inputs(self):
+        from build_live_portal import check_finding_keys, check_domain_lock
+        previous = {"A": {"e001": "documented"}}
+        check_finding_keys(previous, {"A": {"e001": "no_defect", "e002": "confirmed"}})
+        for new in ({}, {"A": {"e002": "confirmed"}}):
+            with self.assertRaisesRegex(ValueError, "missing errata"):
+                check_finding_keys(previous, new)
+        name = "QatlibExample"
+        base = {"qatlib": "c", "lean": "tc", "reference_metadata": {
+            "commit": "d", "tag": "v1", "repository": "quantum-atlas-ai/qatlib-metadata"}}
+        pair = {"public_commit": "c", "metadata_commit": "d", "package": {"version": "1"},
+                "lean_toolchain": "tc"}
+        url = "https://github.com/quantum-atlas-ai/qatlib.git"
+        lake = {"name": name, "require": [{"name": "Qatlib", "git": url, "rev": "c"}]}
+        lock = {"name": name, "packages": [{"name": "Qatlib", "url": url, "rev": "c", "inherited": False}]}
+        check_domain_lock(name, base, lake, lock, "tc", pair)
+        for dep in ({"name": "QatlibOther", "inherited": True}, {"name": "Peer", "inherited": False}):
+            with self.assertRaises(ValueError):
+                check_domain_lock(name, base, lake, dict(lock, packages=lock["packages"]+[dep]), "tc", pair)
+        with self.assertRaises(ValueError):
+            check_domain_lock(name, base, lake, lock, "wrong", pair)
+        with self.assertRaises(ValueError):
+            check_domain_lock(name, base, lake, lock, "tc", dict(pair, metadata_commit="moved"))
+
+    def test_navigation_is_scoped_to_immutable_sources(self):
+        from build_live_portal import SOURCE_INDEX, ASSESSMENTS, publish_sources
+        data = json.loads(SOURCE_INDEX.read_text())
+        self.assertIn("Qatlib", data)
+        for name, spec in data.items():
+            self.assertRegex(name, r"^Qatlib[A-Za-z]*$")
+            self.assertLessEqual(len(spec["findings"]), spec["count"])
+            for entry in spec["findings"].values():
+                self.assertLessEqual(set(entry.values()), ASSESSMENTS)
+            if spec["count"]:
+                self.assertEqual(set(spec["indexes"]), {"papers.json", "reader/catalog.json"})
+                for digest in spec["indexes"].values():
+                    self.assertRegex(digest, "^[a-f0-9]{64}$")
+            if "run" in spec:
+                self.assertRegex(spec["run"]["job"], "^[0-9]+/job/[0-9]+$")
+                self.assertRegex(spec["run"]["head"], "^[a-f0-9]{40}$")
+        pair = {"public_commit": "c"*40, "metadata_commit": "d"*40, "package": {"version": "1"},
+                "lean_toolchain": "tc", "files": {"metadata/papers.json": "a"*64, "metadata/reader/catalog.json": "b"*64}}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            nav = publish_sources(pair, 12, path)
+            published = json.loads((path/Path(nav).name).read_text())
+            self.assertIsNone(published["Qatlib"]["findings"])
+            self.assertEqual(published["Qatlib"]["count"], 12)
+            self.assertEqual(published["Qatlib"]["revision"], "d"*40)
+            for name in data.keys() - {"Qatlib"}:
+                self.assertEqual(published[name], data[name])
+
     def test_indexes_are_exact_and_no_fallback(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
@@ -128,6 +180,78 @@ class LivePortalTests(unittest.TestCase):
 @unittest.skipUnless(importlib.util.find_spec("playwright"), "Requires Playwright and Chromium")
 class CoverageBrowserTests(unittest.TestCase):
     """Run the live reader offline with different key orders in the two projections."""
+
+    def test_independent_paper_libraries(self):
+        from playwright.sync_api import sync_playwright
+        assets = Path(__file__).parent / "site"
+        grades = dict(math="B", asymptotic="D", circuit="C", resource="not_applicable")
+        data = {
+            "papers.json": {"P": dict(title="Test <b>paper</b>", year="2026", claims=1, theorems=0,
+                                     modules=["Qatlib.Papers.P.Result"])},
+            "reader/catalog.json": {"schema_version": 4, "papers": [{"id": "P", "grades": grades}]},
+        }
+        digest = {k: hashlib.sha256(json.dumps(v).encode()).hexdigest() for k,v in data.items()}
+        core = dict(en="Core", zh="主库", revision="m", code="c", qatlib="c", reference="m", count=1,
+                    version="v1", lean="tc", indexes=digest, findings={"P":{"e001":"no_defect"}})
+        domain = dict(core, en="Domain", revision="r", code="l", findings={"P":{"e001":"confirmed"}})
+        registry = dict(Qatlib=core, QatlibExample=domain, QatlibEmpty=dict(domain, count=0, findings={}),
+                        QatlibBroken=dict(domain, indexes={"papers.json":"x", "reader/catalog.json":"x"}))
+        data.update({
+            "manifest.json": {"schema_version":4, "libraries":[
+                dict(namespace="QatlibExample",commit="l",lean_toolchain="tc")]},
+            "units.json": {},
+            "papers/P.json": dict(id="P", title="Test", authors=[], year="2026", source={},
+                claims=[], supplemental_results=[], theorem_bindings=[],
+                coverage_claims={key:dict(rank=value) for key,value in grades.items()},
+                errata=[dict(id="e001", classification="typo", claims=[], summary="Text",
+                             assessment=dict(status="confirmed",basis="Reason"),
+                             source=dict(locator="p. 12",evidence_urls=["https://example.test/"]))]),
+            "reader/papers/P.json": {"id":"P","theorems":[]}
+        })
+        requests = []
+        def serve(route):
+            url = urlsplit(route.request.url)
+            if url.path in ("/papers.html","/paper.html"):
+                kind = "papers" if url.path == "/papers.html" else "domain-paper"
+                return route.fulfill(content_type="text/html", body=(
+                    f'<html lang="en"><main data-live-reader="{kind}" data-locale-root="./" '
+                    'data-paper-sources="/nav.json" data-metadata-base="https://example.test/metadata/" '
+                    'data-core-metadata="m" data-public-commit="c"></main></html>'))
+            if url.path == "/nav.json":
+                return route.fulfill(json=registry)
+            requests.append(url.path)
+            return route.fulfill(body=json.dumps(data[url.path.split("/metadata/")[-1]]),
+                                 headers={"Access-Control-Allow-Origin":"*"})
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE"))
+            page = browser.new_page()
+            page.route("**/*",serve)
+            def open_route(path):
+                requests.clear()
+                page.goto("https://example.test/"+path)
+                for file in ("paper-library.js","metadata-live-reader.js"):
+                    page.add_script_tag(path=assets/file)
+                page.locator("[data-reader-ready]").wait_for(timeout=5000)
+            open_route("papers.html")
+            self.assertEqual(page.locator("[data-reader-item=P]").count(),2)
+            self.assertEqual(page.locator(".pl-alert p").count(),1)
+            self.assertFalse(page.locator(".pl-row h3 b").count())
+            self.assertEqual(len(requests),6)
+            open_route("papers.html?tab=errata&status=confirmed")
+            href=page.locator("[data-reader-item]").get_attribute("href")
+            self.assertTrue(href.endswith("paper.html?repo=QatlibExample&id=P#errata"))
+            open_route(href.split("test/")[1])
+            self.assertTrue(all("/QatlibExample/r/" in path for path in requests))
+            self.assertIn("/QatlibExample/blob/r/metadata/papers/P.json",
+                          page.locator("#errata+div a").first.get_attribute("href"))
+            self.assertIn("/qatlib/blob/c/",page.locator(".pl-commands a").last.get_attribute("href"))
+            self.assertIn("lake build +Qatlib.Papers.P.Result",page.locator(".pl-commands pre").inner_text())
+            open_route("papers.html?tab=build")
+            self.assertFalse(requests)
+            open_route("papers.html?repo=QatlibEmpty")
+            self.assertFalse(requests)
+            browser.close()
+
 
     def test_bilingual_catalog_filters_and_evidence(self):
         from playwright.sync_api import sync_playwright
