@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.MultiDimWalk22.MainResults.Model
-public import Qatlib.Papers.QWalkSearch02.MainResults.UnitarySpectral
+public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.UnitaryEigenbasis
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 

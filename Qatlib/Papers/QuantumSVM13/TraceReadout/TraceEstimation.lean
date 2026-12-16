@@ -6,7 +6,8 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Papers.ThermalDrift26.ThermalSampling.Intake.ThermalSourceExponential
+public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.ReflectionExponential
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 @[expose] public section
 

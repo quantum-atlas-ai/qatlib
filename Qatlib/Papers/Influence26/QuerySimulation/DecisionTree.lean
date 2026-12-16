@@ -5,7 +5,7 @@ Authors: Qatlib Contributors
 -/
 module
 public import Qatlib.Papers.Influence26.CubeAveraging
-public import Qatlib.Papers.AADistrib26.MainResults.DecisionTreeDerandomization
+public import Qatlib.Concepts.Query.Oracles.AdaptiveQuery.ResponseTree
 public import Qatlib.Concepts.Probability.Distributions.ProbabilityCore.Concentration.CubeQueryInterfaces
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

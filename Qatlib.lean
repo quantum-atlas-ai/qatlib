@@ -15,6 +15,8 @@ public import Qatlib.Concepts.Algebraic.Arithmetic.PrimeOrderTest.Screening
 public import Qatlib.Concepts.Algebraic.Cryptography.CipherCircuits.ChainingTags
 public import Qatlib.Concepts.Algebraic.Cryptography.CipherCircuits.CipherOracle
 public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.BoundedFibres
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.CosetSampler
+public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.CyclicCharacter
 public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.ModularFourier.AbelianStabilizer
 public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.ModularFourier.AlgebraicRecovery
 public import Qatlib.Concepts.Algebraic.Fourier.FourierRecovery.ModularFourier.AmplifiedNoise
@@ -567,6 +569,7 @@ public import Qatlib.Concepts.Circuit.Words.QueryWordCore.AdjointCircuits
 public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.AcceptancePolynomial
 public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.NegativeAdversary
 public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.Oracle
+public import Qatlib.Concepts.Circuit.Words.QueryWordCore.QueryMachinery.OutputOracle
 public import Qatlib.Concepts.Coding.Codes.CodeCert.DistCert.Branch
 public import Qatlib.Concepts.Coding.Codes.CodeCert.DistCert.Tanner
 public import Qatlib.Concepts.Coding.Codes.CodeCert.PermBlocks.Algebra
@@ -928,6 +931,7 @@ public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.WindowLchs.TimeD
 public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.WindowLchs.TimeDependentLCHSWindowConsumers
 public import Qatlib.Concepts.Dynamics.Evolution.SparseEvo.RowOracle.FiniteRegisterAccess
 public import Qatlib.Concepts.Dynamics.Evolution.SparseEvo.RowOracle.PaddedRowEnumeration
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.ChainCoupling
 public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.DysonPropagator.ContractiveDuhamel
 public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.DysonPropagator.PicardResidual
 public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.TimeOrderedEvolution
@@ -1039,6 +1043,15 @@ public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.Trotter
 public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.TrotterFirstOrderTailSumStat
 public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LocalClusters.ExtensiveSuzuki
 public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.LocalClusters.LatticeCommutators
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHConvergence
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHDynkin
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHFormal
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHHalfBudget
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHWordLie
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHWordLog
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.FormalPowers
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.MPFRemainder
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.SubdivisionPolynomial
 public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.RecursiveSuzuki.Basic
 public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.RecursiveSuzuki.RecursiveSuzukiConsumers
 public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.RecursiveSuzuki.TensorSource.InterleavedSuzukiFactorization
@@ -4194,6 +4207,7 @@ public import Qatlib.Concepts.Query.LowerBounds.SignedWeights.Representations.Qu
 public import Qatlib.Concepts.Query.Oracles.AdaptiveQuery.RawProcess.ObservedCircuitLaws
 public import Qatlib.Concepts.Query.Oracles.AdaptiveQuery.RawProcess.ObservedRawProcess
 public import Qatlib.Concepts.Query.Oracles.AdaptiveQuery.RawReadout
+public import Qatlib.Concepts.Query.Oracles.AdaptiveQuery.ResponseTree
 public import Qatlib.Concepts.Query.Oracles.AlgebraicOracle.BlackBoxRingHom
 public import Qatlib.Concepts.Query.Oracles.CompressedQuery.BosonicNorm
 public import Qatlib.Concepts.Query.Oracles.CompressedQuery.BosonicNorm.GradedLeakage
@@ -4583,6 +4597,15 @@ public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.The
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.TiedGroupBounds
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.UnboundedExecutionDefs
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.Amplification.VisitLaw
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.AnalogOverlap
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalFixedPoint
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalFixedPointCore
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalFixedPointDefs
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalFixedPointExt
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalFixedPointExtDefs
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalWordConstruction
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalWordConstructionDefs
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.YlcWordAuxiliary
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.InterruptMin.ClockCompleteReward
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.InterruptMin.ClockMinimumExecutor
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.InterruptMin.ClockOuter
@@ -5222,6 +5245,7 @@ public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.TelegraphLimit
 public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.TelegraphLimit.TelegraphRates
 public import Qatlib.Foundations.Dynamics.Evolution.TimeEvolution.TelegraphLimit.UniformDecay
 public import Qatlib.Foundations.Execution.Cost.CostRecurrences.FiniteWeights
+public import Qatlib.Foundations.Execution.Cost.CostRecurrences.GeometricRetry
 public import Qatlib.Foundations.Execution.Cost.CostRecurrences.SpaceBounds
 public import Qatlib.Foundations.Execution.Cost.CostRecurrences.UniformCosts
 public import Qatlib.Foundations.Execution.Cost.ResourceBounds.AdaptiveCosts
@@ -5331,6 +5355,8 @@ public import Qatlib.Foundations.Information.States.TensorRegisters.GramExpansio
 public import Qatlib.Foundations.Information.States.TensorRegisters.HadamardReadout.DirectSum
 public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout
 public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout.BranchWeights
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout.CircuitState
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout.RegisterProjector
 public import Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability
 public import Qatlib.Foundations.Information.Statistics.BornMetrics.FiniteStats.Defs
 public import Qatlib.Foundations.Information.Statistics.BornMetrics.FiniteStats.MetricCore
@@ -5374,6 +5400,7 @@ public import Qatlib.Foundations.Math.Algebra.SymGroupRep.SpechtModules
 public import Qatlib.Foundations.Math.Algebra.SymGroupRep.TableauCounts
 public import Qatlib.Foundations.Math.Algebra.SymGroupRep.YoungContent
 public import Qatlib.Foundations.Math.Analysis.SequenceEnergy.Aperiodic
+public import Qatlib.Foundations.Math.Analysis.SpecialFuncs.GaussianTail
 public import Qatlib.Foundations.Math.Analysis.SpecialFuncs.KummerODE.Confluent
 public import Qatlib.Foundations.Math.Analysis.SpecialFuncs.KummerODE.KummerEquation
 public import Qatlib.Foundations.Math.Arithmetic.IntegerLattice.ModularFibers.ResidueFibers
@@ -5574,6 +5601,9 @@ public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Residue.TauCeti
 public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Residue.TauCeti.Topology.PathComponent
 public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Residue.TauCeti.Topology.UnitInterval
 public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.CompJensen
+public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.EvolutionBridge
+public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.HermitianExponential
+public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.ReflectionExponential
 public import Qatlib.Foundations.Operator.Functions.OpCalculus.ContourCalc.ApproximateMomentRule
 public import Qatlib.Foundations.Operator.Functions.OpCalculus.ContourCalc.BanachPolynomial
 public import Qatlib.Foundations.Operator.Functions.OpCalculus.ContourCalc.ClosedPanelEstimates
@@ -5700,7 +5730,11 @@ public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.TupleDeletion.
 public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.TupleDeletion.SliceInner
 public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.TupleDeletion.SliceMask
 public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.TupleDeletion.SliceSum
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.UnitaryCompact
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.UnitaryEntries
 public import Qatlib.Foundations.Operator.Norms.OperatorBounds.CubicRemainderNorm
+public import Qatlib.Foundations.Operator.Norms.OperatorBounds.FiniteMatrixNorms
+public import Qatlib.Foundations.Operator.Norms.OperatorBounds.HermitianNormChain
 public import Qatlib.Foundations.Operator.Norms.OperatorBounds.ProjectionQuadraticShift
 public import Qatlib.Foundations.Operator.Norms.OperatorBounds.RelativeGramLogBound
 public import Qatlib.Foundations.Operator.Norms.OperatorBounds.RelativeProductError
@@ -5721,6 +5755,7 @@ public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.Inertia.Symmetr
 public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.Inertia.TraceOfOnePositive
 public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.MomentGram.Hankel
 public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.MomentGram.SymmetricMap
+public import Qatlib.Foundations.Operator.Spectrum.SpectralForms.UnitaryEigenbasis
 public import Qatlib.Foundations.Optimization.Discrete.DiscreteOptim.ReciprocalCost.IntegerChoice
 public import Qatlib.Foundations.Optimization.Semidefinite.SdpDuality.ConeSeparation.TraceContraction
 public import Qatlib.Foundations.Probability.Chains.MarkovChains.FlatSpectrum
@@ -8934,6 +8969,7 @@ public import Qatlib.Papers.HamSimQSP17.SparseWalk.WalkEvolutionPhase
 public import Qatlib.Papers.HammingDist09.MainResults.AdditiveOracle
 public import Qatlib.Papers.HammingDist09.MainResults.AlgorithmA
 public import Qatlib.Papers.HammingDist09.MainResults.Basic
+public import Qatlib.Papers.HammingDist09.MainResults.CompactReadout
 public import Qatlib.Papers.HammingDist09.MainResults.ComplementQuery
 public import Qatlib.Papers.HammingDist09.MainResults.Distance
 public import Qatlib.Papers.HammingDist09.MainResults.DistanceThreeSwap

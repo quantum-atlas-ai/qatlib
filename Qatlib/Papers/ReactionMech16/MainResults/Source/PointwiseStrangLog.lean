@@ -7,8 +7,8 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.ReactionMech16.MainResults.Source.Theorem1TrotterEnergyError
-public import Qatlib.Papers.CommutLCHS26.MainResults.BCHConvergence
-public import Qatlib.Papers.CommutLCHS26.MainResults.BCHHalfBudget
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHConvergence
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHHalfBudget
 
 @[expose] public section
 

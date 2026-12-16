@@ -6,6 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
+public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.HermitianExponential
 public import Qatlib.Papers.KoopmanSim26.SpectralRep.DiagonalizedLCHS
 public import Qatlib.Concepts.Dynamics.Equations.KoopmanFlow.FlowAction
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
@@ -176,33 +177,6 @@ open Qatlib.Papers.KoopmanSim26.SpectralRep
 
 namespace Qatlib.Papers.KoopmanSim26.SpectralRep
 variable {I : Type} [Fintype I] [DecidableEq I]
-
-/-- For a Hermitian matrix `G` and any complex scalar `z`, `exp(z G)` is its unitary eigenbasis
-conjugating the diagonal entries `exp(z lambda_j)`. -/
-theorem hermitian_exp_spectral (G : Matrix I I ℂ) (hG : G.IsHermitian) (z : ℂ) :
-    NormedSpace.exp (z • G) = (hG.eigenvectorUnitary : Matrix I I ℂ) *
-      diagonal (fun j => Complex.exp (z * (hG.eigenvalues j : ℂ))) *
-      (hG.eigenvectorUnitary : Matrix I I ℂ).conjTranspose := by
-  let U := Unitary.toUnits hG.eigenvectorUnitary
-  have hs : z • G = (U : Matrix I I ℂ) *
-      diagonal (fun j => z * (hG.eigenvalues j : ℂ)) * (↑U⁻¹ : Matrix I I ℂ) := by
-    have hd : G = (U : Matrix I I ℂ) * diagonal (fun j => (hG.eigenvalues j : ℂ)) *
-        (↑U⁻¹ : Matrix I I ℂ) := hG.spectral_theorem
-    conv_lhs => rw [hd]
-    rw [← Matrix.smul_mul, ← Matrix.mul_smul, ← Matrix.diagonal_smul]
-    apply congrArg (fun D : Matrix I I ℂ => (U : Matrix I I ℂ) * D * (↑U⁻¹ : Matrix I I ℂ))
-    apply congrArg (diagonal : (I → ℂ) → Matrix I I ℂ)
-    funext j
-    simp only [Pi.smul_apply, smul_eq_mul]
-  rw [hs, Matrix.exp_units_conj, Matrix.exp_diagonal]
-  change (U : Matrix I I ℂ) * diagonal (NormedSpace.exp _) * (↑U⁻¹ : Matrix I I ℂ) = _
-  have hd : diagonal (NormedSpace.exp (fun j : I => z * (hG.eigenvalues j : ℂ))) =
-      diagonal (fun j => Complex.exp (z * (hG.eigenvalues j : ℂ))) := by
-    congr 1
-    funext j
-    rw [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ]
-  rw [hd]
-  rfl
 
 omit [Fintype I] [DecidableEq I] in
 

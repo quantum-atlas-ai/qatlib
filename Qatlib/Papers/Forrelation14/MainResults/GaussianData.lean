@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.Forrelation14.MainResults.ForrelationModel
-public import Qatlib.Papers.KForrelation20.MainResults.GaussianTools.GaussianConcentration
+public import Qatlib.Foundations.Math.Analysis.SpecialFuncs.GaussianTail
 public import Mathlib.MeasureTheory.Measure.Real
 
 @[expose] public section

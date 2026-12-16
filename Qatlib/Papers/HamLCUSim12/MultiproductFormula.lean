@@ -8,7 +8,7 @@ module
 
 public import Qatlib.Papers.HamLCUSim12.TaylorBounds.DefectOrder
 public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.RecursiveSuzuki.RecursiveSuzukiConsumers
-public import Qatlib.Papers.CommutLCHS26.MainResults.BCHFormal
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHFormal
 public import Qatlib.Papers.HamLCUSim12.Multiproduct.Definition1Formula.Definition1
 public import Qatlib.Papers.HamLCUSim12.Multiproduct.Lemma12IntegerNodesAuxiliary
 public import Qatlib.Papers.HamLCUSim12.Multiproduct.Lemma12IntegerNodesCorrectedHami

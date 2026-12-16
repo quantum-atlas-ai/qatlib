@@ -61,10 +61,10 @@
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "v2026.12.10"
+rev = "v2026.12.11"
 ```
 
-待 Qatlib 与 Metadata 的 `v2026.12.10` 正式标签配对发布后，再使用上面的 `rev`。发布前请沿用最近已配对的稳定版。
+通过[模块目录](https://quantum-atlas-ai.github.io/qatlib/units.html)按基础层、概念层和数学主题定位定理。在[论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html)查阅独立领域仓、证明边界及原文勘误。每个领域仓只直接依赖 Qatlib，按自身标签独立发布。
 
 首次添加依赖时，在下游项目运行 `lake update Qatlib`，保存生成的锁文件。使用单个结果时，先按模块取回所需构件。Qatlib 构件缺失时命令会停止。
 

@@ -9,7 +9,7 @@ module
 public import Mathlib.Probability.Distributions.Geometric
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Qatlib.Papers.AdiabaticQLS23.MainResults.FilterCost
+public import Qatlib.Foundations.Execution.Cost.CostRecurrences.GeometricRetry
 public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 
 @[expose] public section

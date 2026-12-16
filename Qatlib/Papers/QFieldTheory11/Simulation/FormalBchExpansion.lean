@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Foundations.Math.Algebra.FormalLie.BchSeries.HomogeneousBch
-public import Qatlib.Papers.CommutLCHS26.MainResults.BCHWordLie
+public import Qatlib.Concepts.Dynamics.Products.TrotterFormula.MatrixLog.BCHWordLie
 
 /-!
 # The homogeneous Lie expansion of the formal BCH logarithm

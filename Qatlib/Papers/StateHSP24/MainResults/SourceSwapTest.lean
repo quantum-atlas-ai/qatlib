@@ -6,6 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
+public import Qatlib.Foundations.Information.States.TensorRegisters.SwapReadout.CircuitState
 public import Qatlib.Concepts.Information.Entropy.FiniteLocc.LOCCProgram.Entanglement
 public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuadraticTraceDistance
 
@@ -45,36 +46,6 @@ open Qatlib.Concepts.MbqcFlow.FlowDecision
 open scoped BigOperators ComplexOrder
 
 /-! ## The swap operator and the swap projector -/
-
-/-- The **SWAP** operator on two `d`-dimensional registers:
-`SWAP |i⟩ ⊗ |j⟩ = |j⟩ ⊗ |i⟩` (Definition 9 of the paper). -/
-def swapOp (d : ℕ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=
-  fun p q => if p.1 = q.2 ∧ p.2 = q.1 then 1 else 0
-
-/-- Entry form of `SWAP`: the only nonzero entries swap the two indices. -/
-theorem swapOp_apply (d : ℕ) (i j k l : Fin d) :
-    swapOp d (i, j) (k, l) = if i = l ∧ j = k then 1 else 0 := rfl
-
-/-- The action of `SWAP` on a two-register state: `(SWAP ψ)(i,j) = ψ(j,i)`. -/
-theorem swapOp_mulVec_apply (d : ℕ) (ψ : QState (Fin d × Fin d)) (i j : Fin d) :
-    (swapOp d *ᵥ ψ) (i, j) = ψ (j, i) := by
-  classical
-  simp only [Matrix.mulVec, dotProduct, Fintype.sum_prod_type]
-  rw [Finset.sum_eq_single j]
-  · rw [Finset.sum_eq_single i]
-    · simp [swapOp]
-    · intro y _ hy
-      by_cases h : i = y
-      · exact absurd h.symm hy
-      · simp [swapOp, h]
-    · intro h
-      exact absurd (Finset.mem_univ i) h
-  · intro x _ hx
-    by_cases h : j = x
-    · exact absurd h.symm hx
-    · simp [swapOp, h]
-  · intro h
-    exact absurd (Finset.mem_univ j) h
 
 /-- `SWAP` is an involution. -/
 theorem swapOp_mul_self (d : ℕ) : swapOp d * swapOp d = 1 := by
@@ -210,13 +181,6 @@ theorem corollary3_swapTest_acceptance (d : ℕ) (ρ : Matrix (Fin d) (Fin d) �
   ring
 
 /-! ## Proposition 3: the circuit realises the projective measurement -/
-
-/-- The state after the swap-test circuit (ancilla appended in `|+⟩`, controlled
-`SWAP`, Hadamard on the ancilla) applied to a two-register state `ψ`.  The first
-index is the ancilla outcome and the second the two-register state. -/
-def swapTestState (d : ℕ) (ψ : QState (Fin d × Fin d)) : QState (Fin 2 × (Fin d × Fin d)) :=
-  fun p => if p.1 = 0 then (ψ p.2 + (swapOp d *ᵥ ψ) p.2) / 2
-           else (ψ p.2 - (swapOp d *ᵥ ψ) p.2) / 2
 
 /-- The ancilla-`0` branch of the swap-test circuit is the projection by `Π_SWAP`. -/
 theorem swapTestState_accept_amplitude (d : ℕ) (ψ : QState (Fin d × Fin d))

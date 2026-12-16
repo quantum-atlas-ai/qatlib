@@ -7,7 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Papers.DynamicProg24.MainResults.SourceModel
-public import Qatlib.Papers.FixedPtSearch14.FixedPoint.PaperClaims
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.FixedPoint.OptimalFixedPoint
 
 @[expose] public section
 
@@ -26,7 +26,6 @@ namespace Qatlib.Papers.DynamicProg24.MainResults
 
 open Qatlib.Papers.DynamicProg24.MainResults
 open Qatlib.Papers.FixedPtSearch14.FixedPoint
-open Qatlib.Papers.FixedPtSearch14.FixedPoint.PaperClaims
 
 /-- At initial good mass `1 - d²`, the odd word of length `2 * l + 1`
 with precision tuned to `hProfile l d` has failure probability exactly
@@ -52,7 +51,7 @@ theorem fixed_point_success_at_distance (l : ℕ) {d : ℝ} (hd : 0 < d) (hd1 : 
   have hroot : Real.sqrt (1 - (1 - d ^ 2)) = d := by
     rw [show 1 - (1 - d ^ 2) = d ^ 2 by ring, Real.sqrt_sq hd.le]
   have hcheb : cheb L 1 = 1 := by simpa using (cheb_one_div_cosh (n := L) 0)
-  rw [claim_c001_chebyshev_success.1 l _ _ hqpos hq1 (by nlinarith) (by nlinarith),
+  rw [publicWord_success_response l _ _ hqpos hq1 (by nlinarith) (by nlinarith), responseProb_eq,
     hroot, show 2 * l + 1 = L from rfl, hgamma, div_self hd.ne', hcheb]
   ring
 

@@ -6,6 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
+public import Qatlib.Concepts.Dynamics.Evolution.TimeEvolution.ChainCoupling
 public import Qatlib.Papers.StateTransfer03.MainResults.Defs
 
 @[expose] public section
@@ -39,10 +40,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
 noncomputable section
-
-/-- The engineered chain coupling `lam / 2 * sqrt (n * (N - n))`. -/
-def engineeredCoupling (N : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=
-  lam / 2 * Real.sqrt ((n : ℝ) * ((N : ℝ) - (n : ℝ)))
 
 /-- The real matrix with engineered couplings between consecutive sites and zero entries
 elsewhere. -/

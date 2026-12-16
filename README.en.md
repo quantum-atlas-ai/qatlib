@@ -61,10 +61,10 @@ Ensure your project's `lean-toolchain` matches this repository (`leanprover/lean
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "v2026.12.10"
+rev = "v2026.12.11"
 ```
 
-Use the `rev` above once Qatlib and Metadata have both published their paired `v2026.12.10` tags. Until then, keep the most recent stable revision with a verified Metadata pairing.
+Browse [modules](https://quantum-atlas-ai.github.io/qatlib/en/units.html) by layer and mathematical topic. The [paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) links each domain repository to its proof coverage and source findings. Each domain library depends directly on Qatlib alone and publishes its own version tags.
 
 When first adding the dependency, run `lake update Qatlib` in the downstream project. Commit the resulting lock file. For a single result, ask Lake to prepare just its dependencies. This command stops on a missing Qatlib artifact.
 

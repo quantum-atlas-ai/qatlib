@@ -7,12 +7,13 @@ Authors: Qatlib Contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
 public import Qatlib.Papers.QSearchAdvice09.MainResults.PowSums
 public import Qatlib.Papers.QSearchAdvice09.MainResults.Zalka
-public import Qatlib.Papers.FixedPtSearch14.FixedPoint.SearchCore
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 
 @[expose] public section
 
@@ -51,10 +52,9 @@ namespace Qatlib.Papers.QSearchAdvice09.MainResults
 
 open scoped BigOperators
 
-open Qatlib.Foundations.QueryWordCore.Circuit Qatlib.Concepts.ReferenceError.MixturePaths
+open Qatlib.Foundations.QueryWordCore.Circuit
 open Qatlib.Concepts.LchsSimulation.StaticLchs Qatlib.Foundations.PureStateMath.Reflection
 open Qatlib.Foundations.PureStateMath
-open Qatlib.Papers.FixedPtSearch14.FixedPoint
 
 /-- The function p is nonnegative on `Fin n` and sums to one. -/
 def IsProbDist (n : ℕ) (p : Fin n → ℝ) : Prop :=
@@ -639,7 +639,7 @@ theorem lemma_3_1 {I : Type} [Fintype I] [DecidableEq I]
   have hp' : MeasureProb (preparedAAState A j) S =
       (Real.sin (Real.arcsin (Real.sqrt p))) ^ 2 := by
     rw [hsin, Real.sq_sqrt hp0.le]; exact hp
-  exact phase_mark_success_exact A j S (Real.arcsin (Real.sqrt p)) k hA hθ0 hθ1 hp'
+  exact prepared_aa_born_success A j S (Real.arcsin (Real.sqrt p)) k hA hθ0 hθ1 hp'
 
 /-- The triple (k + 1, k, k + 1) recording the amplification access counts. -/
 def amplQueryLedger (k : ℕ) : ℕ × ℕ × ℕ := (k + 1, k, k + 1)

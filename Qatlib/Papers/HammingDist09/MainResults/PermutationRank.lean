@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.Data.Matrix.Block
 import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.State
-import Qatlib.Papers.Trainability23.HaarAverages.HaarCompact
+public import Qatlib.Papers.HammingDist09.MainResults.CompactReadout
 
 /-!
 # Rank and readout for Hamming distance permutations
@@ -46,23 +46,12 @@ open Qatlib.Foundations.PureStateMath (Normalized Ket normalized_ket)
 
 namespace Qatlib.Papers.HammingDist09.MainResults
 
-/-- The Hamming weight as a label in the finite set of distance shells. -/
-def hammingShell {n : ℕ} (x : Word n) : Fin (n + 1) :=
-  ⟨wt x, Nat.lt_succ_of_le (wt_le x)⟩
-
 /-- The Walsh character sum of a distance shell, by the weight of the frequency. -/
 def hammingKrawtchouk {n : ℕ} (j d : Fin (n + 1)) : ℤ :=
   ∑ i : Fin (n + 1), if i ≤ d then
     (-1 : ℤ) ^ i.val * (Nat.choose j.val i.val : ℤ) *
       (Nat.choose (n - j.val) (d.val - i.val) : ℤ)
     else 0
-
-/-- The source query matrix in [MeyerPommersheim2009], Eq. (5.2). Its column at
-`a` is the equal-superposition query for the hidden word `a` and response `ψ`. -/
-noncomputable def permutationQueryMatrix {n r : ℕ}
-    (σ : Fin (n + 1) → Equiv.Perm (Fin r)) (ψ : Fin r → ℂ) :
-    Matrix (Word n × Fin r) (Word n) ℂ :=
-  Matrix.of fun xb a => walshScale n * ψ ((σ (hammingShell (a + xb.1))).symm xb.2)
 
 /-- The integer response block at one Walsh weight. A distance contributes the permutation
 matrix with an entry at output `b` and input `c` if `σ d c = b`. -/
@@ -542,14 +531,6 @@ theorem five_bit_exceptional_rank_twenty_seven :
       simp [hShell]]
     decide
 
-
-/-- The uniform-prior success of the final unitary and data-label readout in
-[MeyerPommersheim2009], Eq. (2.1) and Eq. (5.3). -/
-noncomputable def permutationReadoutSuccess {n r : ℕ}
-    (σ : Fin (n + 1) → Equiv.Perm (Fin r)) (ψ : Fin r → ℂ)
-    (U : Matrix (Word n × Fin r) (Word n × Fin r) ℂ) : ℝ :=
-  (1 / (2 : ℝ) ^ n) * ∑ p : Word n × Fin r,
-    ‖(U * permutationQueryMatrix σ ψ) p p.1‖ ^ 2
 
 /-- The Euclidean norm of the response in one unscaled Walsh shell. -/
 noncomputable def permutationShellMagnitude {n r : ℕ}
@@ -4671,16 +4652,6 @@ theorem permutation_readout_response_embedding {n r s : ℕ} (hrs : r ≤ s)
     rw [hi]
   simp [hfirst]
 
-/-- The set of attainable probabilities of the normalized model in Eq. (5.3). -/
-def permutationReadoutValues (n r : ℕ) : Set ℝ :=
-  {p | ∃ (σ : Fin (n + 1) → Equiv.Perm (Fin r)) (ψ : Fin r → ℂ)
-    (U : Matrix (Word n × Fin r) (Word n × Fin r) ℂ),
-    Normalized ψ ∧ U ∈ Matrix.unitaryGroup _ _ ∧ permutationReadoutSuccess σ ψ U = p}
-
-/-- The optimal value of the source strategy set. -/
-noncomputable def permutationReadoutOptimum (n r : ℕ) : ℝ :=
-  sSup (permutationReadoutValues n r)
-
 /-- There is at least one admissible strategy for every positive response dimension. -/
 private theorem permutation_readout_values_nonempty (n r : ℕ) [NeZero r] :
     (permutationReadoutValues n r).Nonempty :=
@@ -4903,56 +4874,6 @@ theorem hamming_one_bit_binary_readout_optimum : permutationReadoutOptimum 1 2 =
     rintro p ⟨σ, ψ, V, hψ, hV, rfl⟩
     exact permutation_readout_success_le_one σ ψ hψ V hV
   · exact le_csSup (permutation_readout_values_bddAbove 1 2) hv
-
-/-- The set of normalized responses is compact in the product topology. -/
-private theorem normalized_permutation_response_isCompact (r : ℕ) :
-    IsCompact {ψ : Fin r → ℂ | Normalized ψ} := by
-  let D : Set (Fin r → ℂ) := Set.pi Set.univ (fun _ => Metric.closedBall 0 1)
-  have hD : IsCompact D := isCompact_univ_pi (fun _ => isCompact_closedBall _ _)
-  apply hD.of_isClosed_subset
-  · apply isClosed_eq
-    · change Continuous (fun ψ : Fin r → ℂ => ∑ b, ‖ψ b‖ ^ 2)
-      fun_prop
-    · exact continuous_const
-  · intro ψ hψ b _
-    change ∑ i, ‖ψ i‖ ^ 2 = 1 at hψ
-    have hb : ‖ψ b‖ ^ 2 ≤ 1 :=
-      (Finset.single_le_sum (fun i _ => sq_nonneg (‖ψ i‖)) (Finset.mem_univ b)).trans_eq hψ
-    rw [Metric.mem_closedBall, dist_zero_right]
-    nlinarith [norm_nonneg (ψ b)]
-
-/-- The probability is continuous in the response and final unitary for a given permutation rule. -/
-private theorem permutation_readout_continuous {n r : ℕ}
-    (σ : Fin (n + 1) → Equiv.Perm (Fin r)) :
-    Continuous (fun p : (Fin r → ℂ) × Matrix (Word n × Fin r) (Word n × Fin r) ℂ =>
-      permutationReadoutSuccess σ p.1 p.2) := by
-  simp only [permutationReadoutSuccess, Matrix.mul_apply, permutationQueryMatrix, Matrix.of_apply]
-  fun_prop
-
-/-- Every positive response dimension has an optimizer in the source strategy set. -/
-theorem permutation_readout_optimum_attained (n r : ℕ) [NeZero r] :
-    permutationReadoutOptimum n r ∈ permutationReadoutValues n r := by
-  let D : Set ((Fin r → ℂ) × Matrix (Word n × Fin r) (Word n × Fin r) ℂ) :=
-    {ψ | Normalized ψ} ×ˢ Matrix.unitaryGroup (Word n × Fin r) ℂ
-  have hD : IsCompact D := (normalized_permutation_response_isCompact r).prod
-    (Qatlib.Papers.Trainability23.HaarAverages.isCompact_unitaryGroup _)
-  have hset : permutationReadoutValues n r =
-      ⋃ σ : Fin (n + 1) → Equiv.Perm (Fin r),
-        (fun p => permutationReadoutSuccess σ p.1 p.2) '' D := by
-    ext z
-    simp only [permutationReadoutValues, D, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_image,
-      Prod.exists, Set.mem_prod]
-    simp_rw [and_assoc]
-    rfl
-  have hc : IsCompact (permutationReadoutValues n r) := by
-    rw [hset]
-    exact isCompact_iUnion (fun σ => hD.image (permutation_readout_continuous σ))
-  obtain ⟨p, hp, hmax⟩ := hc.exists_isMaxOn (permutation_readout_values_nonempty n r)
-    continuous_id.continuousOn
-  have he : permutationReadoutOptimum n r = p := le_antisymm
-    (csSup_le (permutation_readout_values_nonempty n r) fun q hq => hmax hq)
-    (le_csSup (permutation_readout_values_bddAbove n r) hp)
-  rwa [he]
 
 /-- A perfect source readout requires orthogonal query columns. -/
 private theorem permutation_query_gram_of_perfect {n r : ℕ}
