@@ -9,7 +9,7 @@ window.paperLibrary = async function (root, ui) {
   if (registry[core].code !== root.dataset.publicCommit ||
       registry[core].revision !== root.dataset.coreMetadata) throw Error('Paper navigation version mismatch');
   const query = new URLSearchParams(location.search);
-  const requested = root.dataset.liveReader === 'paper' ? null : query.get('repo');
+  const requested = ['paper','unit'].includes(root.dataset.liveReader) ? null : query.get('repo');
   if (requested && !Object.hasOwn(registry, requested)) throw Error(t('Unknown library', '未知论文仓'));
   const library = requested || core;
   const repos = Object.keys(registry);
@@ -18,8 +18,39 @@ window.paperLibrary = async function (root, ui) {
   const metadata = key => key === core ? 'https://github.com/' + root.dataset.metadataRepository : github(key);
   const raw = key => key === core ? root.dataset.metadataBase :
     'https://raw.githubusercontent.com/quantum-atlas-ai/' + key + '/' + registry[key].revision + '/metadata/';
-  const detail = (key, id, hash = '') => route((key === core ? 'papers/' + encodeURIComponent(id) + '/' :
-    'paper.html?' + new URLSearchParams({repo:key, id})) + (hash ? '#' + encodeURIComponent(hash) : ''));
+  const transfers=registry[core].transfers||{};
+  const origins=new Map(Object.entries(transfers).map(([id,row])=>[row.repository+'/'+row.paper,id]));
+  function detail(key,id,hash='') {
+    if (key===core && Object.hasOwn(transfers,id)) {
+      const dest=transfers[id];
+      if (Object.hasOwn(dest.providers||{},hash)) [key,id,hash]=dest.providers[hash];
+      else {
+        key=dest.repository;
+        id=dest.paper;
+        if (Object.hasOwn(dest.anchors||{},hash)) hash=dest.anchors[hash];
+      }
+    }
+    return route((key===core ? 'papers/'+encodeURIComponent(id)+'/' :
+      'paper.html?'+new URLSearchParams({repo:key,id}))+(hash ? '#'+encodeURIComponent(hash) : ''));
+  }
+  // Cross-repository citations are resolved through the same released snapshots as cards.
+  function reference(target) {
+    const named=/^external:quantum-atlas-ai\/(qatlib|Qatlib[A-Za-z]*)\/([A-Za-z0-9_]+)(?:[:#](.+))?$/.exec(target);
+    if (named) {
+      const key=named[1]==='qatlib'?core:named[1];
+      if (Object.hasOwn(registry,key)) return detail(key,named[2],named[3]);
+    }
+    const [id,anchor]=target.split(/[:#]/,2);
+    return Object.hasOwn(transfers,id) ? detail(core,id,anchor) : null;
+  }
+  function provenance(key,id) {
+    const original=origins.get(key+'/'+id);
+    if (!original) return null;
+    const dest=transfers[original];
+    const path='/blob/'+registry[key].revision+'/workflow/qatlib-transfer/v2026.12.10/papers/'+encodeURIComponent(original)+'.json';
+    return {original, url:github(key)+path, archived:dest.archived||[], providers:dest.providers||{},
+      externalCoverage:registry[key].external_coverage?.[original]};
+  }
   const number = n => n.toLocaleString('en-US');
   const statuses = {
     confirmed:t('Confirmed','已确认'), documented:t('Documented','仅记录'), no_defect:t('No defect','核查无误')
@@ -55,8 +86,13 @@ window.paperLibrary = async function (root, ui) {
     const area = node('section', null, 'pl-build');
     const row = registry[core];
     const chain = node('div', null, 'pl-chain');
+    const domains = repos.filter(key => key !== core).map(key => registry[key]);
+    const same = domains.length && domains.every(d => d.qatlib === domains[0].qatlib && d.version === domains[0].version);
+    const dependency = same
+      ? link('Qatlib ' + domains[0].version, github(core) + '/blob/' + domains[0].qatlib + '/lakefile.toml')
+      : node('strong', t('Qatlib at the pinned version', '各仓锁定的 Qatlib 版本'));
     chain.append(node('strong', 'Mathlib · Physlib'), node('span','→'),
-      link('Qatlib ' + row.version, github(core) + '/blob/' + row.code + '/lakefile.toml'), node('span','→'),
+      dependency, node('span','→'),
       node('strong', t('One domain library', '单个领域仓')));
     area.append(chain, node('p', t(
       'Each domain requires Qatlib directly. References to other papers add no Lake packages. Reading metadata runs no Lean builds.',
@@ -83,7 +119,7 @@ window.paperLibrary = async function (root, ui) {
         link(t('Reference ', '配对 ') + r.reference.slice(0,8),
           metadata(core) + '/commit/' + r.reference, 'pl-pin'));
       if (r.qatlib !== row.code || r.reference !== row.revision || r.lean !== row.lean) {
-        tr.cells[1].append(node('small', t('Different release', '与主站版本不同'), 'pl-alert'));
+        tr.cells[1].append(node('small', t('Core release on this site ', '本站主库 ') + row.version, 'mr-muted'));
       }
       const run = r.run;
       const workflow = (file, caption) => link(caption, github(key) + '/actions/workflows/' + file);
@@ -112,9 +148,14 @@ window.paperLibrary = async function (root, ui) {
       domain:t('Domain research','领域研究'),
       review:t('Sources under review','来源待核')
     };
-    const grouping=registry[core].groups;
+    const grouping=registry[core].groups && {...registry[core].groups};
+    if (grouping && origins.size) {
+      grouping.domain=Object.keys(transfers);
+      groupLabels.domain=t('Transferred to domain libraries','已移交领域仓');
+    }
     const groups=grouping ? Object.keys(groupLabels).filter(k=>Array.isArray(grouping[k])) : [];
     const activeGroup=requested===core && groups.includes(query.get('group')) ? query.get('group') : '';
+    const moved=activeGroup==='domain' && origins.size>0;
     const groupMembers=new Set(activeGroup ? grouping[activeGroup] : []);
     const total = repos.reduce((n,k) => n + registry[k].count, 0);
     const hero = node('header', null, 'pl-hero');
@@ -204,7 +245,7 @@ window.paperLibrary = async function (root, ui) {
       a.append(node('span',key ? label(key) : t('All libraries','全部来源')),node('span',n === '—' ? n : number(n)));
       const row=node('div',null,'qt-repo');
       const children=node('div',null,'qt-children');
-      if (key && n && n!=='—' && (!requested || key===requested)) {
+      if (key && n && n!=='—' && (!requested || key===requested || moved)) {
         const toggle=node('button',null,'qt-toggle');
         toggle.type='button';
         toggle.setAttribute('aria-label',t('Browse ','浏览 ')+label(key));
@@ -271,7 +312,7 @@ window.paperLibrary = async function (root, ui) {
     }
     layout.append(sidebar,results);
     root.append(layout);
-    if (requested) results.append(snapshot(requested));
+    if (requested && !moved) results.append(snapshot(requested));
     if (requested===core && groups.length) {
       const controls=node('nav',null,'qt-scope');
       controls.setAttribute('aria-label',t('Core paper scope','主库论文范围'));
@@ -284,12 +325,15 @@ window.paperLibrary = async function (root, ui) {
         if (code===activeGroup) a.setAttribute('aria-current','page');
         controls.append(a);
       }
-      results.append(controls,node('p',t(
+      const note=origins.size ? t(
+        'Transferred records are read at their domain tags. Core totals exclude these records.',
+        '移交的论文按领域仓发行标签读取。主库统计已扣除移交记录。') : t(
         'These groups describe the sources. All entries here belong to the Qatlib core release.',
-        '分组仅说明文献范围。此处各组的结果均收录在当前主库版本中。'),'mr-muted qt-scope-note'));
+        '分组仅说明文献范围。此处各组的结果均收录在当前主库版本中。');
+      results.append(controls,node('p',note,'mr-muted qt-scope-note'));
     }
     results.append(filters,errorBox,status,list,pager);
-    const selected = requested ? [requested] : repos;
+    const selected = moved ? [...new Set(Object.values(transfers).map(t=>t.repository))] : requested ? [requested] : repos;
     const pending = selected.filter(k=>registry[k].count && (!findings || registry[k].findings));
     for (const key of selected) {
       if (findings && !registry[key].findings) {
@@ -355,7 +399,7 @@ window.paperLibrary = async function (root, ui) {
     }
     function render() {
       const q = search.value.trim().toLowerCase();
-      const matches = entries.filter(r=>(!activeGroup || groupMembers.has(r.id)) && r.text.includes(q) && matchesGrade(r.grades, dim.value, grade.value)
+      const matches = entries.filter(r=>(!activeGroup || (moved ? origins.has(r.key+'/'+r.id) : groupMembers.has(r.id))) && r.text.includes(q) && matchesGrade(r.grades, dim.value, grade.value)
         && (!findings || (r.issues.length && (!assessment.value || r.issues.includes(assessment.value)))));
       for (const [key,branch] of sections) {
         const scoped=matches.filter(r=>r.key===key);
@@ -412,7 +456,7 @@ window.paperLibrary = async function (root, ui) {
         const g = byID.get(id);
         if (!dimensions.every(([k])=>typeof g?.[k] === 'string') || !Array.isArray(p.modules)) throw Error('Incomplete record');
         const issues = Object.values(spec.findings?.[id]||{});
-        const text = [key,label(key),id,p.title,...(p.authors||[]),p.year,p.doi,p.arxiv_id,...p.modules,...Object.values(g)].join(' ').toLowerCase();
+        const text = [key,label(key),id,origins.get(key+'/'+id),p.title,...(p.authors||[]),p.year,p.doi,p.arxiv_id,...p.modules,...Object.values(g)].join(' ').toLowerCase();
         return {key,id,p,grades:g,issues,text};
       });
       entries.push(...next);
@@ -436,5 +480,5 @@ window.paperLibrary = async function (root, ui) {
     await Promise.all(Array.from({length:3},worker));
   }
 
-  return {catalog, registry, library, label, raw, detail, github, metadata, statuses, snapshot};
+  return {catalog, registry, library, label, raw, detail, github, metadata, statuses, snapshot, reference, provenance};
 };

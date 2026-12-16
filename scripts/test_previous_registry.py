@@ -113,6 +113,59 @@ class ExactReuseWorkflowTest(unittest.TestCase):
         s = data.split("      - name: " + title + "\n", 1)[1].split("\n      - name:", 1)[0]
         return textwrap.dedent(s.split("        run: |\n", 1)[1])
 
+    def test_checkout_timeouts_are_scoped_to_fetch_steps(self):
+        data = (Path(__file__).resolve().parents[1] / ".github/workflows/build.yml").read_text()
+        steps = data.split("uses: actions/checkout@v4")[1:]
+        self.assertEqual(len(steps), 3)
+        for checkout in steps:
+            body = checkout.split("\n      - ", 1)[0]
+            self.assertIn("\n        timeout-minutes: 5\n", body)
+            self.assertNotIn("continue-on-error", body)
+        self.assertIn("\n    timeout-minutes: 360\n", data)
+
+    def test_notation_requires_exact_leaf_and_declaration_transfers(self):
+        script = self.step("Export actual complete compiled declaration registry")
+        body = script.split("<<'PY_RENDER'\n", 1)[1].split("\nPY_RENDER", 1)[0]
+        env = {"hashlib":hashlib, "json":json}
+        exec(body[body.index("def validate_cut("):body.index("# v2026.12.11")], env)
+        validate = env["validate_cut"]
+        plain = "Qatlib/Foundations/Plain.lean"
+        moved = "Qatlib/Papers/A/Move.lean"
+        silent = "Qatlib/Papers/A/NoTheorem.lean"
+        shared = "Qatlib/Papers/A/Shared.lean"
+        lone = "Qatlib/Papers/InfoLearnHKP21/Shared.lean"
+        current = {plain:"a", shared:"b", lone:"c"}
+        previous = {**current, moved:"d", silent:"e"}
+        hints = {"A.first":moved, "A.second":shared, "B.third":lone}
+        def signature(rows):
+            raw = json.dumps(sorted(rows), separators=(",", ":")).encode()
+            return len(rows), hashlib.sha256(raw).hexdigest()
+        expected = {
+            "removed": signature([moved,silent]),
+            "remaining_blobs": signature(current.items()),
+            "shared": signature([shared,lone]),
+            "omitted_hints": signature([("A.first",moved)]),
+            "remaining_hints": signature([("A.second",shared),("B.third",lone)]),
+        }
+        validate(list(current), hints, previous, current, expected)
+        for label, old, new, owners in [
+            ("omitted owner", previous, current, {**hints, "A.first":silent}),
+            ("retained owner", previous, current, {**hints, "A.second":lone}),
+            ("unknown hint", previous, current, {**hints, "hidden":"Outside.lean"}),
+            ("unregistered leaf", previous, {**current, silent:"e"}, hints),
+            ("lost shared module", previous, {plain:"a",lone:"c"}, hints),
+            ("renamed empty file", {k if k!=silent else silent+"2":v for k,v in previous.items()}, current, hints),
+            ("altered file", previous, {**current, shared:"edited"}, hints),
+            ("added module", previous, {**current, "Qatlib/Papers/New.lean":"f"}, hints),
+            ("unexpected deletion", {**previous, "Qatlib/Concepts/Keep.lean":"g"}, current, hints),
+        ]:
+            with self.subTest(label=label), self.assertRaises(SystemExit):
+                validate(list(new),owners,old,new,expected)
+        with self.assertRaises(SystemExit):
+            validate([*current,plain],hints,previous,current,expected)
+        self.assertIn("partition(paths, hints, 64)", body)
+        self.assertIn('previous_args+=(--render-batches "$plan"', script)
+
     def test_grouped_previous_inputs_require_an_independent_binding(self):
         script = self.step("Verify previous registry against its exact source and audited artifacts")
         verify = script.split("<<'PY'\n", 1)[1].split("\nPY\n", 1)[0]

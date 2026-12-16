@@ -8,7 +8,11 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager, nullcontext
 import hashlib
+import ssl
+import threading
+import urllib.parse
 import json
 import os
 import tempfile
@@ -61,7 +65,54 @@ def retry_transport(operation, *args):
         time.sleep(2**attempt)
 
 
-def download_archive(archives: Path, name: str, expected: str) -> None:
+class ArchiveConnections:
+    """Keep one TLS connection per download worker and only for this inventory."""
+
+    def __init__(self):
+        self.host = urllib.parse.urlsplit(ARTIFACT_BASE).hostname
+        self.local = threading.local()
+        self.sockets = []
+        self.lock = threading.Lock()
+        self.context = ssl.create_default_context()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        for connection in self.sockets:
+            connection.close()
+
+    @contextmanager
+    def open(self, request, *, timeout):
+        url = urllib.parse.urlsplit(request.full_url)
+        if url.scheme != "https" or url.netloc != self.host:
+            raise ValueError("unexpected archive origin")
+        connection = getattr(self.local, "connection", None)
+        if connection is None:
+            connection = http.client.HTTPSConnection(self.host, timeout=timeout, context=self.context)
+            self.local.connection = connection
+            with self.lock:
+                self.sockets.append(connection)
+        try:
+            connection.request("GET", url.path, headers=dict(request.header_items()))
+            with connection.getresponse() as response:
+                if response.status != 200:
+                    raise urllib.error.HTTPError(request.full_url, response.status, response.reason,
+                                                 response.headers, None)
+                yield response
+        except Exception:
+            # Never reuse a stream after a short read, timeout or HTTP error.
+            connection.close()
+            raise
+
+
+def use_direct_connections():
+    """Leave proxy selection and authentication to the standard opener."""
+    host = urllib.parse.urlsplit(ARTIFACT_BASE).hostname
+    return not urllib.request.getproxies().get("https") or urllib.request.proxy_bypass(host)
+
+
+def download_archive(archives: Path, name: str, expected: str, connections=None) -> None:
     if not re.fullmatch(r"[a-f0-9]{16}\.ltar",name) or not receipt.HEX64.fullmatch(expected):
         raise ValueError("invalid signed archive identity")
     target = archives / name
@@ -76,7 +127,7 @@ def download_archive(archives: Path, name: str, expected: str) -> None:
     with tempfile.NamedTemporaryFile(dir=archives,prefix="receipt-",suffix=".pending",delete=False) as out:
         pending=Path(out.name)
         try:
-            opener=urllib.request.build_opener(NoRedirect())
+            opener=connections or urllib.request.build_opener(NoRedirect())
             with opener.open(req,timeout=30) as response:
                 while data:=response.read(1024*1024):
                     total+=len(data)
@@ -107,10 +158,13 @@ def fetch_missing_archives(payload: dict, archives: Path, *, workers: int = 12) 
     if not missing:
         return 0
     print("SIGNED_ARCHIVE_COLD_MISSING",len(missing),flush=True)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    direct = len(missing) > 1 and use_direct_connections()
+    transport = ArchiveConnections() if direct else nullcontext()
+    with transport as connections, ThreadPoolExecutor(max_workers=workers) as pool:
         # First exception cancels work not yet started. Completed work is exact
         # independently verified public archive data, reusable on a later attempt.
-        futures=[pool.submit(retry_transport,download_archive,archives,name,digest) for name,digest in missing]
+        futures=[pool.submit(retry_transport, download_archive, archives, name, digest,
+                             connections) for name, digest in missing]
         try:
             for n,future in enumerate(futures,1):
                 future.result()

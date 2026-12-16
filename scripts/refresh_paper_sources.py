@@ -10,7 +10,8 @@ import tempfile
 import time
 from urllib.request import urlopen
 
-from build_live_portal import SOURCE_INDEX, refresh_source
+from build_live_portal import (SOURCE_INDEX, refresh_source, incoming_transfers,
+                               resolve_transfers, transfer_receipt, transfer_table)
 
 HOST = "https://github.com/quantum-atlas-ai/"
 SITE = "https://quantum-atlas-ai.github.io/qatlib/"
@@ -133,11 +134,15 @@ def update(registry, pair, *, scheduled=False):
             and manifest["metadata"]["revision"] == pair["metadata_commit"]):
         return False
 
+    transfers = transfer_table()
+
     def resolve(name):
         core = name == "Qatlib"
         tag, rev = (None, pair["metadata_commit"]) if core else releases[name]
         old = base[name]
-        if rev == old["revision"] and (core or (old.get("tag") == tag and old["count"] > 0)):
+        incoming = incoming_transfers(name, transfers)
+        verified = not incoming or old.get("transfer_receipt") == transfer_receipt(old, incoming)
+        if rev == old["revision"] and (core or (old.get("tag") == tag and old["count"] > 0 and verified)):
             return old
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
@@ -161,6 +166,9 @@ def update(registry, pair, *, scheduled=False):
         result = dict(zip(base, pool.map(resolve, base)))
     if not all(result[n].get("tag") and result[n]["count"] > 0 for n in domains):
         raise ValueError("Every domain must publish a tagged, nonempty paper collection")
+    classes = result["Qatlib"]["groups"]
+    routes = resolve_transfers(result, [key for ids in classes.values() for key in ids], transfers)
+    print("Verified paper transfers", len(routes))
     for name in domains:
         print(name, result[name]["tag"], result[name]["revision"], result[name]["count"])
     registry.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")

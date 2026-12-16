@@ -42,7 +42,7 @@
     if (parts[0] === owner) return library.github(owner)+'/blob/'+spec.code+'/'+path;
     throw Error('Unregistered source library');
   }
-  const paperRoute = (paper, anchor='') => domain ? library.detail(owner,paper,anchor) : route('papers/'+encodeURIComponent(paper)+'/'+(anchor?'#'+encodeURIComponent(anchor):''));
+  const paperRoute = (paper, anchor='') => library ? library.detail(owner,paper,anchor) : route('papers/'+encodeURIComponent(paper)+'/'+(anchor?'#'+encodeURIComponent(anchor):''));
   const unitRoute = (level, owner) => route('units/'+encodeURIComponent(level)+'/'+encodeURIComponent(owner)+'/');
   const h = (text, anchor) => {const el=node('h2',text);if(anchor)el.id=anchor;return el;};
   const lines = (rows) => {const ul=node('ul');for(const row of rows){const li=node('li');li.append(row);ul.append(li);}return ul;};
@@ -158,7 +158,7 @@
     if(row.file)item.append(link(row.file,source(row.file),'mr-source'));
     return item;
   }
-  function coverageCards(coverage,theorems) {
+  function coverageCards(coverage,theorems,transfer) {
     const grades=node('div',null,'mr-grades');
     const notes=new Map(theorems.map(row=>[row.fqn,row.note]));
     for(const [dim,title] of dimensions) {
@@ -171,7 +171,26 @@
         // Keep the reviewer's combined scope and gap assessment intact.
         const rows=g.covered_by||[];
         const example=rows[0];
-        if(example) {
+        if(g.rank==='D') {
+          const meaning=node('p',t('D indicates insufficient formal coverage here. ',
+            'D 表示本仓对这一维度的形式化覆盖不足。'));
+          meaning.append(link(t('Errors in the paper are assessed separately under Findings.',
+            '论文原文是否有误，见独立核查的勘误记录。'),'#errata'));
+          card.append(meaning);
+        }
+        const prior=transfer?.externalCoverage?.[dim];
+        if(prior && g.rank==='D' && !rows.length) {
+          const source=node('div',null,'mr-external-coverage');
+          source.append(titled(t('Original Qatlib grade','原主库评级'),gradeLabel(prior.rank)));
+          source.append(node('p',t('All supporting proofs are in other libraries.','原评级的证明证据均由其他库提供。')),
+            lines(prior.witnesses.map(old=>{
+              const [repo,paper,fqn]=transfer.providers[old];
+              const proof=link([repo,paper,fqn.split('.').at(-1)].join(' · '),library.detail(repo,paper,fqn));
+              proof.title=fqn;
+              return proof;
+            })));
+          card.append(source);
+        } else if(example) {
           const note=example.note||notes.get(example.fqn);
           if(note)card.append(titled(t('Proved scope (example)','已证范围示例'),note));
           const declaration=titled(t('Representative declaration','代表声明'));
@@ -226,6 +245,7 @@
       if(localKeys.has(t))a=link(t,'#'+t);
       else if(papers[t])a=link(t,paperRoute(t));
       else if(units[t])a=domain ? link(t, new URL('units/'+encodeURIComponent(units[t].level)+'/'+encodeURIComponent(t)+'.json',base)) : link(t,unitRoute(units[t].level,t));
+      else if(library?.reference(t))a=link(t.split('/').pop(),library.reference(t));
       else if(t.includes(':')&&papers[t.split(':')[0]])a=link(t,paperRoute(...t.split(':',2)));
       else a=node('span',t);
       const d=node('span');d.append(a,document.createTextNode(' · '+r.kind+(r.note?' · '+r.note:''))); return d;
@@ -580,7 +600,7 @@
     filters.addEventListener('change',apply);
     root.replaceChildren(node('h1',t('Papers','论文')),filters,status,cards);apply();
   }
-  function moduleBuild(modules) {
+  function moduleBuild(modules,rows) {
     const selector=node('select');
     selector.setAttribute('aria-label',t('Lean module','选择 Lean 模块'));
     const area=node('div',null,'pl-commands');
@@ -590,6 +610,21 @@
           ['Qatlib', owner].includes(m.split('.')[0])) selector.add(new Option(m,m));
     }
     if (!selector.length) return empty(t('No indexed build target.','暂无已索引的构建目标。'));
+    // A pre-transfer fragment can name a domain module or a retained core leaf.
+    // Rewrite only to a module actually listed in this tagged paper.
+    if (location.hash.startsWith('#module-')) {
+      const old=decodeURIComponent(location.hash.slice(8));
+      const transfer=library.provenance(owner,id);
+      const prefix='Qatlib.Papers.'+transfer?.original+'.';
+      const moved=transfer && old.startsWith(prefix) ? owner+'.Papers.'+id+'.'+old.slice(prefix.length) : '';
+      const target=modules.includes(old) ? old : moved;
+      if (target && Array.from(selector.options).some(o=>o.value===target)) {
+        selector.value=target;
+        const anchor=rows.some(row=>row.module===target) ? 'module-'+target : 'build';
+        history.replaceState(null,'','#'+encodeURIComponent(anchor));
+        keepLanguageLinks();
+      }
+    }
     function selectModule() {
       const m=selector.value, core=m.startsWith('Qatlib.');
       const spec=library.registry[owner];
@@ -684,7 +719,12 @@
         link(t('Findings · ','勘误 · ')+p.errata.length,'#errata'),
         link(t('Build a module','按模块编译'),'#build'));
     root.replaceChildren(breadcrumb,node('h1',p.title),node('p',p.authors.join(', ')+' · '+p.year+(p.venue?' · '+p.venue:'')),node('p',p.summary||''));
-    if (library) root.append(library.snapshot(owner));
+    const transfer=library?.provenance(owner,id);
+    if (library) {
+      const pin=library.snapshot(owner);
+      if (transfer) pin.append(link(t('Original record · ','原始记录 · ')+transfer.original,transfer.url));
+      root.append(pin);
+    }
     const refs=node('div',null,'mr-links');
     if(p.doi)refs.append(link('DOI','https://doi.org/'+p.doi));
     if(p.arxiv_id)refs.append(link('arXiv','https://arxiv.org/abs/'+p.arxiv_id));
@@ -693,16 +733,31 @@
     root.append(refs,node('p',[p.source.kind,p.source.version,p.source.edition,p.source.commit,p.source.sha256].filter(Boolean).join(' · '),'mr-muted mr-source'));
     const map=new Map();for(const b of p.theorem_bindings){for(const k of [...b.claims,...(b.supplemental?[b.supplemental]:[])]){if(!map.has(k))map.set(k,[]);map.get(k).push({fqn:b.fqn});}}
     root.append(stats([[p.claims.length,t('Claims','原文声明')],[p.claims.filter(c=>map.has(c.id)).length,t('Linked claims','已关联声明')],[rows.length,t('Theorems','定理')],[p.supplemental_results.length,t('Supplemental','补充结果')]]));
-    root.append(h(t('Coverage','四维评分'),'coverage'),coverageCards(p.coverage_claims,rows));
+    root.append(h(t('Coverage','四维评分'),'coverage'),coverageCards(p.coverage_claims,rows,transfer));
     const keys=new Set();
     function resultSection(title,anchor,items,cls) {root.append(h(title,anchor));if(!items.length)root.append(empty(t('No '+title.toLowerCase()+'.','暂无'+title+'。')));for(const item of items){keys.add(item.id);const card=node('article',null,'mr-item');card.id=item.id;card.dataset.key=item.id;const meta=node('div',null,'mr-meta');meta.append(node('span',item.id,'mr-pill '+cls),node('span',item.locator||item.scope||'','mr-muted'));card.append(meta,node('p',item.statement),node('p',(item.aspects||[]).join(' · '),'mr-muted'));if(item.basis)card.append(node('p',typeof item.basis==='string'?item.basis:JSON.stringify(item.basis)));if(map.has(item.id))card.append(anchors(map.get(item.id)));root.append(card);}}
     resultSection(t('Claims','原文声明'),'claims',p.claims,'claim');resultSection(t('Supplemental Results','补充结果'),'supplemental',p.supplemental_results,'supp');
+    for (const key of transfer?.archived||[]) {
+      const archived=node('article',null,'mr-item');
+      archived.id=key;
+      archived.append(link(t('Historical evidence · ','历史证据 · ')+key,transfer.url),node('p',
+        t('The original release linked an external result. This library does not claim that proof.',
+          '原版本引用了其他论文的结果。此记录只保留历史归属，不计入本仓证明。')));
+      root.append(archived);
+    }
     findingsSection(p,keys);
     root.append(h(t('Theorems','定理'),'theorems'));
     if (library) {
       const title=node('h3',t('Build a module','按模块编译'));
       title.id='build';
-      root.append(title,moduleBuild(papers[id].modules));
+      root.append(title,moduleBuild(papers[id].modules,rows));
+    }
+    if (transfer && Object.keys(transfer.providers).length) {
+      const refs=node('details',null,'mr-item');
+      refs.append(node('summary',t('Proofs supplied by other papers','其他论文提供的证明')),
+        lines(Object.values(transfer.providers).map(([key,paper,fqn])=>
+          link(paper+' · '+fqn,library.detail(key,paper,fqn)))));
+      root.append(refs);
     }
     root.append(theoremList(rows,id),h(t('Relations','关联'),'relations'),relations(p.relations,papers,units,keys));
     sectionLayout({overview:t('Overview','概览'),coverage:t('Coverage','四维评分'),claims:t('Claims','Claims · 原文声明'),supplemental:t('Supplemental results','Supp Results · 补充结果'),errata:t('Findings','论文勘误'),theorems:t('Theorems','定理'),relations:t('Relations','关联')});
