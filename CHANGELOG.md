@@ -20,6 +20,22 @@ All notable changes to **Qatlib** are documented in this file.
   tag counts releases across the month. After selecting a version run
   `lake update Qatlib`, then `lake exe get_cache --only` with a module name.
 
+## [2026-12-19] — Lightweight CNOT, reflection count, bit-flip, and tensor compression interfaces
+
+### Added
+
+* **Concepts — CNOT words, reflection counts, bit-flip channel, and tensor compression.**
+  Add eight lightweight modules for executable CNOT words (`WordExecution`,
+  `Control`, `Parity`, `Cost`, and `Compatibility`), reflection gate counting
+  (`Qatlib.Concepts.Execution.Cost.Reflection.Counts`), single-qubit bit-flip
+  mixtures (`Qatlib.Concepts.Information.Channels.BitFlip.Mixture`), and
+  rectangular Kronecker compression
+  (`Qatlib.Concepts.Linear.Access.Compression.TensorProduct`).
+* **Version pairing.** Qatlib and Metadata share the tag `v2026.12.13` on Lean
+  4.35.0. Existing declaration names in unrelated modules remain unchanged.
+
+---
+
 ## [2026-12-16.3] — Move specialist papers to domain libraries
 
 ### Added

@@ -307,6 +307,11 @@ public import Qatlib.Concepts.Algebraic.HiddenStructure.SemidirectHSP.Measuremen
 public import Qatlib.Concepts.Algebraic.HiddenStructure.SemidirectHSP.RecoveryBounds.AmplificationBounds
 public import Qatlib.Concepts.Algebraic.HiddenStructure.SemidirectHSP.RecoveryBounds.AmplitudeResolution
 public import Qatlib.Concepts.Algebraic.HiddenStructure.SemidirectHSP.RecoveryBounds.ReversibleWriteback
+public import Qatlib.Concepts.Circuit.Gates.Cnot.Compatibility
+public import Qatlib.Concepts.Circuit.Gates.Cnot.Control
+public import Qatlib.Concepts.Circuit.Gates.Cnot.Cost
+public import Qatlib.Concepts.Circuit.Gates.Cnot.Parity
+public import Qatlib.Concepts.Circuit.Gates.Cnot.WordExecution
 public import Qatlib.Concepts.Circuit.Gates.GateKit.Cor74Counts
 public import Qatlib.Concepts.Circuit.Gates.GateKit.Cor74Net
 public import Qatlib.Concepts.Circuit.Gates.GateKit.GateContract
@@ -1272,6 +1277,7 @@ public import Qatlib.Concepts.Execution.Cost.HybridSchedule.TwoMachine.Partition
 public import Qatlib.Concepts.Execution.Cost.HybridSchedule.TwoMachine.PartitionForward
 public import Qatlib.Concepts.Execution.Cost.MeasuredSpace.TapeLedger
 public import Qatlib.Concepts.Execution.Cost.RecursionCost.LevelBounds
+public import Qatlib.Concepts.Execution.Cost.Reflection.Counts
 public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.EffectiveAccessDefs
 public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.GatesBitDefs
 public import Qatlib.Concepts.Execution.Cost.ResourceBounds.AsymBounds.ResourceBounds
@@ -1463,6 +1469,7 @@ public import Qatlib.Concepts.Execution.Programs.StoppingCore.InterruptBridge.St
 public import Qatlib.Concepts.Execution.Programs.StoppingCore.InterruptBridge.WeightedStoppingBudget
 public import Qatlib.Concepts.Execution.Programs.ZeroCostLimit.FirstHitMass.ZeroCostLimit
 public import Qatlib.Concepts.Execution.Programs.ZeroCostLimit.FirstHitMass.ZeroCostLimitDefs
+public import Qatlib.Concepts.Information.Channels.BitFlip.Mixture
 public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.ChannelStructureMeasurement
 public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.ChannelStructureNaimark
 public import Qatlib.Concepts.Information.Channels.ChannelTheory.Naimark.CircuitReadout
@@ -1872,6 +1879,7 @@ public import Qatlib.Concepts.Linear.Access.BlockEncoding.LinearCombination
 public import Qatlib.Concepts.Linear.Access.BlockEncoding.Postselection
 public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.Basic
 public import Qatlib.Concepts.Linear.Access.BlockEncoding.StateBlockEncoding.FiberBridge
+public import Qatlib.Concepts.Linear.Access.Compression.TensorProduct
 public import Qatlib.Concepts.Linear.Access.FrameEncoding.SharedAncilla.PolarWorkspaceAlignment
 public import Qatlib.Concepts.Linear.Access.FrameEncoding.SharedAncilla.SharedAncillaDefs
 public import Qatlib.Concepts.Linear.Access.FrameEncoding.SharedAncilla.SharedAncillaWordConsumers
