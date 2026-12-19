@@ -20,6 +20,26 @@ All notable changes to **Qatlib** are documented in this file.
   tag counts releases across the month. After selecting a version run
   `lake update Qatlib`, then `lake exe get_cache --only` with a module name.
 
+## [2026-12-19.2] — Thin Pauli, rotation, carrier-bridge, depolarizing, partial-trace, dilation, and Frobenius interfaces
+
+### Added
+
+* **Foundations — Thin single-qubit Pauli, rotation, carrier-bridge, depolarizing, partial-trace, dilation, and Frobenius leaves (`Q ≤ 3, P = 0`).**
+  Add eight lightweight Foundations modules:
+  - `Qatlib.Foundations.Information.States.PureStateMath.BitCarriers` (`Bool ≃ Fin 2 ≃ ZMod 2` equivalences and algebra-preserving `reindexMatrix` bridges);
+  - `Qatlib.Foundations.Information.States.PureStateMath.QubitPauli` (complex `Fin 2` and ring-polymorphic `Bool` Pauli/Hadamard algebra, exact Pauli twirling, Z-dephasing, Hadamard Euler rule, 2×2 PSD Bloch bound, and ring-polymorphic Clifford+T entry closure);
+  - `Qatlib.Foundations.Information.States.PureStateMath.QubitPauliBridge` (bridge to `PureStateMath.Qubit`);
+  - `Qatlib.Foundations.Information.States.PureStateMath.QubitRotations` (polymorphic involutory-generator rotations `involRot`, Clifford conjugation laws, exact analytic parameter-shift derivative rules, single-qubit `rotX`/`rotY`/`rotZ`, and quarter-turn / Hadamard conjugation);
+  - `Qatlib.Foundations.Information.Channels.ChannelTheory.Depolarizing` (polymorphic discrete `d`-level depolarizing channel, projector overlap, and Bloch contraction);
+  - `Qatlib.Foundations.Information.States.PureStateMath.PolymorphicPartialTrace` (polymorphic partial trace on `C × X`, deferred measurement, Choi–Jamiołkowski fidelity, and pure Kraus expectation);
+  - `Qatlib.Foundations.Operator.Norms.OperatorErrors.HermitianDilation` (polymorphic block-off-diagonal Hermitian dilation and unitary/norm-preserving laws);
+  - `Qatlib.Foundations.Operator.Norms.OperatorErrors.FrobeniusUnitary` (polymorphic Frobenius unitary invariance, product telescoping bounds, commutative-ring orthogonal trace invariance, and real orthogonal Frobenius invariance).
+* **Tooling — Fast local Call Card indexer (`scripts/staging_call_card.py`).**
+  Add incremental declaration-card search tooling reporting transitive Qatlib/Physlib import counts and carrier signatures.
+* **Version pairing.** Qatlib advances to `v2026.12.14` on Lean 4.35.0. Existing declaration names in unrelated modules remain unchanged.
+
+---
+
 ## [2026-12-19] — Lightweight CNOT, reflection count, bit-flip, and tensor compression interfaces
 
 ### Added

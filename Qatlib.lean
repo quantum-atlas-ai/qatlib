@@ -5295,6 +5295,7 @@ public import Qatlib.Foundations.Execution.Precision.ScaledSqrt.SqrtBounds.RootC
 public import Qatlib.Foundations.Execution.Precision.ValidatedMaps.LinearExclusion
 public import Qatlib.Foundations.Information.Channels.ChannelTheory.BitFlip
 public import Qatlib.Foundations.Information.Channels.ChannelTheory.ChoiKraus
+public import Qatlib.Foundations.Information.Channels.ChannelTheory.Depolarizing
 public import Qatlib.Foundations.Information.Channels.ChannelTheory.GateSetGauge.TraceReadout
 public import Qatlib.Foundations.Information.Channels.ChannelTheory.GateSetGauge.WordGauge
 public import Qatlib.Foundations.Information.Channels.ChannelTheory.PureOutput
@@ -5338,6 +5339,7 @@ public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Projecti
 public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurementLaws
 public import Qatlib.Foundations.Information.States.MixedFidelity.TraceNormRankBound
 public import Qatlib.Foundations.Information.States.PureStateMath.BipEigen.Core
+public import Qatlib.Foundations.Information.States.PureStateMath.BitCarriers
 public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.BornDistribution
 public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PartialTraceCovariance
 public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PhyslibStates
@@ -5350,8 +5352,12 @@ public import Qatlib.Foundations.Information.States.PureStateMath.LinearChange.M
 public import Qatlib.Foundations.Information.States.PureStateMath.LinearChange.Pairing
 public import Qatlib.Foundations.Information.States.PureStateMath.LinearChange.ProductBound
 public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.PolymorphicPartialTrace
 public import Qatlib.Foundations.Information.States.PureStateMath.ProjectionError.PaperFact51
 public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.QubitPauli
+public import Qatlib.Foundations.Information.States.PureStateMath.QubitPauliBridge
+public import Qatlib.Foundations.Information.States.PureStateMath.QubitRotations
 public import Qatlib.Foundations.Information.States.PureStateMath.RayDistance.PhaseGeometry
 public import Qatlib.Foundations.Information.States.PureStateMath.RayDistance.ProjectorGeometry
 public import Qatlib.Foundations.Information.States.PureStateMath.RayDistance.UnitaryAngle
@@ -5746,6 +5752,8 @@ public import Qatlib.Foundations.Operator.Norms.OperatorBounds.HermitianNormChai
 public import Qatlib.Foundations.Operator.Norms.OperatorBounds.ProjectionQuadraticShift
 public import Qatlib.Foundations.Operator.Norms.OperatorBounds.RelativeGramLogBound
 public import Qatlib.Foundations.Operator.Norms.OperatorBounds.RelativeProductError
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.FrobeniusUnitary
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.HermitianDilation
 public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 public import Qatlib.Foundations.Operator.Norms.OperatorErrors.UnitaryProducts.OperatorProductBounds
 public import Qatlib.Foundations.Operator.Norms.OperatorErrors.UnitaryProducts.StateEvolutionBounds
