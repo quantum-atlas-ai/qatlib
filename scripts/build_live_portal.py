@@ -288,11 +288,14 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
             row["transfer_receipt"] = transfer_receipt(row, incoming)
     previous = dict(old.get("findings") or {})
     if core:
-        # Only a recorded handover may relinquish a finding. Destination tags are
-        # checked together in resolve_transfers before publication.
+        # Only a recorded handover or explicit manifest exclusion may relinquish
+        # a finding. Destination tags are checked together in resolve_transfers
+        # before publication.
         for key in transfers.keys() - keys:
             if not set(previous.get(key, {})) - set(transfers[key]["errata"]):
                 previous.pop(key, None)
+        for key in set(manifest.get("excluded_papers", {})) - keys:
+            previous.pop(key, None)
         for ids in row["groups"].values():
             ids.sort()
     check_finding_keys(previous, findings)

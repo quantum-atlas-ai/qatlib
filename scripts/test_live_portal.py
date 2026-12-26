@@ -170,6 +170,59 @@ class LivePortalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_domain_lock(name, base, lake, lock, "tc", dict(pair, metadata_commit="moved"))
 
+    def test_refresh_relinquishes_findings_for_excluded_core_papers(self):
+        from build_live_portal import refresh_source
+        from unittest.mock import patch
+        public = "1" * 40
+        with tempfile.TemporaryDirectory() as folder, patch("build_live_portal.transfer_table", return_value={}):
+            repo = Path(folder)
+            registry = repo / "registry.json"
+            def git(*args):
+                return subprocess.check_output(["git", "-C", repo, *args], text=True).strip()
+            def save(path, obj):
+                file = repo / path
+                file.parent.mkdir(exist_ok=True, parents=True)
+                file.write_text(json.dumps(obj))
+            def commit():
+                git("add", "metadata")
+                git("-c", "user.name=Tester", "-c", "user.email=test@example.org", "commit", "-qm", "meta")
+                return git("rev-parse", "HEAD")
+            git("init", "-q")
+            save("metadata/papers.json", {"Kept": {"theorems": 1}})
+            save("metadata/reader/catalog.json", {"schema_version": 4, "papers": [{"id": "Kept"}]})
+            save("metadata/reader/papers/Kept.json", {"id": "Kept"})
+            kept_raw = json.dumps({"id": "Kept", "source": {"sha256": "a" * 64}, "errata": []})
+            (repo / "metadata/papers").mkdir(parents=True, exist_ok=True)
+            (repo / "metadata/papers/Kept.json").write_text(kept_raw)
+            kept_sha = hashlib.sha256(kept_raw.encode()).hexdigest()
+            save("metadata/manifest.json", {
+                "schema_version": 4,
+                "libraries": [{"namespace": "Qatlib", "commit": public,
+                               "repository": "quantum-atlas-ai/qatlib", "lean_toolchain": "tc"}],
+                "excluded_papers": {"Retired": "source_unavailable"},
+            })
+            rev_excluded = commit()
+            pair_excluded = {"public_commit": public, "metadata_commit": rev_excluded,
+                             "lean_toolchain": "tc", "package": {"version": "2026.12.15"},
+                             "files": {"metadata/papers/Kept.json": kept_sha}}
+            initial = {"Qatlib": {"en": "Core", "zh": "主库",
+                                  "findings": {"Retired": {"e001": "confirmed"}}}}
+            registry.write_text(json.dumps(initial))
+            refresh_source("Qatlib", repo, pair_excluded, registry)
+            self.assertEqual(json.loads(registry.read_text())["Qatlib"]["findings"], {})
+
+            # Dropping a paper without listing it in excluded_papers must still fail.
+            save("metadata/manifest.json", {
+                "schema_version": 4,
+                "libraries": [{"namespace": "Qatlib", "commit": public,
+                               "repository": "quantum-atlas-ai/qatlib", "lean_toolchain": "tc"}],
+            })
+            rev_unlisted = commit()
+            pair_unlisted = dict(pair_excluded, metadata_commit=rev_unlisted)
+            registry.write_text(json.dumps(initial))
+            with self.assertRaisesRegex(ValueError, "missing errata.*Retired"):
+                refresh_source("Qatlib", repo, pair_unlisted, registry)
+
     def test_navigation_is_scoped_to_immutable_sources(self):
         from build_live_portal import SOURCE_INDEX, ASSESSMENTS, publish_sources
         data = json.loads(SOURCE_INDEX.read_text())
