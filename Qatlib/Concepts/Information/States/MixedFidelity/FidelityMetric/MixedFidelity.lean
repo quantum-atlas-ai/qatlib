@@ -9,7 +9,7 @@ module
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelityDefs
 public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel
 public import Qatlib.Concepts.Information.Channels.ReferenceError.DensityToRaw.ChannelTraceContraction
-public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.RankOneTraceNormBound
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PureBranchDistance
 public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.PhyslibStates
 public import QuantumInfo.States.Mixed.Fidelity
@@ -775,60 +775,6 @@ theorem traceDistance_channel_le {D E : ℕ} (Λ : Qatlib.Concepts.AdaptiveCP.Br
   rw [← map_sub]
   exact div_le_div_of_nonneg_right
     (channel_hermitian_trace_contraction Λ (hρ.1.1.sub hσ.1.1)) (by norm_num)
-
-/-- For normalized pure vectors, half the trace norm of their outer-product difference is at
-most the square root of one minus the square of the real part of their inner product. -/
-theorem pure_trace_distance_le_re_inner {I : Type} [Fintype I] [DecidableEq I]
-    (u v : QState I) (hu : Normalized u) (hv : Normalized v) :
-    (outerProduct u - outerProduct v).traceNorm / 2 ≤
-      Real.sqrt (1 - (Qatlib.Foundations.PureStateMath.Inner u v).re ^ 2) := by
-  have huN : (∑ i, Complex.normSq (u i)) = 1 := by
-    simpa only [Complex.normSq_eq_norm_sq, Normalized] using hu
-  have hvN : (∑ i, Complex.normSq (v i)) = 1 := by
-    simpa only [Complex.normSq_eq_norm_sq, Normalized] using hv
-  have hcross (i : I) : (u i * (starRingEnd ℂ) (v i)).re =
-      ((starRingEnd ℂ) (u i) * v i).re := by
-    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im]
-    ring
-  have hplus : (∑ i, Complex.normSq ((u + v) i)) = 2 + 2 * (Qatlib.Foundations.PureStateMath.Inner u v).re := by
-    simp only [Pi.add_apply, Complex.normSq_add]
-    simp_rw [hcross]
-    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
-      huN, hvN, ← Complex.re_sum, ← inner_apply]
-    ring
-  have hminus : (∑ i, Complex.normSq ((u - v) i)) = 2 - 2 * (Qatlib.Foundations.PureStateMath.Inner u v).re := by
-    simp only [Pi.sub_apply, Complex.normSq_sub]
-    simp_rw [hcross]
-    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
-      huN, hvN, ← Complex.re_sum, ← inner_apply]
-    ring
-  let A := Matrix.vecMulVec (u + v) (star (u - v))
-  let B := Matrix.vecMulVec (u - v) (star (u + v))
-  have hAB : outerProduct u - outerProduct v = (1 / 2 : ℂ) • (A + B) := by
-    ext i j
-    simp only [A, B, Matrix.smul_apply, Matrix.sub_apply, Matrix.add_apply,
-      outerProduct_apply, Matrix.vecMulVec_apply, Pi.add_apply, Pi.sub_apply,
-      Pi.star_apply, star_sub, star_add, smul_eq_mul, Complex.star_def]
-    ring
-  have hA := traceNorm_rankOne_le (u + v) (u - v)
-  have hB := traceNorm_rankOne_le (u - v) (u + v)
-  rw [hplus, hminus] at hA
-  rw [hplus, hminus, mul_comm (2 - _)] at hB
-  have ht := Matrix.traceNorm_add_le A B
-  have htr : (outerProduct u - outerProduct v).traceNorm ≤
-      Real.sqrt ((2 + 2 * (Qatlib.Foundations.PureStateMath.Inner u v).re) * (2 - 2 * (Qatlib.Foundations.PureStateMath.Inner u v).re)) := by
-    rw [hAB, Matrix.traceNorm_smul]
-    norm_num
-    change (1 / 2 : ℝ) * (A + B).traceNorm ≤ _
-    change A.traceNorm ≤ _ at hA
-    change B.traceNorm ≤ _ at hB
-    linarith
-  have hprod : (2 + 2 * (Qatlib.Foundations.PureStateMath.Inner u v).re) * (2 - 2 * (Qatlib.Foundations.PureStateMath.Inner u v).re) =
-      4 * (1 - (Qatlib.Foundations.PureStateMath.Inner u v).re ^ 2) := by ring
-  have h4 : Real.sqrt 4 = 2 := by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  rw [hprod, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)] at htr
-  norm_num [h4] at htr
-  linarith
 
 /-- Multiplying a vector by a complex scalar of modulus one preserves its outer-product matrix. -/
 private theorem phase_outerProduct {I : Type} [Fintype I] [DecidableEq I]

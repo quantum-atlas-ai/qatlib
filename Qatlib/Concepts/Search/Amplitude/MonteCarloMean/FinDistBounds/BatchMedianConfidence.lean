@@ -6,6 +6,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.HeterogeneousBlockMedian
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.MedianConfidence
 import Mathlib.Tactic
 
 /-!
@@ -110,57 +111,13 @@ theorem small_variance_median (p : FinDist X) (f : X → ℝ) {B L : ℕ}
     batchMass p (fun ω : Fin B → Fin L → X => ε < |p.medianOfMeans f ω - p.expect f|) ≤ (1/2:ℝ)^B := by
   let q := independentSampleLaw (fun _ : Fin L => p)
   let bad := fun y : Fin L → X => ε < |FinDist.avg f y - p.expect f|
-  let weight := fun y : Fin L → X => if bad y then (16:ℝ) else 1
   have hc : p.probEvent bad ≤ 1/16 := (p.chebyshev_avg f hL ε hε).trans (by
     rw [div_le_div_iff₀ (by positivity : (0:ℝ)<L*ε^2) (by norm_num)]
     linarith)
-  have hw : q.expect weight ≤ 2 := by
-    have point (x : Fin L → X) : q.prob x * weight x =
-        q.prob x + 15*(if bad x then q.prob x else 0) := by
-      dsimp [weight]; split_ifs <;> ring
-    simp only [FinDist.expect, point, Finset.sum_add_distrib, q.sum_one, ← Finset.mul_sum,
-      ← Finset.sum_filter]
-    change 1 + 15 * p.probEvent bad ≤ 2
-    linarith
-  let event := fun ω : Fin B → Fin L → X => ε < |p.medianOfMeans f ω - p.expect f|
-  have major (ω : Fin B → Fin L → X) :
-      (if event ω then (1:ℝ) else 0) ≤ (∏ j, weight (ω j)) / 4^B := by
-    have pos (j : Fin B) : 0 ≤ weight (ω j) := by dsimp [weight]; split_ifs <;> norm_num
-    by_cases h : event ω
-    · rw [ite_eq_left h, le_div_iff₀ (by positivity), one_mul]
-      have n := p.medianOfMeans_bad_imp_many_bad f hB (p.expect f) ε ω h
-      have nh : B ≤ 2*(Finset.univ.filter fun j => bad (ω j)).card := by dsimp [bad]; omega
-      have hp := pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 4) nh
-      simpa only [weight, Finset.prod_ite, Finset.prod_const, one_pow, mul_one,
-        pow_mul, show (4:ℝ)^2=16 by norm_num] using hp
-    · rw [ite_eq_right h]
-      exact div_nonneg (Finset.prod_nonneg fun j _ => pos j) (by positivity)
-  change q.probEvent event ≤ _
-  calc
-    _ = ∑ ω, q.probOf ω*(if event ω then 1 else 0) := by
-      simp only [FinDist.probEvent, Finset.sum_filter, mul_ite, mul_one, mul_zero]
-    _ ≤ ∑ ω, q.probOf ω*((∏ j, weight (ω j))/4^B) := Finset.sum_le_sum fun ω _ =>
-      mul_le_mul_of_nonneg_left (major ω) (Finset.prod_nonneg fun j _ => q.nonneg (ω j))
-    _ = (q.expect weight)^B/4^B := by
-      simp only [← mul_div_assoc, ← Finset.sum_div]
-      rw [q.expect_prod (fun (_ : Fin B) x => weight x)]
-      simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, FinDist.expect]
-    _ ≤ (2:ℝ)^B/4^B := div_le_div_of_nonneg_right
-      (pow_le_pow_left₀ (Finset.sum_nonneg fun x _ => mul_nonneg (q.nonneg x)
-        (by dsimp [weight]; split_ifs <;> norm_num)) hw B) (by positivity)
-    _ = _ := by rw [← div_pow]; norm_num
-
-/-- The source's logarithmic batch budget converts the sharper finite tail
-to the requested failure probability. -/
-theorem half_power_confidence {B : ℕ} {δ : ℝ} (hδ : 0 < δ)
-    (hcount : 2*Real.log (1/δ) ≤ B) : (1/2:ℝ)^B ≤ δ := by
-  calc
-    _ ≤ (Real.exp (-1/2))^B := pow_le_pow_left₀ (by norm_num)
-      (by linarith [Real.add_one_le_exp (-1/2:ℝ)]) _
-    _ = Real.exp ((B:ℝ)*(-1/2)) := (Real.exp_nat_mul _ _).symm
-    _ ≤ δ := by
-      rw [← Real.exp_log hδ, Real.exp_le_exp]
-      rw [one_div, Real.log_inv] at hcount
-      linarith
+  apply half_bad_bound q bad hc (fun ω => ε < |p.medianOfMeans f ω - p.expect f|)
+  intro ω h
+  have hn := p.medianOfMeans_bad_imp_many_bad f hB (p.expect f) ε ω h
+  dsimp only [bad]
+  omega
 
 end Qatlib.Concepts.MonteCarloMean.FinDistBounds

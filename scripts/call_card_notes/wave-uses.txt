@@ -1,0 +1,88 @@
+# Reviewed after proof construction. Vocabulary for applications only, no document numbers.
+Qatlib.Concepts.BlockEncoding.EncodingCore.paired_prepare_actual_corner_and_word|uniform left right state preparation normalize weights unitaries block encoding operator LCU select access word uncompute sum amplification postselect bilinear compress inverse columns 叠加态 左右制备 块编码 酉线性组合 反计算 与选择 归一化 压缩 子块 调用次数|把两个酉的列配对。三个抽象门仍需分解。查询计数只对指定的语法生效。
+Qatlib.Concepts.BlockEncoding.EncodingCore.complexPrepare_unitary|complex vector norm state amplitudes column preparation unitary phases 复数振幅 单位向量 任意列 相位 量子态制备|输入必须归一化。没有高效门综合的承诺。
+Qatlib.Concepts.BlockEncoding.EncodingCore.coefficientMass|normalization unitaries weights sum absolute coefficients operator linear combination 范数 系数 绝对值 线性组合 归一化|复系数的模长和。与不同左右制备的缩放分开。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteOutputDistinguishability.testGap_le|binary expectations finite event difference probabilities distance total variation signed weights absolute variation bounded two laws 有限概率分布 事件差 二值期望 总变差 概率漂移|给出接受概率差。将输出改成正负一时要乘二。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteOutputDistinguishability.positive_test_attains|sharp total variation binary decision optimal event maximizing test positive difference 最优事件 变差距离 达到上界|在两个质量函数逐点比较后选事件。未给出估计未知分布的采样复杂度。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist|discrete distributions total variation distance finite probability weights half L1 质量函数 离散分布 总变差 距离|实数半一范数。与 FiniteInformationDivergence.tv 的等式有单独验证。
+Qatlib.Concepts.MpsAdaptation.MpsTransfer.Fermion.majoranaEven|Jordan Wigner prefix Z string indexed X occupation fermion creation annihilation Majorana 模式 费米子 产生 湮灭 前缀 字符串 马约拉纳|每个模式取偶标号，等于产生和湮灭之和。奇标号需另查。
+Qatlib.Concepts.MpsAdaptation.MpsTransfer.Fermion.majoranaEven_sq|Jordan Wigner Majoranas repeated indices coincident labels cancel operator involutions Pauli strings identity square 重复指标 马约拉纳 平方 自逆 约旦维格纳|同一模式相邻两项相消。移到相邻位置前须另计反交换符号。
+Qatlib.Concepts.MpsAdaptation.MpsTransfer.Fermion.majoranaEven_anticommute|anticommuting Majorana strings Jordan Wigner distinct sites operator reordering products sign changes pair Hermitian labels 马约拉纳 费米子 交换顺序 反交换 符号 厄米|两个位置必须不同。只给反交换，单个算子的伴随要另证。
+Qatlib.Concepts.MpsAdaptation.MpsTransfer.Fermion.jwCreationGateList_op_decomp|Jordan Wigner prefix Z string gate list occupation raising local register creation 产生算子 约旦维格纳 线路 前缀局域门|对应升算子。与降算子合并才得到终端 X。
+Qatlib.Concepts.RandCompile.ChannelBudget.exact_qdrift_actual_finite_diamond_budget|qdrift drift randomized Hamiltonian simulation steps fresh draws sample error linear combination coefficients quadratic sum ceiling time tolerance actual mixture finite diamond budget 随机哈密顿量模拟 抽样次数 二次误差 金刚石范数 钻石距离 取整|独立新样本与厄米压缩算子，误差口径为半钻石距离。给出充分预算，不保证最小。
+Qatlib.Concepts.RandCompile.ChannelBudget.exactQdriftMap|qdrift actual mixture fresh exponent channel Hamiltonian single step iteration 抽样信道 指数 演化 步数|n 是通道的实际复合次数。时间增量是 tλ/n。
+Qatlib.Concepts.RandCompile.ReferenceModel.qdriftSteps|qdrift integer ceiling steps count error mass squared budget Hamiltonian simulation time 采样次数 整数取整 误差 总权重|向上取整后至少一步。控制器接受的误差单位由调用方约定。
+Qatlib.Concepts.SchattenDiamond.DiamondNorm.finiteDiamondNorm_apply|lower bound channel witness reference matrix operator amplification trace norm ratio diamond distance 下界 钻石范数 张量放大 见证算子|适用于任意参考维数的算子。用一个非零算子即可推出下界。
+Qatlib.Concepts.SchattenDiamond.DiamondNorm.finiteDiamondDistance|distance difference channels diamond norm normalization half 量子信道 差异 半钻石距离 归一化|取通道差的钻石范数的一半。
+# Decoded programs and measured applications
+Qatlib.Concepts.ProgramKit.Program.sum_prob|normalized Born probability decoder measurement output distribution unitary query word marginal 归一化 读出 概率 解码 量子程序|输入态归一化且预言机酉。按解码器的原像合并所有实测标签，允许多个标签对应同一输出。
+Qatlib.Concepts.ProgramKit.Program.prob_prepend|coherent prefix compose unitary circuit decoded output Born probability readout before measurement 前缀 线路 组合 读出 概率 解码|只在末尾读出。加在前面的酉线路先执行，中间没有测量。
+Qatlib.Concepts.ProgramKit.AdjointProgram.size_bind|adjoint oracle inverse query circuit bind fixed gates instruction size 双向 逆访问 查询 固定门 绑定 规模|绑定后所有指令都是矩阵门。原查询数与固定门数之和等于绑定后的长度。
+Qatlib.Concepts.BellSampling.law_eq_overlap|Bell sampling pure copies Born law Pauli conjugate state overlap 双副本 贝尔 采样 共轭态 泡利 重叠|两份相同纯态。使用实 ZX 约定，比较重叠模方时整体相位消去。第二个向量取复共轭。
+Qatlib.Concepts.AmplitudeCore.CountedPower.born_probability|amplitude amplification success probability endpoints Grover preparation arcsin marked event 零概率 端点 标记 振幅放大 成功概率|由初始标记质量确定角度，允许质量为零或一。初态由酉矩阵从指定基态制备。
+Qatlib.Concepts.AmplitudeCore.CountedPower.event_spec|amplitude amplification experiment preparation inverse query count flag Grover IQAE shot last wire 振幅放大 末位 读出 制备 反向 查询次数|标记和读出使用同一个布尔函数。每次试验含一次初始制备，共 2k+1 次正逆制备访问，另有 2k 次固定反射。自适应停机另证。
+Qatlib.Concepts.AmplitudeCore.CountedPower.path_queries|adaptive batches powers shots preparation query sum amplitude amplification Grover history 分批 多轮 迭代 制备 查询 总次数|沿给定历史逐批加总，每次试验重新制备。轮数和停止概率由调用方证明。
+Qatlib.Concepts.CoherentSim.ResetDiscard.CountedSegment.success_block|oblivious amplification cubic block clean ancilla reflection OAA bound word 盲振幅放大 三次 成功块 辅助位|相同干净辅助态的压缩给出三次式。丢弃后的态另用 schedule 的迹范数界。
+Qatlib.Concepts.CoherentSim.ResetDiscard.CountedSegment.schedule|reset discard fresh ancilla simulation schedule trace norm channel error queries heterogeneous remainder 重置 丢弃 辅助位 余段 迹范数 量子模拟|输入密度矩阵，每段重新制备辅助位。迹范数界计入全部分支。每段三个编码调用和两个反射，编码内部价格另算。
+Qatlib.Concepts.ProgramKit.Program.tv_le_queries|total variation distance decoded distribution oracle replacement unitary operator error query hybrid 总变差 输出分布 解码 预言机 替换 算子范数 误差 查询|固定同一条程序和归一化输入。总变差至多为查询次数乘以两酉矩阵之差的算子范数。允许合并读出标签。
+Qatlib.Concepts.ProgramKit.Program.expectation_sub_le_queries|classical postprocessing expectation bounded payoff continuation success oracle error probability 后处理 期望 决策 预言机 成功概率 误差|两次使用同一后续决策，取值在零和一之间。成功率差至多为查询次数乘以单次算子误差。
+Qatlib.Concepts.ProgramKit.AdjointProgram.tv_bind_le_queries|total variation decoded readout inverse adjoint bidirectional oracle replacement error query 总变差 读出 逆访问 伴随 双向 查询 预言机 替换 误差 计数|正向和伴随各按一次计费。用绑定前的次数控制整个读出分布的总变差。
+Qatlib.Concepts.ProgramKit.AdjointProgram.prob_bind_sub_le_queries|success probability adjoint inverse query error amplitude preparation readout 成功概率 伴随 逆访问 查询 误差 振幅 制备 读出|在同一归一化输入上比较两种酉实现。单个读出事件的概率差按绑定前的正逆总次数计。
+Qatlib.Concepts.ProgramKit.Program.povm_weight|POVM measurement input effect trace Born probability decoder decoded circuit output program 解码 读出 线路 测量 输入 概率 效应 final initial state backward pull 输入态 输出标签 合并 测量结果|固定酉预言机和解码器，在输入寄存器上计算每个输出的测量权重，等于原程序的读出概率。按概率解释需归一化输入。
+Qatlib.Concepts.ProgramKit.Effects.weight_pull|POVM input register basis coordinates change permutation measurement probability pullback 测量 副本 寄存器 输入 换坐标 基底 权重 概率不变 transport equivalence quantum labels 基标签 拉回 输入空间|按等价映射拉回输入测量。向量坐标用逆映射，输出标签保持不变。
+Qatlib.Concepts.ProgramKit.Effects.weight_relabel|POVM measurement outcome outcomes relabel renaming equivalence probability 测量结果 输出 标签 重编号 等价 权重 bijective permutation 互换 编号 概率|沿输出类型之间的等价重编号，概率用原标签查回。合并多个标签需另外求和。
+Qatlib.Concepts.ProgramKit.CopyPOVM.weight_single|POVM lift single one copy register original measurement weight 单副本 一份 测量 原概率 不变 寄存器|从原空间到一份副本的坐标等价，保留单次测量的权重。
+Qatlib.Concepts.ProgramKit.CopyPOVM.weight_follow|sequential measurement first outcome second fixed blocks copies conditional joint probability 副本 两块 先后测量 固定 第二次 第一次输出 条件 联合概率 observation test remaining 选择 后续 另取 两次 结果|用第一块的结果选择第二个测量。两个块的长度预先固定，输入为同一纯态的独立副本。
+Qatlib.Concepts.ProgramKit.CopyPOVM.weight_batch|product law independent repeated measurements disjoint blocks state copies batch distribution 独立 副本 分批 重复测量 概率乘积 factor parallel fresh tests transcript 纯态 等长 每组 同时 联合权重|每块使用同样多的独立副本。各块可选不同测量，整组结果的权重等于逐块权重之积。
+Qatlib.Concepts.ProgramKit.CopyPOVM.weight_adaptive|adaptive measurement two stage variable sample count previous outcome joint distribution copies 自适应 两阶段 联合概率 第一次结果 改变副本数 likelihood dependent length 后续 不同数目 两次 观测 概率|第二阶段的副本数和结果类型可依赖第一阶段的输出。要为每个分支给出预算上界，分支权重按独立输入相乘。
+Qatlib.Concepts.ProgramKit.CopyPOVM.adaptive_used|actual number copies consumed adaptive branch early exit count 副本 消耗 提前失败 分支 实际用量 计数 stopping resource skip cost 路径 开销 跳过 第二轮|若首段用 k 份，输出 x 后第二段用 r(x) 份，则该分支计 k+r(x) 份。预算上限仅限制可行分支。
+Qatlib.Concepts.ProgramKit.StoppingPOVM.at_time|exact stopping time probability event copy measurement outcome joint law 停机时刻 恰好 使用副本 事件 联合概率|汇总恰在 q 份时释放且属于指定事件的结果，保留时间等号。
+Qatlib.Concepts.ProgramKit.StoppingPOVM.by_time|cumulative event probability stopping by deadline copies at most 副本 截止 最多 停机 输出 指定事件 概率 within early stops success 提前 以前 以内 截止时间|汇总已用副本数不超过 q 的结果，含更早停机的路径。给出的概率仍保留事件条件。
+Qatlib.Concepts.ProgramKit.StoppingPOVM.final|final success probability outcome copies full budget summed stopping times 副本 预算上限 停机 最终成功概率 rule total maximum chance exhausted 完成 成功率 自适应测量 用完|到达总预算后所有分支均已结束。按输出事件求和，成功与失败均可单独计量。
+Qatlib.Concepts.ProgramKit.StoppingPOVM.charge|expected cost tariff copies used stopping success event price weighted expectation 停机 代价 期望 计费 已用副本 指定事件|在指定事件上按实际停机时刻加权，价格可为任意实值函数。取全事件会计入失败分支，只计成功事件时不除以成功率。
+# Mixed-state circuits, multi-port priced programs, coherent selection, compiled amplification, and concentration
+Qatlib.Concepts.ProgramKit.Effects.mixed_law|POVM mixed state density matrix probability distribution positive semidefinite unit trace 混态 密度矩阵 测量 概率分布 正半定 迹为一|任意正半定单位迹矩阵上各测量结果的概率非负且和为一。
+Qatlib.Concepts.ProgramKit.Effects.mixed_compress|POVM isometry embedding transport measurement mixed state density matrix 混态 等距嵌入 测量拉回 密度矩阵 压缩|将大空间上的 POVM 沿等距嵌入拉回到输入空间，结果概率一致。
+Qatlib.Concepts.ProgramKit.MeasuredCircuit|isometry input coherent query word terminal POVM mixed state measurement circuit 混态 测量线路 等距输入 相干查询词 终端测量|将等距输入、相干查询词与终端 POVM 绑为同一结构，同时保留查询与门计数。
+Qatlib.Concepts.ProgramKit.MeasuredCircuit.prob_eq|measured circuit mixed state outcome probability isometry coherent evolution POVM 混态线路 输出概率 演化 等距 测量|在嵌入后的密度矩阵上按相干演化与终端 POVM 计算未条件化输出概率。
+Qatlib.Concepts.ProgramKit.MeasuredCircuit.law|measured circuit density matrix normalized probability distribution mixed state 混态线路 密度矩阵 归一化 概率分布|任意密度矩阵输入经酉预言机演化后给出合法归一化概率分布。
+Qatlib.Concepts.ProgramKit.Program.asMeasured_prob|pure state program lift measured circuit density projector preserve readout queries gates 纯态程序 转混态线路 保持读出 查询 门数|把纯态解码程序嵌入为混态测量线路，保留原始读出分布及查询与门计数。
+Qatlib.Concepts.ProgramKit.PortWord|named ports multi oracle forward backward priced word matrix order 多端口 预言机 正逆调用 计价词 矩阵乘法|按矩阵乘法次序记录固定酉门与多端口正逆查询，供统一计费与编译。
+Qatlib.Concepts.ProgramKit.PortWord.matrix_append|port word concatenation matrix product sequential composition 多端口词 拼接 矩阵乘积 顺序组合|拼接两段多端口词对应矩阵乘积，顺序与书面写法一致。
+Qatlib.Concepts.ProgramKit.PortWord.bill_append|port word concatenation additive cost bill pricing gates oracles 多端口词 拼接 可加计费 门数 查询开销|在任意端口单价表下，两段词拼接的总费用等于各自费用之和。
+Qatlib.Concepts.ProgramKit.PortWord.matrix_dagger|port word adjoint reverse inverse unitary dagger 多端口词 伴随 逆操作 反转|反转词并逐指令取伴随所得矩阵等于原词矩阵的共轭转置。
+Qatlib.Concepts.ProgramKit.PortWord.bill_dagger|port word adjoint reverse same cost bill inverse pricing 多端口词 伴随 逆操作 同价 计费|逆向伴随块的费用与原词在任意单价表下完全相等。
+Qatlib.Concepts.ProgramKit.PortWord.compile|compile substitute adjoint program named port word expansion 双向程序 编译 代入 多端口词 展开|把双向预言机程序中的每次正向与逆向调用替换为指定的端口词及其伴随。
+Qatlib.Concepts.ProgramKit.PortWord.matrix_compile|compiled port word matrix substitution evaluate bidirectional adjoint program 编译代入 矩阵等价 双向程序 求值|代入展开后的端口词矩阵严格等于原双向程序的算子求值。
+Qatlib.Concepts.ProgramKit.PortWord.bill_compile|compiled port word priced cost bill queries fixed gates substitution 编译代入 分账计费 查询次数 固定门 单价|将外层程序的查询次数乘以替换词费用，再加上外层固定门费用。
+Qatlib.Concepts.ProgramKit.PortWord.run_compile|compiled port word state evolution preserve bidirectional program run 编译代入 态演化 等价 双向程序|代入多端口实现后对任意输入态的终态向量与原程序一致。
+Qatlib.Concepts.ProgramKit.PortWord.prob_compile|compiled port word output distribution preserve decoder Born probability 编译代入 输出分布 不变 解码 读出概率|替换内部预言机实现不改变外层解码后的测量概率分布。
+Qatlib.Concepts.ProgramKit.PortWord.matrix_rewire|reindex register equivalence transport layout port word matrix 寄存器重排 等价变换 布局 矩阵共轭|按寄存器等价重排全词与每个端口，矩阵随之共轭迁移。
+Qatlib.Concepts.ProgramKit.PortWord.bill_rewire|reindex register equivalence invariant cost bill pricing layout 寄存器重排 费用不变 计价 布局|任意单价表下寄存器等价重排不改变总费用。
+Qatlib.Concepts.ProgramKit.PortWord.matrix_relabel|relabel port names precompose oracle binding matrix 多端口 重命名 预言机绑定 矩阵等价|对端口名做函数映射等价于在预言机绑定前复合该映射。
+Qatlib.Concepts.ProgramKit.PortWord.bill_relabel|relabel port names pullback price schedule cost bill 多端口 重命名 价格拉回 计费|重命名端口后的费用等于将新单价表沿端口映射拉回后的原词费用。
+Qatlib.Concepts.BlockEncoding.LCU.select_mul|SELECT product controlled unitary branches same register noncommuting 选择算子 乘积 受控酉 同一标签 非对易|同一标签寄存器上两个 SELECT 算子的乘积等于各分支按执行顺序相乘。
+Qatlib.Concepts.BlockEncoding.LCU.select_conjTranspose|SELECT adjoint conjugate transpose controlled unitary branches 选择算子 伴随 共轭转置 受控分支|SELECT 算子的共轭转置等于各分支矩阵分别取共轭转置。
+Qatlib.Concepts.BlockEncoding.LCU.onLabel_mul|single label control ordered product matrix branch 单标签受控 有序乘积 矩阵分支|控制单个标签下的矩阵乘积保持原乘法次序。
+Qatlib.Concepts.BlockEncoding.LCU.onLabel_unitary|single label control unitary group branch matrix 单标签受控 酉性 分支矩阵|单个酉矩阵仅作用于指定标签时整体仍为酉矩阵。
+Qatlib.Concepts.ProgramKit.PortWord.matrix_branches|controlled port words subset labels nodup SELECT matrix 受控多端口词 子集标签 无重复 选择矩阵|按无重复标签列表排列受控端口词，实现子集上的 SELECT，其余标签作恒等。
+Qatlib.Concepts.ProgramKit.PortWord.matrix_multiplex|multiplex coherent selection controlled port words complete SELECT 多路选择 相干选择 受控端口词 完整选择算子|遍历全体标签控制并拼接各分支端口词，精确实现完整 SELECT 矩阵。
+Qatlib.Concepts.ProgramKit.PortWord.bill_multiplex|multiplex coherent selection total bill sum across labels controlled ports 多路选择 相干选择 总计费 按标签求和 受控端口|相干多路选择的总门数与受控端口费用等于全体标签逐分支费用之和。
+Qatlib.Concepts.AmplitudeCore.CountedPower.meanSuccess_eq|average amplitude amplification success probability random power trigonometric sum Boyer 平均成功概率 随机放大轮数 三角求和 振幅放大|均匀抽取前 m 个奇次幂的平均命中概率闭式公式，要求 sin(2θ)≠0。
+Qatlib.Concepts.AmplitudeCore.CountedPower.meanSuccess_ge_quarter|uniform random power amplitude amplification quarter success lower bound unknown amplitude 随机轮数 未知振幅 四分之一 成功率下界 振幅放大|只要 m√a ≥ 1，均匀抽取前 m 轮的平均命中率至少为 1/4，适用于任意接近 1 的初始概率。
+Qatlib.Concepts.AmplitudeCore.CountedPower.bill_amplify|compiled amplitude amplification priced bill queries reflections preparation 编译振幅放大 分账计费 制备调用 反射次数|对具体多端口制备词做 k 轮放大，计费为 (2k+1) 倍制备词费加 2k 次固定反射。
+Qatlib.Concepts.AmplitudeCore.CountedPower.amplify_postMeasure|compiled amplitude amplification postselection conditional pure state preserved 编译振幅放大 后选择 条件纯态 不变 密度矩阵|放大后标记坐标仅乘公共非零标量，后选择得到的条件纯态与原制备一致。
+Qatlib.Concepts.AmplitudeCore.CountedPower.prob_amplify|compiled amplitude amplification exact success probability arcsin power 编译振幅放大 精确成功概率 反正弦 幂次|同一多端口制备词经 k 轮放大后的精确命中率公式，覆盖端点 0 和 1。
+Qatlib.Concepts.AmplitudeCore.CountedPower.quarter_amplify|compiled amplitude amplification uniform random rounds quarter lower bound priced program 编译振幅放大 随机轮数 四分之一 下界 计费程序|当 m√a ≥ 1 时，同一编译制备词在 0..m−1 轮上均匀抽样的平均成功率至少 1/4。
+Qatlib.Concepts.MixedFidelity.FidelityMetric.pure_trace_distance_of_scaled|scaled pure state vector error trace distance normalized postselected 纯态 缩放误差 迹距离 归一化 向量误差|由缩放纯态向量的欧氏误差直接推得归一化纯态间的迹距离上界，仅要求参考尺度为正。
+Qatlib.Concepts.MixedFidelity.FidelityMetric.conditional_trace_of_scaled_error|conditional pure state postselection success probability trace distance scaled vector error 后选择 条件态 成功率下界 迹距离 缩放误差|由参考分支长度与缩放向量误差同时推得实际成功概率下界和条件态迹距离上界。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.median_failure_bound|median of means failure probability exponential bound mean square error variance 中位数均值 失败概率 指数上界 均方误差 方差|当单组估计均方误差不超过 ε²/16 时，全部样本中位数偏离目标超过 ε 的概率按组数指数衰减。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.all_medians_confidence|median of means simultaneous multi observable confidence shared independent records shadows 中位数均值 多观测量 联合置信度 共用独立记录 经典影子|一组共用独立记录同时控制 M 个可能相关估计量的全部中位数误差，无需各观测量独立或无偏。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.one_draw_trace_step|Golden Thompson trace exponential matrix MGF conditional history one draw 迹指数 矩阵矩母函数 固定历史 单步上界|利用 Golden–Thompson 在任意固定历史下控制单次有限抽样后的矩阵迹指数。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.trace_exp_threshold_symmetric|Hermitian dilation symmetric spectrum trace exponential operator norm threshold 厄米扩张 对称谱 迹指数 算子范数 阈值检测|当实谱关于零对称（如厄米扩张）时，可用单侧迹指数检测算子范数超过阈值。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.bounded_matrix_mgf_le|centered bounded Hermitian matrix increment Gaussian MGF bound finite distribution 有界厄米 零均值增量 矩阵矩母函数 高斯上界 有限分布|任意有限分布下零均值有界厄米随机矩阵增量满足高斯型矩阵矩母函数上界。
+Qatlib.Concepts.MonteCarloMean.FinDistBounds.bounded_trace_step|matrix concentration adaptive martingale trace exponential bounded Hermitian step 矩阵集中 鞅 迹指数 有界厄米 适应增量|适应历史选取的有界零均值厄米增量的单步迹指数上界，用于随机乘积模拟与矩阵尾界。
+Qatlib.Concepts.MbqcFlow.FlowDecision.networkCzGateB_unitary|register controlled Z CZ diagonal phase gate unitary 寄存器 受控Z 对角相位门 酉性|两比特寄存器受控 Z 相位门的酉性，仅需极轻量导入（Q=1）。
+Qatlib.Concepts.ClusterPatterns.ClusterCompile.mbqcCnot_matrix|conjugate controlled Z CZ by Hadamard CNOT matrix identity 受控Z 阿达玛共轭 CNOT 矩阵恒等式|在目标位用 Hadamard 共轭受控 Z 得到 CNOT 门，要求控制位与目标位不同。
+Qatlib.Concepts.CircuitImpl.MultiControl.source_cnot_wireGate_commute|CNOT single wire gate commute distinct wires routing circuit CNOT 单线门 换序 交换 不同比特 线路优化|CNOT 门与作用在旁观比特上的任意单比特门可交换。
+Qatlib.Concepts.CircuitImpl.MultiControl.source_cnot_control_phase_commute|CNOT control wire diagonal phase gate commute routing circuit CNOT 控制位 对角相位门 换序 交换 线路优化|CNOT 门与作用在控制位上的任意对角门可交换。

@@ -20,6 +20,34 @@ All notable changes to **Qatlib** are documented in this file.
   tag counts releases across the month. After selecting a version run
   `lake update Qatlib`, then `lake exe get_cache --only` with a module name.
 
+## [2026-12-26] — Query programs, priced port compilation, Bell readout, amplification, concentration, and evolution bounds
+
+### Added
+
+* **Foundations — Ancilla-swap bridges and Hermitian evolution derivatives**:
+  Add two lightweight Foundations leaves:
+  - `Qatlib.Foundations.Information.States.PureStateMath.AncillaSwapBridge` (exact subsystem-swap equivalences between `partialTraceLeft` and `partialTraceRight` over `PolymorphicPartialTrace`, Kraus-branch discard decompositions, and polymorphic oblivious amplitude amplification cubic block identity and leak-free column recovery when `2 • (Jᴴ * U * J)` is unitary);
+  - `Qatlib.Foundations.Operator.Functions.MatrixExpTrace.HermitianEvolutionDeriv` (unitarity of `exp ((-I * t) • H)` for Hermitian `H`, exact Duhamel perturbation and parameter-derivative identities for `k ↦ exp (-I t (k L + H))` for general non-commuting Hermitian pairs `(L, H)`, and `L2Operator` Lipschitz and derivative norm bounds for `0 ≤ t`).
+* **Concepts — Query programs, adaptive POVMs, and priced multi-port compilation**:
+  Add sixteen modules under `Qatlib.Concepts.Execution.Programs.QPrograms` (`ProgramKit`, `ProgramStability`, `AdjointProgram`, `AdjointStability`, `ProgramPOVM`, `EffectProducts`, `CopyPOVM`, `CopyPadding`, `AdaptivePOVM`, `StoppingPOVM`, `StoppingReadout`, `MeasuredCircuit`, `PortWord`, `PortCompilation`, `PortReindex`, and `PortRelabel`) together with `Qatlib.Concepts.Linear.Access.Lcu.SelectProduct` and `Qatlib.Concepts.Linear.Access.Lcu.PortSelection`, covering decoded pure-state query programs with operator-error-to-total-variation stability bounds for forward and bidirectional unitary oracles, input POVM pullbacks, sequential and adaptive finite-copy stopping measurements with exact copy-count charging, isometric-input mixed-state measured circuits, and multi-port priced word compilation with register reindexing, port relabeling, and coherent `SELECT` multiplexing.
+* **Concepts — Bell readout, pure-branch conditioning, and ordinary-copy operations**:
+  Add `Qatlib.Concepts.Information.States.BellSampling.Readout` (two-register Bell readout circuit with real `Z^z X^x` Pauli overlap probability law on pairs of identical pure states) and `Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.{CopyRegisters,CopyOperations,PureBranchDistance}` (ordinary-copy register splitting, prefix padding, causal stopping operations, and trace-distance and success-probability bounds for conditioned pure branches from scaled vector approximations).
+* **Concepts — Counted amplitude amplification and reset-and-discard simulation**:
+  Add `Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.{CountedPower,CountedEvent,AverageSuccess,CompiledEvent}`, `Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedRotation`, `Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.AdjointInstructions`, and `Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.{UnitaryBlockDiscardBound,CountedSegment}`, covering counted amplitude amplification powers with endpoint-inclusive Born laws, the uniform random-power `1/4` success lower bound whenever `m * sqrt(a) ≥ 1`, priced compilation preserving the conditional output state up to a global phase, and trace-norm accumulation for heterogeneous reset-and-discard oblivious amplification segments.
+* **Concepts — Matrix concentration, simultaneous medians, and elementary gate routing**:
+  Add `Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.{MedianConfidence,TraceExponential,BoundedTraceStep}` (simultaneous median-of-means confidence bounds across correlated estimators on shared independent records, conditional Golden–Thompson trace-exponential bounds, symmetric-spectrum operator-norm detection, and Gaussian matrix MGF bounds for centered bounded Hermitian increments) along with lightweight routing leaves `Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.RegisterCZ`, `Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ClusterCompile.CnotConjugation`, and `Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.ElementaryCommutation`.
+* **Tooling — Call Card retrieval, bilingual scope notes, and interface hygiene checks**:
+  Expand `scripts/staging_call_card.py` with 7-field Call Cards, curated bilingual usage notes (`scripts/call_card_notes/{base-uses,wave-uses}.txt`), errata linking, incremental overlay refresh, and Lean consumer verification (`--lean-check`); add `scripts/check_interface_hygiene.py` and updated script guides in `scripts/README.md` and `scripts/README.en.md`.
+
+### Changed
+
+* **Thin-leaf extractions preserving existing imports and declaration identities**:
+  Factor reusable definitions and theorems out of `UniversalLocalCompilationAux`, `LocalClusterNetworkCore`, `CountGateMergers`, `QueryCircuit`, `PreparedAmplitudeAmplification`, `CopyBudgetPadding`, `MixedFidelity`, `BatchMedianConfidence`, and `FiniteMatrixTail` into the corresponding lightweight leaves while re-exporting them through the existing modules and preserving declaration names.
+* **Version pairing**:
+  Qatlib and Metadata advance to `v2026.12.15` on Lean 4.35.0.
+
+---
+
 ## [2026-12-19.2] — Thin Pauli, rotation, carrier-bridge, depolarizing, partial-trace, dilation, and Frobenius interfaces
 
 ### Added

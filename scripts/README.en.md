@@ -29,6 +29,18 @@ This directory contains the Lean maintenance and verification executables regist
 
 The former build_site.py full static generator, build_docs.sh, docs_cache.py and dependency graph exporter are optional standalone legacy tools. None participates in production Pages, Build or Lint gates; the research portal neither uploads nor restores DocGen HTML snapshots.
 
+## Check full Lean types for call cards
+
+From a checkout with built dependencies, set `cards` to the matching local call card database and `tmp` to a temporary directory. Choose a fresh file name.
+
+~~~bash
+python3 -B scripts/staging_call_card.py query --db "$cards" --limit 3 \
+  --lean-check "$tmp/Check.lean" "expected cost of copies at stopping time"
+qatlib-env run --no-prepare -- lake --no-build lean "$tmp/Check.lean"
+~~~
+
+A card marked `OVERLAY-SOURCE-PREVIEW` can omit section variables. The first command writes a Lean consumer for the returned names and preserves the usual search output. The second prints elaborated types from the active build and checks each declaration’s module and transitive axioms. Look for a `RESOLVED` line per result and a successful exit. This checks the selected declarations only. Compare the full assumptions and conclusions with the intended use.
+
 ## Paper library and findings
 
 The [paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) identifies a record by its repository and Paper ID. Editions, claims, proof coverage and findings remain distinct across libraries. [Dependencies and builds](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?tab=build) shows Lake pins and cache measurements for specific CI jobs. Citations add no Lake dependencies. Reading uses pinned JSON. Readers can run the module commands in the indicated checkout.

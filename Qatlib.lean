@@ -334,6 +334,7 @@ public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.AdaptiveEuler.
 public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ChainFeedback.ClusterWireConsumers
 public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ChainFeedback.ClusterWireParityFeedback
 public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ClusterCompile.ClusterEigenvalueEquations
+public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ClusterCompile.CnotConjugation
 public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ClusterCompile.IsingClusterPulseCompilationQuan
 public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ClusterCompile.IsingClusterPulseCompilationStat
 public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ClusterCompile.MeasurementPatterns
@@ -437,6 +438,7 @@ public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuantumG
 public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuantumGibbsDefs
 public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.QuantumGibbsRefinedDefs
 public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.RectangularSchattenHolder
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.RegisterCZ
 public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.SchattenDiamond
 public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.SchattenDiamondDefs
 public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.SparseAccessProgram
@@ -485,6 +487,7 @@ public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.CountLa
 public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.CountPackedCommutator
 public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.CountToffoliFrames
 public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.CountToffoliGadget
+public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.ElementaryCommutation
 public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.ImplementationRemainderDefs
 public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.MultiControl.NoWorkTwoLevelSynthesis
 public import Qatlib.Concepts.Circuit.Synthesis.CircuitImpl.Phi3Universal.ImplementationMachine
@@ -753,6 +756,7 @@ public import Qatlib.Concepts.Dynamics.Equations.QuantumDmd.SingularPhase
 public import Qatlib.Concepts.Dynamics.Equations.QuantumNewton.InfNormReadout
 public import Qatlib.Concepts.Dynamics.Equations.QuantumNewton.NewtonQStep
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CleanQPEBands
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.AdjointInstructions
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.AdjointWord
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.Amplification
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.BlockRobustness
@@ -774,6 +778,7 @@ public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.FactorialTaylor.Fac
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.GeneralUnitary.GeneralUnitaryTaylor
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.GeneralUnitary.GeneralUnitaryTaylorConsumers
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.CountedObliviousAmplification
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.CountedSegment
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.EffectiveTimeDependent
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.EffectiveTimeDependentDefs
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Equation11Simu
@@ -802,6 +807,7 @@ public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Taylor
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Theorem13CorrectedHami
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Theorem13CorrectedStat
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.Theorem13Figure3Defs
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.ResetDiscard.UnitaryBlockDiscardBound
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.TaylorBounds
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.TaylorEncoding.LogarithmicTaylorSimulation
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.TaylorEncoding.TaylorLCUProgram
@@ -910,6 +916,7 @@ public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.Finit
 public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.HybridError
 public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
 public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedQueryCircuit
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedRotation
 public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.ReadoutError
 public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.StaticLCHSConsumers
 public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.StaticNoncommutingLCHS
@@ -1445,10 +1452,26 @@ public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.Projected
 public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.WorkspaceCircuit
 public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.WorkspaceEmbedding
 public import Qatlib.Concepts.Execution.Programs.Execution.WorkspaceCP.WorkspaceWord
+public import Qatlib.Concepts.Execution.Programs.QPrograms.AdaptivePOVM
+public import Qatlib.Concepts.Execution.Programs.QPrograms.AdjointProgram
+public import Qatlib.Concepts.Execution.Programs.QPrograms.AdjointStability
+public import Qatlib.Concepts.Execution.Programs.QPrograms.CopyPOVM
+public import Qatlib.Concepts.Execution.Programs.QPrograms.CopyPadding
+public import Qatlib.Concepts.Execution.Programs.QPrograms.EffectProducts
 public import Qatlib.Concepts.Execution.Programs.QPrograms.MeasureProg
+public import Qatlib.Concepts.Execution.Programs.QPrograms.MeasuredCircuit
 public import Qatlib.Concepts.Execution.Programs.QPrograms.OracleBridge
+public import Qatlib.Concepts.Execution.Programs.QPrograms.PortCompilation
+public import Qatlib.Concepts.Execution.Programs.QPrograms.PortReindex
+public import Qatlib.Concepts.Execution.Programs.QPrograms.PortRelabel
+public import Qatlib.Concepts.Execution.Programs.QPrograms.PortWord
 public import Qatlib.Concepts.Execution.Programs.QPrograms.ProdDist
+public import Qatlib.Concepts.Execution.Programs.QPrograms.ProgramKit
+public import Qatlib.Concepts.Execution.Programs.QPrograms.ProgramPOVM
+public import Qatlib.Concepts.Execution.Programs.QPrograms.ProgramStability
 public import Qatlib.Concepts.Execution.Programs.QPrograms.QueryBilling
+public import Qatlib.Concepts.Execution.Programs.QPrograms.StoppingPOVM
+public import Qatlib.Concepts.Execution.Programs.QPrograms.StoppingReadout
 public import Qatlib.Concepts.Execution.Programs.StoppingCore.BranchCostCore.BranchCostExecution
 public import Qatlib.Concepts.Execution.Programs.StoppingCore.BranchCostCore.GeneralCostClock
 public import Qatlib.Concepts.Execution.Programs.StoppingCore.BranchCostCore.GeneralUnboundedExecution
@@ -1669,6 +1692,7 @@ public import Qatlib.Concepts.Information.Instruments.RealMeasurement.KrausChann
 public import Qatlib.Concepts.Information.Instruments.RealMeasurement.Naimark.NaimarkDiagonal
 public import Qatlib.Concepts.Information.Instruments.RealMeasurement.Naimark.NaimarkDilation
 public import Qatlib.Concepts.Information.Instruments.RealMeasurement.Naimark.NaimarkTwoByTwo
+public import Qatlib.Concepts.Information.States.BellSampling.Readout
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.BornDomination
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.CalibratedMeasurement
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.BadLabelMixtureBound
@@ -1685,6 +1709,8 @@ public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.Co
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ComplexArrowTraceNorm.TransportDefs
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ConsumerChecks
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.CopyBudgetPadding
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.CopyOperations
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.CopyRegisters
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.EffectTesting
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.EventReadout
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.FinitePreparation
@@ -1699,6 +1725,7 @@ public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.Pa
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PairPurification
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PhyslibBridge
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ProductMeasures
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PureBranchDistance
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PurificationErrors
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.QuantumCopies
 public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.RankOneTraceNormBound
@@ -1884,7 +1911,9 @@ public import Qatlib.Concepts.Linear.Access.FrameEncoding.SharedAncilla.PolarWor
 public import Qatlib.Concepts.Linear.Access.FrameEncoding.SharedAncilla.SharedAncillaDefs
 public import Qatlib.Concepts.Linear.Access.FrameEncoding.SharedAncilla.SharedAncillaWordConsumers
 public import Qatlib.Concepts.Linear.Access.FrameEncoding.SharedAncilla.SharedDefects
+public import Qatlib.Concepts.Linear.Access.Lcu.PortSelection
 public import Qatlib.Concepts.Linear.Access.Lcu.PrepareSelect
+public import Qatlib.Concepts.Linear.Access.Lcu.SelectProduct
 public import Qatlib.Concepts.Linear.Access.MatrixAccess.BlockHelpers.PaddedShiftCompression
 public import Qatlib.Concepts.Linear.Access.MatrixAccess.BlockHelpers.TriangularPolynomialContraction
 public import Qatlib.Concepts.Linear.Access.MatrixAccess.CircuitPipeline.AdaptiveQueryLower
@@ -4522,7 +4551,11 @@ public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PhaseEstimation.Lem
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PhaseEstimation.Theorem11Defs
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PhaseEstimation.Theorem11Quan
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PhaseEstimation.Theorem11Stat
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.AverageSuccess
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.CleanSubstitution
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.CompiledEvent
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.CountedEvent
+public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.CountedPower
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.MultiSource.DenseHistoryOracleDirections
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.MultiSource.DenseHistoryOracleGrover
 public import Qatlib.Concepts.Search.Amplitude.AmplitudeCore.PreparedReadout.MultiSource.DenseHistoryOracleSubstitution
@@ -4655,6 +4688,7 @@ public import Qatlib.Concepts.Search.Amplitude.AmplitudeSearch.RobustVerify.Phas
 public import Qatlib.Concepts.Search.Amplitude.CoherentVtaa.VtaaStages.PaidStageHistory
 public import Qatlib.Concepts.Search.Amplitude.CoherentVtaa.VtaaStages.PrefixAmplification
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.BatchMedianConfidence
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.BoundedTraceStep
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FinDistTV
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FiniteLaws.BinaryBayesTable
@@ -4685,6 +4719,7 @@ public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Grou
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.HellingerTransport
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.HeterogeneousBlockMedian
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.MedianConfidence
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.MixedRecordMoments
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.MultiShotShadow
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.OneShotChebyshev
@@ -4695,6 +4730,7 @@ public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Rece
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.RotatedBornRecords
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.SharedSettingRecords
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.SortedMedianGeneralDelta
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.TraceExponential
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.VariationDecode
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.LayeredMean.LayeredQuantumMean
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.LayeredMean.NativeComposedMean
@@ -5338,6 +5374,7 @@ public import Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurem
 public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement
 public import Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurementLaws
 public import Qatlib.Foundations.Information.States.MixedFidelity.TraceNormRankBound
+public import Qatlib.Foundations.Information.States.PureStateMath.AncillaSwapBridge
 public import Qatlib.Foundations.Information.States.PureStateMath.BipEigen.Core
 public import Qatlib.Foundations.Information.States.PureStateMath.BitCarriers
 public import Qatlib.Foundations.Information.States.PureStateMath.BornBridge.BornDistribution
@@ -5616,6 +5653,7 @@ public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Residue.TauCeti
 public import Qatlib.Foundations.Operator.Functions.CbmdAnalysis.Residue.TauCeti.Topology.UnitInterval
 public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.CompJensen
 public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.EvolutionBridge
+public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.HermitianEvolutionDeriv
 public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.HermitianExponential
 public import Qatlib.Foundations.Operator.Functions.MatrixExpTrace.ReflectionExponential
 public import Qatlib.Foundations.Operator.Functions.OpCalculus.ContourCalc.ApproximateMomentRule

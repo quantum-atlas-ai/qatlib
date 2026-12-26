@@ -6,8 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
-public import Qatlib.Concepts.Optimization.Semidefinite.MatrixWeights.WeightsCore
-public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.TraceExponential
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
@@ -80,14 +79,6 @@ theorem exp_le_quadratic_matrix (d : ℕ) (hd : 0 < d) (Y : Operator d)
   simpa only [HermitianMat.mat_sub, HermitianMat.mat_one, HermitianMat.mat_add,
     HermitianMat.mat_smul, HermitianMat.mat_pow, hmat, hH] using hh
 
-/-- Trace of the exponential used as the noncommutative exponential moment. -/
-def traceExp {d : ℕ} (A : Operator d) : ℝ := (Matrix.trace (NormedSpace.exp A)).re
-
-/-- The matrix exponential averaged over one draw of the actual finite law. -/
-def oneDrawMatrixMgf {d : ℕ} {Ω : Type} [Fintype Ω] (p : FinDist Ω)
-    (X : Ω → Operator d) (θ : ℝ) : Operator d :=
-  ∑ o, p.prob o • NormedSpace.exp (θ • X o)
-
 /-- The sum of squared matrices weighted by the actual finite record law. -/
 def finiteMatrixSecond {d : ℕ} {Ω : Type} [Fintype Ω] (p : FinDist Ω)
     (X : Ω → Operator d) : Operator d := ∑ o, p.prob o • X o ^ 2
@@ -131,27 +122,6 @@ theorem one_draw_matrix_mgf_le {d : ℕ} (hd : 0 < d) {Ω : Type} [Fintype Ω] (
       rw [add_comm]
       exact Real.add_one_le_exp _
 
-/-- Independence and Golden–Thompson bound the trace exponential after one more draw. -/
-private theorem one_draw_trace_step {d : ℕ} (hd : 0 < d) {Ω : Type} [Fintype Ω] (p : FinDist Ω)
-    (X : Ω → Operator d) (hX : ∀ o, (X o).IsHermitian) (θ C : ℝ)
-    (hMgf : oneDrawMatrixMgf p X θ ≤ C • (1 : Operator d))
-    (A : Operator d) (hA : A.IsHermitian) :
-    (∑ o, p.prob o * traceExp (A + θ • X o)) ≤ C * traceExp A := by
-  have hpos := (mmw_exp_positive_trace d A hd hA).1
-  have htrace := mmw_trace_mul_mono d (NormedSpace.exp A) _ _ hpos hMgf
-  rw [Matrix.mul_smul, Matrix.mul_one, Matrix.trace_smul] at htrace
-  simp only [Complex.smul_re, smul_eq_mul] at htrace
-  change (NormedSpace.exp A * oneDrawMatrixMgf p X θ).trace.re ≤ C * traceExp A at htrace
-  calc
-    _ ≤ ∑ o, p.prob o * (NormedSpace.exp A * NormedSpace.exp (θ • X o)).trace.re :=
-      Finset.sum_le_sum fun o _ => mul_le_mul_of_nonneg_left
-        (matrix_mw_golden_thompson_trace_potential d A (θ • X o) hA
-          ((hX o).smul (by simp [IsSelfAdjoint]))) (p.nonneg o)
-    _ = (NormedSpace.exp A * oneDrawMatrixMgf p X θ).trace.re := by
-      simp only [oneDrawMatrixMgf, Matrix.mul_sum, Matrix.mul_smul, Matrix.trace_sum,
-        Matrix.trace_smul, Complex.re_sum, Complex.smul_re, smul_eq_mul]
-    _ ≤ _ := htrace
-
 /-- The finite product law gives a trace exponential bounded by dimension times
 the one-draw scalar MGF upper bound raised to the number of independent draws. -/
 theorem finite_independent_trace_exp_le {d : ℕ} (hd : 0 < d) {Ω : Type} [Fintype Ω]
@@ -189,32 +159,12 @@ theorem finite_independent_trace_exp_le {d : ℕ} (hd : 0 < d) {Ω : Type} [Fint
       _ ≤ C * ((d : ℝ) * C^T) := mul_le_mul_of_nonneg_left ih hC
       _ = _ := by rw [pow_succ]; ring
 
-/-- The real trace exponential of a scaled Hermitian matrix is the sum
-of scalar exponentials of its scaled spectral values. -/
-private theorem trace_exp_eigenvalues {d : ℕ} (A : Operator d) (hA : A.IsHermitian) (θ : ℝ) :
-    traceExp (θ • A) = ∑ j, Real.exp (θ * hA.eigenvalues j) := by
-  let H : HermitianMat (Fin d) ℂ := ⟨A, hA⟩
-  have hh : H.cfc (fun x => Real.exp (θ*x)) = (θ • H).exp := by
-    rw [HermitianMat.exp, ← HermitianMat.cfc_const_mul_id (r := θ), ← HermitianMat.cfc_comp_apply]
-  have hm := H.trace_cfc_eq (fun x => Real.exp (θ*x))
-  rw [hh, HermitianMat.trace_eq_re_trace, mmw_hermitian_exp_mat, HermitianMat.mat_smul] at hm
-  exact hm
-
 /-- If the operator norm is at least the positive target, one of the two
 signed trace exponentials is at least the corresponding scalar exponential. -/
 private theorem exp_threshold_of_norm_le {d : ℕ} (A : Operator d) (hA : A.IsHermitian)
     (θ b : ℝ) (hθ : 0 ≤ θ) (hb : 0 < b) (h : b ≤ ‖A‖) :
     Real.exp (θ*b) ≤ traceExp (θ • A) + traceExp ((-θ) • A) := by
-  have hn : ‖A‖ = ‖fun i => (hA.eigenvalues i : ℂ)‖ := by
-    conv_lhs => rw [hA.spectral_theorem]
-    simp only [Unitary.conjStarAlgAut_apply, ← Unitary.coe_star, CStarRing.norm_mul_coe_unitary,
-      CStarRing.norm_coe_unitary_mul, Matrix.l2_opNorm_diagonal]
-    rfl
-  have hlarge : ∃ i, b ≤ |hA.eigenvalues i| := by
-    by_contra! hs
-    apply not_lt_of_ge h
-    rw [hn]
-    exact (pi_norm_lt_iff hb).mpr fun i => by simpa only [Complex.norm_real, Real.norm_eq_abs] using hs i
+  have hlarge := exists_abs_eigenvalue_ge A hA hb h
   obtain ⟨i, hi⟩ := hlarge
   rw [trace_exp_eigenvalues A hA θ, trace_exp_eigenvalues A hA (-θ)]
   rcases le_abs.mp hi with hright | hleft

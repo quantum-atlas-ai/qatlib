@@ -9,6 +9,7 @@ module
 public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.WireComposition.CountedClusterCZ
 public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords
 public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.AdaptiveEuler.ClusterSequenceInstrument
+public import Qatlib.Concepts.Circuit.Measurement.MbqcFlow.FlowDecision.RegisterCZ
 
 @[expose] public section
 
@@ -88,21 +89,9 @@ theorem networkWireGateB_eq {n : ℕ} (i : Fin n) (ζ : ℂ) :
   have h : networkWireGate i ζ = relabelGate (bitVecEquiv n) (networkWireGateB i ζ) := rfl
   rw [h, relabelGate_relabelGate]
 
-/-- The diagonal register gate with phase minus one when the bits at `i` and `j` are both true
-and phase one otherwise. -/
-noncomputable def networkCzGateB {n : ℕ} (i j : Fin n) : Matrix (Reg n) (Reg n) ℂ :=
-  Matrix.diagonal fun x => if x i && x j then (-1 : ℂ) else 1
-
 /-- The finite-indexed form of the register diagonal gate `networkCzGateB i j`. -/
 noncomputable def networkCzGate {n : ℕ} (i j : Fin n) : Operator (2 ^ n) :=
   relabelGate (bitVecEquiv n) (networkCzGateB i j)
-
-/-- The register-indexed controlled-Z phase gate is unitary for any pair of wire indices. -/
-theorem networkCzGateB_unitary {n : ℕ} (i j : Fin n) :
-    networkCzGateB i j ∈ Matrix.unitaryGroup (Reg n) ℂ := by
-  unfold networkCzGateB
-  refine diagonal_mem_unitaryGroup _ fun x => ?_
-  cases x i <;> cases x j <;> simp
 
 /-- A wire gate is unitary when its complex phase has norm one. -/
 theorem networkWireGate_unitary {n : ℕ} (i : Fin n) (ζ : ℂ) (hζ : ‖ζ‖ = 1) :
@@ -113,16 +102,6 @@ theorem networkWireGate_unitary {n : ℕ} (i : Fin n) (ζ : ℂ) (hζ : ‖ζ‖
 theorem networkCzGate_unitary {n : ℕ} (i j : Fin n) :
     networkCzGate i j ∈ Matrix.unitaryGroup (Fin (2 ^ n)) ℂ :=
   teleportRelabelGate_mem_unitaryGroup (networkCzGateB_unitary i j) _
-
-/-- Exchanging the two endpoints leaves the register-indexed controlled-Z gate unchanged. -/
-theorem networkCzGateB_comm {n : ℕ} (i j : Fin n) :
-    networkCzGateB i j = networkCzGateB j i := by
-  ext x y
-  simp only [networkCzGateB, Matrix.diagonal_apply]
-  by_cases hxy : x = y
-  · subst hxy
-    rw [Bool.and_comm]
-  · rw [ite_eq_right hxy, ite_eq_right hxy]
 
 /-- Exchanging the two endpoints leaves the finite-indexed controlled-Z gate unchanged. -/
 theorem networkCzGate_comm {n : ℕ} (i j : Fin n) :
