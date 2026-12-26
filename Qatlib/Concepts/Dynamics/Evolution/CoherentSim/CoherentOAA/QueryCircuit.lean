@@ -6,6 +6,7 @@ Authors: Qatlib Contributors
 
 module
 
+public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.AdjointInstructions
 public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.QSVT
 
 @[expose] public section
@@ -13,9 +14,8 @@ public import Qatlib.Concepts.Dynamics.Evolution.CoherentSim.CoherentOAA.QSVT
 /-!
 # Oracle instruction words and QSVT compilation
 
-This module defines circuit words with fixed matrix gates and separate forward and adjoint
-oracle queries. It provides matrix evaluation and independent query and fixed-gate counts,
-making the resource accounting for singular value transformation explicit
+This compiler uses fixed matrix gates and separate forward and adjoint oracle slots.
+Matrix evaluation and the two counters make the cost of singular value transformation explicit
 [GilyenSuLowWiebe2019].
 
 The compiler `compileQSVT` realizes the phased alternating sequence. Exchanging query directions
@@ -38,74 +38,7 @@ namespace Qatlib.Concepts.CoherentSim.CoherentOAA
 
 open Matrix
 
-/-- An oracle circuit instruction consisting of a fixed matrix gate, a forward oracle query, or
-an adjoint oracle query. -/
-inductive AdjointStep (H : Type*) where
-  | gate : Matrix H H ℂ → AdjointStep H
-  | forward : AdjointStep H
-  | backward : AdjointStep H
-
-/-- The instruction transformation exchanging forward and backward oracle queries while
-preserving fixed gates. -/
-def swapQueries {H : Type*} : AdjointStep H → AdjointStep H
-  | .gate V => .gate V
-  | .forward => .backward
-  | .backward => .forward
-
-/-- The number of forward and backward oracle query instructions in a circuit word. -/
-def adjointQueryCount {H : Type*} : List (AdjointStep H) → ℕ
-  | [] => 0
-  | .gate _ :: cs => adjointQueryCount cs
-  | .forward :: cs => adjointQueryCount cs + 1
-  | .backward :: cs => adjointQueryCount cs + 1
-
-/-- The number of fixed matrix gate instructions in a circuit word. -/
-def adjointGateCount {H : Type*} : List (AdjointStep H) → ℕ
-  | [] => 0
-  | .gate _ :: cs => adjointGateCount cs + 1
-  | .forward :: cs => adjointGateCount cs
-  | .backward :: cs => adjointGateCount cs
-
 variable {H : Type*} [Fintype H] [DecidableEq H]
-
-/-- The matrix of an instruction, interpreting forward queries as `U` and backward queries as
-`Uᴴ`. -/
-noncomputable def instructionMatrix (U : Matrix H H ℂ) : AdjointStep H → Matrix H H ℂ
-  | .gate V => V
-  | .forward => U
-  | .backward => Uᴴ
-
-/-- The product of the instruction matrices in list order, with the empty word evaluating to the
-identity. -/
-noncomputable def evaluate (U : Matrix H H ℂ) : List (AdjointStep H) → Matrix H H ℂ
-  | [] => 1
-  | c :: cs => instructionMatrix U c * evaluate U cs
-
-/-- Exchanging all query directions has the same evaluation as replacing the oracle by its
-conjugate transpose. -/
-theorem evaluate_swapQueries (U : Matrix H H ℂ) (cs : List (AdjointStep H)) :
-    evaluate U (cs.map swapQueries) = evaluate Uᴴ cs := by
-  induction cs with
-  | nil => rfl
-  | cons c cs ih => cases c <;> simp [evaluate, instructionMatrix, swapQueries, ih]
-
-omit [Fintype H] [DecidableEq H] in
-
-/-- Exchanging forward and backward queries preserves the oracle query count. -/
-@[simp] theorem adjointQueryCount_swapQueries (cs : List (AdjointStep H)) :
-    adjointQueryCount (cs.map swapQueries) = adjointQueryCount cs := by
-  induction cs with
-  | nil => rfl
-  | cons c cs ih => cases c <;> simp [swapQueries, adjointQueryCount, ih]
-
-omit [Fintype H] [DecidableEq H] in
-
-/-- Exchanging forward and backward queries preserves the fixed-gate count. -/
-@[simp] theorem adjointGateCount_swapQueries (cs : List (AdjointStep H)) :
-    adjointGateCount (cs.map swapQueries) = adjointGateCount cs := by
-  induction cs with
-  | nil => rfl
-  | cons c cs ih => cases c <;> simp [swapQueries, adjointGateCount, ih]
 
 /-- The recursive oracle word implementing the phased alternating sequence, with query
 directions exchanged in each recursive tail. -/

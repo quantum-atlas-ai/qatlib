@@ -7,6 +7,7 @@ Authors: Qatlib Contributors
 module
 
 public import Qatlib.Concepts.Information.Instruments.InstrumentCore.PatternCompile.UniversalGraphDefs
+public import Qatlib.Concepts.Circuit.Measurement.ClusterPatterns.ClusterCompile.CnotConjugation
 
 @[expose] public section
 
@@ -179,34 +180,5 @@ theorem mbqcLocalCounts_length {n : ℕ} (gs : List (ReflectionGate n)) :
   induction gs with
   | nil => rfl
   | cons g gs ih => cases g <;> simp only [mbqcLocalCounts,List.length_cons] <;> omega
-
-/-- A controlled-Z gate acts on a basis ket by the sign determined by its control and target
-bits. -/
-private theorem cz_ket {n : ℕ} (c t : Fin n) (x : Reg n) :
-    ApplyGate (networkCzGateB c t) (Qatlib.Foundations.PureStateMath.Ket x)=
-      (if x c && x t then (-1 : ℂ) else 1) • Qatlib.Foundations.PureStateMath.Ket x := by
-  funext y
-  simp only [ApplyGate,networkCzGateB,Matrix.mulVec_diagonal,Qatlib.Foundations.PureStateMath.Ket,
-    Pi.smul_apply,smul_eq_mul]
-  by_cases hy : y=x <;> simp [hy]
-
-/-- Conjugating controlled-Z by Hadamard on its target gives CNOT when the control and target
-wires are distinct. -/
-theorem mbqcCnot_matrix {n : ℕ} (c t : Fin n) (hct : c≠t) :
-    wireGate n t Hadamard*networkCzGateB c t*wireGate n t Hadamard=cnotGate n c t := by
-  have hc (x : Reg n) : ApplyGate
-      (wireGate n t Hadamard*networkCzGateB c t*wireGate n t Hadamard) (Qatlib.Foundations.PureStateMath.Ket x)=
-      Qatlib.Foundations.PureStateMath.Ket (Function.update x t (x t ^^ x c)) := by
-    simp only [applyGate_mul,applyGate_wireGate_ket,reflectionApplyGate_add,
-      reflectionApplyGate_smul,cz_ket]
-    simp only [Function.update_of_ne hct,Function.update_self,Function.update_idem]
-    cases hxc : x c <;> cases hxt : x t <;>
-      simp [Hadamard] <;>
-      funext y <;> simp [Pi.add_apply,Pi.smul_apply,smul_eq_mul] <;>
-      ring_nf <;> norm_num [show ((Real.sqrt 2 : ℂ)⁻¹)^2=(1/2 : ℂ) from by
-        simpa [pow_two] using! Qatlib.Concepts.QuditTeleport.TeleportCore.sqrt2_inv_sq] <;> ring
-  ext y x
-  have he := congrFun ((hc x).trans (applyGate_cnotGate_ket n c t hct x).symm) y
-  simpa [ApplyGate,Matrix.mulVec,dotProduct,Qatlib.Foundations.PureStateMath.Ket,mul_ite] using! he
 
 end Qatlib.Concepts.ClusterPatterns.ClusterCompile

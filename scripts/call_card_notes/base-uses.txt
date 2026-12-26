@@ -1,0 +1,66 @@
+# Public declaration | terms for retrieval | displayed limits, excluded from ranking
+Qatlib.Concepts.AEMeanReadout.LocalAEBackend.AmplitudeReadoutRefined.nextHeuristic_termination|amplitude readout heuristic iteration termination 振幅读出 启发式 迭代停止|使用带预算的搜索轨迹。必须检查递进量的定义。
+Qatlib.Concepts.AmplitudeCore.PreparedReadout.PhysicalHistory.AndNetwork.controlledCNOT_basis|conjunction controlled CNOT basis ancilla wire 合取 受控非门 寄存器|固定寄存器上的受控电路。一般线性换基须另验。
+Qatlib.Concepts.AmplitudeSearch.Amplification.ValidTrace.strictly_decreasing|valid trace decrease amplitude amplification ranking 振幅放大 秩轨迹|先要构造符合定义的轨迹。
+Qatlib.Concepts.BlockEncoding.EncodingCore.independent_ancilla_blockEncoding_product|block encoding sequential matrix multiplication independent ancilla absolute error cross term 矩阵乘法 独立辅助位 误差交叉项|是先后作用的矩阵乘积。张量积需要另一项证明。
+Qatlib.Concepts.BlockEncoding.EncodingCore.l2_norm_compress_le_one|unitary block encoding operator norm contraction compression isometry absolute scaling 等距压缩 酉算子 收缩 块编码 算子范数|检查输入与输出嵌入等距。结论控制被压缩的酉块。
+Qatlib.Concepts.BlockEncoding.EncodingCore.nonnegativePrepare_unitary|LCU positive weight unitary state preparation reflection nonnegative coefficient 正权重 线性组合 态制备|要给非负归一权重。酉性不能代替制备成本。
+Qatlib.Concepts.BlockEncoding.EncodingCore.pairedFrame|LCU select prepare embedding label workspace ancilla frame definition 线性组合 辅助位 标签 嵌入 定义|固定制备标签和块辅助指标的嵌入。没有最少辅助位结论。
+Qatlib.Concepts.BlockEncoding.EncodingCore.paired_prepare_absolute_error_corrected|LCU weighted linear combination block encoding absolute operator error paired state preparation coefficient l1 线性组合 加权和 绝对误差 算子范数|两尺度为正。系数的一范数预算、共同辅助帧、补零标签和分支误差都要给出。
+Qatlib.Concepts.BlockEncoding.EncodingCore.paired_prepare_actual_corner_and_word|linear combination LCU block encoding select unitary prepare pair uncompute access word 线性组合 酉制备 反计算 门字|三步酉接入与双线性压缩。零填充后每个标签仍要有酉实现。
+Qatlib.Concepts.BlockEncoding.LCU.prepare_select_compress|LCU compressed action weighted sum select unprepare common preparation 线性组合 加权和 选择 逆制备|同一制备的压缩得到加权组合，先确保每个轴已提升到同一空间。
+Qatlib.Concepts.BlockEncoding.LCU.select_unitary|LCU multiplexed select controlled unitary branches 线性组合 分支 受控选择 酉性|每个被选分支酉。共用置换或分解门数要另证。
+Qatlib.Concepts.BlockEncoding.LinearCombination.select_unitary|linear combination matrix controlled Select unitary 多路选择 酉矩阵 线性组合|对齐该定义的指标顺序和矩阵类型。原生门的合成成本单列。
+Qatlib.Concepts.BlockEncoding.Postselection.Encoding.postselectionProbability_eq_norm_sq|block encoding postselection success probability squared norm zero ancilla 块编码 后选择 成功概率|针对归一化输入与指定投影。重试和放大成本另计。
+Qatlib.Concepts.BlockEncoding.StateBlockEncoding.blockCorner_reindex_tensorGate|Kronecker tensor product leading block encoding reorder wires ancilla zero corner 张量积 块编码 辅助位 寄存器换序 角块|仅给精确角块。先说明张量指标到线路中信号位和辅助位的双射。
+Qatlib.Concepts.BlockEncoding.StateBlockEncoding.blockEncoding_tensor|Kronecker block encoding tensor product normalization independent ancilla scaling 张量积 归一化因子 块编码|精确编码用乘积尺度与配对辅助位。近似误差须另行传播。
+Qatlib.Concepts.CircuitImpl.GateSynthesis.Section8.gray_transport_gate_bound|gray code transport gate arithmetic bound 格雷码 传输 门数|整数不等式依赖给定长度条件，不能证明满表最优性。
+Qatlib.Concepts.ClusterPatterns.AdaptiveEuler.gateCount_resourceCircuitB|Euler rotation resource state preparation gate count 欧拉角 资源制备 门数|固定资源态的计费。核对门种和重复次数。
+Qatlib.Concepts.ClusterPatterns.CnotPatterns.mpParity_false|zero parity measurement pattern graph graphstate 零奇偶 图态 测量|特定输入全为假，不能推出一般余表交换性。
+Qatlib.Concepts.ClusterPatterns.Preentangled.graphCorrectionGates_length|graph state measurement correction gate count 图态测量 纠正门数|统计图态纠正门，未计消元树。
+Qatlib.Concepts.CopyEvolution.Discriminate.controlledSwapRawGate_linear_and_quadratic|controlled swap expansion small parameter linear quadratic 受控交换 展开 误差|估计算子与恒等的差。无门数结论。
+Qatlib.Concepts.GateVocabulary.LocalReflectionGates.applyGate_cnotGate_ket|CNOT action ket bit register computational basis control target 受控非门 计算基态 位更新|控制和目标不同。给出实际基态动作，奇偶表要反向更新。
+Qatlib.Concepts.GateVocabulary.LocalReflectionGates.cnotUpdate_involutive|undo reverse CNOT update bit target restore inverse gate uncompute 受控非门 反向 执行 撤销 复原|控制位和目标位必须不同。只复原一次位更新。
+Qatlib.Concepts.IntWordFraming.WordFraming.rowReduce_correct|integer matrix row reduction encoding 整数行初等变换 编码|整数上的表示定理，未给出相邻受控非门序列。
+Qatlib.Concepts.IntWordFraming.WordFraming.rowReduce_pivot_strict|integer matrix row reduction pivot descent termination 整数矩阵 行化简 主元严格下降|依赖整数整除条件。二元域消元须另证。
+Qatlib.Concepts.IntWordFraming.WordFraming.swapRows_encodes|integer encoding row permutation exchange 整数编码 行交换|需要指定编码不变量。不能直接推出二元线性变换可逆。
+Qatlib.Concepts.KrausCompile.BornMoments.iid_average_variance|iid finite sample average variance independent 均值 方差 独立同分布|样本数为正。假定独立性，置信界另接尾不等式。
+Qatlib.Concepts.MatrixAccess.KnownFrameSynth.knownQubitControl_exact_six_gate_table|single qubit controlled gate six table circuit 单比特 受控 门表|已给出单比特受控分解表，任意多比特库的合成还要单独检查。
+Qatlib.Concepts.MatrixAccess.MatrixBackend.GeneratedWords.Data.native_original_neumann_resolvent_blockEncoding|Neumann series resolvent inverse matrix block encoding 诺伊曼级数 预解式 逆矩阵|Neumann 级数是逆算子展开。与 Neumann 边界条件同名。
+Qatlib.Concepts.MbqcFlow.FlowDecision.biasedPauliSnapshot_eq|Pauli classical shadow single site biased measurement inverse probability snapshot 偏置测量 经典影子 单点快照|每个轴严格正，单比特快照。多位相关矩与零支撑单列。
+Qatlib.Concepts.MbqcFlow.FlowDecision.biased_pauli_inverse_and_real_consumer|local Pauli inverse channel biased basis one qubit shadow 偏置测量 逆通道 单比特|轴概率正。不能直接用于含零概率的联合分布。
+Qatlib.Concepts.MbqcFlow.FlowDecision.trace_biasedSnapshot|Pauli biased classical snapshot unit trace 一阶迹 偏置影子 单位迹|迹一不能推出正性。
+Qatlib.Concepts.MbqcFlow.FlowDecision.variance_mixed_z|Z shadow variance maximally mixed state qubit 最大混态 单比特 方差|单轴混态例子。不能直接外推任意哈密顿量。
+Qatlib.Concepts.MixedFidelity.FidelityMetric.traceNorm_rankOne_eq|rank one outer product trace norm 秩一 外积 迹范数|精确迹范数公式。用于误差还须对齐范数并控制归一化。
+Qatlib.Concepts.MixedInstrument.ClockBridge.treePathCost_le_worst|path length cost tree worst case mixed instrument 测量树 路径 最坏成本|针对已给出的测量树。不能给出连接图上的填充动作。
+Qatlib.Concepts.NativeNumerics.PhaseSynthesis.phaseTableLoop_spec|phase synthesis power table loop bound 相位合成 幂表 循环|幂表循环的停止量。与删列算法不同。
+Qatlib.Concepts.PauliClifford.ExactRank.tensorPauliProduct_mul|tensor product Pauli word multiplication anticommutation 泡利串 反对易 逐位相乘|给出逐位乘积，局部相位和第一次分叉另证。
+Qatlib.Concepts.PauliClifford.ExactRank.tensorPauliProduct_smul|Pauli tensor product phase signs scalar 泡利算子 张量积 相位 合并符号|张量因子上的标量相乘。无需假定算符逐位对易。
+Qatlib.Concepts.PhaseErrorBound.PhaseErrorSum.paddedControlledPhaseWord|controlled phase word padding dyadic precision 受控相位 近似 填充|针对特定相位模板及精度约定。检查全局相位是否允许。
+Qatlib.Concepts.ProbabilityCore.DistributionAA.cube_hamming_eq_sum|binary Hamming weight Boolean vector bits indicator sum 汉明重量 布尔向量 逐位求和|把重量写成指示函数和。单步下降和最小网络要另证。
+Qatlib.Concepts.QuantumGibbs.FormAlgebra.GraphNormalizedChainConstruction.weightedLaplacian_mulVec|weighted graph Laplacian action difference 图拉普拉斯 邻接 加权|图的度数与加权约定应对齐实际边界。
+Qatlib.Concepts.QueryComplexity.AdaptiveQuery.minimum_classical_tree|decision tree minimum classical query 决策树 经典查询 最小成本|最优确定性决策树的存在性。与生成树枚举的队列顺序无关。
+Qatlib.Concepts.RandCompile.ChannelBudget.matrixSingularValues_sq_hasEigenvalue_gram|singular value Gram eigenvalue positive square 格拉姆矩阵 奇异值 本征值|平方抹去了符号。必须检查主方向对应的本征值正负。
+Qatlib.Concepts.ShadowModels.ShadowChannel.tensor_pauli_linear_observable_variance|classical shadows joint Pauli second moment tensor observable variance sum covariance 经典影子 泡利测量 联合二阶矩 协方差 方差|均匀选轴、实系数。得到组合估计量的方差界。一般偏置分布须重建联合矩。
+Qatlib.Concepts.ShadowModels.ShadowVariance.pauli_pair_conditional_variance_sharp|Pauli conditional variance pair bound 泡利条件方差 二阶矩|核对支撑以及条件分布。一般参考态上的联合方差另核。
+Qatlib.Concepts.ShadowModels.ShadowVariance.sparse_pauli_exact_energy_variance_and_bound|sparse Pauli random energy covariance variance bound off diagonal term 稀疏泡利能量 方差 非对角项|复系数和参考态非对角项需先改写到支持的统计模型。
+Qatlib.Concepts.SharedAncilla.AncillaProduct.shared_ancilla_heterogeneous_word_encoding|matrix product heterogeneous shared ancilla word error 共享辅助位 异构矩阵 连乘|共用辅助位下乘积保证要逐项核对子空间条件。
+Qatlib.Concepts.SketchSpectral.MatrixFunctions.approximateEigendecompositionTrace|approximate eigendecomposition trace precision 近似本征分解 精度|迹近似保证不计经典运算复杂度。
+Qatlib.Concepts.SpinorSampling.Model.periodic_unit_shift_coordinates|periodic grid wrap increment shift modulo identity 周期格点 移位 加一 模运算|周期轴上的坐标等式。实现所需控制位、边界比较器另证。
+Qatlib.Concepts.SpinorSampling.NativeRecords.ShiftCircuit.axis_increment_off|increment workspace restoration reversible register cleanup 递增寄存器 工作位复原|仅得轴外各线不变。依赖输入态为实际所选寄存器。
+Qatlib.Concepts.SpinorSampling.NativeRecords.ShiftCircuit.native_increment_semantics_and_cost|controlled cyclic increment shift native gate count register workspace clean inverse 受控移位 循环加一 门数 干净辅助位|单控制，线序无重复。轴长 r 至少要提供 max(0,r−2) 颗干净工作位。门字长度与 T 数分开。
+Qatlib.Concepts.TensorNetwork.GaugeInvariance.g10g_spectralFrobenius_sq_sum_singularRankOne|Frobenius norm square singular rank one components 奇异分解 弗罗贝尼乌斯范数|需给出两组正交向量。最优性与正性限定要另外证明。
+Qatlib.Concepts.TrotterFormula.GeneralOrder.TrotterSupportRouting.exists_disjoint_support_layer_routing_within_swap_budget|disjoint support routing swaps layer 无交叠支撑 路由 交换层|要求支撑互不相交。同一根上的连续行加不满足。
+Qatlib.Concepts.UnbiasedBases.ThreeBasis.FixedGateSynthesis.cnotUpdate_involutive|binary register reversible CNOT involution control target 受控非门 自逆 反演|此处为固定寄存器。与通用同短名声明核对导入。
+Qatlib.Concepts.UnbiasedBases.ThreeBasis.FixedGateSynthesis.cnotWord_matrix|CNOT permutation matrix binary reversible fixed wire circuit 受控非门 置换矩阵|针对这一组固定门及寄存器，任意宽度和列表方向需补证。
+Qatlib.Concepts.UnbiasedBases.ThreeBasis.entropy_product|entanglement entropy product bipartite pure state zero 纠缠熵 纯态 乘积态 零熵|张量积态纠缠熵为零。纠缠的纯态边缘一般有熵。
+Qatlib.Concepts.UniformBqp.FiniteGateWord.finite_gate_parity_actual_clean_output_and_basic_cost|parity ancilla cost clean output finite word 奇偶 线路成本 清零|固定门字实现一种奇偶，未覆盖指定表中的一组线性函数。
+Qatlib.Concepts.UnitaryApprox.RotationGates.controlled_ry_unitary|controlled Ry rotation exact unitary 受控旋转 酉性|仅证明给定旋转的酉性，连续角到离散门集需精度分析。
+Qatlib.Concepts.WalkSearch.RankOneSpectralSearch.RankOneSpectralSearch.rankOneProjector_isHermitian|rank one projector outer product hermitian 秩一投影 自伴 外积|自伴性不要求归一。幂等与迹一仍需向量范数。
+Qatlib.Foundations.FiniteStats.BornEstimator.hardBorn_chiSquare|chi square divergence Born statistics perturbed density reference measurement 测量记录 卡方散度 扰动态|指定的参考态与扰动。只用到参考态时不能记为调用散度公式。
+Qatlib.Foundations.GateSynthesis.LocalQFTSynth.clean_action_compose_le|clean ancillary subspace compositional error word rotation leakage approximate ancilla reuse 辅助位复用 泄漏 组合误差|同一初始零辅助位。误差界限制泄漏，不保证每段都精确复原。
+Qatlib.Foundations.GateSynthesis.LocalQFTSynth.length_mul_dyadic_tolerance_le|dyadic tolerance rotation sequence precision length 累积误差 精度二进制 门数|每段增加向上取整的二进制对数位，包含空串。
+Qatlib.Foundations.MatrixAlgebra.DirichletModes.laplacian_apply|Dirichlet second difference Laplacian boundary tridiagonal 狄利克雷边界 离散拉普拉斯 三对角|逐项给出矩阵元。需要对齐符号和尺度，再接电路。
+Qatlib.Foundations.ProbabilityCore.SimplexWeights.weights_convex|simplex weights convex feasibility 单纯形 概率权重 凸性|说明可行域凸。目标函数的凸性是另一命题。
+Qatlib.Foundations.PureStateMath.BornBridge.outerProduct_density|density matrix normalized pure state outer product positive trace one 归一化 纯态 密度矩阵 正性 迹一|输入范数为一。幂等还需一次外积乘法。
+Qatlib.Foundations.PureStateMath.BornBridge.partialTrace_eq_physlib_traceRight|partial trace Physlib right marginal density 右偏迹 约化密度矩阵|两个定义的等式，不提供运算量。

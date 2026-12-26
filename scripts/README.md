@@ -29,6 +29,18 @@
 
 旧 build_site.py 的完整静态生成入口、build_docs.sh、docs_cache.py 与依赖图导出工具仅保留为可选独立工具，不进入正式 Pages、Build 或 Lint 门禁。生产门户不上传或读取 DocGen HTML 快照。
 
+## 查看调用卡中的完整 Lean 类型
+
+在已备好依赖的仓库根目录运行。变量 `cards` 指向与当前版本匹配的本地调用卡数据库，`tmp` 为临时目录。选用一个新文件名。
+
+~~~bash
+python3 -B scripts/staging_call_card.py query --db "$cards" --limit 3 \
+  --lean-check "$tmp/Check.lean" "expected cost of copies at stopping time"
+qatlib-env run --no-prepare -- lake --no-build lean "$tmp/Check.lean"
+~~~
+
+标为 `OVERLAY-SOURCE-PREVIEW` 的条目从源码抽取，签名可能省去段落变量。第一条命令按返回的候选生成一个 Lean 文件，保留原查询输出。第二条命令读取当前构建中的完整类型，核对每个声明的归属模块与传递公理。每条核验完成的记录输出 `RESOLVED`，还要确认进程成功退出。检查只覆盖选中的名字，仍需核实具体问题所需的前提与结论。
+
 ## 论文库与勘误
 
 [论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html) 按来源仓和论文 ID 区分记录。同篇论文在不同仓的原文版次、声明、证明范围和勘误各自保留。[依赖与编译](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=build) 展示实际 Lake 锁和指定运行的缓存数据。文献引用不会增加 Lake 依赖。阅读论文只请求固定提交的 JSON，构建命令由读者在对应仓库手动运行。
