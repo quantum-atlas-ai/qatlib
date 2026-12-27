@@ -14,18 +14,18 @@ This guide covers toolchain installation, using `Qatlib` as a downstream depende
 
 ## 2. Using `Qatlib` as a Downstream Dependency
 
-In your Lean 4 project's `lakefile.toml` (using the matching [`lean-toolchain`](../lean-toolchain) `leanprover/lean4:v4.35.0`), add:
+Choose a [release](https://github.com/quantum-atlas-ai/qatlib/releases) and copy its [`lean-toolchain`](../lean-toolchain) into your project. This `lakefile.toml` example uses `leanprover/lean4:v4.35.0`. For proofs in a domain library, first check the [Qatlib version that library pins](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?tab=build).
 
 ```toml
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "main" # Track the latest theorems (recommended); or pin to "v4.35.0" for the initial toolchain baseline
+rev = "v2026.12.16"
 ```
 
 When you first add Qatlib, run `lake update Qatlib` in the downstream project and commit `lake-manifest.json`. After an intentional upgrade, repeat the preparation step for the new revision. A clone of Qatlib already includes its lock file.
 
-If several dependencies provide cache clients with the same name, select Qatlib with `lake exe Qatlib/get_cache` and Mathlib with `lake exe mathlib/cache get`.
+Use `lake exe Qatlib/get_cache` in a downstream project to select Qatlib's cache client. At the Qatlib repository root you can shorten this to `lake exe get_cache`.
 
 ### <a id="first-build"></a>Choose the work for the first build
 
@@ -34,12 +34,14 @@ At the Qatlib repository root, `lake exe cache get` runs the Mathlib cache clien
 Start with a concrete theorem module. The first command parses Lean imports and reports counts. A Mathlib root can itself import many modules. The second command prepares the selected dependencies and checks them with Lake.
 
 ```bash
-lake exe get_cache --plan Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
-lake exe get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+lake exe Qatlib/get_cache --plan Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+lake exe Qatlib/get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 ```
 
 ```lean
 import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+
+#check Qatlib.Papers.GroverSearch96.MainResults.gain_formula
 ```
 
 You can list several exact modules separated by spaces. Lake may first install the pinned packages and build the cache clients. The targeted path asks the Mathlib cache for the upstream roots and loads Physlib mappings only when needed. For a very long argument list it requests the full Mathlib cache. Qatlib mappings come from the current revision or its matching source tree. Lake selects artifacts by dependency hash. A missing target returns a failure from `--only`, which never falls back to compiling Qatlib. Check connectivity and the pin before retrying. Neither a successful download nor a cache-only check audits proofs.

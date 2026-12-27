@@ -20,11 +20,9 @@ Fixed source: arXiv:1202.5822v1, Lemma 5, p.6, Eq. (20):
 if `e^{2 gamma (k+1)} >= 2 k^2`, then for every `1 <= q < k+1`
 `|C_q| <= sqrt2 * k^{3/2} * e^{2k(1 + log(eta)/2 - gamma)}`, with `eta` as in Eq. (21).
 
-The paper's derivation (Eqs. (22)-(28)) uses the closed form of `C_q` (our frozen
-`multiproductCoeffClosedForm`), the factorial lower bound (Eq. (24), frozen
-`FactorialLowerBound`) and the numerical value of `eta` in `(305/1000, 312/1000)`.
-All three ingredients are already discharged in the frozen certificate
-`MultiproductCoeffBoundCertified`, so the paper-layer statement is a bridge to it.
+The certificate here uses an upper bound on the ratio in Eq. (21).
+The module `Qatlib.Papers.HamLCUSim12.Multiproduct.EtaMaximum` also proves
+attainment on the half-open interval and the coefficient bound at the maximum.
 -/
 
 set_option autoImplicit false
@@ -55,10 +53,9 @@ theorem lemma5_coeff_bound :
   obtain ⟨η, hlo, hhi, hbound⟩ := multiproductCoeffBoundCertified
   exact ⟨η, hlo, hhi, fun k hk γ hγ hcond q hq => hbound k hk γ hγ hcond q hq⟩
 
-/-- Fixed arXiv:1202.5822v1, Eq. (21): the maximizing ratio
-`eta := max_{lambda in [0,1)} lambda^2/((1+lambda)^{1+lambda}(1-lambda)^{1-lambda})`
-lies in the interval `(305/1000, 312/1000)` (the paper prints the approximation
-`0.3081`).  Reuses frozen `MultiproductEtaRecord.multiproductEtaRecord`. -/
+/-- An upper bound on the ratio of Eq. (21) lies between 0.305 and 0.312.
+The witness here is 0.311. The predicate `EtaMaxProperty` expresses only the
+upper-bound property. -/
 theorem lemma5_eta_record :
     ∃ η : ℝ, 305 / 1000 < η ∧ η < 312 / 1000 ∧ EtaMaxProperty η :=
   multiproductEtaRecord

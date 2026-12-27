@@ -93,6 +93,10 @@
 .qt-units .qt-unit:hover { border-color:var(--teal); text-decoration:none; box-shadow:var(--shadow-sm); }
 .qt-unit code { color:var(--brand); font:650 1rem var(--font-mono); }
 .qt-unit:hover code { color:var(--teal); }
+.qt-unit-title { display:grid; gap:.35rem; color:inherit; }
+.qt-unit .qt-import { display:block; margin-top:.3rem; font:.8rem/1.5 var(--font-mono); }
+.qt-unit summary { cursor:pointer; }
+.mr-item[id^="import-"]:focus { border-color:var(--teal); }
 .qt-module-tree { margin-left:.38rem; padding-left:1rem; border-left:1px solid var(--border-strong); }
 .qt-module { margin-bottom:.5rem; position:relative; }
 .qt-module::before { position:absolute; content:""; left:-1rem; width:.8rem; border-top:1px solid var(--border-strong); top:1.4rem; }

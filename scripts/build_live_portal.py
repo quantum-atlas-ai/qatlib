@@ -13,11 +13,12 @@ import posixpath
 import shutil
 import subprocess
 import time
+from urllib.error import HTTPError
 from urllib.parse import unquote, quote
 from urllib.request import urlopen
 
 import build_site as site
-from portal_revisions import eligible_revisions
+from portal_revisions import eligible_revisions, is_portal_path
 
 
 
@@ -132,6 +133,91 @@ location.replace(Object.hasOwn(providers, anchor) ? providers[anchor] : dest.hre
 '''
 
 
+def redirect_page(destination: str) -> str:
+    """Preserve filters and declaration anchors on local legacy aliases only."""
+    uri = html.escape(destination, quote=True)
+    refresh = f'<meta http-equiv="refresh" content="0;url={uri}">'
+    link = f'<a href="{uri}">Open page</a>'
+    start = '<!doctype html><meta charset="utf-8">'
+    if destination.startswith("https://"):
+        return start + refresh + link
+    legacy = r"""
+  const layer = /^#(?:layer=|Qatlib\/)(Foundations|Concepts|Papers)(?:\/([\w/]+))?$/.exec(dest.hash);
+  if (layer) {
+    if (layer[1] === 'Papers') {
+      dest.pathname = dest.pathname.replace(/units\.html$/, 'papers.html');
+      if (layer[2]) dest.searchParams.set('q',layer[2].split('/')[0]);
+    } else {
+      dest.searchParams.set('level',layer[1]);
+      if (layer[2]) dest.searchParams.set('q',dest.hash.slice(1).replaceAll('/','.'));
+    }
+    dest.hash = '';
+  }
+""" if destination == "units.html" else ""
+    # The destination is fixed by the generator. A query or fragment never supplies a URL.
+    return start + "<noscript>" + refresh + "</noscript>" + link + """
+<script>
+const dest = new URL(document.querySelector('a').href);
+if (dest.origin === location.origin) {
+  dest.search = location.search;
+  dest.hash = location.hash;""" + legacy + """
+  location.replace(dest.href);
+}
+</script>
+"""
+
+
+def excluded_paper_notice(key, lang, modules, repo, revision, metadata_repo, metadata_revision):
+    """Link retained code without reconstructing an excluded paper or assessing its claims."""
+    zh = lang == "zh"
+    reason = ("本版无法取得核对所需的原文，已从主库论文目录中排除此条目。本页不提供逐项结论或覆盖评价。"
+              if zh else "The source edition needed for review is unavailable. This release excludes the "
+              "record from the core paper catalogue and makes no claim about coverage.")
+    manifest = f"https://github.com/{metadata_repo}/blob/{metadata_revision}/metadata/manifest.json"
+    files = []
+    for name in sorted(modules):
+        if name.startswith(f"Qatlib.Papers.{key}."):
+            path = quote(name.replace(".", "/") + ".lean")
+            url = f"https://github.com/{repo}/blob/{revision}/{path}"
+            files.append(f'<li id="module-{html.escape(name, quote=True)}"><a href="{html.escape(url, quote=True)}">'
+                         f'<code>{html.escape(name)}</code></a></li>')
+    sources = ""
+    if files:
+        title = "本版保留的 Lean 源码" if zh else "Lean source retained in this release"
+        sources = f'<h2>{title}</h2><ul>{"".join(files)}</ul>'
+    return f"""<main class="section"><article class="prose" style="overflow-wrap:anywhere">
+<div class="prose-header"><h1>{key}</h1>
+<code>Qatlib {revision[:10]}</code> ·
+<a href="{html.escape(manifest, quote=True)}">{"查看元数据清单" if zh else "View the Metadata manifest"}</a></div>
+<p>{reason}</p>
+<p><a data-lookup="{key}" href="../../units.html?fqn=">{"按完整 Lean 名称查找定理" if zh else "Look up a theorem by its full Lean name"}</a>
+ · <a href="../../papers.html">{"论文库" if zh else "Paper library"}</a></p>
+{sources}</article></main>
+<script>
+(() => {{
+  const lookup = document.querySelector('[data-lookup]');
+  const href = lookup.href, label = lookup.textContent;
+  function sync() {{
+    for (const link of document.querySelectorAll('.lang-options a')) {{
+      link.search = location.search;
+      link.hash = location.hash;
+    }}
+    lookup.href = href;
+    lookup.textContent = label;
+    let name;
+    try {{ name = decodeURIComponent(location.hash.slice(1)); }} catch {{ return; }}
+    if (!name.startsWith('Qatlib.Papers.'+lookup.dataset.lookup+'.')) return;
+    const dest = new URL(href);
+    dest.searchParams.set('fqn',name);
+    lookup.href = dest.href;
+    lookup.append(' · ',name);
+  }}
+  window.addEventListener('hashchange',sync);
+  sync();
+}})();
+</script>"""
+
+
 def check_finding_keys(previous, current):
     """Require an explicit review of removals, including whole retired records."""
     for key, entries in previous.items():
@@ -157,6 +243,37 @@ def check_domain_lock(name, baseline, lake, lock, toolchain, pairing):
             or required[0]["git"] != expected or direct[0]["url"] != expected
             or any(p["name"].startswith("Qatlib") and p["inherited"] for p in lock["packages"])):
         raise ValueError("Expected an independent domain with only the locked Qatlib dependency")
+
+
+def core_navigation(pairing: dict, read) -> dict:
+    """Project only navigation from hash-checked, committed Metadata records."""
+    def verified(path):
+        raw = read(path)
+        if hashlib.sha256(raw).hexdigest() != pairing["files"].get(path):
+            raise ValueError(f"Paired Metadata hash mismatch: {path}")
+        return raw
+
+    owners = {}
+    seen = set()
+    for key, row in json.loads(verified("metadata/units.json")).items():
+        path = f"metadata/units/{row['level']}/{key}.json"
+        if (row["file"] != path or row["level"] not in ("Foundations", "Concepts")
+                or not re.fullmatch(r"[A-Za-z0-9_]+", key)):
+            raise ValueError(f"Invalid Unit path: {key}")
+        unit = json.loads(verified(path))
+        if unit["id"] != key or unit["level"] != row["level"]:
+            raise ValueError(f"Unit identity mismatch: {key}")
+        names = []
+        for item in unit["modules"]:
+            name = item["module"]
+            if (name in seen or not name.startswith("Qatlib.")
+                    or item["file"] != name.replace(".", "/") + ".lean"):
+                raise ValueError(f"Invalid or duplicate Unit module: {name}")
+            seen.add(name)
+            names.append(name)
+        owners[key] = sorted(names)
+    _, entries = site.parse_references_text(verified("metadata/references.bib").decode())
+    return {"units": owners, "references": len(entries)}
 
 
 def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_INDEX, *, tag=None, revision=None):
@@ -219,6 +336,15 @@ def refresh_source(name: str, checkout: Path, pairing: dict, registry=SOURCE_IND
     if core:
         classified = json.loads((site.SITE_ASSETS / "paper-classification.json").read_bytes())
         row["groups"] = {key: [] for key in ("zoo", "domain", "review")}
+        archive = git("archive", rev, "metadata/units.json", "metadata/units", "metadata/references.bib")
+        with tarfile.open(fileobj=io.BytesIO(archive)) as files:
+            def member(path):
+                entry = files.getmember(path)
+                if not entry.isfile():
+                    raise ValueError(f"Expected regular file: {path}")
+                return files.extractfile(entry).read()
+            # The refresh registry is temporary. Keep module names out of the paper asset.
+            row["navigation"] = core_navigation(pairing, member)
     if paths == {"metadata/manifest.json"} and not core:
         row["count"] = 0
     else:
@@ -324,10 +450,12 @@ def attach_retained_modules(routes, transfers):
             route["retained"] = modules
 
 
-def publish_sources(pairing, count, assets, papers=None, transfers=None):
+def publish_sources(pairing, count, assets, papers=None, transfers=None, excluded=None):
     """Version navigation alongside the portal. A new core pair never inherits stale findings."""
     sources = json.loads(SOURCE_INDEX.read_text())
     core = sources["Qatlib"]
+    core.pop("navigation", None)
+    core.pop("excluded", None)
     if core["revision"] != pairing["metadata_commit"]:
         core.pop("groups", None)
         core.update(revision=pairing["metadata_commit"], code=pairing["public_commit"],
@@ -351,10 +479,58 @@ def publish_sources(pairing, count, assets, papers=None, transfers=None):
             core["transfers"] = routes
         else:
             core.pop("transfers", None)
+        if excluded:
+            for key, reason in excluded.items():
+                if (not re.fullmatch("[A-Za-z][A-Za-z0-9_]*", key) or reason != "source_unavailable"
+                        or key in papers or key in routes):
+                    raise ValueError(f"Invalid or conflicting paper exclusion: {key}")
+            core["excluded"] = sorted(excluded)
     raw = json.dumps(sources, ensure_ascii=False, separators=(",", ":")).encode()
     filename = "paper-sources-" + hashlib.sha256(raw).hexdigest()[:16] + ".json"
     (assets / filename).write_bytes(raw)
     return "assets/" + filename
+
+
+def publish_module_routes(pairing, units, modules, assets, local=None):
+    """Emit a lazy, versioned module-to-Unit index, without statements or reader payloads."""
+    if local and (local / "units").is_dir():
+        navigation = core_navigation(pairing, lambda path: (local / path.removeprefix("metadata/")).read_bytes())
+    else:
+        core = json.loads(SOURCE_INDEX.read_bytes())["Qatlib"]
+        if (core["revision"], core["code"]) != (pairing["metadata_commit"], pairing["public_commit"]):
+            return None, None
+        navigation = core.get("navigation")
+    if navigation is None:
+        # Index-only rehearsals can still use the topic tree and theorem lookup.
+        return None, None
+    owners = navigation["units"]
+    if owners.keys() != units.keys():
+        raise ValueError("Inconsistent Unit navigation")
+    for names in owners.values():
+        if not modules.issuperset(names):
+            raise ValueError("Unknown Lean module in Unit navigation")
+    payload = {"code": pairing["public_commit"], "metadata": pairing["metadata_commit"], "units": owners}
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    (assets / f"unit-modules-{digest[:16]}.json").write_bytes(raw)
+    return digest, navigation["references"]
+
+
+def read_pinned_bytes(url: str, limit: int | None = None) -> bytes:
+    """Retry temporary Raw failures at the same immutable path, bypassing cached 5xxs."""
+    for attempt in range(3):
+        try:
+            target = url if not attempt else f"{url}?attempt={attempt + 1}"
+            with urlopen(target, timeout=30) as response:
+                return response.read(limit) if limit is not None else response.read()
+        except OSError as error:
+            if isinstance(error, HTTPError):
+                error.close()
+                if error.code not in (500, 502, 503, 504):
+                    raise
+            if attempt == 2:
+                raise
+            time.sleep(1 + attempt)
 
 
 def read_pinned_indexes(receipt: dict, metadata_base: str, local: Path | None = None):
@@ -362,19 +538,7 @@ def read_pinned_indexes(receipt: dict, metadata_base: str, local: Path | None = 
         raise ValueError("Invalid exact release pairing")
     names = ("manifest.json", "papers.json", "units.json", "theorems.json")
     def read(name):
-        if local:
-            raw = (local / name).read_bytes()
-        else:
-            # Independent small index requests; no full dataset or Lean source parse.
-            for attempt in range(3):
-                try:
-                    with urlopen(metadata_base + name, timeout=30) as response:
-                        raw = response.read()
-                    break
-                except OSError:
-                    if attempt == 2:
-                        raise
-                    time.sleep(1 + attempt)
+        raw = (local / name).read_bytes() if local else read_pinned_bytes(metadata_base + name)
         if hashlib.sha256(raw).hexdigest() != receipt["files"]["metadata/"+name]:
             raise ValueError(f"Paired Metadata index hash mismatch: {name}")
         return name, json.loads(raw)
@@ -386,7 +550,7 @@ def read_pinned_indexes(receipt: dict, metadata_base: str, local: Path | None = 
     return result
 
 
-def source_inventory(repo: Path, revision: str) -> dict:
+def source_inventory(repo: Path, revision: str, modules: set[str] | None = None) -> dict:
     """Read only the Git tree path inventory, never parse Lean source or run Lake."""
     paths = subprocess.check_output(["git","-C",str(repo),"ls-tree","-rz","--name-only",revision,"--","Qatlib"])
     sizes = Counter()
@@ -396,6 +560,8 @@ def source_inventory(repo: Path, revision: str) -> dict:
         if len(parts) < 3 or not path.endswith(".lean") or parts[1] not in site.PANEL_LAYERS:
             continue
         layer = parts[1]
+        if modules is not None:
+            modules.add(path.removesuffix(".lean").replace("/", "."))
         sizes[layer] += 1
         if len(parts) > 3:
             directories[layer].add(parts[2])
@@ -485,13 +651,21 @@ def verify_portal_routes(output: Path) -> list[str]:
     return errors
 
 
-def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str, revision: str) -> str:
+def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str, revision: str,
+                         portal_revision: str, metadata_repository: str, metadata_revision: str) -> str:
     """Keep legacy portal styling but replace generated API destinations with source links."""
     source=f"https://github.com/{repository}"
+    bibliography=f"https://github.com/{metadata_repository}/blob/{metadata_revision}/metadata/references.bib"
     site_prefix=prefix+locale
     def rewrite(match):
         attr, value=match.groups()
         route=html.unescape(value)
+        repo_link = re.fullmatch(re.escape(source) + r"/(blob|tree)/main/([^#?]+)(.*)", route)
+        if repo_link:
+            kind, path, suffix = repo_link.groups()
+            pin = portal_revision if is_portal_path(path) else revision
+            dest = bibliography if path == "docs/references.bib" else f"{source}/{kind}/{pin}/{path}"
+            return f'{attr}="{html.escape(dest + suffix, quote=True)}"'
         m=re.fullmatch(r"(?:\./|\.\./)*docs/(.*)", route)
         if m:
             target=m.group(1).split("#",1)[0].split("?",1)[0]
@@ -500,7 +674,7 @@ def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str
             elif target=="Qatlib.html":
                 dest=f"{source}/blob/{revision}/Qatlib.lean"
             elif target=="references.html":
-                dest=f"{source}/blob/{revision}/docs/references.bib"
+                dest=bibliography
             elif target.startswith("Qatlib/") and target.endswith(".html") and not target.endswith("/index.html"):
                 dest=f"{source}/blob/{revision}/{target[:-5]}.lean"
             elif target.startswith("Qatlib/"):
@@ -514,9 +688,13 @@ def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str
         if layer:
             target = "papers.html" if layer[1] == "Papers" else "units.html?level="+layer[1]
             return f'{attr}="{site_prefix+target}"'
-        directory = re.fullmatch(r"(?:\./|\.\./)*(?:en/)?modules\.html#Qatlib/(Foundations|Concepts|Papers)/([^/]+)",route)
+        directory = re.fullmatch(r"(?:\./|\.\./)*(?:en/)?modules\.html#Qatlib/(Foundations|Concepts|Papers)/(.+)",route)
         if directory:
-            target = ("papers.html" if directory[1]=="Papers" else "units.html")+"?q="+quote(directory[2],safe="")
+            if directory[1] == "Papers":
+                target = "papers.html?q=" + quote(directory[2].split("/")[0], safe="")
+            else:
+                query = f"Qatlib/{directory[1]}/{directory[2]}".rstrip("/").replace("/", ".")
+                target = "units.html?q=" + quote(query, safe="")
             return f'{attr}="{site_prefix+target}"'
         return match.group(0)
     text=re.sub(r'(href|action)="([^"]+)"',rewrite,text)
@@ -536,9 +714,28 @@ def rewrite_docgen_links(text: str, *, prefix: str, locale: str, repository: str
     }
     new_api_links=("源码目录 ↗","Qatlib 总入口 ↗","参考书目 ↗","源码仓库 ↗") if zh else ("Source tree ↗","Qatlib umbrella ↗","Bibliography ↗","Source repository ↗")
     replace_labels.update(zip(labels["ui"]["api_links"],new_api_links))
+    replace_labels[labels["ui"]["footer_refs"]] = "参考书目" if zh else "Bibliography"
     for old,new in replace_labels.items():
         text=text.replace(html.escape(old),html.escape(new))
     return text
+
+
+def reader_placeholder(lang: str, attributes: dict[str, str]) -> str:
+    """Leave the skip target and its focus behavior to the shared page shell."""
+    loading, notice, label = (
+        ("正在读取本版元数据…", "在线阅读器需要 JavaScript。", "查看本版元数据")
+        if lang == "zh" else
+        ("Loading pinned Metadata…", "This reader requires JavaScript. ", "View Metadata")
+    )
+    repository = attributes["data-metadata-repository"]
+    revision = attributes["data-core-metadata"]
+    source = html.escape(f"https://github.com/{repository}/tree/{revision}/metadata", quote=True)
+    fields = " ".join(f'{k}="{html.escape(v, quote=True)}"' for k, v in attributes.items())
+    return (
+        f'<main class="metadata-reader" {fields}>'
+        f'<p role="status">{loading}</p>'
+        f'<noscript>{notice}<a href="{source}">{label}</a></noscript></main>'
+    )
 
 
 def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
@@ -556,9 +753,14 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     theorem_count=index["theorems.json"].get("count",len(index["theorems.json"]))
     if output.exists():raise FileExistsError(f"Expected new output directory: {output}")
     assets=output/"assets";assets.mkdir(parents=True)
-    navigation = publish_sources(pairing, len(papers), assets, papers, index["manifest.json"].get("domain_transfers"))
+    math_script = "katex-0.19.2.min.js"
+    shutil.copy2(site.SITE_ASSETS / "vendor" / math_script, assets / math_script)
+    manifest = index["manifest.json"]
+    navigation = publish_sources(pairing, len(papers), assets, papers, manifest.get("domain_transfers"),
+                                 manifest.get("excluded_papers"))
     published = json.loads((output/navigation).read_text(encoding="utf-8"))
     transfers = published["Qatlib"].get("transfers", {})
+    excluded = published["Qatlib"].get("excluded", [])
     (output/".nojekyll").write_text("")
     for name,data in (("style.css",site.SITE_CSS),("theme-init.js",site.THEME_INIT_JS),("site.js",site.SITE_JS)):
         (assets/name).write_text(data,encoding="utf-8")
@@ -573,8 +775,9 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     site.package_intake(repo,output,portal_revision)
     toolchain=site.read_lean_toolchain(repo)
     tag=toolchain.split(":")[-1]
-    _,bib=site.parse_references_bib(repo/"docs/references.bib")
-    tree=source_inventory(repo,revision)
+    modules = set()
+    tree=source_inventory(repo,revision,modules)
+    module_digest, bib_count = publish_module_routes(pairing, units, modules, assets, metadata_dir)
     # The source-only landing page has the same overview, typography and navigation.
     # Do not build an API, dependency graph, embedded reader data or huge detail views.
     old_nav=dict(site.NAV_PAGES)
@@ -582,8 +785,9 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     site.NAV_PAGES["units.html"]="nav_modules"
     site.NAV_PAGES.pop("modules.html",None)
 
-    companion = json.loads((site.SITE_ASSETS / "object-source.json").read_bytes())
-    has_objects = (companion["code"] == revision and companion["metadata"] == pairing["metadata_commit"])
+    object_source = site.SITE_ASSETS / "object-source.json"
+    companion = json.loads(object_source.read_bytes()) if object_source.is_file() else {}
+    has_objects = (companion.get("code") == revision and companion.get("metadata") == pairing["metadata_commit"])
     if has_objects and not (re.fullmatch(r"[0-9a-f]{40}", companion["revision"]) and
                             re.fullmatch(r"[0-9a-f]{64}", companion["sha256"])):
         raise ValueError("Invalid object companion pin")
@@ -593,29 +797,35 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
         target=output/locale/relative;target.parent.mkdir(parents=True,exist_ok=True)
         pref=site.root_relative(locale+relative)
         if live_kind:
-            attrs={"id":"main-content","class":"metadata-reader","data-live-reader":live_kind,"data-reader-id":ident,
+            attrs={"data-live-reader":live_kind,"data-reader-id":ident,
                    "data-metadata-base":base,"data-locale-root":pref+locale or "./",
+                   "data-core-metadata":pairing["metadata_commit"],"data-metadata-repository":metadata_repository,
                    "data-public-commit":revision,"data-source-base":f"https://github.com/{source_repository}/blob/{revision}/"}
             if live_kind in ("papers", "paper", "domain-paper") or (live_kind == "unit" and transfers):
-                attrs.update({"data-paper-sources": pref + navigation,
-                              "data-core-metadata": pairing["metadata_commit"],
-                              "data-metadata-repository": metadata_repository})
+                attrs["data-paper-sources"] = pref + navigation
             if has_objects and live_kind in ("unit", "units", "paper"):
                 attrs.update({"data-object-commit": companion["revision"],
-                              "data-object-digest": companion["sha256"],
-                              "data-core-metadata": pairing["metadata_commit"]})
+                              "data-object-digest": companion["sha256"]})
             if live_kind == "units":
                 attrs["data-theorem-digest"] = pairing["files"]["metadata/theorems.json"]
                 attrs["data-release-tag"] = metadata_tag
-            body="<main "+ " ".join(f'{k}="{html.escape(v,quote=True)}"' for k,v in attrs.items())+'><p role="status">Loading pinned Metadata…</p><noscript>This reader requires JavaScript. <a href="'+html.escape(f"https://github.com/{metadata_repository}/tree/{pairing['metadata_commit']}/metadata")+'">View Metadata</a>.</noscript></main>'
+                if module_digest:
+                    attrs["data-module-routes"] = f"{pref}assets/unit-modules-{module_digest[:16]}.json"
+                    attrs["data-module-digest"] = module_digest
+            body=reader_placeholder(lang, attrs)
         doc=site.render_page_shell(title=title,lang=lang,page_slug=relative,root_prefix=pref,toolchain_tag=tag,wordmark_nav=site.render_wordmark(pref,"nav-wordmark"),body_html=body)
-        doc=rewrite_docgen_links(doc,prefix=pref,locale=locale,repository=source_repository,revision=revision)
+        doc=rewrite_docgen_links(doc,prefix=pref,locale=locale,repository=source_repository,revision=revision,
+                                 portal_revision=portal_revision,metadata_repository=metadata_repository,
+                                 metadata_revision=pairing["metadata_commit"])
         if live_kind:
             doc=doc.replace("</head>",f'<link rel="stylesheet" href="{pref}assets/metadata-reader.css"></head>').replace("</body>",f'<script src="{pref}assets/metadata-live-reader.js" defer></script></body>')
         if live_kind in ("papers", "paper", "domain-paper") or (live_kind == "unit" and transfers):
             doc = doc.replace("</head>", f'<link rel="stylesheet" href="{pref}assets/paper-library.css"></head>')
             marker = f'<script src="{pref}assets/metadata-live-reader.js"'
             doc = doc.replace(marker, f'<script src="{pref}assets/paper-library.js" defer></script>' + marker)
+        if live_kind in ("paper", "domain-paper"):
+            marker = f'<script src="{pref}assets/metadata-live-reader.js"'
+            doc = doc.replace(marker, f'<script src="{pref}assets/{math_script}" defer></script>' + marker)
         if has_objects and live_kind in ("unit", "units", "paper"):
             marker = f'<script src="{pref}assets/metadata-live-reader.js"'
             doc = doc.replace(marker, f'<script src="{pref}assets/object-browser.js" defer></script>' + marker)
@@ -625,15 +835,14 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
 
     def redirect(target: Path, destination: str):
         target.parent.mkdir(parents=True,exist_ok=True)
-        uri=html.escape(destination,quote=True)
-        target.write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={uri}"><a href="{uri}">Open page</a>\n')
+        target.write_text(redirect_page(destination), encoding="utf-8")
 
     try:
         for lang,info in site.LOCALES.items():
             loc=info["prefix"];suffix=info["md_suffix"];readme=repo/f"README{suffix}.md"
             areas,bibtex=site.parse_readme_areas_and_bibtex(readme)
             pref=site.root_relative(loc+"index.html")
-            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=len(bib),areas=areas,bibtex_str=bibtex,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang), theorem_count=theorem_count, release_revision=revision, branches=home_branches(units,published,lang))
+            home=site.build_home_body(lang=lang,root_prefix=pref,toolchain_tag=tag,wordmark_hero=site.render_wordmark(pref,"hero-wordmark"),tree_stats=tree,bib_count=bib_count,areas=areas,bibtex_str=bibtex,kpi_html=live_kpi_panel(tree,papers,units,theorem_count,lang), theorem_count=theorem_count, release_revision=revision, branches=home_branches(units,published,lang))
             page(lang,"index.html","Qatlib",home)
             for slug,source_file in (("getting-started.html",f"docs/getting-started{suffix}.md"),("architecture.html",f"docs/architecture{suffix}.md"),("contributing.html",f"CONTRIBUTING{suffix}.md"),("changelog.html","CHANGELOG.md")):
                 title,prose,toc=site.process_markdown_guide(repo/source_file,repo,lang,pref)
@@ -652,6 +861,11 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
             for key,row in sorted(papers.items()):
                 page(lang,f"papers/{key}/index.html","Paper · "+row["title"],"",live_kind="paper",ident=key)
                 redirect(output/loc/f"papers/{key}.html",key+"/")
+            for key in excluded:
+                notice = excluded_paper_notice(key, lang, modules, source_repository, revision,
+                                                metadata_repository, pairing["metadata_commit"])
+                page(lang, f"papers/{key}/index.html", key, notice)
+                redirect(output/loc/f"papers/{key}.html", key+"/")
             for key, destination in sorted(transfers.items()):
                 for name, depth in ((key+"/index.html", 2), (key+".html", 1)):
                     alias = output / loc / "papers" / name
@@ -686,7 +900,7 @@ def build(repo: Path, output: Path, pairing: dict, metadata_repository: str,
     if check:
         for lang,info in site.LOCALES.items():
             root=output/info["prefix"]
-            assert {p.parent.name for p in (root/"papers").glob("*/index.html")}==set(papers) | set(transfers)
+            assert {p.parent.name for p in (root/"papers").glob("*/index.html")}==set(papers) | set(transfers) | set(excluded)
             assert {p.parent.name for p in (root/"units").glob("*/*/index.html")}==set(units)
         assert not (output/"metadata-v4").exists()
         assert len(list((output/"docs").rglob("*.html")))==1

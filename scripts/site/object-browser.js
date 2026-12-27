@@ -1,16 +1,17 @@
 // Optional compiled-object companion. Keep the v4 reader usable if this resource is unavailable.
-window.qatlibObjects = function(root, {node, link, copyButton, source, unitRoute, paperRoute, t, units}) {
+window.qatlibObjects = function(root, {node, link, copyButton, source, unitRoute, paperRoute, t, units,
+                                     fetchPinned=(url,timeout)=>fetch(url,{signal:AbortSignal.timeout(timeout)})}) {
   const {objectCommit, objectDigest, publicCommit, coreMetadata} = root.dataset;
   if (!/^[a-f0-9]{40}$/.test(objectCommit || '') || !/^[a-f0-9]{64}$/.test(objectDigest || '')) return null;
   const base = 'https://raw.githubusercontent.com/quantum-atlas-ai/qatlib-metadata/'+objectCommit+'/object-index/';
   const cache = new Map();
-  const unavailable = t('Definition index unavailable for this snapshot. The theorem reader remains available.',
-                        '本版定义索引暂时无法读取，仍可使用定理列表。');
+  const unavailable = t('Definition lookup is unavailable for this release. The theorem reader remains available.',
+                        '本版定义检索暂不可用，仍可查阅定理。');
   const definitions = new Set(['def','abbrev','structure','inductive','class','opaque']);
   let owner, local = new Map();
   const read = (file, sha) => {
     if (!cache.has(file)) cache.set(file, (async () => {
-      const res = await fetch(base+file, {signal:AbortSignal.timeout(30000)});
+      const res = await fetchPinned(base+file,30000);
       if (!res.ok) throw Error('HTTP '+res.status);
       let data = new Uint8Array(await res.arrayBuffer());
       if (data[0] === 31 && data[1] === 139) {
@@ -115,7 +116,7 @@ window.qatlibObjects = function(root, {node, link, copyButton, source, unitRoute
           try{
             if(!raw.textContent) {
               const url='https://raw.githubusercontent.com/quantum-atlas-ai/qatlib/'+publicCommit+'/'+file.split('/').map(encodeURIComponent).join('/');
-              if(!cache.has(url))cache.set(url,fetch(url,{signal:AbortSignal.timeout(20000)}).then(r=>{
+              if(!cache.has(url))cache.set(url,fetchPinned(url,20000).then(r=>{
                 if(!r.ok)throw Error('Source unavailable');return r.text();
               }).catch(e=>{cache.delete(url);throw e;}));
               const lines=(await cache.get(url)).split(/\r?\n/);

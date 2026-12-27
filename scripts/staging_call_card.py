@@ -6,7 +6,7 @@ Combines:
     gated application notes, and dual-view Top-10 expansion);
   - Non-destructive interface hygiene awareness (thin-leaf tie-breaking, opaque-bundle
     demotion without crushing valid Concepts theorems);
-  - Pin-verified `object-index` ingestion + live incremental Staging overlay with a
+  - Pinned v4 theorems or a matching object companion, plus a live source overlay with a
     `let`-aware multiline Lean signature parser (never truncating `let` expressions in types);
   - Structured 7-field Call Card output:
       1. FQN, kind, score, and hygiene badges
@@ -23,6 +23,7 @@ import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
 import gzip
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -30,6 +31,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 
 IMP_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?(\S+)", re.M)
@@ -37,12 +39,22 @@ BUNDLE_NAME_RE = re.compile(
     r"^(?:g\d+p?|clause\d+|part\d+_clause\d+|theorem\d+|lemma\d+|prop\d+|cor\d+)(?:_|$)|_consumer$",
     re.I,
 )
+_LEAN_IDENT = r"[^\W\d][\w'?!]*"
+_LEAN_NAME = rf"{_LEAN_IDENT}(?:\.{_LEAN_IDENT})*"
+_LEAN_PATH = re.compile(_LEAN_NAME)
 DECL_HEAD_RE = re.compile(
-    r"^(?:(?:@\[[^\]]+\]\s*)*(?:noncomputable\s+|protected\s+|private\s+|unsafe\s+)*)"
-    r"(theorem|lemma|def|abbrev|structure|class|inductive)\s+([A-Za-z_][A-Za-z0-9_'.]*)",
+    r"^\s*(?:@\[[^\]]+\]\s*)*"
+    r"(?P<mods>(?:(?:public|protected|noncomputable|private|local|unsafe|partial|nonrec|meta)\s+)*)"
+    r"(?P<kind>theorem|lemma|def|abbrev|structure|class|inductive)\s+"
+    rf"(?P<name>{_LEAN_NAME})"
+    r"(?=\s|[:({\[]|\.\{|$)",
 )
-NS_RE = re.compile(r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_.]*)\s*$")
-END_NS_RE = re.compile(r"^\s*end(?:\s+([A-Za-z_][A-Za-z0-9_.]*))?\s*$")
+_PRIVATE_LINE_RE = re.compile(r"^\s*(?:@\[[^\]]+\]\s*)*(?:private|local)\s*(?:--.*)?$")
+_SCOPE_PART = rf"(?:{_LEAN_IDENT}|«[^»]+»)"
+SCOPE_RE = re.compile(
+    r"^\s*(?:@\[expose\]\s*)?(?:(?:public|noncomputable|meta)\s+)*"
+    rf"(namespace|section|end)(?:\s+({_SCOPE_PART}(?:\.{_SCOPE_PART})*))?\s*(?:--.*)?$"
+)
 
 DEFAULT_NOTES_DIR = Path(__file__).resolve().parent / "call_card_notes"
 
@@ -140,11 +152,11 @@ SCOPED_DOMAINS: dict[str, str] = {
     "ProgramKit": (
         r"oracle|unitary|decoder|readout|circuit|adjoint|program|bidirectional"
         r"|\binverse[-\s]+(?:access|quer(?:y|ies)|calls?)\b"
-        r"|\bpovms?\b|\bstopping[-\s]+(?:times?|rules?)\b|\badaptive[-\s]+measurements?\b"
+        r"|\bshots?\b|\bpovms?\b|\bstopping[-\s]+(?:times?|rules?)\b|\badaptive[-\s]+measurements?\b"
         r"|\bports?\b|\bmultiplex(?:ed|ing)?\b|\brewire\b|\brelabel\b|\bprice(?:d|s)?\b|\bbill(?:ing)?\b"
         r"|\b(?:copy|copies|measurements?)\b.{0,48}\b(?:adaptive|budget|cost|event|outcomes?|registers?|stopping)\b"
         r"|\b(?:adaptive|blocks?|cost|deadline|fixed|fresh|measurements?|probability|state|within)\b.{0,48}\bcopies\b"
-        r"|副本.{0,20}(?:寄存器|测量|预算|停机|代价|消耗|概率|联合|开销|分组)"
+        r"|副本.{0,20}(?:寄存器|测量|预算|停机|代价|消耗|概率|联合|开销|分组|抽样|估计|置信度)"
         r"|(?:测量|分支|停机|代价|消耗|结果|样本|多份|独立).{0,20}副本"
         r"|测量结果.{0,16}(?:编号|重标记|权重)|测量.{0,12}(?:坐标|拉回)|自适应测量"
         r"|预言机|酉|读出|线路|程序|解码|伴随|逆访问|正逆(?:向|访问|制备|调用|查询)"
@@ -160,7 +172,8 @@ SCOPED_DOMAINS: dict[str, str] = {
         r"\bbinary\b|variation|distributions?|mass functions?|bernoulli"
         r"|\bmedians?\b|\btrace[-\s]+exp(?:onential)?\b|\bmatrix[-\s]+mgf\b|\bmgf\b"
         r"|\bgolden[-\s]+thompson\b|\bmartingale\b|\bshadows?\b"
-        r"|二值|概率|总变差|分布|中位数|迹指数|矩阵矩母函数|集中不等式|经典影子"
+        r"|\bhoeffding\b|\bsub[- ]?gaussian\b|\b(?:empirical|sample) (?:mean|average)\b"
+        r"|二值|概率|总变差|分布|中位数|迹指数|矩母函数|集中不等式|经典影子|霍夫丁|次高斯|经验均值|样本均值"
     ),
     "MixedFidelity": r"fidelity|trace.?distance|postselect|conditional.?(?:pure|state)|scaled.?(?:pure|error)|branch.?length|后选择|条件态|迹距离|保真度|缩放误差",
     "MbqcFlow": r"\bcz\b|controlled.?z|networkCz|受控Z|对角相位门",
@@ -339,9 +352,12 @@ def parse_lean_file_decls(lean_path: Path, root: Path) -> list[dict]:
     """Fast source-level declaration extractor with `let`-aware multiline type parsing."""
     mod = ".".join(lean_path.relative_to(root).with_suffix("").parts)
     lines = lean_path.read_text(encoding="utf-8", errors="ignore").splitlines()
-    ns_stack: list[str] = []
+    # Lean opens one scope per dotted component. Only namespaces contribute to the FQN.
+    scopes: list[tuple[str, bool]] = []
     pending_doc: list[str] = []
-    in_doc = False
+    comment_depth = 0
+    is_doc = False
+    pending_private = False
     decls: list[dict] = []
 
     i = 0
@@ -350,54 +366,55 @@ def parse_lean_file_decls(lean_path: Path, root: Path) -> list[dict]:
         line = lines[i]
         stripped = line.strip()
 
-        if stripped.startswith("/--"):
-            pending_doc = []
-            body = stripped[3:]
-            if "-/" in body:
-                pending_doc.append(body.split("-/", 1)[0].strip())
-                in_doc = False
-            else:
+        if comment_depth or stripped.startswith("/-"):
+            opening = not comment_depth
+            if opening:
+                pending_doc = []
+                is_doc = stripped.startswith("/--")
+            comment_depth = max(0, comment_depth + stripped.count("/-") - stripped.count("-/"))
+            if is_doc:
+                body = stripped[3:] if opening else stripped
+                if not comment_depth:
+                    body = body.rsplit("-/", 1)[0]
                 pending_doc.append(body.strip())
-                in_doc = True
-            i += 1
-            continue
-        if in_doc:
-            if "-/" in stripped:
-                pending_doc.append(stripped.split("-/", 1)[0].strip())
-                in_doc = False
-            else:
-                pending_doc.append(stripped)
             i += 1
             continue
 
-        m_ns = NS_RE.match(line)
-        if m_ns:
-            ns_stack.append(m_ns.group(1))
-            pending_doc = []
-            i += 1
-            continue
-        m_end = END_NS_RE.match(line)
-        if m_end and ns_stack:
-            target = m_end.group(1)
-            if target is None or ns_stack[-1] == target:
-                ns_stack.pop()
-            elif target in ns_stack:
-                while ns_stack and ns_stack[-1] != target:
-                    ns_stack.pop()
-                if ns_stack:
-                    ns_stack.pop()
+        scope = SCOPE_RE.match(line)
+        if scope:
+            command, header = scope.groups()
+            parts = re.findall(_SCOPE_PART, header) if header else [""]
+            if command == "end":
+                if [name for name, _ in scopes[-len(parts):]] == parts:
+                    del scopes[-len(parts):]
+            elif command == "section" or header:
+                scopes.extend((name, command == "namespace") for name in parts)
+            pending_private = False
             pending_doc = []
             i += 1
             continue
 
-        if stripped.startswith(("private ", "local ")):
+        if _PRIVATE_LINE_RE.match(line):
+            pending_private = True
             pending_doc = []
             i += 1
             continue
 
         m_decl = DECL_HEAD_RE.match(line)
         if m_decl:
-            kind, raw_name = m_decl.group(1), m_decl.group(2)
+            mods, kind, raw_name = m_decl.groups()
+            if raw_name.startswith("_root_."):
+                fqn = raw_name.removeprefix("_root_.")
+            else:
+                fqn = ".".join([name for name, is_ns in scopes if is_ns] + [raw_name])
+            # Track quoted namespaces through their matching end, but emit only names the
+            # Lean consumer can check without quoting or rewriting identifiers.
+            if (pending_private or {"private", "local"}.intersection(mods.split())
+                    or not _LEAN_PATH.fullmatch(fqn)):
+                pending_private = False
+                pending_doc = []
+                i += 1
+                continue
             start_line = i + 1
             sig_parts = [line[m_decl.end():]]
             j = i + 1
@@ -410,11 +427,10 @@ def parse_lean_file_decls(lean_path: Path, root: Path) -> list[dict]:
                 nxt = lines[j]
                 if not nxt.strip():
                     break
-                if DECL_HEAD_RE.match(nxt) or nxt.strip().startswith("/--"):
+                if DECL_HEAD_RE.match(nxt) or SCOPE_RE.match(nxt) or nxt.strip().startswith("/-"):
                     break
                 sig_parts.append(nxt)
                 j += 1
-            fqn = ".".join([*ns_stack, raw_name]) if ns_stack else raw_name
             decls.append({
                 "fqn": fqn,
                 "module": mod,
@@ -429,6 +445,7 @@ def parse_lean_file_decls(lean_path: Path, root: Path) -> list[dict]:
             continue
 
         if stripped and not stripped.startswith(("@[", "open ", "variable ", "omit ", "set_option ", "--")):
+            pending_private = False
             pending_doc = []
         i += 1
     return decls
@@ -603,6 +620,165 @@ def _git_head(repo: Path) -> str:
     return proc.stdout.strip() if proc.returncode == 0 else ""
 
 
+SHARED_MODULES = ("Qatlib.Concepts.", "Qatlib.Foundations.")
+
+
+def _theorem_shards(root: Path):
+    """Read the logical v4 FQN map, checking each physical shard before using it."""
+    index = json.loads((root / "theorems.json").read_bytes())
+    if "format" not in index:
+        yield index
+        return
+    prefixes = list("0123456789abcdef")
+    shards = index["shards"]
+    if (index.get("format") != "qatlib-theorem-shards-v1" or index.get("schema_version") != 4
+            or [row["prefix"] for row in shards] != prefixes
+            or sum(row["count"] for row in shards) != index["count"]):
+        raise ValueError("Invalid v4 theorem shard inventory")
+    for row in shards:
+        prefix = row["prefix"]
+        if row["file"] != f"theorems/{prefix}.json":
+            raise ValueError("Invalid v4 theorem shard path")
+        path = root / row["file"]
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != row["sha256"]:
+            raise ValueError(f"Theorem shard digest mismatch: {path}")
+        data = json.loads(raw)
+        if (not isinstance(data, dict) or len(data) != row["count"]
+                or any(hashlib.sha256(k.encode()).hexdigest()[0] != prefix for k in data)):
+            raise ValueError(f"Invalid theorem shard contents: {path}")
+        yield data
+
+
+def _theorem_rows(root: Path):
+    for shard in _theorem_shards(root):
+        for fqn, row in shard.items():
+            if not row["module"].startswith(SHARED_MODULES):
+                continue
+            # A v4 statement already contains the elaborated type, including binders.
+            head, sep, sig = row["statement"].partition(" : ")
+            if not head.startswith("theorem ") or not sep or not sig:
+                raise ValueError(f"Missing compiled theorem type for {fqn}")
+            yield {"fqn": fqn, "kind": "theorem", "type": sig,
+                   "module": row["module"], "note": row.get("note")}
+
+
+def _object_rows(root: Path, index: dict):
+    for owner, entry in sorted(index["owners"].items()):
+        if not owner.startswith(("unit/", "retained/")):
+            continue
+        if not re.fullmatch(r"(unit|retained)/[A-Za-z0-9_.-]+", owner):
+            raise ValueError(f"Invalid object owner: {owner}")
+        raw = gzip.decompress((root / f"{owner}.json.gz").read_bytes())
+        checked = index.get("format") == "qatlib.objects.v1" or "sha256" in entry
+        if checked and hashlib.sha256(raw).hexdigest() != entry.get("sha256"):
+            raise ValueError(f"Object digest mismatch: {owner}")
+        payload = json.loads(raw)
+        decls = payload["declarations"]
+        if checked and (payload.get("owner") != owner or len(decls) != entry.get("declarations")
+                        or any(payload.get(k) != index[k] for k in ("code", "metadata"))):
+            raise ValueError(f"Object snapshot mismatch: {owner}")
+        for row in decls:
+            if checked and row.get("owner") != owner:
+                raise ValueError(f"Declaration owner mismatch: {row['fqn']}")
+            if row["module"].startswith(SHARED_MODULES) and row["kind"] != "instance":
+                yield {k: row.get(k) for k in ("module", "fqn", "kind", "type", "line", "note")}
+
+
+def _paired_rows(root: Path, index: dict):
+    """Keep the same proof inventory and types with or without a companion.
+
+    Some named proofs appear as instances in the object index. Only v4 decides
+    whether such a name belongs in the theorem inventory.
+    """
+    locations = {}
+    for row in _object_rows(root / "object-index", index):
+        if row["kind"] == "theorem":
+            locations[row["fqn"]] = row["module"], row["line"]
+        else:
+            yield row
+    for row in _theorem_rows(root / "metadata"):
+        owner = locations.pop(row["fqn"], None)
+        if owner is not None:
+            if owner[0] != row["module"]:
+                raise ValueError(f"Object module mismatch for {row['fqn']}")
+            row["line"] = owner[1]
+        yield row
+    if locations:
+        raise ValueError(f"Object theorem absent from paired v4 inventory: {next(iter(locations))}")
+
+
+def _revision(root: Path, ref: str) -> str:
+    proc = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--end-of-options", ref],
+                          capture_output=True, text=True)
+    return proc.stdout.strip() if proc.returncode == 0 else ""
+
+
+def _matching_companion(root: Path, index: dict, code: str) -> bool:
+    """A companion may be committed separately, on top of the paired metadata."""
+    revision = index.get("metadata", "")
+    if (index.get("format") != "qatlib.objects.v1" or index.get("namespace") != "Qatlib"
+            or index.get("code") != code or not re.fullmatch("[0-9a-f]{40}", revision)):
+        return False
+    tree = _revision(root, revision + ":metadata")
+    if not tree or tree != _revision(root, "HEAD:./metadata"):
+        return False
+    status = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--", "metadata"],
+                            capture_output=True)
+    return status.returncode == 0 and not status.stdout
+
+
+def _compiled_snapshot(root: Path, expected_commit: str | None, strict_pin: bool):
+    """Select exactly one source of compiled cards. Never merge different snapshots."""
+    manifest = root / "metadata" / "manifest.json"
+    index_path = root / "object-index" / "index.json"
+    index = json.loads(index_path.read_bytes()) if index_path.is_file() else {}
+    code = index.get("code", "")
+    if manifest.is_file():
+        doc = json.loads(manifest.read_bytes())
+        libs = doc["libraries"]
+        if (doc["schema_version"] != 4 or len(libs) != 1 or libs[0]["namespace"] != "Qatlib"
+                or libs[0].get("repository", "quantum-atlas-ai/qatlib") != "quantum-atlas-ai/qatlib"
+                or not re.fullmatch("[0-9a-f]{40}", libs[0]["commit"])):
+            raise ValueError("Expected a single Qatlib library pin in the core v4 manifest")
+        code = libs[0]["commit"]
+    if strict_pin and not expected_commit:
+        raise ValueError("--strict-pin requires --expected-commit")
+    if not code or (expected_commit and code != expected_commit):
+        raise ValueError(f"Compiled index pin mismatch: code={code} expected={expected_commit}")
+    if manifest.is_file():
+        # A complete inventory from another release can have valid shard hashes.
+        # Check tracked inputs at this path, including linked worktrees. A plain
+        # archive inside an unrelated repository has no such Git identity.
+        if strict_pin and _revision(root, "HEAD:./metadata/manifest.json"):
+            status = subprocess.run(["git", "-C", str(root), "status", "--porcelain",
+                                     "--untracked-files=no", "--", "metadata"], capture_output=True)
+            if status.returncode or status.stdout:
+                raise ValueError("--strict-pin requires a clean tracked metadata tree")
+        if _matching_companion(root, index, code):
+            return code, "objects", None, _paired_rows(root, index)
+        return code, "theorems", index.get("code"), _theorem_rows(manifest.parent)
+    if index.get("format") == "qatlib.objects.v1":
+        raise ValueError("The compiled object companion requires its paired v4 manifest")
+    return code, "objects", None, _object_rows(index_path.parent, index)
+
+
+def _source_base(root: Path, ref: str | None) -> str:
+    """Resolve once so later commits and moves remain visible to incremental updates."""
+    if not ref:
+        return _git_head(root)
+    sha = _revision(root, ref + "^{commit}")
+    if not sha:
+        raise ValueError(f"Cannot inspect the staging delta at {ref}. "
+                         "Use --base-ref with the local commit corresponding to the compiled snapshot.")
+    return sha
+
+
+def _shared_module(path: Path, root: Path) -> str:
+    module = ".".join(path.relative_to(root).with_suffix("").parts)
+    return module if module.startswith(SHARED_MODULES) else ""
+
+
 def card_postings(
     idx: int, fqn: str, module: str, sig: str, note: str,
     usage_notes: dict[str, tuple[str, str]], gated_note_tokens: dict[str, set[str]],
@@ -641,120 +817,71 @@ def build_index(
 ) -> dict:
     """Build SQLite Call Card index combining released metadata + live Staging overlay + notes + errata."""
     t0 = time.monotonic()
-    oi = metadata_root / "object-index"
-    index_meta = json.loads((oi / "index.json").read_text(encoding="utf-8"))
-    oi_code = index_meta.get("code", "")
-    if expected_commit and strict_pin and oi_code != expected_commit:
-        raise ValueError(
-            f"object-index pin mismatch: index.json code={oi_code} != expected={expected_commit}"
-        )
+    if not (staging_root / "Qatlib").is_dir():
+        raise ValueError(f"Missing Qatlib/ under {staging_root}")
+    code, kind, ignored, rows = _compiled_snapshot(metadata_root, expected_commit, strict_pin)
+    head = _git_head(staging_root)
+    paired = (metadata_root / "metadata" / "manifest.json").is_file()
+    source_base = _source_base(staging_root, base_ref or (code if head and paired else None))
+    source_match = "unversioned"
+    if source_base and paired:
+        source_match = "exact" if source_base == code else "explicit-mapping"
+        if source_base != code and _revision(staging_root, code + "^{commit}"):
+            for path in ("Qatlib", "Qatlib.lean", "lean-toolchain", "lake-manifest.json"):
+                if _revision(staging_root, f"{source_base}:{path}") != _revision(staging_root, f"{code}:{path}"):
+                    raise ValueError(f"Source base differs from the compiled snapshot at {path}")
+            source_match = "same-sources"
+    # Legacy object-only snapshots may be partial. In v4, modules with no theorem
+    # rows are common and are not evidence of local edits.
+    legacy_modules = None
+    if not paired:
+        rows = list(rows)
+        legacy_modules = {r["module"] for r in rows}
+    changed_files = discover_changed_lean_files(
+        staging_root, base_ref=source_base or None, indexed_modules=legacy_modules, include_removed=True
+    )
+    if overlay_files:
+        changed_files = sorted(set(changed_files) | set(overlay_files))
+    changed_files = [p for p in changed_files if _shared_module(p, staging_root)]
+    shadowed = {_shared_module(p, staging_root): [] for p in changed_files}
 
     weights = build_import_graph(staging_root, shared_only=True)
     errata_map = load_errata_index(metadata_root)
     if notes_dir is None and DEFAULT_NOTES_DIR.is_dir():
         notes_dir = DEFAULT_NOTES_DIR
     usage_notes, gated_note_tokens = load_usage_notes(notes_dir)
-
-    # First read object-index owners to know exactly which modules are already compiled-indexed
-    indexed_modules: set[str] = set()
-    owner_payloads: list[tuple[str, list[dict]]] = []
-    for owner in sorted(index_meta["owners"]):
-        if not owner.startswith(("unit/", "retained/")):
-            continue
-        raw = gzip.decompress((oi / f"{owner}.json.gz").read_bytes())
-        data = json.loads(raw)
-        decls = data["declarations"]
-        owner_payloads.append((owner, decls))
-        for row in decls:
-            indexed_modules.add(row["module"])
-
-    changed_files = discover_changed_lean_files(
-        staging_root, base_ref=base_ref, indexed_modules=indexed_modules, include_removed=True
-    )
-    if overlay_files:
-        changed_files = sorted(set(changed_files) | set(overlay_files))
-    overlay_mods = {
-        ".".join(p.relative_to(staging_root).with_suffix("").parts) for p in changed_files
-    }
-
     records: list[dict] = []
     seen_fqns: set[str] = set()
-    for _, decls in owner_payloads:
-        for row in decls:
-            mod = row["module"]
-            if not mod.startswith(("Qatlib.Concepts.", "Qatlib.Foundations.")):
-                continue
-            if row["kind"] == "instance":
-                continue
-            if mod in overlay_mods:
-                continue
-            fqn = row["fqn"]
-            if fqn in seen_fqns:
-                continue
-            seen_fqns.add(fqn)
-            q_cnt, m_cnt, p_cnt = weights.get(mod, (0, 0, 0))
-            sig = row.get("type", "") or ""
-            note = row.get("note", "") or ""
-            bundle = is_bundle_decl(fqn, sig)
-            paper_leak = fqn.startswith("Qatlib.Papers.")
-            scope_clause = usage_notes.get(fqn, ("", ""))[1]
-            records.append({
-                "fqn": fqn,
-                "module": mod,
-                "kind": row["kind"],
-                "line": row.get("line") or 0,
-                "type": sig,
-                "note": note,
-                "scope_note": scope_clause,
-                "preconditions": detect_preconditions(sig),
-                "errata": errata_map.get(fqn, []),
-                "q": q_cnt,
-                "m": m_cnt,
-                "p": p_cnt,
-                "carriers": detect_carriers(sig, mod),
-                "is_bundle": bundle,
-                "paper_leak": paper_leak,
-                "is_thin": (q_cnt <= 5 and p_cnt == 0 and not bundle and not paper_leak),
-                "source": "metadata",
-            })
 
-    overlay_count = 0
-    for lf in changed_files:
-        if not lf.is_file():
-            continue
-        for d in parse_lean_file_decls(lf, staging_root):
-            mod = d["module"]
-            if not mod.startswith(("Qatlib.Concepts.", "Qatlib.Foundations.")):
-                continue
-            fqn = d["fqn"]
-            if fqn in seen_fqns:
-                continue
-            seen_fqns.add(fqn)
-            q_cnt, m_cnt, p_cnt = weights.get(mod, (0, 0, 0))
-            sig = d["type"]
-            bundle = is_bundle_decl(fqn, sig)
-            paper_leak = fqn.startswith("Qatlib.Papers.")
-            scope_clause = usage_notes.get(fqn, ("", ""))[1]
-            records.append({
-                "fqn": fqn,
-                "module": mod,
-                "kind": d["kind"],
-                "line": d["line"],
-                "type": sig,
-                "note": d["note"],
-                "scope_note": scope_clause,
-                "preconditions": detect_preconditions(sig),
-                "errata": errata_map.get(fqn, []),
-                "q": q_cnt,
-                "m": m_cnt,
-                "p": p_cnt,
-                "carriers": detect_carriers(sig, mod),
-                "is_bundle": bundle,
-                "paper_leak": paper_leak,
-                "is_thin": (q_cnt <= 5 and p_cnt == 0 and not bundle and not paper_leak),
-                "source": "staging_overlay",
-            })
-            overlay_count += 1
+    def add_card(row: dict, source: str) -> None:
+        fqn, mod = row["fqn"], row["module"]
+        if fqn in seen_fqns:
+            return
+        seen_fqns.add(fqn)
+        q, m, p = weights.get(mod, (0, 0, 0))
+        sig = row.get("type") or ""
+        bundle = is_bundle_decl(fqn, sig)
+        leak = fqn.startswith("Qatlib.Papers.")
+        records.append({
+            "fqn": fqn, "module": mod, "kind": row["kind"], "line": row.get("line") or 0,
+            "type": sig, "note": row.get("note") or "", "scope_note": usage_notes.get(fqn, ("", ""))[1],
+            "preconditions": detect_preconditions(sig), "errata": errata_map.get(fqn, []),
+            "q": q, "m": m, "p": p, "carriers": detect_carriers(sig, mod),
+            "is_bundle": bundle, "paper_leak": leak,
+            "is_thin": q <= 5 and p == 0 and not bundle and not leak, "source": source,
+        })
+
+    for row in rows:
+        if row["module"] in shadowed:
+            shadowed[row["module"]].append(row)
+        else:
+            add_card(row, "metadata")
+    compiled = len(records)
+    for path in changed_files:
+        if path.is_file():
+            for row in parse_lean_file_decls(path, staging_root):
+                add_card(row, "staging_overlay")
+    overlay_count = len(records) - compiled
 
     domain_count = 0
     if domain_concepts:
@@ -793,10 +920,43 @@ def build_index(
                     domain_count += 1
 
     out_db.parent.mkdir(parents=True, exist_ok=True)
-    if out_db.exists():
-        out_db.unlink()
+    # Publish the replacement only after a successful export, including the indexes.
+    with tempfile.TemporaryDirectory(dir=out_db.parent) as tmp:
+        target = Path(tmp) / "cards.sqlite"
+        with closing(sqlite3.connect(str(target))) as con:
+            _write_cards(con, records, usage_notes, gated_note_tokens)
+            summary = {
+                "total_cards": len(records),
+                "index_code": code,
+                "index_kind": kind,
+                "object_index_code": code if kind == "objects" else None,
+                "ignored_object_index_code": ignored,
+                "source_base": source_base,
+                "source_match": source_match,
+                "staging_head": head,
+                "overlay_files": len({r["module"] for r in records if r["source"] == "staging_overlay"}),
+                "overlay_decls": overlay_count,
+                "domain_decls": domain_count,
+                "usage_notes_loaded": len(usage_notes),
+                "errata_linked_cards": sum(1 for r in records if r["errata"]),
+                "thin_leaves": sum(1 for r in records if r["is_thin"]),
+                "bundles": sum(1 for r in records if r["is_bundle"]),
+                "elapsed_sec": round(time.monotonic() - t0, 2),
+            }
+            con.execute("INSERT INTO meta VALUES ('summary', ?)", (json.dumps(summary),))
+            con.execute("INSERT INTO meta VALUES ('shadowed', ?)", (json.dumps(shadowed),))
+            # Persist anchor links independently of cards. A declaration can move through
+            # a temporary omission while an author splits a module.
+            con.execute("INSERT INTO meta VALUES ('errata_by_fqn', ?)", (json.dumps(errata_map),))
+            if notes_dir and notes_dir != DEFAULT_NOTES_DIR:
+                notes = [usage_notes, {key: sorted(val) for key, val in gated_note_tokens.items()}]
+                con.execute("INSERT INTO meta VALUES ('custom_notes', ?)", (json.dumps(notes),))
+            con.commit()
+        target.replace(out_db)
+    return summary
 
-    con = sqlite3.connect(str(out_db))
+
+def _write_cards(con, records, usage_notes, gated_note_tokens):
     con.executescript("""
         PRAGMA journal_mode=OFF;
         PRAGMA synchronous=OFF;
@@ -866,30 +1026,6 @@ def build_index(
     con.execute("CREATE INDEX idx_cards_fqn ON cards(fqn)")
     con.execute("CREATE INDEX idx_cards_mod ON cards(module)")
 
-    summary = {
-        "total_cards": len(records),
-        "object_index_code": oi_code,
-        "staging_head": _git_head(staging_root),
-        "overlay_files": len({r["module"] for r in records if r["source"] == "staging_overlay"}),
-        "overlay_decls": overlay_count,
-        "domain_decls": domain_count,
-        "usage_notes_loaded": len(usage_notes),
-        "errata_linked_cards": sum(1 for r in records if r["errata"]),
-        "thin_leaves": sum(1 for r in records if r["is_thin"]),
-        "bundles": sum(1 for r in records if r["is_bundle"]),
-        "elapsed_sec": round(time.monotonic() - t0, 2),
-    }
-    con.execute("INSERT INTO meta VALUES ('summary', ?)", (json.dumps(summary),))
-    # Persist anchor links independently of cards. A declaration can move through
-    # a temporary omission while an author splits a module.
-    con.execute("INSERT INTO meta VALUES ('errata_by_fqn', ?)", (json.dumps(errata_map),))
-    if notes_dir and notes_dir != DEFAULT_NOTES_DIR:
-        notes = [usage_notes, {key: sorted(val) for key, val in gated_note_tokens.items()}]
-        con.execute("INSERT INTO meta VALUES ('custom_notes', ?)", (json.dumps(notes),))
-    con.commit()
-    con.close()
-    return summary
-
 
 def update_overlay(
     staging_root: Path,
@@ -901,24 +1037,37 @@ def update_overlay(
 ) -> dict:
     """Refresh changed modules in a single transaction, retaining indexed errata."""
     t0 = time.monotonic()
+    if not (staging_root / "Qatlib").is_dir():
+        raise ValueError(f"Missing Qatlib/ under {staging_root}")
     if not db_path.is_file():
         raise FileNotFoundError(db_path)
-    changed_files = discover_changed_lean_files(staging_root, base_ref=base_ref, include_removed=True)
-    if overlay_files:
-        changed_files = sorted(set(changed_files) | set(overlay_files))
-    # Recount even unchanged importers. A leaf split changes their closure
-    # without changing their compiled types or lexical postings.
-    weights = build_import_graph(staging_root, shared_only=True) if changed_files else {}
-
-    overlay_mods = {
-        ".".join(p.relative_to(staging_root).with_suffix("").parts)
-        for p in changed_files
-        if p.relative_to(staging_root).parts[:2] in (("Qatlib", "Foundations"), ("Qatlib", "Concepts"))
-    }
     with closing(sqlite3.connect(str(db_path))) as con, con:
         con.execute("BEGIN IMMEDIATE")
         meta = dict(con.execute("SELECT key, value FROM meta"))
         summary = json.loads(meta["summary"])
+        if "shadowed" not in meta:
+            raise ValueError("Re-export this older database to pin the source base and track reverted edits")
+        saved_base = summary["source_base"]
+        if base_ref and _source_base(staging_root, base_ref) != saved_base:
+            raise ValueError("Source base changed. Re-export against the new compiled snapshot.")
+        paths = discover_changed_lean_files(staging_root, base_ref=saved_base or None, include_removed=True)
+        paths = sorted(set(paths) | set(overlay_files or ()))
+        overlays = {m: p for p in paths if (m := _shared_module(p, staging_root))}
+        # Remember only the metadata rows displaced by an overlay. If a move,
+        # deletion or untracked addition is undone, even a clean diff is a change.
+        shadowed = json.loads(meta["shadowed"])
+        touched = shadowed.keys() | overlays.keys()
+        restored = {mod: shadowed.pop(mod) for mod in sorted(shadowed.keys() - overlays.keys())}
+        for mod in overlays.keys() - shadowed.keys():
+            cols = ("fqn", "module", "type", "kind", "line", "note")
+            original = con.execute(
+                "SELECT fqn, module, type, kind, line, note FROM cards WHERE module=? AND source='metadata'",
+                (mod,),
+            )
+            shadowed[mod] = [dict(zip(cols, row)) for row in original]
+        con.execute("UPDATE meta SET value=? WHERE key='shadowed'", (json.dumps(shadowed),))
+        # A leaf split changes its importers' costs even when their types stay fixed.
+        weights = build_import_graph(staging_root, shared_only=True) if touched else {}
         if "errata_by_fqn" in meta:
             anchors = json.loads(meta["errata_by_fqn"])
         else:
@@ -939,10 +1088,10 @@ def update_overlay(
         # One pass over the posting lists for the entire delta. This also
         # handles a move when the new file sorts before the old file.
         con.execute("CREATE TEMP TABLE touched (module TEXT PRIMARY KEY)")
-        con.executemany("INSERT INTO touched VALUES (?)", [(mod,) for mod in overlay_mods])
+        con.executemany("INSERT INTO touched VALUES (?)", [(mod,) for mod in touched])
         con.execute("""CREATE TEMP TABLE stale AS
             SELECT id FROM cards WHERE module IN touched AND source IN ('metadata', 'staging_overlay')""")
-        if overlay_mods:
+        if touched:
             con.execute("DELETE FROM postings WHERE card_id IN stale")
             con.execute("DELETE FROM cards WHERE id IN stale")
         # Notes can change independently of the Lean files. Refresh their small
@@ -959,7 +1108,7 @@ def update_overlay(
                 con.executemany("INSERT INTO note_postings VALUES (?,?,?,?)", scoped)
         previous = con.execute("""
             SELECT DISTINCT module, q, m, p FROM cards WHERE source IN ('metadata', 'staging_overlay')
-        """) if changed_files else ()
+        """) if touched else ()
         changed_costs = []
         for mod, q0, m0, p0 in previous:
             q, m, p = weights.get(mod, (0, 0, 0))
@@ -969,32 +1118,30 @@ def update_overlay(
             UPDATE cards SET q=?, m=?, p=?, is_thin=(? AND NOT is_bundle AND NOT paper_leak)
             WHERE module=? AND source IN ('metadata', 'staging_overlay')
         """, changed_costs)
-        added = 0
-        for lf in changed_files:
-            mod = ".".join(lf.relative_to(staging_root).with_suffix("").parts)
-            if mod not in overlay_mods or not lf.is_file():
-                continue
+        batches = [(mod, rows, "metadata") for mod, rows in restored.items()]
+        batches.extend((mod, parse_lean_file_decls(path, staging_root), "staging_overlay")
+                       for mod, path in overlays.items() if path.is_file())
+        for mod, rows, source in batches:
             q_cnt, m_cnt, p_cnt = weights.get(mod, (0, 0, 0))
-            for decl in parse_lean_file_decls(lf, staging_root):
+            for decl in rows:
                 fqn = decl["fqn"]
                 if con.execute("SELECT 1 FROM cards WHERE fqn = ?", (fqn,)).fetchone():
                     continue
-                sig, note = decl["type"], decl["note"]
+                sig, note = decl["type"] or "", decl.get("note") or ""
                 bundle = is_bundle_decl(fqn, sig)
                 paper_leak = fqn.startswith("Qatlib.Papers.")
                 thin = q_cnt <= 5 and p_cnt == 0 and not bundle and not paper_leak
                 cursor = con.execute(
                     "INSERT INTO cards VALUES (NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (fqn, fqn.rsplit(".", 1)[-1], mod, decl["kind"], decl["line"], sig, note,
+                    (fqn, fqn.rsplit(".", 1)[-1], mod, decl["kind"], decl.get("line") or 0, sig, note,
                      notes.get(fqn, ("", ""))[1], json.dumps(detect_preconditions(sig), ensure_ascii=False),
                      json.dumps(anchors.get(fqn, []), ensure_ascii=False), q_cnt, m_cnt, p_cnt,
                      json.dumps(detect_carriers(sig, mod), ensure_ascii=False),
-                     int(bundle), int(paper_leak), int(thin), "staging_overlay"),
+                     int(bundle), int(paper_leak), int(thin), source),
                 )
                 lexical, scoped = card_postings(cursor.lastrowid, fqn, mod, sig, note, notes, gated)
                 con.executemany("INSERT INTO postings VALUES (?,?,?)", lexical)
                 con.executemany("INSERT INTO note_postings VALUES (?,?,?,?)", scoped)
-                added += 1
         totals = con.execute("""
             SELECT COUNT(*), COUNT(DISTINCT CASE WHEN source='staging_overlay' THEN module END),
                    COUNT(*) FILTER (WHERE source='staging_overlay'),
@@ -1007,7 +1154,8 @@ def update_overlay(
         summary.update(staging_head=_git_head(staging_root), usage_notes_loaded=len(notes),
                        elapsed_sec=round(time.monotonic() - t0, 2))
         con.execute("UPDATE meta SET value = ? WHERE key = 'summary'", (json.dumps(summary),))
-    return {"overlay_files": len(overlay_mods), "overlay_decls": added,
+    return {"overlay_files": len(overlays), "overlay_decls": summary["overlay_decls"],
+            "restored_modules": len(restored),
             "reweighted_modules": len(changed_costs), "elapsed_sec": round(time.monotonic() - t0, 2)}
 
 
@@ -1203,6 +1351,7 @@ def query_index(
     include_bundles: bool = True,
     kinds: set[str] | None = None,
     expand: bool = True,
+    exact: bool = False,
     hygiene_mode: str = "gentle",
 ) -> list[dict]:
     """Query Call Card index.
@@ -1211,17 +1360,29 @@ def query_index(
     `expand=True`, additional slots up to `limit` merge distinct top candidates from the
     pure lexical view (dual-view Top-10 recall expansion).
     """
+    if limit < 1:
+        raise ValueError("Query limit must be positive")
+    q = q.strip()
+    if re.match(r"^#check\s", q):
+        q = q[6:].strip().removeprefix("@")
+        exact = True
     db_s = str(db_path)
-    con = sqlite3.connect(db_s, uri=db_s.startswith("file:"))
+    if not db_s.startswith("file:"):
+        db_s = Path(db_s).resolve().as_uri() + "?mode=ro"
+    con = sqlite3.connect(db_s, uri=True)
     try:
         n_cards = con.execute("SELECT COUNT(*) FROM cards").fetchone()[0]
-        raw_toks = tokenize(q)
+        # Do not substitute a nearby name for an exact Lean identifier. In
+        # particular an out-of-scope paper declaration must not verify a namesake.
+        raw_toks = set() if exact else tokenize(q)
         primary = _score_view(
             con, n_cards, q, raw_toks,
             use_notes=True, use_synonyms=True, hygiene_mode=hygiene_mode,
             max_q=max_q, carrier=carrier, include_bundles=include_bundles, kinds=kinds,
         )
-        if limit <= 5 or not expand:
+        if exact:
+            out = [row for row in primary if row["fqn"] == q][:limit]
+        elif limit <= 5 or not expand:
             out = primary[:limit]
         else:
             # Dual-view expansion: keep primary Top-5 intact, then fill remaining slots
@@ -1260,10 +1421,11 @@ def format_call_card(item: dict) -> str:
     badges = " ".join(f"[{b}]" for b in item["badges"]) if item["badges"] else "[STANDARD]"
     carriers = ", ".join(item["carriers"]) if item["carriers"] else "—"
     preconds = ", ".join(item.get("preconditions") or []) or "—"
+    location = f"  (L{item['line']})" if item["line"] else ""
     open_s = f"  open : {item['open_hint']}" if item.get("open_hint") else ""
     lines = [
         f"#{item['rank']} {item['fqn']} ({item['kind']})  score={item['score']}  {badges}",
-        f"    import   : {item['module']}  (L{item['line']}){open_s}  weights=(Q={w['Q']}, M={w['M']}, P={w['P']})",
+        f"    import   : {item['module']}{location}{open_s}  weights=(Q={w['Q']}, M={w['M']}, P={w['P']})",
         f"    carrier  : {carriers}",
         f"    preconds : {preconds}",
         f"    type     : {item['type']}",
@@ -1278,9 +1440,6 @@ def format_call_card(item: dict) -> str:
             f"{err['locator']} — {err['summary']}"
         )
     return "\n".join(lines)
-
-
-_LEAN_PATH = re.compile(r"[^\W\d][\w'?!]*(?:\.[^\W\d][\w'?!]*)*")
 
 
 def lean_check_source(hits: list[dict]) -> str:
@@ -1340,6 +1499,7 @@ def main(argv: list[str] | None = None) -> int:
     p_q.add_argument("--db", type=Path, required=True)
     p_q.add_argument("--limit", type=int, default=5)
     p_q.add_argument("--all", action="store_true", help="Expand to Top-10 dual-view results")
+    p_q.add_argument("--exact", action="store_true", help="Require an exact fully qualified Lean name")
     p_q.add_argument("--max-q", type=int, default=None)
     p_q.add_argument("--carrier", type=str, default=None)
     p_q.add_argument("--no-bundles", action="store_true")
@@ -1350,11 +1510,18 @@ def main(argv: list[str] | None = None) -> int:
     p_q.add_argument("text", type=str)
 
     args = parser.parse_args(argv)
+    if args.cmd in ("export", "update") and not (args.staging_root / "Qatlib").is_dir():
+        parser.error(f"Expected a checkout containing Qatlib/ under {args.staging_root}")
     if args.cmd == "export":
         doms = []
         for spec in args.domain_concepts:
-            root_s, sub_s = spec.split(":", 1)
-            doms.append((Path(root_s), Path(root_s) / sub_s))
+            root_s, sep, sub_s = spec.partition(":")
+            root = Path(root_s)
+            directory = root / sub_s
+            if (not sep or not root_s or not sub_s or not directory.is_dir()
+                    or not directory.resolve().is_relative_to(root.resolve())):
+                parser.error(f"Expected an existing repo_root:concepts_subdir pair, got {spec!r}")
+            doms.append((root, directory))
         summary = build_index(
             args.staging_root,
             args.metadata_root,
@@ -1373,7 +1540,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(summary, indent=2))
         return 0
 
+    if args.limit < 1:
+        parser.error("--limit must be positive")
     limit = max(args.limit, 10) if args.all else args.limit
+    text_query = args.text.strip()
+    exact = (args.exact or bool(re.match(r"^#check\s", text_query))
+             or bool("." in text_query and _LEAN_PATH.fullmatch(text_query)))
     hits = query_index(
         args.db,
         args.text,
@@ -1382,7 +1554,11 @@ def main(argv: list[str] | None = None) -> int:
         carrier=args.carrier,
         include_bundles=not args.no_bundles,
         hygiene_mode=args.hygiene,
+        exact=exact,
     )
+    if exact and not hits:
+        parser.error("No exact match in this index and filter selection. Core call cards cover "
+                     "Foundations and Concepts. Check the release pin and the object companion for definitions.")
     if args.lean_check:
         try:
             text = lean_check_source(hits)

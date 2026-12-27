@@ -14,18 +14,18 @@
 
 ## 2. 作为下游依赖使用
 
-在你的 Lean 4 项目（需确保 `lean-toolchain` 与本仓库一致，当前为 `leanprover/lean4:v4.35.0`）的 `lakefile.toml` 中添加：
+从[发行版](https://github.com/quantum-atlas-ai/qatlib/releases)选择快照，并将该版本的 [`lean-toolchain`](../lean-toolchain) 复制到你的项目。以下 `lakefile.toml` 示例使用 `leanprover/lean4:v4.35.0`。如需领域仓的证明，请先核对[各仓锁定的 Qatlib 版本](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=build)。
 
 ```toml
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "main" # 跟踪最新合入定理（推荐）；若需固定在工具链发布基线可填 "v4.35.0"
+rev = "v2026.12.16"
 ```
 
 首次添加依赖时，在下游项目运行 `lake update Qatlib`，提交 `lake-manifest.json`。主动升级依赖后，再按新版本准备构件。克隆 Qatlib 本仓时已包含锁文件。
 
-下游有多个同名缓存工具时，用 `lake exe Qatlib/get_cache` 选择 Qatlib，用 `lake exe mathlib/cache get` 选择 Mathlib。
+在下游项目里，用 `lake exe Qatlib/get_cache` 选择 Qatlib 的缓存工具。在 Qatlib 本仓根目录可简写为 `lake exe get_cache`。
 
 ### <a id="first-build"></a>按需要选择首次构建范围
 
@@ -34,12 +34,14 @@ rev = "main" # 跟踪最新合入定理（推荐）；若需固定在工具链�
 从具体定理所在模块开始。第一条命令解析 Lean 导入并报告数量。每个 Mathlib 入口还会引入自己的传递依赖。第二条命令准备目标依赖，交给 Lake 核验。
 
 ```bash
-lake exe get_cache --plan Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
-lake exe get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+lake exe Qatlib/get_cache --plan Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+lake exe Qatlib/get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 ```
 
 ```lean
 import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+
+#check Qatlib.Papers.GroverSearch96.MainResults.gain_formula
 ```
 
 多个完整模块名可以用空格分隔。Lake 首次运行可能先安装锁定的软件包、编译缓存客户端。按需模式只向 Mathlib 请求对应入口，仅在需要 Physlib 时载入其映射。参数过长时会取完整 Mathlib 缓存。Qatlib 映射按当前提交或相同源码树获取，Lake 按实际依赖哈希选择构件。缺件时 `--only` 返回失败，不会转入 Qatlib 源码编译。请检查网络和依赖版本后重试。缓存检查不提供证明审计结论。

@@ -1,9 +1,10 @@
 // Shared navigation for immutable, independently owned Metadata v4 snapshots.
 window.paperLibrary = async function (root, ui) {
-  const {node, link, route, t, dimensions, gradeBadge, gradeOptions, matchesGrade} = ui;
+  const {node, link, route, t, dimensions, gradeBadge, gradeOptions, matchesGrade,
+    fetchPinned=url=>fetch(url,{signal:AbortSignal.timeout(20000)})} = ui;
   const zh = document.documentElement.lang.startsWith('zh');
   const core = 'Qatlib';
-  const response = await fetch(root.dataset.paperSources);
+  const response = await fetchPinned(root.dataset.paperSources);
   if (!response.ok) throw Error('Paper navigation HTTP ' + response.status);
   const registry = await response.json();
   if (registry[core].code !== root.dataset.publicCommit ||
@@ -423,7 +424,14 @@ window.paperLibrary = async function (root, ui) {
       if (remaining) note += t('   ·   Loading…','   ·   正在读取…');
       status.textContent = note;
       list.replaceChildren(...matches.slice((page-1)*limit,page*limit).map(card));
-      if (!matches.length && !remaining) {
+      const excluded = q && !findings && !activeGroup && (!requested || requested===core)
+        && registry[core].excluded?.find(id=>id.toLowerCase()===q);
+      if (excluded) {
+        const notice = node('p',t('The core catalogue excludes this ID because the source edition is unavailable. ',
+          '主库因原文不可得，已从目录中排除此条目。'));
+        notice.append(link(excluded+t(' · View details and Lean source',' · 查看说明和 Lean 源码'),detail(core,excluded)));
+        list.prepend(notice);
+      } else if (!matches.length && !remaining) {
         list.append(node('p', requested && !registry[requested].count ? t('This library has no paper records yet.','此仓尚无论文记录。') :
           t('No matching records in the loaded indexes.','已加载的索引中没有匹配的记录。'),'mr-empty'));
       }
@@ -444,7 +452,7 @@ window.paperLibrary = async function (root, ui) {
     async function load(key) {
       const spec = registry[key];
       const read = async path => {
-        const r = await fetch(new URL(path,raw(key)),{signal:AbortSignal.timeout(20000)});
+        const r = await fetchPinned(new URL(path,raw(key)));
         if (!r.ok) throw Error('HTTP ' + r.status);
         const bytes = await r.arrayBuffer();
         const digest = await crypto.subtle.digest('SHA-256',bytes);

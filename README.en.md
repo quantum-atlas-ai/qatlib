@@ -11,7 +11,7 @@
 [![Lint](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/lint.yml/badge.svg)](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/lint.yml)
 [![Build](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/build.yml/badge.svg)](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/build.yml)
 [![Cache](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/publish-cache.yml/badge.svg)](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/publish-cache.yml)
-[![api_docs](https://img.shields.io/badge/doc-API_docs-blue)](https://quantum-atlas-ai.github.io/qatlib/en/)
+[![Qatlib](https://img.shields.io/badge/Qatlib-Portal-blue)](https://quantum-atlas-ai.github.io/qatlib/en/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
 
 [![Lean 4](https://img.shields.io/badge/Lean-v4.35.0-blue)](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
@@ -20,7 +20,7 @@
 
 [简体中文](./README.md) ｜ English
 
-[Theorem Dependency Star Fields (2D / 3D)](https://quantum-atlas-ai.github.io/qatlib/en/dependencies.html)
+[Module tree and theorem lookup](https://quantum-atlas-ai.github.io/qatlib/en/units.html) ｜ [Paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) ｜ [Library versions](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?tab=build)
 
 </div>
 
@@ -34,8 +34,8 @@ It formalizes mathematical foundations, reusable algorithmic primitives, and the
 
 ### Choosing a repository
 
-- **Qatlib** provides basic definitions and lemmas in Foundations, reusable models and algorithm interfaces in Concepts, and paper results in Papers. Papers follows the [Quantum Algorithm Zoo bibliography](https://quantumalgorithmzoo.org/#references). The catalogue includes 545 matches and marks 13 unresolved records separately. Results from any source can contribute reusable mathematics.
-- **Domain libraries** (`Qatlib<PaperDomain>`) maintain paper proofs, source findings and coverage records. Each builds independently with the same pinned Qatlib as its only direct dependency. Follow citations through Metadata and import shared mathematical interfaces from Qatlib.
+- **Qatlib** provides basic definitions and lemmas in Foundations, reusable models and algorithm interfaces in Concepts, and paper results in Papers. The paper library lists [matches to the Quantum Algorithm Zoo bibliography](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?repo=Qatlib&group=zoo) and [sources under review](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?repo=Qatlib&group=review) separately. See the [original bibliography](https://quantumalgorithmzoo.org/#references) for the scope of Papers. Results from any source can contribute reusable mathematics.
+- **Domain libraries** (`Qatlib<PaperDomain>`) maintain paper proofs, source findings and coverage records. Each pins its own version of Qatlib as its only direct dependency and builds and releases independently. Compare [Qatlib commits and Lean toolchains](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?tab=build) before combining libraries. Follow citations through Metadata and import shared mathematical interfaces from Qatlib.
 - **[Computational certificates](https://github.com/quantum-atlas-ai/qatlib-certificates)** provide optional finite computations, pinned external sources and manual verification jobs. Download the corresponding archive when needed.
 
 ### Moving from v2026.12.11
@@ -46,8 +46,8 @@ For a proof that moved, use the destination library's tagged Lake configuration 
 
 ### <a id="status-provenance"></a>Status, Scope & Provenance
 
-- **Kernel soundness guarantee**: Every merged `Qatlib` module passes Lean 4 kernel-environment auditing ([`lake exe audit`](./scripts/audit.lean)), ensuring its transitive axiom closure lies strictly within Lean's three standard axioms `{propext, Classical.choice, Quot.sound}` (`0 sorryAx`, no `native_decide`, no custom axioms), complemented by static source-fidelity checks ([`scripts/lint.lean`](./scripts/lint.lean)).
-- **Paper formalization scope**: Directories under `Qatlib/Papers/` span varying formalization depths—ranging from full end-to-end main theorems and query/gate complexity bounds to targeted lemmas, conditional reductions, parameter analyses, or premise corrections and counterexamples (documented in each module's `/-! ... -/` header). To report a discrepancy between a formalized statement and its source paper, please open a [**Statement Fidelity Report**](./.github/ISSUE_TEMPLATE/statement_fidelity.md).
+- **Kernel checks** use [`lake exe audit`](./scripts/audit.lean) to verify that the transitive axiom closure of each `Qatlib` module stays within Lean's three standard axioms `{propext, Classical.choice, Quot.sound}`. [`scripts/lint.lean`](./scripts/lint.lean) adds static checks.
+- **Paper coverage** varies from proofs of main theorems and resource bounds to individual lemmas, conditional reductions, parameter analyses, premise corrections and counterexamples. Check each module's `/-! ... -/` header and the [paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?repo=Qatlib) for details. Lean checks the proof of the formal statement. Agreement with the source requires separate review. Please report discrepancies in a [**Statement Fidelity Report**](https://github.com/quantum-atlas-ai/qatlib/issues/new?template=statement_fidelity.md).
 - **AI-assisted provenance**: Formalizations and refactorings in Qatlib are developed with substantial AI-agent assistance, verified by the Lean 4 kernel, automated static/semantic linters, and targeted human mathematical review.
 - **Third-party acknowledgments**: Selected complex-analysis and polynomial-approximation components under `Qatlib/Foundations/Operator/Functions/CbmdAnalysis/` are adapted from [TauCeti](https://github.com/TauCetiProject/TauCeti) and [CausalSmith / Causalean](https://github.com/Jiyuan-Tan/CausalSmith) under Apache-2.0; full provenance and upstream commit SHAs are recorded in [`NOTICE`](./NOTICE).
 
@@ -61,13 +61,13 @@ Pin a snapshot or its full commit and use its `lean-toolchain` file for reproduc
 
 ### <a id="as-dependency"></a>Using `Qatlib` as a Dependency
 
-Ensure your project's `lean-toolchain` matches this repository (`leanprover/lean4:v4.35.0`), and add `Qatlib` to your `lakefile.toml`:
+Choose a [release](https://github.com/quantum-atlas-ai/qatlib/releases) and copy its `lean-toolchain` into your project. This example for `lakefile.toml` uses `leanprover/lean4:v4.35.0`.
 
 ```toml
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "v2026.12.12"
+rev = "v2026.12.16"
 ```
 
 Browse [modules](https://quantum-atlas-ai.github.io/qatlib/en/units.html) by layer and mathematical topic. The [paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) links each domain repository to its proof coverage and source findings. Each domain library depends directly on Qatlib alone and publishes its own version tags.
@@ -75,13 +75,15 @@ Browse [modules](https://quantum-atlas-ai.github.io/qatlib/en/units.html) by lay
 When first adding the dependency, run `lake update Qatlib` in the downstream project. Commit the resulting lock file. For a single result, ask Lake to prepare just its dependencies. This command stops on a missing Qatlib artifact.
 
 ```bash
-lake exe get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+lake exe Qatlib/get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 ```
 
 Use the same module in your Lean file.
 
 ```lean
 import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+
+#check Qatlib.Papers.GroverSearch96.MainResults.gain_formula
 ```
 
 ### <a id="local-development"></a>Local Development & Building

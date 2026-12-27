@@ -45,7 +45,7 @@ class Tags(unittest.TestCase):
         self.assertEqual(refresh.dependency_pair(base, versions, pair), pair)
         with self.assertRaises(ValueError):
             refresh.dependency_pair(base, versions, dict(pair, metadata_commit="c"*40))
-        with patch.object(refresh, "urlopen") as get:
+        with patch("build_live_portal.urlopen") as get:
             get.return_value.__enter__.return_value.read.return_value = b"lean-previous"
             lock = refresh.dependency_pair(base, versions, dict(pair, public_commit="d"*40))
             self.assertEqual(lock["lean_toolchain"], "lean-previous")

@@ -24,13 +24,11 @@ Fixed source: arXiv:1202.5822v1, Definition 1, p.5, Eqs. (15)-(17):
 with `ell_q = q` for `q <= k`, `ell_{k+1} = e^{gamma(k+1)}`, and the explicit
 coefficients `C_q` of Eq. (17).
 
-This module records the definition in the frozen coefficient system
-(`mNode`/`mCoeff`, which encode Eqs. (16)/(17) verbatim) and proves the two defining
-properties used everywhere downstream: normalization `sum_q C_q = 1` and the moment
-annihilations `sum_q C_q / ell_q^{2m} = 0` (`m = 1, ..., k`) of Eq. (19), plus the
-closed form of the coefficients.  Reuses frozen
-`MultiproductMoment.multiproductMoment` and
-`MultiproductCoeffClosedForm.multiproductCoeffClosedForm`.
+The nodes and coefficients in Eqs. (16) and (17) give normalization and vanishing
+inverse moments of orders 2, 4, …, 2k. These are precisely the rows of Eq. (19) for
+`χ = 1`. For higher orders the exponents shift. The module
+`Qatlib.Papers.HamLCUSim12.TaylorBounds.ShiftedMoments` identifies the first
+nonzero row and proves that a normalized rescaling solves the shifted system for every χ ≥ 1.
 -/
 
 set_option autoImplicit false
@@ -58,9 +56,9 @@ theorem definition1_nodes (k : ℕ) (N : ℝ) :
     simp [mNode, hq]
   · simp [mNode]
 
-/-- Fixed arXiv:1202.5822v1, Definition 1 Eqs. (15)-(17) and Eq. (19): for distinct
-nodes `N > 0`, `N notin {1,...,k}`, the coefficients satisfy `sum_q C_q = 1` and
-`sum_q C_q / ell_q^{2m} = 0` for `m = 1, ..., k`. -/
+/-- For positive, distinct nodes the coefficients in Eq. (17) of arXiv:1202.5822v1
+satisfy Eq. (19) at `χ = 1`. Their sum is one and their inverse moments of orders
+`2m` vanish for `m = 1, ..., k`. -/
 theorem definition1_moments (k : ℕ) (N : ℝ) (hN : 0 < N) (hd : NodesDistinct k N) :
     (∑ q : Fin (k + 1), mCoeff k N q = 1) ∧
       (∀ m : ℕ, 1 ≤ m → m ≤ k →
