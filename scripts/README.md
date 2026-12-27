@@ -29,17 +29,43 @@
 
 旧 build_site.py 的完整静态生成入口、build_docs.sh、docs_cache.py 与依赖图导出工具仅保留为可选独立工具，不进入正式 Pages、Build 或 Lint 门禁。生产门户不上传或读取 DocGen HTML 快照。
 
-## 查看调用卡中的完整 Lean 类型
+## 查找声明并核对完整的 Lean 类型
 
-在已备好依赖的仓库根目录运行。变量 `cards` 指向与当前版本匹配的本地调用卡数据库，`tmp` 为临时目录。选用一个新文件名。
+在主库的数学发版标签下运行。变量 `metadata` 指向同号标签的
+[Metadata 仓库](https://github.com/quantum-atlas-ai/qatlib-metadata)根目录，`tmp` 指向临时目录。
+检索脚本只用 Python 标准库。
 
 ~~~bash
-python3 -B scripts/staging_call_card.py query --db "$cards" --limit 3 \
-  --lean-check "$tmp/Check.lean" "expected cost of copies at stopping time"
-qatlib-env run --no-prepare -- lake --no-build lean "$tmp/Check.lean"
+cards="$tmp/cards.sqlite"
+python3 -B scripts/staging_call_card.py export --staging-root . \
+  --metadata-root "$metadata" --expected-commit "$(git rev-parse HEAD)" \
+  --strict-pin --out "$cards"
 ~~~
 
-标为 `OVERLAY-SOURCE-PREVIEW` 的条目从源码抽取，签名可能省去段落变量。第一条命令按返回的候选生成一个 Lean 文件，保留原查询输出。第二条命令读取当前构建中的完整类型，核对每个声明的归属模块与传递公理。每条核验完成的记录输出 `RESOLVED`，还要确认进程成功退出。检查只覆盖选中的名字，仍需核实具体问题所需的前提与结论。
+先看导出摘要中的 `index_code` 和 `index_kind`。配对一致的对象索引（`objects`）包含定义和源码行号。
+附加索引缺失或对应旧版时，`theorems` 从本次配对的 v4 数据读取 Foundations 和 Concepts 的定理，
+核对分片摘要，按编译记录返回实际模块和完整类型。缺少行号时留空。跳过的对象索引版本会列在
+`ignored_object_index_code` 中。
+
+使用 Metadata 工作树时，`--strict-pin` 要求 `metadata/` 内受 Git 跟踪的文件没有改动。
+直接使用解压包时，需另行核实来源。只核对清单版本和分片摘要，识别不了从其他版本整组复制的索引。
+
+本地改动后运行 `update`，它从导出时的源码提交开始比较，能跟踪移动、已提交的改动和撤销。
+等价源码在本地使用另一提交号时，可在导出时用 `--base-ref` 指定。摘要中 `source_match` 为
+`explicit-mapping` 表示当前仓没有对应的公开提交，等价性需调用者另行核实。更换基线或升级旧索引时重新导出。
+命令行对完整的点分名称、`#check 名称` 和 `--exact` 查询只返回完全匹配的声明。论文层声明请到论文库检索。
+验证 Lean 需要预先编好依赖，并为调用文件选用新文件名。
+
+~~~bash
+python3 -B scripts/staging_call_card.py update --staging-root . --db "$cards"
+python3 -B scripts/staging_call_card.py query --db "$cards" --limit 3 \
+  --lean-check "$tmp/Check.lean" "expected cost of copies at stopping time"
+lake --no-build lean "$tmp/Check.lean"
+~~~
+
+标为 `OVERLAY-SOURCE-PREVIEW` 的条目从源码抽取，签名可能省去段落变量。查询会为返回的名字生成一个 Lean 文件。
+最后一条命令读取完整类型，核对每个声明的归属模块和传递公理。确认进程成功退出且每个结果都有一行
+`RESOLVED`，再对照所需的前提和结论。也可试搜「霍夫丁样本量」或「估计期望 副本数 查询次数 门数预算」。
 
 ## 论文库与勘误
 

@@ -10,7 +10,7 @@ import tempfile
 import time
 from urllib.request import urlopen
 
-from build_live_portal import (SOURCE_INDEX, refresh_source, incoming_transfers,
+from build_live_portal import (SOURCE_INDEX, refresh_source, incoming_transfers, read_pinned_bytes,
                                resolve_transfers, transfer_receipt, transfer_table)
 
 HOST = "https://github.com/quantum-atlas-ai/"
@@ -95,8 +95,7 @@ def dependency_pair(baseline, versions, pair):
             raise ValueError("Conflicting companion Metadata for the same release")
         return pair
     url = f"https://raw.githubusercontent.com/quantum-atlas-ai/qatlib/{public}/lean-toolchain"
-    with urlopen(url, timeout=30) as response:
-        toolchain = response.read(256).decode().strip()
+    toolchain = read_pinned_bytes(url, 256).decode().strip()
     return {"public_commit": public, "metadata_commit": ref["commit"],
             "package": {"version": version[1:]}, "lean_toolchain": toolchain}
 
@@ -145,7 +144,8 @@ def update(registry, pair, *, scheduled=False):
         old = base[name]
         incoming = incoming_transfers(name, transfers)
         verified = not incoming or old.get("transfer_receipt") == transfer_receipt(old, incoming)
-        if rev == old["revision"] and (core or (old.get("tag") == tag and old["count"] > 0 and verified)):
+        complete = "navigation" in old if core else old.get("tag") == tag and old["count"] > 0 and verified
+        if rev == old["revision"] and complete:
             return old
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)

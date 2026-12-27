@@ -1,3 +1,5 @@
+/* Claims and their findings may be tens of thousands of pixels apart. */
+html:has([data-live-reader]) { scroll-behavior: auto; }
 .metadata-reader { --mr-line:#d9e2df; --mr-muted:#5d7072; --mr-teal:#08796b; --mr-teal-bg:#e8f5ef; --mr-blue:#285e8a; --mr-blue-bg:#eaf2fa; --mr-amber:#936216; --mr-amber-bg:#fff3d9; --mr-red:#925045; --mr-red-bg:#f9ebe5; max-width: 1180px; margin: 0 auto; }
 .metadata-reader [hidden] { display:none !important; }
 .metadata-reader a { color:var(--mr-teal); }
@@ -16,6 +18,18 @@
 .metadata-reader .mr-grade { font:700 1.45rem ui-monospace,monospace; color:var(--mr-blue); }
 .metadata-reader .mr-item { margin:.7rem 0; }
 .metadata-reader .mr-item p:last-child { margin-bottom:0; }
+.metadata-reader .mr-formula {
+  display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden;
+  vertical-align:middle; line-height:normal; padding-block:.15em;
+}
+.metadata-reader .mr-formula.mr-display { display:block; margin:.6rem 0; }
+.metadata-reader .mr-formula math { font-family:math,"Noto Sans Math",serif; }
+.metadata-reader .mr-display math { width:max-content; margin-inline:auto; }
+.metadata-reader .mr-formula:focus-visible { outline:2px solid var(--mr-blue); }
+.metadata-reader .mr-result-text { white-space:pre-line; overflow-wrap:anywhere; }
+.metadata-reader .mr-binding-note { margin:.2rem 0 .6rem; font-size:.93rem; overflow-wrap:anywhere; }
+.metadata-reader .mr-transcription { border-inline-start:3px solid var(--mr-amber); padding-inline-start:.75rem; }
+.metadata-reader .mr-finding-link { text-decoration:underline; text-underline-offset:.15em; }
 .metadata-reader .mr-statement { white-space:pre-wrap; overflow-wrap:anywhere; background:#122b40; color:#e7f2f6; padding:1rem; border-radius:.55rem; overflow:auto; }
 .metadata-reader .mr-statement[hidden] { display:none; }
 .metadata-reader button { min-height:2.2rem; border:1px solid var(--mr-line); border-radius:.4rem; background:var(--bg); color:var(--fg); padding:.35rem .7rem; cursor:pointer; }

@@ -13,23 +13,21 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Theorem 13 (Appendix A) — optimality of the linear-combination failure
+# Theorem 13 under the success hypothesis in Equation (A7)
 
-Fixed source: arXiv:1202.5822v1, Theorem 13, Appendix A, pp.15-17.
-Any protocol implementing `V = Σ_q C_q U_q` with a circuit of the form of Figure 3
-must fail with probability at least `4κ/(κ+1)²`.
+[ChildsWiebe2012], arXiv:1202.5822v1, Appendix A, pp. 15–17, claims that every
+Figure 3 implementation of a signed linear combination fails with probability
+at least `4κ/(κ+1)²`, where `κ = Σ⁺/Σ⁻` is the ratio of coefficient masses.
 
-The paper's derivation (Eqs. (A2)-(A8)) bounds the success probability of any such
-protocol by
-`1 − P_− = Σ_j |K C_j U_j ψ|² ≤ ((Σ⁺ − Σ⁻)/(Σ⁺ + Σ⁻))² = ((κ−1)/(κ+1))²`
-with `Σ±` the positive/negative coefficient masses and `κ = Σ⁺/Σ⁻` (Eq. (A8)).
-The algebraic content of Eqs. (A7)-(A8) is proved here in full:
-`theorem13_success_mass_identity` (the second equality) and
-`theorem13_failure_lower_bound` (the implication `P_− ≥ 4κ/(κ+1)²`).
-The circuit-level bound (A6) itself — that every Figure-3 protocol's success amplitude
-is at most `(Σ⁺−Σ⁻)/(Σ⁺+Σ⁻)` — rests on the Cauchy-Schwarz step (A6) and the
-orthogonality argument (A9), which require a formal circuit model; it enters the
-present statement as the explicit hypothesis `hp` on the success probability.
+Equation (A6) bounds the common multiplier `K` in (A3) by `1 / ∑ j, |C j|`.
+For input `ψ`, the selected outcome has probability `|K|² ‖∑ j, C j • (U j ψ)‖²`.
+Equation (A7) replaces the squared output norm by the square of the signed sum
+of the coefficients as an upper bound. This step can fail even with two
+linearly independent unitaries, as shown in the companion module `TwoBranches`.
+
+Here `theorem13_success_mass_identity` rewrites the ratio in (A7) in terms of
+`κ`. Both failure bounds take the success inequality as an explicit hypothesis
+`hp` and prove the remaining algebraic implication in (A8).
 -/
 
 set_option autoImplicit false
@@ -37,7 +35,7 @@ noncomputable section
 
 namespace Qatlib.Papers.HamLCUSim12.FullSimulation.Theorem13Optimality
 
-/-- Fixed arXiv:1202.5822v1, Eq. (A7)-(A8): the squared success bound
+/-- The proposed squared success bound in Eqs. (A7)–(A8) of [ChildsWiebe2012]
 `((Σ⁺−Σ⁻)/(Σ⁺+Σ⁻))²` of Appendix A equals `((κ−1)/(κ+1))²` with `κ = Σ⁺/Σ⁻`. -/
 theorem theorem13_success_mass_identity (Sp Sm : ℝ) (hSm : 0 < Sm) :
     ((Sp - Sm) / (Sp + Sm)) ^ 2
@@ -49,7 +47,7 @@ theorem theorem13_success_mass_identity (Sp Sm : ℝ) (hSm : 0 < Sm) :
     rw [add_mul, div_mul_cancel₀ Sp hSmne, one_mul]
   rw [hsub, hadd, mul_div_mul_right _ _ hSmne]
 
-/-- Fixed arXiv:1202.5822v1, Eq. (A8): for `κ > 0`, the failure probability
+/-- For `κ > 0`, the failure probability in (A8) of [ChildsWiebe2012]
 `P_− = 1 − pSuccess` is at least `4κ/(κ+1)²` whenever the success probability is at
 most `((κ−1)/(κ+1))²`. -/
 theorem theorem13_optimal_failure (κ pSuccess : ℝ) (hκ : 0 < κ)
@@ -61,9 +59,9 @@ theorem theorem13_optimal_failure (κ pSuccess : ℝ) (hκ : 0 < κ)
     ring
   linarith
 
-/-- Fixed arXiv:1202.5822v1, Theorem 13 / Eq. (A8): a protocol of Figure 3 whose
-success probability is at most `((Σ⁺−Σ⁻)/(Σ⁺+Σ⁻))²` (the Appendix-A Cauchy-Schwarz
-bound (A6)) fails with probability at least `4κ/(κ+1)²`, `κ = Σ⁺/Σ⁻`. -/
+/-- A protocol of Figure 3 in [ChildsWiebe2012] whose
+success probability is at most `((Σ⁺−Σ⁻)/(Σ⁺+Σ⁻))²` (the additional inequality
+in (A7)) fails with probability at least `4κ/(κ+1)²`, `κ = Σ⁺/Σ⁻`. -/
 theorem theorem13_failure_lower_bound (Sp Sm pSuccess : ℝ) (hSm : 0 < Sm) (hSp : 0 < Sp)
     (hp : pSuccess ≤ ((Sp - Sm) / (Sp + Sm)) ^ 2) :
     4 * (Sp / Sm) / (Sp / Sm + 1) ^ 2 ≤ 1 - pSuccess := by

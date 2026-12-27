@@ -19,10 +19,13 @@ Fixed source: Childs and Wiebe, arXiv:1202.5822v1, Lemma 4, Eq. (18):
 for a multiproduct `M_{k,χ}(λ) = Σ_q C_q S_χ(λ/ℓ_q)^{ℓ_q}` built according to
 Definition 1, `‖M_{k,χ}(λ) − U(λ)‖ ∈ O(λ^{2(k+χ)+1})` as `λ → 0`.
 
-The source proof reduces the claim to the moment system (the matrix equation
-with rows `ℓ_q^{-2χ-2j}`, `j < k`, already formalized from the frozen
-`multiproductMoment` identity in `Qatlib.Papers.HamLCUSim12.TaylorBounds.MomentBridge`): if each node
-word `W_q(λ) = S_χ(λ/ℓ_q)^{ℓ_q}` differs from the evolution by the
+The cancellation argument assumes the moment system with rows `ℓ_q^{-2χ-2j}`,
+`j < k`. The weights in Eq. (17) supply those rows at `χ = 1`. For `k ≥ 1` and
+`χ ≥ 2` the last required moment is nonzero, as proved in
+`Qatlib.Papers.HamLCUSim12.TaylorBounds.ShiftedMoments`.
+
+For weights satisfying the moment system, if each node word
+`W_q(λ) = S_χ(λ/ℓ_q)^{ℓ_q}` differs from the evolution by the
 node-uniform defect polynomial with terms
 `λ^{2χ+1+2j} / ℓ_q^{2χ+2j} • D_j`, then all error terms up to order `2(k+χ)-1` cancel in
 `Σ_q C_q W_q(λ) − U(λ)`, leaving order `2(k+χ)+1`.

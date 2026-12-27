@@ -37,9 +37,11 @@ final bound: the coefficient mass `Σ_q |C_q| ≤ 2(k+1)` gives the intermediate
 `2(k+1)(61/60)(4/3)^{4k+1}`, which the geometric decay `(2/3)^{4k+1}`
 dominates back to the printed `(2 m (5/3)^{k-1} h λ)^{4k+1}`.
 
-This is a conditional coefficient-combination estimate. The Taylor defect
-`hdef` is assumed, rather than derived from a Suzuki product or from the
-source small-time regime.
+The estimate below assumes both the moment rows `hmom` and the Taylor defect
+`hdef`. For positive, distinct nodes and `k ≥ 2`, the coefficients in Eq. (17)
+fail the moment hypothesis at `χ = k`. See
+`Qatlib.Papers.HamLCUSim12.TaylorBounds.ShiftedMoments` for the obstructing row
+and a worked example with the coefficient bound.
 -/
 
 set_option autoImplicit false

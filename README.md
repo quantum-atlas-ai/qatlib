@@ -11,7 +11,7 @@
 [![Lint](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/lint.yml/badge.svg)](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/lint.yml)
 [![Build](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/build.yml/badge.svg)](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/build.yml)
 [![Cache](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/publish-cache.yml/badge.svg)](https://github.com/quantum-atlas-ai/qatlib/actions/workflows/publish-cache.yml)
-[![api_docs](https://img.shields.io/badge/doc-API_docs-blue)](https://quantum-atlas-ai.github.io/qatlib/)
+[![Qatlib](https://img.shields.io/badge/Qatlib-Portal-blue)](https://quantum-atlas-ai.github.io/qatlib/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
 
 [![Lean 4](https://img.shields.io/badge/Lean-v4.35.0-blue)](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
@@ -20,7 +20,7 @@
 
 简体中文 ｜ [English](./README.en.md)
 
-[定理依赖星图（2D / 3D）](https://quantum-atlas-ai.github.io/qatlib/dependencies.html)
+[模块树与定理检索](https://quantum-atlas-ai.github.io/qatlib/units.html) ｜ [论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html) ｜ [各仓版本](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=build)
 
 </div>
 
@@ -34,8 +34,8 @@
 
 ### 选择合适的仓库
 
-- **Qatlib** 提供 Foundations 通用定义与引理、Concepts 可复用模型与算法接口，以及 Papers 中的论文结果。Papers 以 [Quantum Algorithm Zoo 的参考文献](https://quantumalgorithmzoo.org/#references)为收录范围。目录已核实 545 条，另有 13 条身份待核，单独标记。任何来源的论文都可以贡献通用数学接口。
-- **领域论文仓**（`Qatlib<PaperDomain>`）维护各领域的论文证明、原文勘误和覆盖记录。各仓只直接依赖统一版本的 Qatlib，独立构建。文献互引通过 Metadata 查询，跨领域共享的数学接口由主库提供。
+- **Qatlib** 提供 Foundations 通用定义与引理、Concepts 可复用模型与算法接口，以及 Papers 中的论文结果。Papers 以 [Quantum Algorithm Zoo 的参考文献](https://quantumalgorithmzoo.org/#references)为收录范围。论文库分别列出[已核实条目](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=Qatlib&group=zoo)和[来源待核条目](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=Qatlib&group=review)。任何来源的论文都可以贡献通用数学接口。
+- **领域论文仓**（`Qatlib<PaperDomain>`）维护各领域的论文证明、原文勘误和覆盖记录。每个仓库仅直接依赖 Qatlib，独立锁定主库版本、构建和发布。组合多个仓库前，请在[各仓版本](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=build)核对 Qatlib 提交和 Lean 工具链。文献互引通过 Metadata 查询，跨领域共享的数学接口由主库提供。
 - **[计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)** 提供可选的有限计算、外部固定版本引用和手动验证任务。需要时再领取对应归档。
 
 ### 从 v2026.12.11 迁移
@@ -47,7 +47,7 @@
 ### <a id="status-provenance"></a>项目现状、覆盖边界与来源说明（Status & Provenance）
 
 - **内核健全性保证**：本仓所有合入 `Qatlib` 模块均通过 Lean 4 内核级环境审计（[`lake exe audit`](./scripts/audit.lean)），确保传递公理闭包严格落于三条标准公理 `{propext, Classical.choice, Quot.sound}` 之内（零 `sorryAx`、零 `native_decide`、零自定义公理），并配合静态语义与卫生门禁（[`scripts/lint.lean`](./scripts/lint.lean)）。
-- **文献形式化粒度说明**：`Qatlib/Papers/` 各文献子目录反映不同的形式化深度——部分目录已完成核心定理与资源上下界的端到端证明，部分目录侧重于局部关键引理、条件归约定理、参数算术或原文漏前提修正与反例（详见各模块顶部 `/-! ... -/` 范围说明及研发主仓的结构化 Claim 元数据）。如发现陈述与原文献存在偏差，欢迎使用 [**Statement Fidelity Report**](./.github/ISSUE_TEMPLATE/statement_fidelity.md) 提交反馈。
+- **文献形式化范围**可在模块顶部的 `/-! ... -/` 和[论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=Qatlib)逐项核对。有的证明覆盖核心定理与资源上下界，有的仅覆盖关键引理、条件归约或参数算术，还有的给出原文前提修正与反例。Lean 内核检查形式陈述的证明，与原文的一致性需要另行核对。如发现偏差，请提交 [**Statement Fidelity Report**](https://github.com/quantum-atlas-ai/qatlib/issues/new?template=statement_fidelity.md)。
 - **AI 辅助构建披露**：本库大规模采用 AI 智能体辅助形式化撰写与重构，由 Lean 4 内核类型检查器、自动化静态/语义门禁与人工抽检共同把关（参见 [`Physlib`](https://github.com/leanprover-community/physlib) 与 [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) 的社区披露实践）。
 - **第三方开源致谢**：部分复分析与逼近论基础组件改编自 [TauCeti](https://github.com/TauCetiProject/TauCeti) 与 [CausalSmith / Causalean](https://github.com/Jiyuan-Tan/CausalSmith)（均为 Apache-2.0），完整归属与上游版本记录见根目录 [`NOTICE`](./NOTICE)。
 
@@ -61,13 +61,13 @@
 
 ### <a id="as-dependency"></a>作为下游依赖引入
 
-请确保下游项目的 `lean-toolchain` 与本仓库一致（当前为 `leanprover/lean4:v4.35.0`），并在 `lakefile.toml` 中添加：
+从[发行版](https://github.com/quantum-atlas-ai/qatlib/releases)中选择一个快照，让下游项目使用该版的 `lean-toolchain`。以下是使用 `leanprover/lean4:v4.35.0` 的 `lakefile.toml` 示例。
 
 ```toml
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "v2026.12.12"
+rev = "v2026.12.16"
 ```
 
 通过[模块目录](https://quantum-atlas-ai.github.io/qatlib/units.html)按基础层、概念层和数学主题定位定理。在[论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html)查阅独立领域仓、证明边界及原文勘误。每个领域仓只直接依赖 Qatlib，按自身标签独立发布。
@@ -75,13 +75,15 @@ rev = "v2026.12.12"
 首次添加依赖时，在下游项目运行 `lake update Qatlib`，保存生成的锁文件。使用单个结果时，先按模块取回所需构件。Qatlib 构件缺失时命令会停止。
 
 ```bash
-lake exe get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+lake exe Qatlib/get_cache --only Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
 ```
 
 在 Lean 文件中导入同一模块。
 
 ```lean
 import Qatlib.Papers.GroverSearch96.MainResults.GainConvergence
+
+#check Qatlib.Papers.GroverSearch96.MainResults.gain_formula
 ```
 
 ### <a id="local-development"></a>本地开发与构建

@@ -288,7 +288,11 @@ def parse_references_bib(bib_path: Path) -> tuple[list[dict[str, Any]], list[dic
     """Parse docs/references.bib into (sections, entries)."""
     if not bib_path.is_file():
         return [], []
-    lines = bib_path.read_text(encoding="utf-8").splitlines()
+    return parse_references_text(bib_path.read_text(encoding="utf-8"))
+
+
+def parse_references_text(text: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    lines = text.splitlines()
     sections: list[dict[str, Any]] = []
     entries: list[dict[str, Any]] = []
 
@@ -2279,6 +2283,8 @@ a:hover { color: var(--brand-hover); }
   gap: 20px;
 }
 .area-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -2405,6 +2411,7 @@ a:hover { color: var(--brand-hover); }
 
 /* Prose Typography */
 .prose {
+  overflow-wrap: anywhere;
   line-height: var(--prose-leading);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -3532,7 +3539,7 @@ def build_home_body(
     toolchain_tag: str,
     wordmark_hero: str,
     tree_stats: dict[str, Any],
-    bib_count: int,
+    bib_count: int | None,
     areas: list[dict[str, Any]],
     bibtex_str: str,
     kpi_html: str | None = None,
@@ -3579,7 +3586,8 @@ def build_home_body(
     button, resource = (module_cta, source_cta) if branches else (source_cta, module_cta)
     button = button.replace("<a ", '<a class="btn btn-secondary" ')
     cap1 = t["cap1"].format(toolchain=toolchain_tag)
-    metrics = list(zip((total_mods, p_dirs, f"{bib_count:,}", "0", toolchain_tag), t["metrics"], strict=True))
+    references = f"{bib_count:,}" if bib_count is not None else None
+    metrics = list(zip((total_mods, p_dirs, references, "0", toolchain_tag), t["metrics"], strict=True))
     if theorem_count is not None:
         metrics.insert(1, (f"{theorem_count:,}", "公开定理（含引理）" if lang == "zh" else "Public theorems &amp; lemmas"))
     layer_cards = []
@@ -3595,7 +3603,7 @@ def build_home_body(
     metrics_html = "\n".join(
         f'<div class="metric-item"><span class="metric-val">{val}</span>'
         f'<span class="metric-label">{lbl}</span></div>'
-        for val, lbl in metrics
+        for val, lbl in metrics if val is not None
     )
 
     layers_html = "\n".join(

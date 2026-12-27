@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import gzip
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -14,6 +15,95 @@ import unittest
 from unittest import mock
 
 import staging_call_card as scc
+
+
+class TestSourcePreviewScopes(unittest.TestCase):
+    def parse(self, source: str) -> list[dict]:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "Qatlib" / "Concepts" / "Example.lean"
+            path.parent.mkdir(parents=True)
+            path.write_text(source, encoding="utf-8")
+            return scc.parse_lean_file_decls(path, root)
+
+    def test_sections_and_namespaces_have_distinct_scopes(self):
+        rows = self.parse("""module
+@[expose] public section
+namespace Qatlib.Concepts.Model -- A dotted header opens three scopes.
+section
+noncomputable section
+section Named.Part
+namespace Inner
+  theorem within : True := trivial
+end Inner
+end Named.Part
+end
+end -- The namespace is still open.
+section Model
+theorem sameLabel : True := trivial
+end Model
+theorem pairGraph_nonLazyKernel_isTransition : True := trivial
+end Model
+theorem sibling : True := trivial
+end Qatlib.Concepts
+end
+""")
+        self.assertEqual([row["fqn"] for row in rows], [
+            "Qatlib.Concepts.Model.Inner.within",
+            "Qatlib.Concepts.Model.sameLabel",
+            "Qatlib.Concepts.Model.pairGraph_nonLazyKernel_isTransition",
+            "Qatlib.Concepts.sibling",
+        ])
+
+    def test_unicode_and_root_names_are_never_truncated(self):
+        rows = self.parse("""namespace Δ
+theorem eigenvalues₀_affine : True := trivial
+theorem eigenvalues₀_affine_apply : True := trivial
+lemma exists_find?_of_mem_true : True := trivial
+theorem _root_.Joined.eq_of_totallyDisconnectedSpace : True := trivial
+theorem Parent.«quoted-name» : True := trivial
+namespace «not.a.plain.name»
+theorem notInDelta : True := trivial
+end «not.a.plain.name»
+def identity'.{u} {α : Type u} (x : α) := x
+end Δ
+""")
+        self.assertEqual([row["fqn"] for row in rows], [
+            "Δ.eigenvalues₀_affine", "Δ.eigenvalues₀_affine_apply", "Δ.exists_find?_of_mem_true",
+            "Joined.eq_of_totallyDisconnectedSpace", "Δ.identity'",
+        ])
+        self.assertEqual(rows[2]["kind"], "theorem")
+        self.assertEqual(rows[3]["line"], 5)
+
+    def test_private_and_commented_examples_are_not_callable(self):
+        rows = self.parse("""module
+namespace Example
+/-! A worked example.
+/- nested comment -/
+namespace Unrelated
+theorem pretend : True := trivial
+-/
+/-- Internal. -/
+@[simp] private theorem e_coeff_zero : True := trivial
+private noncomputable def hidden : Nat := 0
+@[simp] private -- Visibility applies to the declaration on the next line.
+theorem anotherHidden : True := trivial
+/-- The public result. -/
+@[simp] public theorem exposed : True := trivial
+end Example
+""")
+        self.assertEqual([(row["fqn"], row["note"]) for row in rows],
+                         [("Example.exposed", "The public result.")])
+
+    def test_equation_definition_does_not_consume_end_command(self):
+        rows = self.parse("""namespace Cost.Instruction
+def run : Nat → Nat
+  | n => n
+end Instruction
+theorem run_append : True := trivial
+end Cost
+""")
+        self.assertEqual([row["fqn"] for row in rows], ["Cost.Instruction.run", "Cost.run_append"])
 
 
 class TestStagingCallCard(unittest.TestCase):
@@ -57,6 +147,10 @@ class TestStagingCallCard(unittest.TestCase):
     def test_program_and_concentration_module_notes_and_triggers(self):
         notes, gated = scc.load_usage_notes(scc.DEFAULT_NOTES_DIR)
         checks = (
+            ("Qatlib.Concepts.ProgramKit.Program.sample_mean_resources", "ProgramKit", "budget"),
+            ("Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist.hoeffding_avg_of_samples",
+             "MonteCarloMean", "budget"),
+            ("Qatlib.Concepts.BlockEncoding.EncodingCore.product_error_sharp", "BlockEncoding", "mixed"),
             ("Qatlib.Concepts.ProgramKit.PortWord.bill_compile", "ProgramKit", "substitution"),
             ("Qatlib.Concepts.ProgramKit.PortWord.matrix_multiplex", "ProgramKit", "coherent"),
             ("Qatlib.Concepts.AmplitudeCore.CountedPower.quarter_amplify", "AmplitudeCore", "uniform"),
@@ -249,6 +343,225 @@ class TestStagingCallCard(unittest.TestCase):
                     "SELECT q, m, p, is_thin, source, type FROM cards WHERE module='Qatlib.Concepts.Heavy.Big'"
                 ).fetchone(), (62, 1, 1, 0, "metadata", unit_payload["declarations"][0]["type"]))
             self.assertEqual(len(scc.query_index(db, "pauli twirl")[1]["errata"]), 1)
+
+    def test_paired_shards_have_priority_over_stale_objects(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src, meta = root / "src", root / "meta"
+            (src / "Qatlib").mkdir(parents=True)
+            data = meta / "metadata"
+            (data / "theorems").mkdir(parents=True)
+            (meta / "object-index").mkdir()
+            db = root / "cards.sqlite"
+            code = "c" * 40
+            fqn = "Qatlib.Concepts.Example.first"
+            module = "Qatlib.Concepts.New.Owner"
+            pin = {"namespace": "Qatlib", "commit": code}
+            (data / "manifest.json").write_text(json.dumps({"schema_version": 4, "libraries": [pin]}))
+            sig = "∀ (α : Type) (x : α), x = x"
+            row = {"module": module, "statement": f"theorem first : {sig}"}
+            prefix = hashlib.sha256(fqn.encode()).hexdigest()[0]
+            shards = []
+            for key in "0123456789abcdef":
+                file = f"theorems/{key}.json"
+                shard = {fqn: row} if key == prefix else {}
+                raw = json.dumps(shard).encode()
+                (data / file).write_bytes(raw)
+                shards.append({"prefix": key, "file": file, "count": len(shard),
+                               "sha256": hashlib.sha256(raw).hexdigest()})
+            descriptor = {"format": "qatlib-theorem-shards-v1", "schema_version": 4,
+                          "count": 1, "shards": shards}
+            (data / "theorems.json").write_text(json.dumps(descriptor))
+            options = dict(expected_commit=code, strict_pin=True)
+            with self.assertRaisesRegex(ValueError, "Missing Qatlib"):
+                scc.build_index(root / "missing", meta, db, **options)
+            manifest = data / "manifest.json"
+            core = manifest.read_bytes()
+            manifest.write_text(json.dumps({"schema_version": 4, "libraries": [pin, {"namespace": "Domain"}]}))
+            with self.assertRaisesRegex(ValueError, "core v4 manifest"):
+                scc.build_index(src, meta, db, **options)
+            manifest.write_bytes(core)
+            self.assertEqual(scc.build_index(src, meta, db, **options)["index_kind"], "theorems")
+            index = meta / "object-index/index.json"
+            for stale in ("b" * 40, code):
+                # Even with the right code, an unverified metadata revision is insufficient.
+                index.write_text(json.dumps({"code": stale, "metadata": "d" * 40,
+                                             "namespace": "Qatlib", "format": "qatlib.objects.v1",
+                                             "owners": {"unit/Missing": {}}}))
+                summary = scc.build_index(src, meta, db, **options)
+                self.assertEqual(summary["index_code"], code)
+                self.assertEqual(summary["ignored_object_index_code"], stale)
+                hit, = scc.query_index(db, "first")
+                self.assertEqual((hit["module"], hit["type"], hit["source"]), (module, sig, "metadata"))
+                self.assertNotIn("(L0)", scc.format_call_card(hit))
+
+            with self.assertRaisesRegex(ValueError, "--expected-commit"):
+                scc.build_index(src, meta, db, strict_pin=True)
+            with self.assertRaisesRegex(ValueError, "pin mismatch"):
+                scc.build_index(src, meta, db, strict_pin=True, expected_commit="b" * 40)
+            with mock.patch.object(scc, "card_postings", side_effect=OSError("out of space")):
+                with self.assertRaisesRegex(OSError, "out of space"):
+                    scc.build_index(src, meta, db, **options)
+            (data / f"theorems/{prefix}.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                scc.build_index(src, meta, db, **options)
+            self.assertEqual(scc.query_index(db, "first")[0]["type"], sig)
+            self.assertEqual(scc.query_index(db, "#check @" + fqn)[0]["type"], sig)
+            self.assertEqual(scc.query_index(db, "first", exact=True), [])
+            check = root / "unrelated.lean"
+            for extra in (["--limit", "-1", "first"], ["--exact", "first"],
+                          ["#check Qatlib.Papers.Example.first"], ["Qatlib.Papers.Example.first"]):
+                with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    scc.main(["query", "--db", str(db), "--lean-check", str(check), *extra])
+                self.assertFalse(check.exists())
+            missing = root / "mistyped.db"
+            with self.assertRaises(sqlite3.OperationalError):
+                scc.query_index(missing, "first")
+            self.assertFalse(missing.exists())
+
+    def test_strict_pin_rejects_mixed_worktrees_and_keeps_archive_fallback(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td).resolve()
+            repo, worktree = base / "meta", base / "worktree"
+            repo.mkdir()
+
+            def git(root, *args):
+                return subprocess.check_output(
+                    ["git", "-C", str(root), "-c", "user.email=test@example.com", "-c", "user.name=Test",
+                     "-c", "commit.gpgsign=false", *args], text=True,
+                ).strip()
+
+            def put(root, path, data):
+                file = root / path
+                file.parent.mkdir(exist_ok=True, parents=True)
+                file.write_text(json.dumps(data))
+
+            code = "c" * 40
+            manifest = {"schema_version": 4, "libraries": [{"namespace": "Qatlib", "commit": code}]}
+            rows = {"N.fresh": {"module": "Qatlib.Concepts.Example", "statement": "theorem fresh : True"}}
+            git(repo, "init", "-q")
+            put(repo, "metadata/manifest.json", manifest)
+            put(repo, "metadata/theorems.json", rows)
+            (repo / ".gitignore").write_text("unpacked/\n")
+            git(repo, "add", ".")
+            git(repo, "commit", "-qm", "metadata")
+            index = {"format": "qatlib.objects.v1", "namespace": "Qatlib", "owners": {},
+                     "code": code, "metadata": git(repo, "rev-parse", "HEAD")}
+            put(repo, "object-index/index.json", index)
+            git(repo, "add", "object-index")
+            git(repo, "commit", "-qm", "companion")
+            git(repo, "worktree", "add", "--detach", "-q", str(worktree), "HEAD")
+            self.assertEqual(scc._compiled_snapshot(worktree, code, True)[1], "objects")
+            put(worktree, "metadata/theorems.json", {})
+            for staged in (False, True):
+                if staged:
+                    git(worktree, "add", "metadata/theorems.json")
+                with self.assertRaisesRegex(ValueError, "clean tracked metadata"):
+                    scc._compiled_snapshot(worktree, code, True)
+            for archive in (base / "plain", repo / "unpacked"):
+                put(archive, "metadata/manifest.json", manifest)
+                put(archive, "metadata/theorems.json", rows)
+                put(archive, "object-index/index.json", index)
+                _, kind, _, items = scc._compiled_snapshot(archive, code, True)
+                self.assertEqual(kind, "theorems")
+                self.assertEqual([item["fqn"] for item in items], ["N.fresh"])
+
+    def test_companion_validates_decompressed_digest_owner_and_pins(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "unit").mkdir()
+            pin = {"code": "c" * 40, "metadata": "d" * 40}
+            owner = "unit/Demo"
+            row = dict(fqn="N.x", module="Qatlib.Foundations.Demo", kind="def", owner=owner, type="ℕ")
+            payload = dict(pin, owner=owner, declarations=[row])
+            index = dict(pin, format="qatlib.objects.v1", owners={owner: {"declarations": 1}})
+            file = root / f"{owner}.json.gz"
+            for change in ({}, {"owner": "unit/Other"}, {"code": "e" * 40}, {"metadata": "a" * 40}):
+                raw = json.dumps({**payload, **change}).encode()
+                file.write_bytes(gzip.compress(raw))
+                index["owners"][owner]["sha256"] = hashlib.sha256(raw).hexdigest()
+                if change:
+                    with self.assertRaisesRegex(ValueError, "snapshot mismatch"):
+                        list(scc._object_rows(root, index))
+                else:
+                    self.assertEqual(next(scc._object_rows(root, index))["fqn"], "N.x")
+            file.write_bytes(gzip.compress(b"{}"))
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                list(scc._object_rows(root, index))
+
+    def test_companion_augments_the_proof_inventory(self):
+        module = "Qatlib.Concepts.Demo"
+        proof = dict(module=module, fqn="N.demo", kind="theorem", type="∀ n : ℕ, n = n")
+        named_instance = dict(proof, fqn="N.inst")
+        definition = dict(proof, fqn="N.value", kind="def", type="ℕ")
+        objects = [dict(proof, type="∀ n, n = n", line=4), definition]
+        with mock.patch.object(scc, "_theorem_rows", return_value=[proof, named_instance]), \
+                mock.patch.object(scc, "_object_rows", return_value=objects):
+            rows = {r["fqn"]: r for r in scc._paired_rows(Path("."), {})}
+            self.assertEqual(rows["N.demo"]["type"], "∀ n : ℕ, n = n")
+            self.assertEqual(rows["N.demo"]["line"], 4)
+            self.assertEqual(rows["N.value"]["kind"], "def")
+            self.assertIn("N.inst", rows)
+            objects[0]["module"] += ".Old"
+            with self.assertRaisesRegex(ValueError, "module mismatch"):
+                list(scc._paired_rows(Path("."), {}))
+
+    def test_committed_rename_and_revert_restore_compiled_type(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src, meta, db = root / "src", root / "meta", root / "index.db"
+            file = src / "Qatlib/Foundations/Base.lean"
+            file.parent.mkdir(parents=True)
+            fqn = "N.demo"
+            original = "namespace N\nvariable (α : Type)\ntheorem demo : α = α := rfl\nend N\n"
+            file.write_text(original)
+            git = ["git", "-C", str(src), "-c", "user.email=test@example.com",
+                   "-c", "user.name=Test", "-c", "commit.gpgsign=false"]
+
+            def commit(message):
+                subprocess.run([*git, "add", "-A"], check=True)
+                subprocess.run([*git, "commit", "-qm", message], check=True)
+                return subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+
+            def item():
+                with sqlite3.connect(db) as con:
+                    return con.execute("SELECT fqn, module, type, source FROM cards").fetchall()
+
+            subprocess.run([*git, "init", "-q"], check=True)
+            code = commit("initial")
+            (meta / "metadata").mkdir(parents=True)
+            pin = {"namespace": "Qatlib", "commit": code}
+            (meta / "metadata/manifest.json").write_text(json.dumps({"schema_version": 4, "libraries": [pin]}))
+            sig = "∀ (α : Type), α = α"
+            row = {"statement": "theorem demo : " + sig, "module": "Qatlib.Foundations.Base"}
+            (meta / "metadata/theorems.json").write_text(json.dumps({fqn: row}))
+            expected = [(fqn, row["module"], sig, "metadata")]
+            file.write_text(original.replace("demo", "local_demo"))
+            scc.build_index(src, meta, db)
+            self.assertEqual(item()[0][0], "N.local_demo")
+            file.write_text(original)
+            scc.update_overlay(src, db)
+            self.assertEqual(item(), expected)
+            renamed = file.with_name("New.lean")
+            file.rename(renamed)
+            commit("move after export")
+            scc.update_overlay(src, db)
+            self.assertEqual(item()[0][1::2], ("Qatlib.Foundations.New", "staging_overlay"))
+            with self.assertRaisesRegex(ValueError, "Source base differs"):
+                scc.build_index(src, meta, db, base_ref="HEAD", expected_commit=code, strict_pin=True)
+            with self.assertRaisesRegex(ValueError, "Source base changed"):
+                scc.update_overlay(src, db, base_ref="HEAD")
+            renamed.rename(file)
+            commit("restore original owner")
+            scc.update_overlay(src, db)
+            self.assertEqual(item(), expected)
+            self.assertEqual(scc.build_index(src, meta, db, base_ref="HEAD")["source_match"], "same-sources")
+            renamed.write_text(original.replace("demo", "temp"))
+            scc.update_overlay(src, db)
+            self.assertEqual(len(item()), 2)
+            renamed.unlink()
+            scc.update_overlay(src, db)
+            self.assertEqual(item(), expected)
 
     def test_incremental_move_retains_notes_and_errata(self):
         with tempfile.TemporaryDirectory() as td:

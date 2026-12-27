@@ -37,6 +37,8 @@ simulation framework.
 * `lemma12IntegerNodesCorrected`: Establishes the rounded-node parameter, coefficient,
   repetition, and cost bounds in `Lemma12IntegerNodesCorrected`, supporting the analysis of
   Lemma 12 in [ChildsWiebe2012].
+* `rounded_power_two` checks the ceiling used in Lemma 12 at k = 2. Raising that
+  rounded number to the power 3/2 gives a nonintegral terminal node.
 * `coeff_consequences`: Under normalization and the stated coefficient bounds, with 0.305 < η <
   0.312 and k ≥ 1, the first k absolute coefficients sum to at most 1 / 8, every coefficient has
   magnitude at most 2, and eight times the negative mass is at most the positive mass.
@@ -902,7 +904,10 @@ private lemma one_le_node_term (k : ℕ) (hk : 1 ≤ k) :
   have h2 : (1:ℝ) ≤ ((2*(k:ℝ)):ℝ)^(5/2:ℝ) := Real.one_le_rpow h1 (by norm_num)
   nlinarith [h2]
 
-example (η : ℝ) (h1 : 305/1000 < η) (h2 : η < 312/1000) :
+/-- In the range of Eq. (21), rounding `exp(2 γ_req)` gives 19. For k = 2 the
+terminal count of Eq. (16) would then be `19^(3/2)`, which is not integral.
+The corrected `integerNode` rounds the terminal value itself. -/
+theorem rounded_power_two (η : ℝ) (h1 : 305/1000 < η) (h2 : η < 312/1000) :
     Int.ceil (Real.exp (2 * gammaReq η 2)) = 19
     ∧ ¬ ∃ z : ℤ, (19:ℝ)^(3/2:ℝ) = ((z:ℤ):ℝ) := by
   have h42 : ((2*(2:ℝ)):ℝ)^(5/2:ℝ) = 32 := by norm_num

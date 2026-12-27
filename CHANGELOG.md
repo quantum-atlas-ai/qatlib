@@ -20,6 +20,104 @@ All notable changes to **Qatlib** are documented in this file.
   tag counts releases across the month. After selecting a version run
   `lake update Qatlib`, then `lake exe get_cache --only` with a module name.
 
+## [2026-12-27] — Sampling query programs, sharp block-encoding errors and Hamiltonian simulation
+
+This release adds 32 library modules and 233 named theorems on Lean 4.35.0.
+
+### Added
+
+* **Concepts — Finite samples and query programs**:
+  `FiniteHoeffding` bounds one-sided and two-sided deviations of empirical means
+  for independent samples from a finite law. The score need only be bounded on
+  outcomes of positive probability. `ProgramSampling` derives the product law for
+  a fixed unitary query program on fresh copies of a normalized input. With bias
+  at most `eta` and positive `eps, delta`, `sample_mean_resources` gives error
+  below `eps + eta` with probability at least `1 - delta`, together with the
+  exact totals for queries, gates and program size at the chosen sample count.
+* **Concepts — Sharp product errors**:
+  For block encodings on separate ancillas with positive scales `a, b` and
+  nonnegative errors `d, e`, scaled identities on any nonempty data register
+  attain the error `b*d + a*e + d*e`. A bound of `b` on the right target norm
+  suffices for `b*d + a*e`.
+* **Papers — Truncated Taylor simulation**:
+  For nonnegative weights and duration, `TruncTaylor14` sums all ordered
+  words of a finite unitary decomposition. For a finite Taylor prefix,
+  it identifies the order distribution at the scaled segment duration.
+  For a Hermitian sum with positive absolute coefficient mass, nonnegative
+  time and positive tolerance, the reset-and-discard circuit uses a common
+  cutoff for full segments and a shorter final segment. It attains the
+  requested trace-norm error on states and finite diamond distance.
+  For a Hermitian input with at most `d >= 1` nonzeros per column and entry
+  bound `M`, take positive `t, eps` with `d^2 M t / eps >= 1`. An equal-weight
+  decomposition approximates the input by one-sparse involutions on the same
+  register. Given their exact column and phase table, the simulation uses
+  `6 r K` reversible lookups and `r (12 K + 12)` fixed matrix instructions
+  for `r` segments of degree `K`, including the adjoints.
+* **Papers — Time-dependent evolution**:
+  For a differentiable Hermitian field with norm and derivative bounds,
+  `TruncTaylor14` retains repeated times on the ordered grid. Given exact
+  nonnegative-weight unitary decompositions at the samples with each segment's
+  scaled mean mass at most `log 2`, a coherent sample oracle implements the
+  amplified circuit. For nonnegative time and positive tolerance it attains
+  the requested final trace-norm error with `2 r K` forward calls, `r K` inverses
+  and `r (6 K + 12)` fixed matrix instructions. Each of the `K` time labels uses
+  `ceil(log2 M)` bits for `M` grid points, with a separate reusable address port.
+  The counts treat routing, preparation and reflection as matrix operations.
+* **Papers — Signed unitary sums and Suzuki formulas**:
+  `HamLCUSim12` separates addition failures from joint and conditional
+  subtraction probabilities. For `3r` attempts on a finite probability space,
+  failure risk at most one half after each positive-mass history gives an
+  overrun probability below `exp(-r/13)` when each failure costs one extra
+  operation and the budget is `5r`. New proofs establish an attained
+  coefficient maximum, corrected moment weights, small-step bounds for the
+  reweighted recursive Suzuki products and an integer optimization criterion
+  for the dominant cost factor.
+
+### Changed
+
+* The bilingual paper reader links claims to findings and shows the scope of
+  individual declarations. It typesets supported formulas locally with KaTeX
+  and lets readers switch back to the original TeX. On narrow screens,
+  the selected section stays visible when following links on long pages.
+* The getting-started guides use the matching `v2026.12.16` library and Metadata
+  snapshots. The examples include exact imports and declaration checks.
+
+### Fixed
+
+* For the ordered one-qubit terms `2X, 2Z, -2(X+Z)`, `k = chi = 2` and any
+  fixed integer terminal node at least four, the seventh-order error of the
+  original `HamLCUSim12` formula violates its proposed ninth-order bound.
+  Take input `|0⟩`, norm bound `h = 4`, terminal node 512, total time one
+  and `eps = 5 * 40^9 / r^8`.
+  For every sufficiently large integer `r`, the path of `r` consecutive
+  successes has probability above `exp(-r/13)`. The output has trace distance
+  above `eps` from the exact state, with the segment rule met at equality.
+  For the protocol that stops at `r` successes, this violation of the
+  sampled-output guarantee persists conditional on no addition errors
+  for any finite continuation after the first failure.
+* A two-node example separates the measured failure state from the normalized
+  absolute-weight map of Eq. (53). For that map, the inverse bound holds at
+  nonnegative time, positive order `k` and integer terminal node above `k`
+  when `2 m k (5/3)^(k-1) h t <= 1/2` for `m` terms of norm at most `h`.
+* With nonzero real weights of both signs, the deferred circuit attains the
+  best single-outcome success probability under the coefficient condition
+  (A3). For branches of opposite signs within operator distance `Delta`,
+  the corrected failure lower bound is `4 kappa (1 - Delta^2/4) / (kappa+1)^2`.
+  A family of linearly independent qubit gates attains it. In Figure 3 with
+  `A = B = V₂`, the pair `I, iZ` at weights `2, -1` gives failure probability
+  `4/9` on every unit input, below the proposed `8/9`.
+* `QSingValue19` gives finite witnesses for the threshold-window operator
+  estimate, sparse normalization and product errors. The threshold example
+  uses a vector in the excluded window. `AdiabaticEvol00` proves that the
+  maximum eigenvalue of the bush problem Hamiltonian is `n` for `n >= 1` leaves.
+* Call Cards verify the paired theorem shards and retain named proofs when
+  the optional object index classifies them as instances. Strict exports check
+  the tracked Metadata files. Incremental updates handle moves and reversions.
+  The portal resolves module owners, historical routes and bibliography links
+  against the published versions.
+
+---
+
 ## [2026-12-26] — Query programs, priced port compilation, Bell readout, amplification, concentration, and evolution bounds
 
 ### Added

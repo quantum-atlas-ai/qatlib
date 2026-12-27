@@ -17,14 +17,17 @@ This module proves `SubtractionRetryTail` using the Bernoulli product amplitudes
 `retryState`. A generating-function identity bounds the probability of at least `2 * r + 1` true
 outcomes among `3 * r` independent trials when each parameter is between zero and one half.
 
-The intermediate bound `retry_rational_tail` is converted into `exp (-r / 14)`, giving the retry
-tail estimate used in the analysis of [ChildsWiebe2012].
+Equation (65) in [ChildsWiebe2012] compares the Chernoff exponent with 1/13 in the
+wrong direction. The generating function at two gives a stronger bound, sufficient
+to recover the stated exhaustion probability for this product law. The simulation
+error conditioned on successful retries requires a separate argument.
 
 ## Main statements
 
 * `retry_weighted_sum`: evaluates the moment weighted by powers of two.
 * `retry_rational_tail`: bounds exhaustion mass by `(1 / 2) * (27 / 32) ^ r`.
-* `subtractionRetryTail`: proves the exponential retry tail contract.
+* `retry_tail_thirteen` gives the intended `exp (-r / 13)` estimate.
+* `subtractionRetryTail` also provides the earlier `exp (-r / 14)` contract.
 
 ## References
 
@@ -78,7 +81,7 @@ private theorem retry_weighted_sum (m : ℕ) (p : Fin m → ℝ)
 
 /-- With each retry parameter in `[0, 1 / 2]`, exhaustion after `3 * r` trials has mass at most
 `(1 / 2) * (27 / 32) ^ r`. -/
-private theorem retry_rational_tail (r : ℕ) (p : Fin (3 * r) → ℝ)
+theorem retry_rational_tail (r : ℕ) (p : Fin (3 * r) → ℝ)
     (hp : ∀ i, 0 ≤ p i) (hhalf : ∀ i, p i ≤ 1 / 2) :
     MeasureProb (retryState (3 * r) p) (retryExhausted r) ≤
       (1 / 2 : ℝ) * (27 / 32 : ℝ)^r := by
@@ -127,26 +130,45 @@ private theorem retry_rational_tail (r : ℕ) (p : Fin (3 * r) → ℝ)
     exact hm.trans hprod
   exact le_of_mul_le_mul_left hcompare (by positivity)
 
-/-- For positive `r` and retry parameters in `[0, 1 / 2]`, exhaustion has mass at most `exp (-r
-/ 14)`, establishing the retry tail contract associated with [Childs and Wiebe, Lemma
-11][ChildsWiebe2012]. -/
-theorem subtractionRetryTail : SubtractionRetryTail := by
-  intro r _hr p hp hhalf
-  have he : Real.exp (1 / 14) ≤ (14 / 13 : ℝ) := by
+/-- The exponent coefficient from the Chernoff substitution in Eq. (65)
+of arXiv:1202.5822v1 is strictly smaller than the claimed 1/13. -/
+theorem retry_printed_exponent_lt : 2 * Real.log (4 / 3) - 1 / 2 < 1 / 13 := by
+  have he : Real.log (4 / 3) < 15 / 52 := by
+    rw [Real.log_lt_iff_lt_exp (by norm_num : (0 : ℝ) < 4 / 3)]
+    refine lt_of_lt_of_le ?_ (Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 15 / 52) 5)
+    norm_num [Finset.sum_range_succ, Nat.factorial]
+  linarith
+
+/-- The base-two exponential moment bound implies the intended exponential rate. -/
+theorem retry_ratio_lt_exp (r : ℕ) :
+    (1 / 2 : ℝ) * (27 / 32 : ℝ) ^ r < Real.exp (-(r : ℝ) / 13) := by
+  have he : Real.exp (1 / 13) ≤ (13 / 12 : ℝ) := by
     convert Real.exp_bound_div_one_sub_of_interval
-      (by norm_num : (0 : ℝ) ≤ 1 / 14) (by norm_num : (1 / 14 : ℝ) < 1) using 1
+      (by norm_num : (0 : ℝ) ≤ 1 / 13) (by norm_num : (1 / 13 : ℝ) < 1) using 1
     norm_num
-  have hb : (27 / 32 : ℝ) ≤ Real.exp (-(1 : ℝ) / 14) := by
-    rw [show -(1 : ℝ) / 14 = -(1 / 14) by ring, Real.exp_neg]
-    rw [← one_div]
-    apply (le_div_iff₀ (Real.exp_pos (1 / 14))).2
+  have hb : (27 / 32 : ℝ) ≤ Real.exp (-(1 : ℝ) / 13) := by
+    rw [show -(1 : ℝ) / 13 = -(1 / 13) by ring, Real.exp_neg, ← one_div]
+    apply (le_div_iff₀ (Real.exp_pos (1 / 13))).2
     calc
-      (27 / 32 : ℝ) * Real.exp (1 / 14) ≤ (27 / 32) * (14 / 13) := by gcongr
+      (27 / 32 : ℝ) * Real.exp (1 / 13) ≤ (27 / 32) * (13 / 12) := by gcongr
       _ ≤ 1 := by norm_num
   calc
-    _ ≤ (1 / 2 : ℝ) * (27 / 32 : ℝ)^r := retry_rational_tail r p hp hhalf
-    _ ≤ (27 / 32 : ℝ)^r := by nlinarith [pow_nonneg (by norm_num : (0 : ℝ) ≤ 27 / 32) r]
-    _ ≤ (Real.exp (-(1 : ℝ) / 14))^r := pow_le_pow_left₀ (by norm_num) hb r
-    _ = Real.exp (-(r : ℝ) / 14) := by rw [← Real.exp_nat_mul]; congr 1; ring
+    _ < (27 / 32 : ℝ) ^ r := mul_lt_of_lt_one_left (by positivity) (by norm_num)
+    _ ≤ (Real.exp (-(1 : ℝ) / 13)) ^ r := pow_le_pow_left₀ (by norm_num) hb r
+    _ = Real.exp (-(r : ℝ) / 13) := by rw [← Real.exp_nat_mul]; congr 1; ring
+
+/-- Under the independent product law, each of the 3r trials may have its own
+failure probability in [0, 1/2]. More than 2r failures have probability below
+`exp (-r / 13)`, as required for the retry count in Lemma 11. -/
+theorem retry_tail_thirteen (r : ℕ) (p : Fin (3 * r) → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hhalf : ∀ i, p i ≤ 1 / 2) :
+    MeasureProb (retryState (3 * r) p) (retryExhausted r) < Real.exp (-(r : ℝ) / 13) :=
+  (retry_rational_tail r p hp hhalf).trans_lt (retry_ratio_lt_exp r)
+
+/-- The earlier retry bound with denominator 14 follows by monotonicity. -/
+theorem subtractionRetryTail : SubtractionRetryTail := by
+  intro r _hr p hp hhalf
+  exact (retry_tail_thirteen r p hp hhalf).le.trans
+    (Real.exp_le_exp.mpr (by linarith [Nat.cast_nonneg (α := ℝ) r]))
 
 end Qatlib.Papers.HamLCUSim12.LCUDeferred

@@ -29,17 +29,51 @@ This directory contains the Lean maintenance and verification executables regist
 
 The former build_site.py full static generator, build_docs.sh, docs_cache.py and dependency graph exporter are optional standalone legacy tools. None participates in production Pages, Build or Lint gates; the research portal neither uploads nor restores DocGen HTML snapshots.
 
-## Check full Lean types for call cards
+## Find declarations and check their full Lean types
 
-From a checkout with built dependencies, set `cards` to the matching local call card database and `tmp` to a temporary directory. Choose a fresh file name.
+Start at a Qatlib mathematical release tag. Set `metadata` to the root of the matching
+[Metadata](https://github.com/quantum-atlas-ai/qatlib-metadata) checkout with the same tag
+and `tmp` to a temporary directory. The Python commands need only the standard library.
 
 ~~~bash
-python3 -B scripts/staging_call_card.py query --db "$cards" --limit 3 \
-  --lean-check "$tmp/Check.lean" "expected cost of copies at stopping time"
-qatlib-env run --no-prepare -- lake --no-build lean "$tmp/Check.lean"
+cards="$tmp/cards.sqlite"
+python3 -B scripts/staging_call_card.py export --staging-root . \
+  --metadata-root "$metadata" --expected-commit "$(git rev-parse HEAD)" \
+  --strict-pin --out "$cards"
 ~~~
 
-A card marked `OVERLAY-SOURCE-PREVIEW` can omit section variables. The first command writes a Lean consumer for the returned names and preserves the usual search output. The second prints elaborated types from the active build and checks each declaration’s module and transitive axioms. Look for a `RESOLVED` line per result and a successful exit. This checks the selected declarations only. Compare the full assumptions and conclusions with the intended use.
+Read `index_code` and `index_kind` in the export summary. A matching compiled object
+index (`objects`) includes definitions and source lines. If that optional index is absent
+or belongs to an earlier release, `theorems` uses the paired v4 proof inventory in
+Foundations and Concepts. It checks shard hashes and uses the recorded module and full
+type for each theorem. A missing source line is left blank. The optional companion's
+revision, if skipped, appears as `ignored_object_index_code`.
+
+In a Metadata checkout, `--strict-pin` requires clean tracked files under `metadata/`.
+For an unpacked archive, verify its origin separately. The manifest pin and shard
+hashes cannot identify a complete inventory copied from a different archive.
+
+Run `update` after local edits. It compares with the original source commit, including
+moves, committed edits and reversions. Use `--base-ref` at export if the equivalent
+source commit has a different local Git identity. A `source_match` value of
+`explicit-mapping` means the public commit is unavailable locally and the caller must
+verify the mapping independently. Export again when changing the base
+or upgrading an old index. For the Lean check, use a checkout with built dependencies
+and a fresh file name. The CLI treats dotted identifiers, `#check NAME` and
+`--exact` queries as exact names. Search the paper library for declarations in Papers.
+
+~~~bash
+python3 -B scripts/staging_call_card.py update --staging-root . --db "$cards"
+python3 -B scripts/staging_call_card.py query --db "$cards" --limit 3 \
+  --lean-check "$tmp/Check.lean" "expected cost of copies at stopping time"
+lake --no-build lean "$tmp/Check.lean"
+~~~
+
+A card marked `OVERLAY-SOURCE-PREVIEW` can omit section variables. The query writes
+a Lean consumer for the selected names. A successful Lean run prints the elaborated
+types and one `RESOLVED` line per result after checking the owning modules and transitive
+axioms. Compare the assumptions and conclusions with your use case. For example, try
+`"Hoeffding sample complexity"` or `"estimate expectation independent shots gate budget"`.
 
 ## Paper library and findings
 

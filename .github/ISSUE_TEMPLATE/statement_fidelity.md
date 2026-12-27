@@ -7,9 +7,11 @@ labels: ["fidelity", "mathematics"]
 
 ## Source Paper & Claim
 
-- **Paper directory**: e.g. `Qatlib/Papers/TriangleFind14/`
-- **Module & declaration**: e.g. `Qatlib.Papers.TriangleFind14.MainResults.SourceTheorem11.theorem1_1`
-- **Source citation**: arXiv ID / DOI, Theorem / Lemma / Equation number, and page
+- **Qatlib release tag or full commit** and a link to the Lean source at that revision
+- **Paper directory**, e.g. `Qatlib/Papers/TriangleFind14/`
+- **Lean import**, e.g. `import Qatlib.Papers.TriangleFind14.MainResults.SourceTheorem11`
+- **Declaration**, e.g. `#check Qatlib.Papers.TriangleFind14.MainResults.source_theorem_1_1`
+- **Source edition** with a versioned arXiv ID or DOI, claim number and page
 
 ## Nature of Discrepancy
 
