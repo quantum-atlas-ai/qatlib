@@ -22,29 +22,18 @@ Source: arXiv:2504.01065v1 (1 Apr 2025), *Role of Riemannian geometry in
 double-bracket quantum imaginary-time evolution* (Zander, Seidel, Xiaoyue,
 Gluza).  Fixed Claim `c001`, paper §3.1, pp. 5–6 and footnote 3.
 
-The source states (without printing a derivation): the compiled DB-QITE
-procedure needs `3.5 n - 4` entangling gates and executes a single phase gate;
-when mid-circuit measurements are disallowed it needs `6 n - 6` entangling
-gates.  What the paper *does* print is the compilation route:
+The source gives two totals for one all-zero phase in Equation (12).
+A fresh flag receives a variable phase and is then uncomputed.
+Footnote 3 charges `0.5 n` for the classically selected corrections.
+This model allocates the remaining costs to `n - 2` intermediate ANDs
+and one final flag. The measured final charge of two is a modeling
+choice. The paper gives no gate list establishing that assignment.
 
-* the reflection `e^{i√s |0⟩⟨0|}` is a phase gate controlled on the remaining
-  `n - 1` qubits; its control status is computed into a fresh ancilla with
-  Gidney's logical AND, the single phase gate is applied to that ancilla, and
-  the ancilla is uncomputed (§3.1, p. 5);
-* footnote 3 (p. 5) charges `0.5 n` in expectation for the
-  classically-controlled `Z` of a measurement-based uncompute;
-* each two-local Trotter term is two CNOTs (§3.1, p. 4), and Eq. (16)'s 1-D
-  Heisenberg chain on `n` qubits has the three Pauli-pair terms `XX`, `YY`,
-  `ZZ` on each of its `n - 1` bonds.
-
-## Boundary
-
-The paper does not print the per-gadget Qrisp numbers, so the ledger below is
-the explicit reconstruction consistent with §3.1, footnote 3 and the two
-reported totals.  The theorems in `SourceGateCount` prove the arithmetic closed
-forms of this ledger; they do not verify the Qrisp compiler itself.  Keeping
-the reconstruction explicit (rather than hiding it in a hypothesis) is the
-point: every charged component is named and auditable.
+The closed forms in `SourceGateCount` concern these assignments.
+`ReferencePhase` proves the coherent count directly on a local circuit.
+`MeasuredCost` computes an alternative mean from a concrete measurement
+instrument. The Hamiltonian simulation in Equation (16) has a separate
+ledger, even where its numerical total coincides with a reflection.
 -/
 
 namespace Qatlib.Papers.RiemannQITE25.MainResults.GateCount
@@ -69,10 +58,9 @@ Footnote 3 (p. 5) states that the classically-controlled `Z` is triggered
 half of the times and adds `0.5 n` to the runtime. -/
 def classicalCorrectionCount (n : ℕ) : ℚ := (n : ℚ) / 2
 
-/-- Entangling cost of the final rung, whose ancilla carries the phase.  With
-mid-circuit measurements it is the relative-phase Toffoli core (2 entangling
-gates); the measurement-free compilation uses the full Toffoli (6 entangling
-gates). -/
+/-- Residual charge assigned to the final flag. The measured value is
+inferred from the total and the footnote. No local implementation of
+a two-CNOT AND is assumed. -/
 def finalRungCost : Bool → ℚ
   | true => 2
   | false => 6
@@ -85,20 +73,13 @@ def rungCost : Bool → ℚ
   | true => andComputeCost
   | false => andComputeCost + andUncomputeCost
 
-/-- Entangling-gate ledger of the compiled `n`-qubit reflection of one DB-QITE
-step.  `midCircuit = true` means that mid-circuit measurements are allowed,
-so uncomputation is measurement based (footnote 3); `false` is the
-measurement-free compilation used in the paper's experiments (§3.1, p. 6).
-
-The ledger is `(n - 2)` non-final rungs, plus the final rung that holds the
-phase, plus — in the mid-circuit mode — the expected classical corrections of
-footnote 3. -/
+/-- Conditional ledger for one reference phase. The measured mode
+charges the correction cost separately from the flag computation. -/
 def dbqiteEntanglingCount (n : ℕ) (midCircuit : Bool) : ℚ :=
   (andLadderLength n : ℚ) * rungCost midCircuit + finalRungCost midCircuit +
     (if midCircuit then classicalCorrectionCount n else 0)
 
-/-- The compiled reflection executes exactly one phase gate: the single phase
-on the ancilla (§3.1, p. 5). -/
+/-- The ledger charges one variable-angle phase on the computed flag. -/
 def dbqitePhaseGateCount (_n : ℕ) : ℕ := 1
 
 /-- Entangling gates in one two-local Trotter term: two CNOTs (§3.1, p. 4). -/

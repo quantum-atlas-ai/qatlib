@@ -20,6 +20,59 @@ All notable changes to **Qatlib** are documented in this file.
   tag counts releases across the month. After selecting a version run
   `lake update Qatlib`, then `lake exe get_cache --only` with a module name.
 
+## [2027-01-01] — Exact search, adiabatic gaps, and quantum simulation
+
+Qatlib `v2027.1.1` adds 7,277 Lean modules and 28,837 named theorems across
+41 papers on Lean 4.35.0.
+
+### Added
+
+* **Papers — Ordered search.** `OrderedSearch06` gives certificates for exact
+  translation-invariant search on 6, 56, and 605 items with two, three, and
+  four queries, respectively. For each budget it also proves infeasibility
+  at the next size in the same model. A five-query construction handles
+  5,001 items. The proofs connect Laurent polynomials and semidefinite
+  feasibility to query circuits.
+* **Papers — Quantum walks.** For continuous-time search on `J(n,3)` from
+  the uniform state with one marked vertex, the two-term hopping rate of
+  `JohnsonWalk16` gives success probability tending to one at time
+  `π√N/2`, where `N` is the number of vertices. For every finite `n ≥ 6`,
+  every constant hopping rate, and every measurement time, the success
+  probability is strictly below one. Further results cover multiple marked
+  vertices, strongly regular graphs, and search and communication on random
+  graphs.
+* **Papers — Adiabatic evolution and annealing.** For the cubic cost in
+  `AdiabVsAnn02` with the prescribed driver and fixed integer `q ≥ 3`,
+  the minimum gap along the interpolation is asymptotic to
+  `A(q) n^(5/2) exp(−n S₀(q))`. The same positive prefactor and action
+  apply in the symmetric subspace and in the full space. The bush example
+  has a separate two-term expansion with an `O(1/n)` remainder for root
+  field `n+1` and unit leaf fields.
+* **Papers — Query algorithms.** The new proofs track the effects of integer
+  stopping times, verification calls, and independent retries in amplitude
+  amplification and counting. They also derive exact failure and expected query
+  formulas for fixed-point search with two ancillas and analyze searches
+  with advice.
+* **Papers — Variational algorithms.** The QAOA results derive cut and
+  constraint expectations from the circuit, bound the work of evaluating
+  them, and certify depth-one optima for hypergraph arities three through
+  six in the large-degree limit. For imaginary-time evolution, the
+  high-temperature analysis tracks the cost of fitting local updates
+  from measurement data under explicit input and locality assumptions.
+* **Papers — Hamiltonian and open-system simulation.** The product-formula
+  results distinguish phase error for a fixed system from cost bounds
+  uniform in system size. For unbounded generators, the error estimates
+  specify the domain and trajectory hypotheses needed for repeated steps.
+  The Lindblad constructions account for sparse oracle access, auxiliary
+  registers, and the gates used to achieve a prescribed diamond-norm error.
+
+### Fixed
+
+* In `OrderedInsert99`, `PolySeqExists` now compares the moduli of
+  successive polynomial values at the prescribed roots, as in equation
+  (4.10). The stronger pointwise equality remains available as
+  `ValueMatchedSeqExists`, with a proof that it implies the modulus condition.
+
 ## [2026-12-27] — Sampling query programs, sharp block-encoding errors and Hamiltonian simulation
 
 This release adds 32 library modules and 233 named theorems on Lean 4.35.0.

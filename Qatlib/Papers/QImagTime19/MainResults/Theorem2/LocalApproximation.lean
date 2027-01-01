@@ -15,10 +15,11 @@ public import Qatlib.Papers.QImagTime19.MainResults.SourceModel
 
 
 /-!
-# Mathematical definitions and proved lemmas
+# The printed local expression and the factor-dimension test
 
-This module contains the definitions and proved lemmas stated below.
-The corresponding algorithmic correctness and resource bounds are outside this module's scope.
+Equation (37) of [QImagTime19] is expanded algebraically below.
+For the site-count target of Equation (38) see
+`LatticeSupport.MarginalsWithin` and `LocalAccuracy.all_regions`.
 -/
 
 set_option autoImplicit false
@@ -51,11 +52,11 @@ theorem theorem2QubitCount_paper_form (k : ℕ) (C : ℝ) (d n S : ℕ) (ε : �
 def reindexMatrix {κ : Type*} (e : ι ≃ κ) (ρ : Matrix ι ι ℂ) : Matrix κ κ ℂ :=
   fun i j => ρ (e.symm i) (e.symm j)
 
-/-- The trace-distance closeness of reduced states on every region of at most
-`S` sites (Eq. (38)).  A region is modelled abstractly by a factor `α` of the
-register (`ι ≃ α × β`) with `Fintype.card α ≤ S`; connectedness of the region
-in the paper is a geometric property of the concrete register and is not used
-by the estimate. -/
+/-- A test over arbitrary basis factorizations, with retained
+dimension at most S. A physical region of S qubits has dimension
+2^S. In particular, this predicate at S = 1 gives no information
+about single-site error on normalized states, as witnessed by
+`MarginalTarget.one_site_counterexample`. -/
 def ReducedTraceDistanceLe (ψ φ : State ι) (S : ℕ) (ε : ℝ) : Prop :=
   ∀ (α β : Type*) [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
     (e : ι ≃ α × β), Fintype.card α ≤ S →

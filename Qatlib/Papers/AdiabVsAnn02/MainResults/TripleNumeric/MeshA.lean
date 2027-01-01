@@ -1,0 +1,49 @@
+/-
+Copyright (c) 2026 Qatlib Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qatlib Contributors
+-/
+
+module
+
+public import Qatlib.Papers.AdiabVsAnn02.MainResults.TripleNumeric.GridData
+
+@[expose] public section
+
+/-!
+# Cubic spectral certificates for panels 1 through 7
+-/
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace Qatlib.Papers.AdiabVsAnn02.MainResults.TripleNumeric
+
+namespace NumericTriple
+
+/-- Exact signs and interpolation margins on panels 1 through 3. -/
+theorem span1 :
+    chain cap ⟨260811889049600,130503545452743134029,134347982283272057926,65⟩ ⟨0,-3,6667163632926719997,50⟩
+      [⟨⟨149035365171200,77278918012925860001,81630269386161680005,55⟩,38982398741255537479,94⟩,
+       ⟨⟨223553047756800,113704707162152725409,117525170693893549766,61⟩,95852625037945477111,98⟩,
+       ⟨⟨260811889049600,130503545452743134029,134347982283272057926,65⟩,122255234788034263270,100⟩] = true := by
+  decide +kernel
+
+/-- Exact signs and interpolation margins on panels 4 through 6. -/
+theorem span4 :
+    chain cap ⟨293413375180800,144128680751427286105,146413414019779936759,66⟩ ⟨260811889049600,130503545452743134029,134347982283272057926,65⟩
+      [⟨⟨279441309696000,138420484337142263023,142317958393794025641,67⟩,134504876452981796007,100⟩,
+       ⟨⟨288756020019200,142248248524243485722,146176178621125158439,68⟩,140345456968950818746,100⟩,
+       ⟨⟨293413375180800,144128680751427286105,146413414019779936759,66⟩,143191269453741530155,100⟩] = true := by
+  decide +kernel
+
+/-- Exact signs and interpolation margins on panels 7 through 7. -/
+theorem span7 :
+    chain cap ⟨298070730342400,145986606539934346442,146009716024619377924,53⟩ ⟨293413375180800,144128680751427286105,146413414019779936759,66⟩
+      [⟨⟨298070730342400,145986606539934346442,146009716024619377924,53⟩,145060464985763143256,100⟩] = true := by
+  decide +kernel
+
+end NumericTriple
+
+end Qatlib.Papers.AdiabVsAnn02.MainResults.TripleNumeric

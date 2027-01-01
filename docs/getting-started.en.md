@@ -20,7 +20,7 @@ Choose a [release](https://github.com/quantum-atlas-ai/qatlib/releases) and copy
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "v2026.12.16"
+rev = "v2027.1.1"
 ```
 
 When you first add Qatlib, run `lake update Qatlib` in the downstream project and commit `lake-manifest.json`. After an intentional upgrade, repeat the preparation step for the new revision. A clone of Qatlib already includes its lock file.

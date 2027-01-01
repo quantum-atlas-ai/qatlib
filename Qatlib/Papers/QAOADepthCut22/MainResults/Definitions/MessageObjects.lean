@@ -6,7 +6,6 @@ Authors: Qatlib Contributors
 
 module
 
-import Mathlib.Tactic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.Complex.Basic
@@ -14,8 +13,6 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 @[expose] public section
-
-set_option backward.isDefEq.respectTransparency false
 
 /-!
 # QAOADepthCut22 -- the `B`-message objects of Appendix A
@@ -106,7 +103,7 @@ noncomputable def edgeAngle {p : ℕ} (β : Fin p → ℝ) (i : Fin (2 * p)) : �
 
 /-- The single-qubit matrix element `⟨s|e^{iθX}|t⟩` of Eq. (A.8): `cos θ` when the
 two bits agree and `i sin θ` when they differ.  (Equivalently `q θ s t` is the
-`(s,t)` entry of `e^{iθX}` in the `X`-eigenbasis.) -/
+`(s,t)` entry of `e^{iθX}` in the computational basis.) -/
 noncomputable def q (θ : ℝ) (s t : Bool) : ℂ :=
   if s = t then (Real.cos θ : ℂ) else Complex.I * (Real.sin θ : ℂ)
 
@@ -151,9 +148,10 @@ noncomputable def nuPInf {p : ℕ} (β γ : Fin p → ℝ) : ℂ :=
   (Complex.I / 2) *
     ∑ j : Fin (2 * p + 1), (Gamma γ j : ℂ) * (G β γ p ⟨p, by omega⟩ j) ^ 2
 
-/-- The finite-`D` value `ν_p(D,γ,β)` of Eq. (3.8). -/
+/-- The value of Eq. (3.8), with `i√D/2` as printed on p. 6 of v3.
+The factor agrees with the edge expansion in Eq. (4.17). -/
 noncomputable def nuPF {p : ℕ} (β γ : Fin p → ℝ) (D : ℕ) : ℂ :=
-  Complex.I * (Real.sqrt (2 * D) : ℂ) *
+  (Complex.I * (Real.sqrt (D : ℝ) : ℂ) / 2) *
     ∑ a : Bits p, ∑ b : Bits p,
       (sgn (a ⟨p, by omega⟩) (b ⟨p, by omega⟩) : ℂ) * f β a * f β b *
         HD β γ D p a * HD β γ D p b *

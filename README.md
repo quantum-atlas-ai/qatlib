@@ -67,7 +67,7 @@
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "v2026.12.16"
+rev = "v2027.1.1"
 ```
 
 通过[模块目录](https://quantum-atlas-ai.github.io/qatlib/units.html)按基础层、概念层和数学主题定位定理。在[论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html)查阅独立领域仓、证明边界及原文勘误。每个领域仓只直接依赖 Qatlib，按自身标签独立发布。

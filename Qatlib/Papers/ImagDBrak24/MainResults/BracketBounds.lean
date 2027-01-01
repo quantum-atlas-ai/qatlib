@@ -97,7 +97,8 @@ private lemma bracket_variance (lam : ι → ℝ) (ψ : ι → ℂ) (hψ : IsSta
   rw [← Finset.sum_mul]
   ring
 
-private lemma hsNorm_eq_frobenius (A : Matrix ι ι ℂ) : hsNorm A = ‖A‖ := by
+/-- Identify the paper's Hilbert–Schmidt norm with the Frobenius norm. -/
+lemma hsNorm_eq_frobenius (A : Matrix ι ι ℂ) : hsNorm A = ‖A‖ := by
   simp only [hsNorm, hsNormSq, Matrix.frobenius_norm_def, ← Real.sqrt_eq_rpow,
     Real.rpow_two, Complex.normSq_eq_norm_sq]
 
@@ -141,8 +142,9 @@ private lemma skew_exp_mul_bound (K A : Matrix ι ι ℂ) (hK : Kᴴ = -K)
     (a := 0) (b := t) (fun s _ => (hd s).hasDerivWithinAt)
     (fun s _ => hb s) t ⟨ht, le_rfl⟩
 
--- Compare the remainder with the quadratic function whose derivative bounds its norm.
-private lemma skew_exp_remainder (K : Matrix ι ι ℂ) (hK : Kᴴ = -K) :
+/-- The linear approximation to a skew-Hermitian exponential has a quadratic
+remainder in Frobenius norm. -/
+lemma skew_exp_remainder (K : Matrix ι ι ℂ) (hK : Kᴴ = -K) :
     ‖NormedSpace.exp K - 1 - K‖ ≤ ‖K‖ ^ 2 / 2 := by
   let f : ℝ → Matrix ι ι ℂ := fun t => NormedSpace.exp (t • K) - 1 - t • K
   have hd (t : ℝ) : HasDerivAt f (NormedSpace.exp (t • K) * K - K) t := by

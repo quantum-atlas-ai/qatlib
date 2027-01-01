@@ -67,7 +67,7 @@ Choose a [release](https://github.com/quantum-atlas-ai/qatlib/releases) and copy
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "v2026.12.16"
+rev = "v2027.1.1"
 ```
 
 Browse [modules](https://quantum-atlas-ai.github.io/qatlib/en/units.html) by layer and mathematical topic. The [paper library](https://quantum-atlas-ai.github.io/qatlib/en/papers.html) links each domain repository to its proof coverage and source findings. Each domain library depends directly on Qatlib alone and publishes its own version tags.

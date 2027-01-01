@@ -21,31 +21,18 @@ public import Mathlib.Probability.ProbabilityMassFunction.Basic
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Source model: quantum imaginary-time evolution (QITE) and quantum Lanczos
+# States, steps and printed budgets for QITE and QLanczos
 
-Paper: M. Motta et al., "Determining eigenstates and thermal states on a
-quantum computer using quantum imaginary time evolution", arXiv:1901.07653
-(2019).  Fixed source: `assets/1901.07653.pdf`.
+This module records the conventions of [QImagTime19], fixed at
+arXiv:1901.07653v3. The normalized Trotter trajectory and the sequence
+of gates are separate. Distances between density matrices use the full
+trace norm as in Equation (38).
 
-This module carries the paper-level vocabulary shared by the four active claims:
-
-* `State ι` — a pure state of a register with orthonormal index type `ι`
-  (`EuclideanSpace ℂ ι`);
-* `act` — the action of a matrix (operator) on a state;
-* `normalize`, `imaginaryStep` — the renormalised imaginary-time step of
-  Eq. (28), `|Ψ_s⟩ = e^{-Δτ ĥ[i_s]} |Ψ_{s-1}⟩ / ‖e^{-Δτ ĥ[i_s]} |Ψ_{s-1}⟩‖`;
-* `trotterSeq` — the exact Trotterised imaginary-time state `|Ψ_s⟩` of Eq. (23);
-* `qiteSeq` — the state `|Φ_s⟩` produced by the local unitaries `Û_s`;
-* `connectedCorrelation`, `CorrelationLengthBound` — the finite-correlation
-  assumption of Eq. (24);
-* `qiteDomainWidth`, `qiteQubitCount` — Eq. (25), the `N_q` qubit budget;
-* `theorem2DomainWidth`, `theorem2QubitCount` — Eq. (37), the local-region
-  qubit budget;
-* `partialTraceRight`, `pureDensity`, `traceNorm`, `traceDist` — the reduced
-  density matrices and trace distance of Eq. (38).
-
-No statement in this model asserts a physical result; the model only fixes the
-objects the claim files quantify over.
+The printed support expressions in (25) and (37) are preserved so
+that their literal values can be tested. See `TwoSiteBudget` for the
+one-step obstruction, `LatticeEvolution` for a global guarantee and
+`DensityEvolution` for a local guarantee at bounded incidence.
+`LocalSupport` and `LatticeSupport` keep the original site labels.
 -/
 
 set_option autoImplicit false
@@ -107,10 +94,9 @@ def connectedCorrelation {ι : Type*} [Fintype ι] [DecidableEq ι] (ψ : State 
     (A B : Matrix ι ι ℂ) : ℂ :=
   inner ℂ ψ (act (A * B) ψ) - inner ℂ ψ (act A ψ) * inner ℂ ψ (act B ψ)
 
-/-- The finite-correlation-length assumption of Eq. (24): every connected
-two-point function of operators whose supports are separated by `sep A B`
-lattice sites decays as `‖A‖ ‖B‖ e^{-sep/C}`.  `sep` is the lattice distance
-between the supports, supplied by the geometry of the concrete register. -/
+/-- An all-operator correlation estimate with a supplied separation.
+The lattice version of Equation (24) uses Hermitian observables on
+disjoint physical regions in `CorrelationStep.Clustering`. -/
 def CorrelationLengthBound {ι : Type*} [Fintype ι] [DecidableEq ι]
     (sep : Matrix ι ι ℂ → Matrix ι ι ℂ → ℝ) (C : ℝ) (ψ : State ι) : Prop :=
   ∀ A B : Matrix ι ι ℂ,
@@ -120,9 +106,9 @@ def CorrelationLengthBound {ι : Type*} [Fintype ι] [DecidableEq ι]
 def qiteDomainWidth (C : ℝ) (n m : ℕ) (ε : ℝ) : ℝ :=
   2 * C * Real.log (2 * Real.sqrt 2 * (n : ℝ) * (m : ℝ) / ε)
 
-/-- The qubit budget `N_q = k (2C)^d ln^d(2√2 n m ε^{-1}) = k ν^d` of Theorem 1,
-Eq. (25), written in terms of the domain width `ν = 2C ln(2√2 n m ε^{-1})`.  The
-ceiling turns the real-valued width into a qubit count. -/
+/-- Ceiling of the printed real expression in Equation (25).
+This definition alone gives no bound on the volume of an integer ball.
+See `LatticeSupport.neighborhood_card` for a geometric bound. -/
 def qiteQubitCount (k : ℕ) (C : ℝ) (_d n m : ℕ) (ε : ℝ) : ℕ :=
   Nat.ceil ((k : ℝ) * (qiteDomainWidth C n m ε) ^ _d)
 
@@ -132,20 +118,19 @@ def theorem2DomainWidth (C : ℝ) (d n S : ℕ) (ε : ℝ) : ℝ :=
     Real.log (2 * Real.sqrt 2 * (n : ℝ) *
       ((S : ℝ) + C * (Real.log (8 * (n : ℝ) * C * (2 * C) ^ (d + 1) / ε)) ^ d))
 
-/-- The qubit budget `N_q = k(2C)^d ln^d(2√2 n (|S| + C ln^d(8nC(2C)^{d+1}ε^{-1})))`
-of Theorem 2, Eq. (37), written as `k ν^d` with `ν` the width of
-`theorem2DomainWidth`. -/
+/-- Ceiling of the expression in Equation (37). The physical
+approximation in `DensityEvolution.local_error` uses a different
+radius and includes the original term in its neighborhood. -/
 def theorem2QubitCount (k : ℕ) (C : ℝ) (d n S : ℕ) (ε : ℝ) : ℕ :=
   Nat.ceil ((k : ℝ) * (theorem2DomainWidth C d n S ε) ^ d)
 
 universe u
 
-/-- `ActsOnAtMost q U` says that the operator `U` acts on at most `q` qubits:
-there is a splitting of the register into a `q`-qubit factor `Fin (2^q')` with
-`q' ≤ q` and a complement `β` such that `U` is block diagonal with respect to
-this splitting (it never maps between different complement configurations).
-This is the locality condition used in Theorems 1 and 2: the unitary `Û_s`
-produced by QITE acts on `N_q` qubits only. -/
+/-- A block-diagonal test for some factorization of the basis.
+The blocks may depend on the complementary configuration, and the
+relabeling may be arbitrary. Every diagonal matrix passes at zero.
+For a common gate on specified sites use `LocalSupport.LocalUnitary`
+with `LocalSupport.splitSites`. -/
 def ActsOnAtMost {ι : Type u} [Fintype ι] [DecidableEq ι] (q : ℕ)
     (U : Matrix ι ι ℂ) : Prop :=
   ∃ (q' : ℕ), q' ≤ q ∧ ∃ (β : Type u) (_ : Fintype β) (e : ι ≃ Fin (2 ^ q') × β),
@@ -182,7 +167,7 @@ def traceNorm {ι : Type*} [Fintype ι] [DecidableEq ι]
     (Matrix.IsHermitian.eigenvalues
       (Matrix.PosSemidef.isHermitian (Matrix.posSemidef_self_mul_conjTranspose Aᴴ)) i)
 
-/-- The trace distance `‖ρ − σ‖₁`. -/
+/-- The full trace norm of the difference, without a factor of one half. -/
 def traceDist {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ρ σ : Matrix ι ι ℂ) : ℝ := traceNorm (ρ - σ)
 
