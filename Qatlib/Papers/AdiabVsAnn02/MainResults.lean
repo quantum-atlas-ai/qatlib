@@ -333,17 +333,29 @@ theorem spinSx_isHermitian (n : ℕ) : (spinSx n).IsHermitian := by
       ring_nf
     · simp only [h1, h2, ite_false]
 
-/-- The scaled transverse-field matrix `((n - 1) / 2) • ((n / 2) • 1 - spinSx n)`. -/
+/-- The reduced driver with one term of unit strength per physical bit. -/
+def unitDriver (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
+  ((n : ℝ) / 2) • (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) - spinSx n
+
+/-- The unit transverse driver is Hermitian. -/
+theorem unitDriver_isHermitian (n : ℕ) : (unitDriver n).IsHermitian := by
+  unfold unitDriver
+  exact (Matrix.isHermitian_one.smul (by simp [IsSelfAdjoint])).sub (spinSx_isHermitian n)
+
+/-- The field used in the earlier shared-driver convention. It remains
+available for reproducing that interpolation at the same value of s. -/
+def legacyDriver (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
+  (((n : ℝ) - 1) / 2) • unitDriver n
+
+/-- The initial Hamiltonian in Eq. (18). Every site belongs to one
+clause for each unordered pair of distinct other sites in Eq. (12). -/
 def spinH0 (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
-  (((n : ℝ) - 1) / 2) • (((n : ℝ) / 2) • (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
-    - spinSx n)
+  (Nat.choose (n - 1) 2 : ℝ) • unitDriver n
 
 /-- The scaled transverse-field matrix `spinH0 n` is Hermitian. -/
 theorem spinH0_isHermitian (n : ℕ) : (spinH0 n).IsHermitian := by
   unfold spinH0
-  have h1 : (((n : ℝ) / 2) • (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)).IsHermitian :=
-    Matrix.isHermitian_one.smul (by simp [IsSelfAdjoint])
-  exact (h1.sub (spinSx_isHermitian n)).smul (by simp [IsSelfAdjoint])
+  exact (unitDriver_isHermitian n).smul (by simp [IsSelfAdjoint])
 
 /-- The diagonal Hamiltonian with entries given by the symmetric cost `cost13 q n`. -/
 def symHP (q n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
@@ -376,16 +388,26 @@ def spikeHP (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
 theorem spikeHP_isHermitian (n : ℕ) : (spikeHP n).IsHermitian :=
   Matrix.isHermitian_diagonal _
 
-/-- The linear interpolation between the scaled transverse-field matrix and the spike problem
-Hamiltonian. -/
+/-- A spike interpolation with explicit transverse-field strength.
+Section 5 specifies the cost in Eq. (32) but does not restate the
+driver coefficient. The choice d = 1 counts the spike as one term. -/
+def spikeField (n : ℕ) (d s : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
+  (1 - s) • (d • unitDriver n) + s • spikeHP n
+
+/-- The spike path at any real field strength is Hermitian. -/
+theorem spikeField_isHermitian (n : ℕ) (d s : ℝ) : (spikeField n d s).IsHermitian := by
+  unfold spikeField
+  exact (((unitDriver_isHermitian n).smul (show IsSelfAdjoint d by simp [IsSelfAdjoint])).smul
+    (by simp [IsSelfAdjoint])).add ((spikeHP_isHermitian n).smul (by simp [IsSelfAdjoint]))
+
+/-- The original spike interpolation, retaining its field (n−1)/2.
+Use `spikeField` to select a different strength explicitly. -/
 def spikeH (n : ℕ) (s : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
-  (1 - s) • spinH0 n + s • spikeHP n
+  spikeField n (((n : ℝ) - 1) / 2) s
 
 /-- The interpolated spike Hamiltonian is Hermitian for every real interpolation parameter. -/
-theorem spikeH_isHermitian (n : ℕ) (s : ℝ) : (spikeH n s).IsHermitian := by
-  unfold spikeH
-  exact ((spinH0_isHermitian n).smul (by simp [IsSelfAdjoint])).add
-    ((spikeHP_isHermitian n).smul (by simp [IsSelfAdjoint]))
+theorem spikeH_isHermitian (n : ℕ) (s : ℝ) : (spikeH n s).IsHermitian :=
+  spikeField_isHermitian n _ s
 
 /-- The binomially weighted Boltzmann factor for the spike cost at Hamming weight `w`. -/
 def spikeBoltzmannWeight (n : ℕ) (τ : ℝ) (w : ℕ) : ℝ :=

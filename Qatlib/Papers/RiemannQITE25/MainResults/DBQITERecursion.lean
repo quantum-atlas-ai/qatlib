@@ -16,33 +16,26 @@ set_option backward.isDefEq.respectTransparency false
 
 /-! DB-QITE circuit recursion for
 "Role of Riemannian geometry in double-bracket quantum imaginary-time
-evolution" (arXiv:2504.01065, 2025).
+evolution" (arXiv:2504.01065v1, 2025).
 
-Equation (8) of the paper gives the recursive circuit synthesis of
-DB-QITE:
+Equation (12) gives the recursive circuit synthesis of DB-QITE
 
 `U_{k+1} = e^{i√s H} U_k e^{i√s |0⟩⟨0|} U_k† e^{-i√s H} U_k`,
 
-obtained from the state recursion Equation (7)
+obtained from the state recursion Equation (11)
 
 `|ω_{k+1}⟩ = e^{i√s H} e^{i√s |ω_k⟩⟨ω_k|} e^{-i√s H} |ω_k⟩`
 
 by pulling the rank-one projector `|ω_k⟩⟨ω_k| = U_k |0⟩⟨0| U_k†`
 through the exponential.
 
-- `outer_conj_mulVec`: the conjugated reference projector
-  `U P₀ U†` is the outer product of the state `ψ = U |0⟩`.
-- `exp_conj_unitary`: exponentials commute with unitary conjugation
-  (`Matrix.exp_conj` specialised to `U⁻¹ = U†`).
-- `dbqite_step_implements`: **the Eq. (8) circuit acting on the
-  reference state `|e₀⟩` produces exactly the Eq. (7) state** — the
-  correctness core of the compilation whose entangling-gate count is
-  the main claim of the paper.
+`outer_conj_mulVec` and `exp_conj_unitary` give the exact action on
+the reference vector. The identity holds for arbitrary matrices `H`
+and complex scalars `t`. A physical time step uses Hermitian `H`
+and `t = i√s`. This identity alone gives no compilation cost or error
+estimate for the approximation of continuous imaginary-time evolution.
+-/
 
-The paper states the recursions in prose (no theorem environment);
-here `H` is an arbitrary Hamiltonian matrix (the experiments use
-two-local Hamiltonians) and `t : ℂ` is the step scale (the paper's
-`i√s_k`). No axiom beyond the three standard ones, no `sorry`. -/
 set_option autoImplicit false
 
 namespace Qatlib.Papers.RiemannQITE25.MainResults.DBQITERecursion
@@ -52,12 +45,12 @@ open Matrix NormedSpace
 
 variable {n : Type} [Fintype n] [DecidableEq n]
 
-/-- The rank-one projector `|ψ⟩⟨ψ|` of a vector `ψ`. -/
+/-- The outer product `|ψ⟩⟨ψ|`, a rank-one projector when `ψ` is normalized. -/
 def outer (ψ : n → ℂ) : Matrix n n ℂ :=
   Matrix.of fun i j => ψ i * starRingEnd ℂ (ψ j)
 
 omit [Fintype n] [DecidableEq n] in
-/-- Entrywise characterisation of the rank-one projector. -/
+/-- Entries of the outer product. -/
 lemma outer_apply (ψ : n → ℂ) (i j : n) :
     outer ψ i j = ψ i * starRingEnd ℂ (ψ j) := rfl
 
@@ -104,12 +97,8 @@ theorem outer_conj_mulVec (U : Matrix n n ℂ) (e₀ : n) :
   simp [outer, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.mulVec,
     Pi.single_apply, Finset.sum_ite_eq', mul_comm]
 
-/-- **Eq. (8) implements Eq. (7)**: the DB-QITE circuit step
-`e^{tH} U e^{tP₀} U† e^{-tH} U` acting on the reference state `|e₀⟩`
-(with `P₀ = |e₀⟩⟨e₀|`) produces the state
-`e^{tH} e^{t|ψ⟩⟨ψ|} e^{-tH} ψ` with `ψ = U |e₀⟩` — the correctness
-core of the paper's Qrisp compilation, whose entangling-gate count is
-the main claim. -/
+/-- The circuit of Equation (12) acts on the reference vector as the
+three exponentials in Equation (11) act on the prepared state. -/
 theorem dbqite_step_implements (H U : Matrix n n ℂ) (hU : U * Uᴴ = 1) (e₀ : n)
     (t : ℂ) :
     (NormedSpace.exp (t • H) * U * NormedSpace.exp (t • outer (Pi.single e₀ 1)) * Uᴴ

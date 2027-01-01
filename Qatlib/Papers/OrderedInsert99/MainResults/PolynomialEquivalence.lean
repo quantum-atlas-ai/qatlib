@@ -17,8 +17,8 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 
 Defines the initial polynomial `P0poly` and the bounded-degree polynomial-sequence conditions
 `PolySeqExists` associated with invariant insertion in [FarhiEtAl1999]. The conditions prescribe
-the initial and final polynomials and equality of consecutive evaluations at the alternating
-roots `z ^ N = (-1) ^ ℓ`.
+the initial and final polynomials and equality of the magnitudes of consecutive evaluations
+at the alternating roots `z ^ N = (-1) ^ ℓ`.
 
 ## Main statements
 
@@ -44,14 +44,30 @@ noncomputable def P0poly (N : ℕ) : Polynomial ℂ :=
     ∑ i ∈ Finset.range N, Polynomial.X ^ i
 
 /-- Existence of a degree-at-most-`N − 1` polynomial sequence with the prescribed endpoints and
-matching consecutive evaluations at alternating `N`th roots. -/
+equal absolute values at alternating `N`th roots. -/
 def PolySeqExists (N k : ℕ) : Prop :=
   ∃ P : ℕ → Polynomial ℂ,
     (∀ ℓ, ℓ ≤ k → (P ℓ).natDegree ≤ N - 1) ∧
     P 0 = P0poly N ∧
     P k = Polynomial.X ^ (N - 1) ∧
     (∀ ℓ, 1 ≤ ℓ → ℓ ≤ k → ∀ z : ℂ,
+      z ^ N = (-1 : ℂ) ^ ℓ → ‖(P ℓ).eval z‖ = ‖(P (ℓ - 1)).eval z‖)
+
+/-- The stronger pointwise equality used by earlier revisions of
+`PolySeqExists`. This excludes valid changes of momentum phase. -/
+def ValueMatchedSeqExists (N k : ℕ) : Prop :=
+  ∃ P : ℕ → Polynomial ℂ,
+    (∀ ℓ, ℓ ≤ k → (P ℓ).natDegree ≤ N - 1) ∧
+    P 0 = P0poly N ∧
+    P k = Polynomial.X ^ (N - 1) ∧
+    (∀ ℓ, 1 ≤ ℓ → ℓ ≤ k → ∀ z : ℂ,
       z ^ N = (-1 : ℂ) ^ ℓ → (P ℓ).eval z = (P (ℓ - 1)).eval z)
+
+/-- Pointwise equality implies the source condition (4.10). -/
+theorem ValueMatchedSeqExists.toPolySeq {N k : ℕ} (h : ValueMatchedSeqExists N k) :
+    PolySeqExists N k := by
+  obtain ⟨p, hd, h₀, hk, hm⟩ := h
+  exact ⟨p, hd, h₀, hk, fun t ht hu z hz => congrArg norm (hm t ht hu z hz)⟩
 
 /-- For positive `N`, a zero-query polynomial sequence exists exactly when `N = 1`
 [FarhiEtAl1999]. -/

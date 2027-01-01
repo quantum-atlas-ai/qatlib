@@ -20,7 +20,7 @@
 [[require]]
 name = "Qatlib"
 git = "https://github.com/quantum-atlas-ai/qatlib.git"
-rev = "v2026.12.16"
+rev = "v2027.1.1"
 ```
 
 首次添加依赖时，在下游项目运行 `lake update Qatlib`，提交 `lake-manifest.json`。主动升级依赖后，再按新版本准备构件。克隆 Qatlib 本仓时已包含锁文件。

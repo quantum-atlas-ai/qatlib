@@ -13,33 +13,18 @@ public import Qatlib.Papers.QImagTime19.MainResults.SourceModel
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Cost of one QITE time step: linear space, polynomial time
+# Conditional arithmetic bounds for QITE
 
-Paper: M. Motta et al., "Determining eigenstates and thermal states on a quantum
-computer using quantum imaginary time evolution", arXiv:1901.07653 (2019).
-Fixed source: `assets/1901.07653.pdf` (main text p. 2, "Cost of QITE";
-Supplemental Information Eq. (36)).
+These inequalities use a supplied per-term charge and domain width.
+The local time estimate assumes both a uniform domain bound and
+at most N terms. The arithmetic space estimate allows a separate
+workspace of size Nq.
 
-The paper states:
-
-> Compared to a direct classical implementation of imaginary time evolution,
-> the cost of a QITE time-step (for bounded correlation length `C`) is linear
-> in `N` in space and polynomial in `N` in time.
-
-Here `N` is the number of lattice sites (qubits), `m` the number of local
-Hamiltonian terms (typically `m = O(N)`), and `N_q` the number of qubits the
-local unitary acts on (Eq. (25) for the global approximation, Eq. (37) for the
-local approximation).
-
-We formalise the two arithmetic statements behind that sentence:
-
-* the space used by a step acting on `N_q` extra qubits of an `N`-qubit register
-  is `N + N_q ≤ 2N`, hence linear in `N`;
-* the time of a step is `m e^{O(N_q)}` (tomography, classical solve and circuit
-  synthesis each cost `e^{O(N_q)}` per term); with `m ≤ N` and `N_q` bounded by
-  a constant (local approximation) this is `O(N)` — polynomial, in fact linear,
-  in `N`; in the global approximation `N_q` is a polylogarithm of `N`, giving the
-  quasi-polynomial bound `T = m e^{O(k(2C)^d ln^d(2√2 n m ε^{-1}))}` of Eq. (36).
+For the actual original-register circuits of [QImagTime19], see
+`Resource.KnownCost.global` and `Resource.KnownCost.local_linear`.
+The latter derives the term count from site incidence and requires
+clustering on a chosen Trotter order. See `Resource.PrefixCost` for
+the extra executions needed by a sampling protocol.
 -/
 
 set_option autoImplicit false
@@ -76,10 +61,9 @@ theorem qite_step_time_polynomial_local (N m Nq D : ℕ) (c : ℝ)
     _ ≤ (N : ℝ) * Real.exp (c * (D : ℝ)) := by
         exact mul_le_mul_of_nonneg_left hexp hNnonneg
 
-/-- Time of a QITE step in the global approximation: with the qubit budget
-bounded by the polylogarithm `k(2C)^d ln^d(2√2 N²/ε)` coming from Eq. (25) with
-`n, m ≤ N`, the step over `m ≤ N` terms costs at most
-`N exp(k(2C)^d ln^d(2√2 N²/ε))` — the quasi-polynomial bound of Eq. (36). -/
+/-- Conditional estimate under the stated polylogarithmic bound
+on Nq. The integer lattice bound for the physical circuit is in
+`Resource.GlobalCost.global_bound`. -/
 theorem qite_step_time_quasipolynomial_global (N m Nq : ℕ) (c C ε : ℝ) {k d : ℕ}
     (hm : m ≤ N)
     (hNq : (Nq : ℝ) ≤

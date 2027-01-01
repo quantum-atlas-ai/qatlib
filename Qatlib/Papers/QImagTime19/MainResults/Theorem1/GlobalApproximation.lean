@@ -15,10 +15,12 @@ public import Qatlib.Papers.QImagTime19.MainResults.SourceModel
 
 
 /-!
-# Mathematical definitions and proved lemmas
+# Normalization, error propagation and the scalar QITE budget
 
-This module contains the definitions and proved lemmas stated below.
-The corresponding algorithmic correctness and resource bounds are outside this module's scope.
+This module checks the normalized updates and the scalar arithmetic
+of Equations (27) and (32)–(34) of [QImagTime19]. The underlying
+physical gate and the cardinality of its lattice neighborhood are
+proved in `CorrelationStep.step` and `LatticeEvolution.global_error`.
 -/
 
 set_option autoImplicit false
